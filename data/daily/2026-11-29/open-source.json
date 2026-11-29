@@ -1,0 +1,87 @@
+{
+  "slug": "open-source",
+  "title": "今日 AI / Agent 开源项目与技术博客精选",
+  "description": "经过时效验证的 AI、Agent、LLM 开源项目、技术博客与研究精选。",
+  "tags": ["AI", "Agent", "Open Source", "LLM"],
+  "order": 30,
+  "updatedAt": "2026-11-29T19:08:00+08:00",
+  "image": {
+    "url": "https://static.simonwillison.net/static/2026/kakapo-design-card.webp",
+    "alt": "由代码驱动的卡卡波鹦鹉信息图设计示例",
+    "sourceUrl": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+    "caption": "图片来源：Simon Willison 原文配图"
+  },
+  "scan": {
+    "checkedSources": [
+      "Cline 官方仓库、Releases 与 changelog（窗口内无新 release）",
+      "Pi Coding Agent / pi-mono 官方仓库、Releases 与提交记录",
+      "DeepSeek Harness / DSH 官方仓库、Releases 与文档",
+      "OpenCode 官方仓库与 Releases（窗口内无新 release）",
+      "Aider 官方仓库与 Releases（窗口内无新 release）",
+      "Continue 官方仓库与 Releases（窗口内无新 release）",
+      "Roo Code 官方仓库与 Releases（窗口内无新 release）",
+      "GitHub Trending overall、Python、TypeScript",
+      "Hacker News newest 与 Algolia 最近 24 小时提交",
+      "arXiv AI/Agent/Coding Agent 最近提交",
+      "Hugging Face Papers 与 Blog",
+      "Simon Willison Weblog"
+    ],
+    "failedSources": [
+      "独立博客 Building my AI harness in 2026：原站返回 HTTP 403，保留为未纳入候选",
+      "X/Twitter 公开搜索：未登录访问不稳定，未用于事实核验"
+    ],
+    "candidateCount": 14,
+    "secondPass": false
+  },
+  "content": "## 今日概览\n\n采集窗口为 **2026-11-27 18:55 至 2026-11-29 18:55（Asia/Shanghai）**；开源/技术精选按规范优先核对最近 48 小时，HN 讨论窗口为最近 24 小时。本轮最明确的主轴是 Coding Agent/Harness：Pi 增强可恢复会话与配置保持，DSH 则把连接器、MCP、子智能体、工作树、权限与可观测性一起推进。\n\n## Coding Agent / Harness 雷达\n\n| 项目 | 状态 | 本轮结论 |\n|---|---|---|\n| Cline | 已检查，无新增 | 官方仓库、release 与 changelog 均已检查；最近 release 不在 48 小时窗口内，未把 11 月 28 日尚未合并的 PR 当作产品更新。 |\n| Pi Coding Agent / pi-mono | **有更新** | [v1.7.0](https://github.com/earendil-works/pi/releases/tag/v1.7.0) 支持终端重启后恢复原会话，并把工具限制、技能和系统提示等启动参数带回恢复命令；同时移除新安装/升级路径中的安装遥测。随后主分支加入[无状态版本的 MCP 扩展钩子](https://github.com/earendil-works/pi/commit/57310f8ce8c74b65ce93af5e6825fcb4ad60c52a)。 |\n| DeepSeek Harness / DSH | **有更新** | [v0.2.3-alpha.3](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3) 新增连接器与自定义 MCP 管理、IM 下发任务、子智能体模型/附件支持、工作树暂存提交、远程 MCP 修复、实验性本地/SSH 执行环境接口等；这是预发布版，不能等同于稳定 GA。 |\n| OpenCode | 已检查，无新增 | 官方仓库与 release 已检查；窗口内没有新 release。 |\n| Aider | 已检查，无新增 | 官方仓库与 release 已检查；窗口内没有新 release。 |\n| Continue | 已检查，无新增 | 官方仓库与 release 已检查；窗口内没有新 release。 |\n| Roo Code | 已检查，无新增 | 官方仓库与 release 已检查；窗口内没有新 release。 |\n\n## 已验证亮点\n\n### 1. Pi 把“恢复会话”扩展到权限与配置语义\n\nPi [v1.7.0](https://github.com/earendil-works/pi/releases/tag/v1.7.0) 通过 OSC 7577 向兼容终端报告恢复命令，并在恢复时重放 `--tools`、`--no-extensions`、技能和系统提示等限制参数。它解决的不只是 UI 连续性，而是避免重启后的会话意外获得不同工具或更宽权限；release 还改善 GitHub Copilot 提示缓存与上下文估算。\n\n### 2. DSH 预发布版同时推进 MCP、工作树与可观测性\n\nDeepSeek Harness [v0.2.3-alpha.3](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3) 把官方连接器、自定义 MCP 服务器、子智能体会话、Git 工作树审阅/提交、轨迹中的系统指令变化与工具增删集中到同一版本；还修复远程 MCP 流式会话过期后工具持续不可用的问题。对 Harness 设计而言，重点是工具生命周期、权限边界与执行轨迹开始形成一套连贯控制面。\n\n### 3. Pi 主分支继续为 MCP 扩展铺接口\n\n11 月 29 日的[官方提交](https://github.com/earendil-works/pi/commit/57310f8ce8c74b65ce93af5e6825fcb4ad60c52a) 为无状态版本加入 MCP 扩展钩子。它尚未构成单独 release，因此这里只记录为主分支工程信号，不宣称已向所有用户发布。\n\n### 4. 代码驱动的视觉产物成为 Agent 可编辑输出\n\nSimon Willison 在 11 月 28 日的[技术观察](https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/)中比较了 SVG/HTML/Three.js 等代码生成视觉物与专用图像模型输出：前者可继续检查、局部修改与版本控制。它不是基准测试，但为 Coding Agent 的输出形态提供了一个可复用的工程方向。\n\n## GitHub Trending\n\n- [llm.asm](https://github.com/alesha-pro/llm.asm) 出现在当日 Trending 扫描中：项目以纯 x86-64 汇编实现 Qwen3-0.6B 推理、可启动系统和迷你 GPT 训练器。仓库创建于 11 月 25 日，因此这里把 Trending 视为当日热度信号，而不是当日发布证明。\n\n## Hacker News 讨论\n\n- [Dnote](https://github.com/dnote/dnote) 以“人和 Coding Agent 的共享记忆”在 HN newest 出现。仓库本身历史较长，本轮只确认当天讨论与项目当前定位，不把它描述为当天新发布。\n\n## 论文与研究\n\n本轮检查 arXiv 与 Hugging Face Papers 后，没有找到同时满足 48 小时日期窗口、主题相关性和可核验原始发布时间的新增论文；未用较旧论文填充。\n\n## 旧文再热\n\n最近 24 小时 HN 扫描未发现满足“原文超过 7 天且形成有效讨论数据”的高质量 Coding Agent 旧文再热条目。\n\n## 日期未确认\n\n- [Dnote](https://github.com/dnote/dnote) 的仓库历史较长，能确认本轮 HN 发现时间，但未确认与本轮讨论对应的项目原始发布日期；因此不把它列为当天发布。\n\n## 观察池\n\n- `llm.asm` 的技术范围鲜明，但本轮未独立复现实验结果，故只记录项目自述与 Trending 信号。\n- Dnote 的“共享记忆”定位与 Agent session/memory 相关，但本轮没有发现当天 release，暂不进入“已验证亮点”。\n\n## 来源链接\n\n1. [Pi v1.7.0 release](https://github.com/earendil-works/pi/releases/tag/v1.7.0)\n2. [Pi MCP 扩展钩子提交](https://github.com/earendil-works/pi/commit/57310f8ce8c74b65ce93af5e6825fcb4ad60c52a)\n3. [DeepSeek Harness v0.2.3-alpha.3](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3)\n4. [Simon Willison：Code-driven AI illustrations](https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/)\n5. [llm.asm](https://github.com/alesha-pro/llm.asm)\n6. [Dnote](https://github.com/dnote/dnote)\n\n## 采集状态\n\n- **已检查来源**：Cline、Pi/pi-mono、DeepSeek Harness/DSH、OpenCode、Aider、Continue、Roo Code 的官方仓库/release/changelog；GitHub Trending overall/Python/TypeScript；HN newest 与 Algolia；arXiv；Hugging Face Papers/Blog；Simon Willison。\n- **失败来源**：独立博客 `Building my AI harness in 2026` 返回 HTTP 403，未据其页面写入事实；X/Twitter 未登录公开检索不稳定。\n- **初始候选数**：14。\n- **保留来源数**：6。\n- **二次补搜**：否；最终来源不为 0。",
+  "sources": [
+    {
+      "title": "Pi v1.7.0",
+      "url": "https://github.com/earendil-works/pi/releases/tag/v1.7.0",
+      "source": "Pi Coding Agent GitHub",
+      "publishedAt": "2026-11-28 01:01 +08:00",
+      "summary": "终端可恢复当前 Pi 会话并保留工具限制、技能与提示配置，同时移除安装遥测。",
+      "tags": ["Coding Agent", "Session", "Permissions"]
+    },
+    {
+      "title": "feat(mcp): hooks for MCP extensions on the stateless revision",
+      "url": "https://github.com/earendil-works/pi/commit/57310f8ce8c74b65ce93af5e6825fcb4ad60c52a",
+      "source": "Pi Coding Agent GitHub",
+      "publishedAt": "2026-11-29 08:25 +08:00",
+      "summary": "Pi 主分支为无状态版本加入 MCP 扩展钩子，属于尚未单独发布的工程信号。",
+      "tags": ["MCP", "Extensions", "Commit"]
+    },
+    {
+      "title": "DeepSeek Harness v0.2.3-alpha.3",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3",
+      "source": "DeepSeek Harness GitHub",
+      "publishedAt": "2026-11-28 20:36 +08:00",
+      "summary": "预发布版扩展连接器、MCP、子智能体、Git 工作树、执行环境与轨迹可观测性。",
+      "tags": ["Harness", "MCP", "Subagent", "Pre-release"]
+    },
+    {
+      "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "source": "Simon Willison",
+      "publishedAt": "2026-11-29 01:45 +08:00",
+      "summary": "讨论以代码生成可检查、可编辑和可版本控制的视觉产物这一 Coding Agent 输出方向。",
+      "tags": ["Technical Blog", "Code Generation", "Design"]
+    },
+    {
+      "title": "llm.asm",
+      "url": "https://github.com/alesha-pro/llm.asm",
+      "source": "GitHub",
+      "publishedAt": "2026-11-25 15:28 +08:00",
+      "summary": "纯 x86-64 汇编实现的小模型推理与训练项目；本轮只确认项目自述和当日 Trending 信号。",
+      "tags": ["GitHub Trending", "Inference", "观察池"]
+    },
+    {
+      "title": "Dnote — a shared memory between you and coding agents",
+      "url": "https://github.com/dnote/dnote",
+      "source": "GitHub / Hacker News",
+      "publishedAt": "",
+      "summary": "历史项目在 HN newest 获得当天讨论，定位为用户与 Coding Agent 之间的共享记忆。",
+      "tags": ["HN", "Memory", "日期未确认"]
+    }
+  ]
+}
