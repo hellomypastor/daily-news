@@ -1,0 +1,82 @@
+{
+  "slug": "open-source",
+  "title": "今日 AI / Agent 开源项目与技术博客精选",
+  "description": "经过时效验证的 AI、Agent、LLM 开源项目、技术博客与研究精选。",
+  "tags": ["AI", "Agent", "Open Source", "LLM"],
+  "order": 30,
+  "updatedAt": "2026-12-02T10:46:49+08:00",
+  "scan": {
+    "checkedSources": [
+      "Cline 官方仓库、Releases、CLI/IDE changelog 与提交记录（cline/cline）",
+      "Pi Coding Agent / pi-mono 官方仓库、packages/coding-agent changelog、Releases 与提交记录（badlogic/pi-mono → earendil-works/pi）",
+      "DeepSeek Harness / DSH 官方仓库、Releases 与提交记录（deepseek-ai/deepseek-harness）",
+      "OpenCode 官方仓库、Releases、Code Mode 提交记录（anomalyco/opencode）",
+      "Aider 官方仓库、Releases 与提交记录（Aider-AI/aider）",
+      "Continue 官方仓库、Releases 与提交记录（continuedev/continue）",
+      "Roo Code 官方仓库、Releases 与提交记录（RooCodeInc/Roo-Code）",
+      "Hacker News front/newest 与 Algolia 最近 24 小时提交",
+      "GitHub Trending daily 总榜、Python 与 TypeScript 及候选项目官方仓库",
+      "arXiv cs.AI、Hugging Face Papers / Blog、Ai2 官方博客",
+      "Simon Willison 与独立 Agent 工程博客"
+    ],
+    "failedSources": [
+      "gangtao.github.io Harness 文章：自动正文读取失败，仅能核对公开页面与 HN 提交时间，故列入日期未确认",
+      "GitHub Trending 缺少稳定发布时间语义：只作为当日热度发现入口，不据此宣称今日发布",
+      "Pi 仓库窗口内大量提交属于 P4/Chord 子系统，未发现可归因于 coding-agent 的正式发布，避免把 monorepo 活跃误写成 Harness 更新",
+      "部分官方仓库只有历史 release 或元数据变化，未将其制造为新增"
+    ],
+    "candidateCount": 28,
+    "secondPass": false
+  },
+  "content": "## 今日概览\n\n采集窗口截至 2026-12-02 10:46（Asia/Shanghai）。本轮 Coding Agent / Harness 的明确变化集中在 OpenCode 主分支：Code Mode 新增带作用域的 worker handle、已关闭 worker 的只读访问，并继续标记只读工具为幂等；Cline 则补齐 JetBrains 独立包的第三方声明。两者均为提交级信号，不等同于稳定版发布。Ai2 在 48 小时精选窗口内公开 Olmicro 小型混合架构模型家族，训练过程、检查点、数据、代码与评测均开放。\n\n## Coding Agent / Harness 雷达\n\n| 项目 | 本轮状态 | 证据与意义 |\n|---|---|---|\n| Cline | **窗口内提交** | JetBrains 独立包开始随包分发第三方声明，属于打包与合规完整性修复，不是 Agent 能力升级。[提交](https://github.com/cline/cline/commit/fa6a3452b84b64cf6b04c59aebdb42f1386c540a) |\n| Pi Coding Agent / pi-mono | 无可报告的 Coding Agent 新增 | 已核对重定向后的官方仓库、coding-agent changelog、release 与提交。窗口内活跃主要来自 P4/Chord 子系统，不能据此宣称 Pi Coding Agent 更新；最近正式 release 仍在窗口外。 |\n| DeepSeek Harness / DSH | 无新增 | 已检查官方仓库与 DSH releases；最近 alpha release 在窗口外，窗口内没有新的正式发布或可归因提交。 |\n| OpenCode | **窗口内 Code Mode 提交** | Code Mode 引入 scoped worker handles，并允许对已关闭 worker 做只读访问；相邻提交将只读工具标为幂等，为 worker 生命周期、恢复与重复执行语义提供更明确的约束。目前仍是主分支变化。[代表性提交](https://github.com/anomalyco/opencode/commit/1a509ade5b3a6798669329d960b50c22e69cb58c) |\n| Aider | 无新增 | 官方仓库与 release 均无窗口内变化。 |\n| Continue | 无新增 | 官方仓库与 release 均无窗口内变化。 |\n| Roo Code | 无新增 | 官方仓库与 release 均无窗口内变化。 |\n\n## 已验证精选\n\n### Ai2 完整开放 Olmicro 小型混合模型家族\n\nAi2 于 11 月 30 日发布五个 275M 至 2.7B 参数的 Olmicro 基座模型，统一采用 80% recurrent Gated DeltaNet 与 20% full-attention 的混合架构，支持最长 64K 上下文。官方同时开放训练数据、代码、中间检查点和评测；这让资源有限的研究团队能用统一 recipe 研究尺度、长上下文和后训练，而无需把厂商自报结果泛化为对所有同尺寸模型的领先结论。[官方文章](https://allenai.org/blog/olmicro)\n\n## GitHub Trending\n\n本轮检查总榜、Python 和 TypeScript daily 页面。榜单仅用于发现，未找到同时具备当日原始发布时间与足够技术证据、值得单独列为精选的新项目；不记录容易波动的即时 star 数，也不把上榜等同于今日发布。\n\n## HN 讨论\n\n- 一篇图解 Agent Harness 的独立文章在 12 月 2 日 10:26（上海时间）进入 HN newest，采集时仅 1 分、0 评论。原文页面的发布日期无法从公开页面稳定核实，因此保留在“日期未确认”，不据低互动量推断趋势。[原文](https://gangtao.github.io/how_harness_works/)\n- Switchboard 与 SAFi 均在窗口内进入 HN newest，但采集时互动极低；它们作为工具面治理候选进入观察池，不构成采用度证据。\n\n## 论文 / 研究\n\n本轮 arXiv 与 Hugging Face Papers 候选中，没有比 Olmicro 更符合 48 小时边界、且已通过原始页面核实日期的独立技术精选。较旧论文不重复搬运来填充页面。\n\n## 旧文再讨论\n\n本轮没有达到保留门槛的七日前旧文再浮现；HN 中较旧或无法核对原始日期的内容分别移入日期未确认或观察池。\n\n## 日期未确认\n\n- **How Agent Harnesses Work with Graph**：页面以图示解释 harness 的模型调用、工具执行与循环关系；可确认 HN 提交发生在窗口内，但原文发布日期自动核验失败，因此不把它写成当日新文章。[原文](https://gangtao.github.io/how_harness_works/)\n\n## 观察池\n\n- **SAFi**：仓库自述为 Agent 治理网关，可在工具调用前执行策略并记录审计决策；本轮只能确认 HN 发现时间与当前仓库内容，缺少可靠的首次发布日期，且热度不足以支持采用结论。[仓库](https://github.com/jnamaya/SAFi)\n- **Switchboard**：项目试图把大量 MCP 工具收敛为五个网关工具，并让写操作等待手机确认；采集时仓库为零 star 的早期项目，只作为人机协同与工具暴露成本的邻近信号。[仓库](https://github.com/Egoushka/switchboard)\n- OpenCode 的 worker 生命周期与幂等语义目前尚未进入窗口内正式 release，后续关注稳定版 changelog。\n\n## 来源链接\n\n- [Cline：JetBrains 独立包第三方声明提交](https://github.com/cline/cline/commit/fa6a3452b84b64cf6b04c59aebdb42f1386c540a)\n- [OpenCode：scoped worker handles 提交](https://github.com/anomalyco/opencode/commit/1a509ade5b3a6798669329d960b50c22e69cb58c)\n- [Ai2：Olimicro 官方文章](https://allenai.org/blog/olmicro)\n- [图解 Agent Harness](https://gangtao.github.io/how_harness_works/)\n- [SAFi 仓库](https://github.com/jnamaya/SAFi)\n- [Switchboard 仓库](https://github.com/Egoushka/switchboard)\n\n## 采集状态\n\n- **窗口**：Coding Agent / HN 发现窗口为 2026-12-01 10:46 至 2026-12-02 10:46；技术精选向前 48 小时（Asia/Shanghai）。\n- **已检查**：Cline、Pi、DSH、OpenCode、Aider、Continue、Roo Code 的第一方仓库、release/changelog；HN front/newest/Algolia；GitHub Trending 总榜/Python/TypeScript；arXiv、Hugging Face、Ai2、Simon Willison 与独立工程博客。\n- **失败来源**：1 个独立文章无法自动核对正文日期；Trending 不提供发布时间语义；Pi 的 monorepo 活跃无法归因于 Coding Agent。\n- **候选数**：28；**最终保留来源**：6；**二次补搜**：否（最终来源非 0）。\n",
+  "sources": [
+    {
+      "title": "Ship third-party notices in the JetBrains standalone package",
+      "url": "https://github.com/cline/cline/commit/fa6a3452b84b64cf6b04c59aebdb42f1386c540a",
+      "source": "Cline GitHub",
+      "publishedAt": "2026-12-02 02:19 +08:00",
+      "summary": "Cline 为 JetBrains 独立包补充随包分发的第三方声明，改善打包合规完整性。",
+      "tags": ["Coding Agent", "JetBrains", "Packaging"]
+    },
+    {
+      "title": "OpenCode adds scoped worker handles and read-only closed workers",
+      "url": "https://github.com/anomalyco/opencode/commit/1a509ade5b3a6798669329d960b50c22e69cb58c",
+      "source": "OpenCode GitHub",
+      "publishedAt": "2026-12-02 10:17 +08:00",
+      "summary": "OpenCode Code Mode 增加带作用域的 worker handle 和已关闭 worker 的只读访问。",
+      "tags": ["Coding Agent", "Code Mode", "Worker"]
+    },
+    {
+      "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+      "url": "https://allenai.org/blog/olmicro",
+      "source": "Ai2",
+      "publishedAt": "2026-11-30",
+      "summary": "Ai2 发布五个 275M 至 2.7B 参数的开放混合架构模型，并开放训练过程、检查点、数据、代码与评测。",
+      "tags": ["Open Model", "Research", "Long Context"]
+    },
+    {
+      "title": "How Agent Harnesses Work with Graph",
+      "url": "https://gangtao.github.io/how_harness_works/",
+      "source": "Gang Tao",
+      "publishedAt": "",
+      "summary": "图解 Agent harness 的模型、工具和循环关系；仅确认窗口内 HN 发现时间，原文日期未核实。",
+      "tags": ["日期未确认", "Agent Harness", "Engineering"]
+    },
+    {
+      "title": "SAFi",
+      "url": "https://github.com/jnamaya/SAFi",
+      "source": "GitHub",
+      "publishedAt": "",
+      "summary": "开源 Agent 治理网关候选，提供策略执行、工具调用控制和审计记录；发布日期未确认。",
+      "tags": ["观察池", "Agent Governance", "Security"]
+    },
+    {
+      "title": "Switchboard",
+      "url": "https://github.com/Egoushka/switchboard",
+      "source": "GitHub",
+      "publishedAt": "",
+      "summary": "早期 MCP 网关项目，尝试减少 Agent 暴露工具数量并为写操作增加手机确认。",
+      "tags": ["观察池", "MCP", "Human-in-the-loop"]
+    }
+  ]
+}

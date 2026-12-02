@@ -1,0 +1,87 @@
+{
+  "slug": "openai",
+  "title": "OpenAI / ChatGPT 全家桶过去 24 小时动态与口碑日报",
+  "description": "OpenAI 编码、Agent、模型、桌面与企业生态的每日动态和社区口碑。",
+  "tags": ["OpenAI", "ChatGPT", "Codex", "Agent"],
+  "order": 20,
+  "updatedAt": "2026-12-02T10:46:49+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/2026-12-02/openai/codex",
+    "alt": "OpenAI Codex GitHub 仓库的官方分享图",
+    "sourceUrl": "https://github.com/openai/codex/releases/tag/rust-v0.173.0",
+    "caption": "图片来源：OpenAI GitHub"
+  },
+  "scan": {
+    "checkedSources": [
+      "OpenAI News / Research / Events（24 小时内未见新产品公告；AWS re:Invent 活动页为日程信息）",
+      "OpenAI API Changelog、Deprecations、模型与 Agents / Responses / Realtime 文档（窗口内无新 changelog）",
+      "ChatGPT Release Notes（最新产品条目止于 11 月 18 日）",
+      "OpenAI Plugin UI Changelog（11 月 30 日条目在本轮窗口外）",
+      "openai/codex GitHub Releases 与 0.173.0 release notes",
+      "openai/openai-agents-python GitHub Releases 与 v0.26.2 release review",
+      "openai/openai-agents-js GitHub Releases 与 0.23.1 patch notes",
+      "OpenAI Codex Developers Blog（24 小时内无新文章）",
+      "Reddit r/OpenAI、r/ChatGPT、r/ChatGPTCoding、r/codex 公开页面",
+      "Hacker News / Algolia、X 与 YouTube 公开入口"
+    ],
+    "failedSources": [
+      "X：公开搜索无法稳定取得完整时间线、原帖上下文与互动量，未据此形成事实条目",
+      "YouTube：未发现可由 OpenAI 官方页面交叉验证且落在窗口内的新发布",
+      "部分 GitHub Releases 网页加载不稳定，改用 GitHub 官方 API 核对发布时间与 release notes",
+      "Reddit 部分帖子被删除或缺少官方交叉验证，仅保留仍可访问且明确标注为社区信号的样本"
+    ],
+    "candidateCount": 12,
+    "secondPass": false
+  },
+  "content": "## 今日概览\n\n采集窗口：2026-12-01 10:46 至 2026-12-02 10:46（Asia/Shanghai）。本轮确认 4 组可报告动态：Codex CLI 发布 `0.173.0` 稳定版并继续推进 `0.174.0` alpha；Agents SDK Python `v0.26.2` 与 TypeScript `0.23.1` 均修复工具审批决策相关风险。ChatGPT Release Notes、OpenAI News 与 API Changelog 在窗口内没有新的正式发布。\n\n## Tier 1：编码、Agent 与开发者平台\n\n| 产品/入口 | 状态 | 本轮结论 |\n|---|---|---|\n| Codex CLI | **0.173.0 稳定版** | 增加 MCP 连接共享、可阻断工具执行的失败 hook、企业禁用 daemon 更新策略、OAuth 自动发现，并修复 Cloud thread、Guardian 策略与 WebSocket 错误反馈。 |\n| VS Code / JetBrains 集成 | 无新增 | 官方发布与文档入口未见窗口内独立更新。 |\n| Codex cloud / remote tasks / PR agents | **维护性更新** | 0.173.0 修复 Agents overview 中 Cloud thread 名称、状态和未读标记的刷新；未见新的商业化或可用区公告。 |\n| ChatGPT agentic mode | 无新增 | ChatGPT Release Notes 未出现窗口内条目。 |\n| Agent Builder / 当前 Agent 构建入口 | 无新增 | 本轮未发现新的迁移或产品公告。 |\n| Responses API | 无新增 | API Changelog 在窗口内无新条目。 |\n| Agents SDK Python | **v0.26.2** | 修复工具审批默认值变化后误执行此前被拒绝调用的风险，并覆盖 handoff guardrail、session、sandbox 恢复与 Chat Completions 兼容性。 |\n| Agents SDK TypeScript | **v0.23.1** | patch notes 致谢同一风险披露并更新 core、Realtime 与 OpenAI 适配依赖。 |\n| Assistants API 迁移 | 无新增 | 未发现新的弃用或迁移时间线变化；继续以官方 deprecations 页为准。 |\n| Realtime API | 维护性更新 | TypeScript Realtime 包随 0.23.1 更新；未见独立 API 发布。 |\n| GPT / reasoning / Codex 模型家族 | 无新增 | 官方模型与 ChatGPT Release Notes 未见窗口内新模型。 |\n\n## Tier 2：ChatGPT 体验与多模态\n\n| 范围 | 状态 |\n|---|---|\n| 浏览器 / Operator 类能力、桌面端 | 无新增 |\n| GPTs / GPT Store、Canvas | 无新增 |\n| Sora / 视频 | 无新增 |\n| GPT Image / DALL·E | **日期粒度候选**：官方模型页显示 `chatgpt-image-latest` 于 12 月 1 日关闭，但未给出时分，列入“日期未确认”而不当作窗口内确定事件。 |\n| Voice | 无新增 |\n| Connectors / MCP | Codex 0.173.0 默认共享 MCP 连接并兼容要求以 `initialize` 作为首请求的旧本地服务器；ChatGPT 产品侧无新增。 |\n\n## Tier 3：企业、教育、安全与行业方案\n\n本轮未发现 Enterprise、Business、Edu、Gov、Science 或行业方案在窗口内的新正式发布。Codex 0.173.0 的企业控制面有两项实质变化：管理员可通过托管策略禁用 daemon 的计划与手动更新；运行中的 thread 在重载配置或账号变化后会获取更新后的审批要求与 Guardian 策略。\n\n## 官方更新（从新到旧）\n\n### Codex CLI 0.173.0\n\n[`Codex 0.173.0`](https://github.com/openai/codex/releases/tag/rust-v0.173.0) 于 12 月 2 日 10:16（上海时间）发布。对 Agent 工程最重要的不是终端渲染改进，而是三类执行边界：MCP 连接默认共享且增强旧服务器兼容；同步 command / MCP hook 可把 `onFailure` 设为 `block`，让失败的 `PreToolUse` 检查阻止工具运行；托管策略可以关闭 daemon 更新。Cloud thread 刷新、运行中审批/Guardian 策略刷新及 WebSocket 拒绝原因反馈也得到修复。\n\n### Codex 0.174.0 alpha 构建链\n\n窗口内还出现 `alpha.12` 至 `alpha.17` 多个预发布；以最新的 [`0.174.0-alpha.17`](https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.17) 作为构建链代表记录。该预发布页没有独立功能说明，因此不从版本频率推断用户可见能力，等待后续稳定版 changelog。\n\n### Agents SDK Python v0.26.2\n\n[`openai-agents-python v0.26.2`](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2) 于 12 月 2 日 02:40（上海时间）发布。官方特别致谢外部披露者：当工具审批默认值变化时，此前被拒绝的调用存在重新执行风险；补丁保存逐次审批决策。release review 还覆盖接收方 handoff input guardrail、session window、Cloudflare sandbox hydrate 重试、Chat Completions token 参数与内容过滤兼容性。\n\n### Agents SDK TypeScript 0.23.1\n\n[`@openai/agents@0.23.1`](https://github.com/openai/openai-agents-js/releases/tag/%40openai/agents%400.23.1) 于 12 月 2 日 02:17（上海时间）发布。说明同样点名工具审批默认值变化风险，并同步更新 core、Realtime 与 OpenAI 适配包。由于顶层 notes 主要是依赖传播，本页不猜测未明确列出的行为变化。\n\n## Love\n\n- Codex 0.173.0 给出了完整稳定版说明，工具 hook 阻断、MCP 兼容和企业策略都直接触及 Agent 的可控执行。\n- 两套 Agents SDK 在同一窗口修复同类审批风险，并公开致谢披露者，是比单纯版本频率更有意义的维护信号。官方发布本身不计作社区正面口碑。\n\n## Hate\n\n- 一个仍可访问的 [r/codex 讨论](https://www.reddit.com/r/codex/comments/1y9wxmm/whats_happening_to_codex/) 集中抱怨额度重置、banked usage 到期与规则沟通，主帖约 42 赞；但评论中的适用套餐、是否累计等说法没有 OpenAI 官方确认，只能作为负面社区信号。\n\n## 口碑判断\n\n**工程维护偏正面、额度沟通偏负面，整体中低置信度。** 官方证据显示 Codex 与 SDK 的执行控制、安全修复活跃；社区可访问样本主要围绕额度重置，且关键政策细节缺少官方交叉验证，不能外推为全部用户体验。\n\n## 对比与生产力观察\n\nCodex 本轮稳定版强化的是工具执行边界、MCP 复用、Cloud thread 状态和企业策略；Agents SDK 则补齐跨暂停/恢复的审批语义。没有具名评测或可复现实验支持 Codex 与 Claude Code、Cline、Pi Coding Agent、DeepSeek Harness/DSH、Cursor 的性能高下结论；相关 harness 的完整更新留给开源专题页。\n\n## 日期未确认\n\n- OpenAI 官方 [`chatgpt-image-latest` 模型页](https://developers.openai.com/api/docs/models/chatgpt-image-latest?site_locale=en) 显示该模型于 2026-12-01 关闭，并建议 Image API 改用 GPT-Image-2.6 Sunburst 或 Flare。页面只给日期、没有时分，无法确认是否落在本轮 10:46 之后，因此不列为已确认的 24 小时事件。\n\n## 观察池\n\n- r/codex 的额度重置讨论包含大量互相矛盾的用户推测；继续等待 OpenAI 帮助页或官方账号给出可核对的套餐、重置与累计规则。\n- `0.174.0-alpha.12` 至 `.17` 的 release 页缺少逐版说明；待稳定版发布后再归纳实际变化。\n\n## 来源链接\n\n1. [OpenAI Codex 0.173.0](https://github.com/openai/codex/releases/tag/rust-v0.173.0)\n2. [OpenAI Codex 0.174.0-alpha.17](https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.17)\n3. [OpenAI Agents SDK Python v0.26.2](https://github.com/openai/openai-agents-python/releases/tag/v0.26.2)\n4. [OpenAI Agents SDK TypeScript 0.23.1](https://github.com/openai/openai-agents-js/releases/tag/%40openai/agents%400.23.1)\n5. [OpenAI：chatgpt-image-latest 模型页](https://developers.openai.com/api/docs/models/chatgpt-image-latest?site_locale=en)\n6. [Reddit r/codex：额度重置讨论](https://www.reddit.com/r/codex/comments/1y9wxmm/whats_happening_to_codex/)\n\n## 采集状态\n\n- 已检查：OpenAI News/Research/Events、API Changelog/Deprecations/模型与 Agent 文档、ChatGPT Release Notes、Plugin UI Changelog、Codex Blog、Codex 与两套 Agents SDK GitHub releases，以及 Reddit、HN、X、YouTube 的公开入口。\n- 失败/受限：X 无法稳定取得完整时间线与互动量；YouTube 未发现可由官方交叉验证的新发布；部分 GitHub 网页加载不稳定，已改用 GitHub 官方 API；被删除的 Reddit 帖子未作为证据。\n- 初始候选 12 条；合并同一 SDK 包组与连续 alpha 构建后，保留 6 个来源、4 组已确认动态和 1 条日期未确认候选。\n- 最终来源不为 0，未触发二次补搜（`secondPass=false`）。",
+  "sources": [
+    {
+      "title": "Codex 0.173.0",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0",
+      "source": "OpenAI GitHub",
+      "publishedAt": "2026-12-02 10:16 +08:00",
+      "summary": "稳定版加入可阻断工具执行的失败 hook、MCP 连接共享、企业 daemon 更新策略，并修复 Cloud thread 与 Guardian 策略刷新。",
+      "tags": ["Codex", "CLI", "MCP", "安全"]
+    },
+    {
+      "title": "Codex 0.174.0-alpha.17",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.17",
+      "source": "OpenAI GitHub",
+      "publishedAt": "2026-12-02 05:58 +08:00",
+      "summary": "窗口内连续 alpha 构建的最新代表；官方未列独立功能说明。",
+      "tags": ["Codex", "CLI", "预发布", "观察池"]
+    },
+    {
+      "title": "OpenAI Agents SDK Python v0.26.2",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+      "source": "OpenAI GitHub",
+      "publishedAt": "2026-12-02 02:40 +08:00",
+      "summary": "修复审批默认值变化后可能执行此前被拒绝工具调用的风险，并更新 handoff、session、sandbox 与 Chat Completions 兼容性。",
+      "tags": ["Agents SDK", "Python", "安全"]
+    },
+    {
+      "title": "OpenAI Agents SDK TypeScript 0.23.1",
+      "url": "https://github.com/openai/openai-agents-js/releases/tag/%40openai/agents%400.23.1",
+      "source": "OpenAI GitHub",
+      "publishedAt": "2026-12-02 02:17 +08:00",
+      "summary": "TypeScript SDK patch 同步修复工具审批决策风险并更新 core、Realtime 与 OpenAI 适配依赖。",
+      "tags": ["Agents SDK", "TypeScript", "安全"]
+    },
+    {
+      "title": "chatgpt-image-latest Model",
+      "url": "https://developers.openai.com/api/docs/models/chatgpt-image-latest?site_locale=en",
+      "source": "OpenAI Developers",
+      "publishedAt": "2026-12-01 +08:00",
+      "summary": "官方页面显示模型于 12 月 1 日关闭，但无时分，无法确认是否落在本轮 24 小时窗口。",
+      "tags": ["日期未确认", "GPT Image", "模型关闭"]
+    },
+    {
+      "title": "What’s happening to codex?",
+      "url": "https://www.reddit.com/r/codex/comments/1y9wxmm/whats_happening_to_codex/",
+      "source": "Reddit r/codex",
+      "publishedAt": "2026-12-01 +08:00",
+      "summary": "用户集中讨论额度重置与累计规则，关键政策细节未经 OpenAI 官方确认，作为低置信度负面口碑信号保留。",
+      "tags": ["社区口碑", "观察池", "Codex", "额度"]
+    }
+  ]
+}
