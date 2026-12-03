@@ -1,0 +1,67 @@
+{
+  "slug": "claude",
+  "title": "Claude 全家桶过去 24 小时动态与口碑日报",
+  "description": "Claude 编码、Agent、模型、桌面与企业生态的每日动态和社区口碑。",
+  "tags": ["Claude", "Claude Code", "Anthropic", "Agent"],
+  "order": 10,
+  "updatedAt": "2026-12-03T10:46:16+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/2026-12-03/anthropics/claude-code/releases/tag/v2.1.335",
+    "alt": "Anthropic Claude Code v2.1.335 官方 GitHub Release 的 OpenGraph 预览图",
+    "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+    "caption": "图片来源：Anthropic Claude Code 官方 GitHub Release"
+  },
+  "scan": {
+    "checkedSources": [
+      "Anthropic News / Product / Research",
+      "Anthropic Developer Platform docs and release notes",
+      "Claude Help Center release notes",
+      "anthropics/claude-code GitHub releases and changelog",
+      "Claude Code CLI、VS Code 与 JetBrains integration channels",
+      "Managed Agents：sessions、webhooks、environments、memory stores 与 self-hosted runners",
+      "Agent SDK、Skills 与 marketplaces",
+      "Cowork、Design、Tag / @Claude sessions",
+      "Claude in Chrome、Desktop / Preview、connectors / plugins、voice 与 Microsoft 365",
+      "当前官方 Sonnet、Opus、Haiku 及创意/视频模型页面",
+      "Anthropic security、science 与行业解决方案页面",
+      "Reddit r/ClaudeAI、r/ClaudeCode、r/Anthropic",
+      "Hacker News front/newest 与 Algolia 最近提交",
+      "Anthropic / Claude 官方 YouTube"
+    ],
+    "failedSources": [
+      "X 实时搜索：未登录页面无法稳定读取完整帖子、发布时间和互动量",
+      "Reddit 实时搜索：公开索引未返回可稳定复核的本窗口 Claude 讨论样本",
+      "JetBrains Marketplace：未找到可核实的窗口内发布",
+      "Anthropic News 2026-12-02 列表顶端条目：公开抓取未显示可识别标题或落地页，未据日期推断事实"
+    ],
+    "candidateCount": 8,
+    "secondPass": false
+  },
+  "content": "## 今日概览\n\n采集窗口：**2026-12-02 10:46 至 2026-12-03 10:46（Asia/Shanghai）**。本轮确认 1 条窗口内官方更新：Claude Code v2.1.335，重点落在远程 MCP、仓库级 Skills/Mods、Linux Desktop 入口、Agent harness 审计和企业控制。未发现可核实的窗口内新模型发布；两条较早但仍在社区传播的工程与供应商风险信号保留在观察池，不把单方数据或指控写成 Anthropic 已确认事实。\n\n## Tier 1\n\n| 产品线 | 状态 | 本轮结论 |\n|---|---|---|\n| Claude Code CLI | **有更新** | [v2.1.335](https://github.com/anthropics/claude-code/releases/tag/v2.1.335) 于 2026-12-03 08:17（上海时间）发布，增加远程 MCP 注册、Linux `/desktop`、harness 审计、Interrupt hook，并修复多项 cloud/self-hosted/VS Code 问题。 |\n| VS Code | **有更新** | 同一 release 增加 active editor group 打开会话等能力，并集中修复 Cloud tab、插件、后台任务、语音及多语言输入问题。 |\n| JetBrains | 无新增 | 官方入口未见本窗口内可核实发布。 |\n| Managed Agents | **有更新** | cloud sessions 可加载仓库 `.claude/skills` 中的 plugins/mods；self-hosted sessions 的调度、归档状态和 runner 行为有多项修复。 |\n| Skills / marketplaces | **有更新** | cloud sessions 获得仓库 Skills/Mods 支持；企业可通过 `requiredByOrganization` 与本地 MCP 控制强化治理。 |\n| Claude Developer Platform | **有更新** | 新增 `/claude-api harness-audit`，用于识别为旧模型设计的 loop、sub-agent、context 与 session-start 代码并提出 diff。 |\n| Agent SDK | **有更新** | `/claude-api` 同步 SDK error/stream error 指引与重试、限流头说明；未见独立 SDK release。 |\n| Cowork | 无新增 | 未发现本窗口内独立公告。 |\n| Design | 无新增 | 未发现本窗口内独立公告；release 仅含 design-sync 修复。 |\n| Tag / @Claude sessions | 无新增 | 未发现本窗口内独立公告。 |\n| 当前 Sonnet / Opus / Haiku 编码模型 | 无新增 | 官方模型入口未见本窗口内新模型发布；不以搜索结果中的型号名称推断发布。 |\n\n## Tier 2\n\n| 产品线 | 状态 | 说明 |\n|---|---|---|\n| Chrome / browser agent | 修复 | v2.1.335 修复 Windows 非 ASCII 安装路径下 Claude in Chrome 无法连接。 |\n| Desktop / Preview | **更新** | Linux 新增 `/desktop` 与 `claude --desktop`；Windows Arm 已在上一窗口发布，本轮不重复计为新增。 |\n| Marketplace / Connectors / Plugins | **更新** | 可从终端用 `claude mcp add --web` 把远程 MCP 加为 claude.ai connector（付费计划）；同时强化企业必装插件和本地 MCP 策略。 |\n| 创意 / 视频模型 | 无新增 | 未发现窗口内官方发布。 |\n| Voice Mode | 修复 | VS Code 修复停止听写或发送前丢失最后几个词的问题。 |\n| Microsoft 365 | 无新增 | 未发现窗口内官方发布。 |\n\n## Tier 3\n\n安全、科学、金融服务、生命科学、医疗、法律、政府、非营利、教育和客户支持页面均已检查。本窗口没有足够证据支持新增行业发布。Release 新增 `/access` 以查看 Cyber Verification Program 等验证项目，并更新 macOS computer use 安全规则；这属于产品安全控制变化，不等同于新的行业方案发布。\n\n## 官方更新（按时间倒序）\n\n### Claude Code v2.1.335：连接器、云端 Skills 与 harness 审计进入同一版本\n\n[官方 release](https://github.com/anthropics/claude-code/releases/tag/v2.1.335) 的新增项横跨本地、云端和企业面：终端可注册远程 MCP connector；cloud sessions 可读仓库 `.claude/skills`；Linux 获得 Desktop 入口；`/claude-api harness-audit` 面向旧 harness 的 loop、sub-agent、context 和 session-start 设计做迁移审计。对团队而言，`requiredByOrganization`、本地 MCP 策略与 gateway 登录改进说明 Claude Code 正继续从个人 CLI 向受管 Agent 工作面扩展。\n\n版本同时包含大量可靠性修复，涉及 self-hosted runner、并发 worktree Agent、cloud/Remote Control 恢复、MCP OAuth、VS Code Cloud tab 与后台任务。由于这些项目来自同一 release，本页只计作一个官方事件，避免把 changelog 拆成虚假新闻数量。\n\n## Love\n\n本轮没有可由公开原帖、时间和互动量同时核实的新增正向社区样本。官方公告不计作 Love。\n\n## Hate\n\n本轮没有可由公开原帖、时间和互动量同时核实的新增负向社区样本。两条仍在传播的工程/供应商风险讨论已放入观察池，并明确其证据边界。\n\n## 情绪判断\n\n**中性，低置信度。** 官方 release 的功能密度很高，但本轮缺少可稳定核对的 Reddit/X 原帖样本；不能把 release 本身当作用户好评，也不能用少数二手讨论外推整体口碑。\n\n## 对比与生产力信号\n\nv2.1.335 的 `/claude-api harness-audit` 明确把 Agent loop、sub-agent、context management 与 session-start code 视为需要随模型演进维护的工程层，这与 Codex、Cline、Pi Coding Agent、DeepSeek Harness/DSH 等工具正在竞争的 harness 能力面直接重合。它说明比较不应只看模型分数，还要看迁移审计、权限、云端 session、Skills/MCP 和企业治理；Cline、Pi 与 DSH 的完整版本扫描详见开源专题页。\n\n## 日期未确认\n\n- Anthropic News 列表在 12 月 2 日显示一个缺少可识别标题和落地页的顶端条目。由于无法确认内容，本页不创建来源条目，也不推断产品或事件。\n\n## 观察池\n\n- **较旧背景 / 第三方测量：** Requesty 在 12 月 1 日发布的[缓存成本分析](https://www.requesty.ai/blog/claude-5-minute-prompt-cache)称，其 30 天编码流量样本中，Claude 在超过 5 分钟停顿后的缓存重建占 Claude 账单 23.1%，并给出 live endpoint 与 replay 方法。文章早于主窗口，数据由服务商自行统计，故只作为可复核方法论线索，不代表 Anthropic 官方结论。\n- **较旧背景 / 单方陈述：** Konvo AI 团队在 12 月 1 日的[原始博客](https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/)称，固定回归测试流量被其推理服务商标记后，组织的 Claude Opus 5.5 访问被暂停；作者披露了自动 fallback，但 Anthropic 尚无公开回应。该文在 HN 持续引发供应商风险讨论，但事件经过仍是单方叙述，不能据此认定 Anthropic 的判断或流程事实。\n\n## 来源链接\n\n1. [Anthropic Claude Code v2.1.335 release](https://github.com/anthropics/claude-code/releases/tag/v2.1.335)\n2. [Requesty：Claude 5-minute prompt cache 分析](https://www.requesty.ai/blog/claude-5-minute-prompt-cache)\n3. [Konvo AI 团队：Anthropic suspended us in the busiest week of the year](https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/)\n\n## 采集状态\n\n- 已检查：Anthropic News、Developer Platform 文档与 release notes、Claude Help Center、Claude Code GitHub releases/changelog、CLI/VS Code/JetBrains、Managed Agents、Agent SDK、Skills/marketplaces、Cowork、Design、Tag sessions、Chrome/Desktop、connectors/plugins、Voice、Microsoft 365、当前模型页、行业方案页，以及 Reddit、HN、X、YouTube 公开入口。\n- 失败来源：X 未登录页不能稳定核对原帖与互动量；Reddit 公开索引未返回可稳定复核的本窗口样本；JetBrains Marketplace 未找到窗口内发布；Anthropic News 的 12 月 2 日无标题列表项无法确认内容。\n- 初始候选：8；最终保留来源：3（窗口内官方 1，较旧观察 2）。\n- 二次补搜：否（最终来源不为 0）。",
+  "sources": [
+    {
+      "title": "Claude Code v2.1.335",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+      "source": "Anthropic / GitHub",
+      "publishedAt": "2026-12-03 08:17 +08:00",
+      "summary": "Claude Code 新增远程 MCP connector、cloud session 仓库 Skills/Mods、Linux Desktop、harness 审计及多项企业与可靠性改进。",
+      "tags": ["Claude Code", "Agent", "MCP", "Managed Agents"]
+    },
+    {
+      "title": "Claude's 5-minute timer is 23% of your coding bill",
+      "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+      "source": "Requesty",
+      "publishedAt": "2026-12-01",
+      "summary": "较旧观察：第三方基于其 30 天编码流量统计 Claude prompt cache 失效成本，并披露 live endpoint 与 replay 方法；不是 Anthropic 官方结论。",
+      "tags": ["观察池", "较旧背景", "Claude Code", "Prompt Cache"]
+    },
+    {
+      "title": "Anthropic suspended us in the busiest week of the year",
+      "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+      "source": "Konvo AI team / weli.dev",
+      "publishedAt": "2026-12-01",
+      "summary": "较旧观察：一家客户单方陈述回归测试流量被标记后模型访问遭暂停；Anthropic 未公开回应，不能当作已确认的违规判断或流程事实。",
+      "tags": ["观察池", "较旧背景", "社区信号", "Enterprise"]
+    }
+  ]
+}

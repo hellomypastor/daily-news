@@ -1,0 +1,61 @@
+{
+  "slug": "aaas",
+  "title": "AaaS（Agent-as-a-Service）行业动态日报",
+  "description": "托管 Agent、远程异步执行平台及其商业化与生态动态。",
+  "tags": ["AaaS", "Agent", "Cloud Agent", "Managed Agent"],
+  "order": 50,
+  "updatedAt": "2026-12-03T10:46:00+08:00",
+  "scan": {
+    "checkedSources": [
+      "OpenAI News、ChatGPT dots、Codex cloud/remote 与 Agent Builder / Agents SDK（详见 OpenAI 专题页）",
+      "Anthropic Managed Agents、Claude Code 与 Agent SDK（详见 Claude 专题页）",
+      "Cognition Blog、Devin Recent Updates、Docs：Automations、Scheduled Sessions、environments、machine configuration、concurrency、billing、enterprise access、API/MCP 与 integrations（窗口内无新增）",
+      "xAI News、Grok Automations、Grok Bot、Grok Build、API 文档与 release notes：托管 Agent、异步任务、工具调用、编码与远程执行专项（窗口内无新增）",
+      "Google Vertex / Gemini Enterprise Agent、Jules、Agent Engine / Agent Runtime 官方入口",
+      "Microsoft Foundry Agent Service、Copilot Studio、Azure Functions hosted agent bindings 与 GitHub coding agent 官方入口",
+      "AWS Bedrock AgentCore、Kiro Web / Crew / cloud sessions、Amazon Q Developer 官方入口",
+      "Cloudflare Agents / Sandboxes / Workers、Replit Agent、Cursor、Factory、Sourcegraph/Amp、Lindy、CrewAI、LangGraph Platform 官方入口",
+      "Cline 官方仓库、Releases 与 changelog：hosted/cloud、后台任务、远程环境、并发、企业控制面与定价专项",
+      "Pi Coding Agent / pi-mono 官方仓库、packages、Releases：hosted/cloud 与远程执行专项",
+      "DeepSeek Harness / DSH 官方仓库、Releases 与文档：hosted/cloud 与远程执行专项",
+      "OpenCode、Aider、Continue、Roo Code 第一方仓库、Releases 与文档：hosted/cloud 边界快速检查",
+      "ByteDance Coze / Volcano / Doubao / Trae / Seed、Alibaba Bailian / Qoder / Tongyi / Quark 官方入口",
+      "Tencent Cloud Agent / Hunyuan、Baidu AgentBuilder / Comate、Zhipu、Moonshot / Kimi、MiniMax、DeepSeek 官方入口"
+    ],
+    "failedSources": [
+      "Cognition Devin：Recent Updates 与公开文档未见窗口内新条目；X 时间线需登录，未用作唯一证据",
+      "xAI / Grok：官方 News 与文档可确认既有 Automations / Grok Bot 能力，但没有窗口内新发布；按规则不跨日重复旧来源",
+      "部分中国厂商更新页依赖登录或客户端渲染，且未提供可复核的窗口内发布日期",
+      "若干 hosted harness 搜索结果属于第三方 fork、自托管指南或聚合营销页，不能证明原项目提供托管执行"
+    ],
+    "candidateCount": 13,
+    "secondPass": false
+  },
+  "content": "## 今日概览\n\n采集窗口：2026-12-02 10:46 至 2026-12-03 10:46（Asia/Shanghai）。本轮确认 1 条 24 小时内的 AaaS 核心动态：OpenAI 将持续、主动、使用云端计算机的 dots 扩展到 ChatGPT Plus 全球用户及更多商业计划。另保留 AWS 近三日托管开发 Agent 信号和 Azure 日期未确认的托管绑定更新。\n\n## 重点动态\n\n### OpenAI dots 扩大托管主动式 Agent 覆盖\n\nOpenAI 于 12 月 2 日宣布 [Bringing dots to more people in ChatGPT](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/)：dots 已在 Plus、Pro、Business Standard、Business Premium 全球开放，并在 Enterprise 默认启用。官方说明 dots 可承担持续责任、在后台监看任务，通过云端计算机访问网站，并跨 ChatGPT、Slack、短信等入口显示进行中工作；Enterprise 在 2027 年 1 月 14 日前可免费试用。它符合本页 AaaS 定义中的托管执行、后台任务、环境、企业接入与商业化证据。详见 OpenAI 专题页。\n\n## 远程 / 云端 Agent 执行\n\n| 平台 | 状态 | AaaS 证据 |\n|---|---|---|\n| OpenAI dots | 24h 已核实 | 托管云端计算机、持续职责、后台监控、多应用连接与 Enterprise 开关 / 试用安排。 |\n| AWS Kiro Crew for Teams | 近三日补充 | AWS 11 月 30 日的 [开发者发布汇总](https://aws.amazon.com/blogs/aws/aws-builds-new-paths-from-idea-to-app-for-developers/) 宣布 shared Kiro Crew for Teams；团队可把持续工作交给共享 Agent crew。该文同时确认 Kiro Web、cloud sessions、持久 workspace、bots、memory 与长任务能力。 |\n| Azure Functions hosted bindings | 日期未确认 | [Azure Updates](https://azure.microsoft.com/en-us/updates?id=578845) 仅标注 2026 年 11 月，未提供日级时间；Hosted Skill、Microsoft Agent Framework 与 GitHub Copilot Agent bindings 进入 public preview，降低托管生命周期样板代码，留在日期未确认区。 |\n\n## 海外厂商\n\n### Cognition Devin 专项\n\n已检查 Cognition Blog、Devin Recent Updates 与公开文档中 Automations、Scheduled Sessions、environments、machine configuration、concurrency、billing、Enterprise、API/MCP 和 integrations。截止本轮没有窗口内可核实的新发布；没有为了证明检查而重复昨日已用的旧背景来源。\n\n### xAI / Grok 专项\n\n已检查 xAI News、Grok Automations、Grok Bot、Grok Build、API 文档与变更入口，并分别检索托管 Agent、异步任务、工具使用、编码、远程执行与企业/API Agent 能力。官方既有 Grok Automations 与 Grok Bot 符合 AaaS 边界，但本轮无窗口内新增，因此不跨日重复旧链接；普通 Grok 模型/API 变化留给行业专题。\n\nGoogle、Microsoft、AWS、Cloudflare、Replit、Cursor、Factory、Sourcegraph/Amp、Lindy、CrewAI、LangGraph Platform、GitHub coding agent 与 Amazon Q Developer 官方入口均已检查，除上表外未发现可核实的窗口内 AaaS 新事件。\n\n## Coding Agent / Harness 托管边界\n\n逐一检查 Cline、Pi Coding Agent / pi-mono、DeepSeek Harness / DSH，并快速检查 OpenCode、Aider、Continue、Roo Code 的第一方仓库、release 与文档。窗口内没有发现由这些原项目提供云端托管、后台/定时任务、远程环境、并发服务、企业控制面或定价的新证据；本地 CLI、IDE、桌面与自托管功能不误写成 AaaS。\n\n## 中国市场\n\n已检查 Coze / 火山引擎 / 豆包 / Trae / Seed、阿里百炼 / Qoder / 通义 / 夸克、腾讯云 Agent / 混元、百度 AgentBuilder / Comate，以及智谱、Moonshot / Kimi、MiniMax、DeepSeek 官方入口。未发现截止时间前同时具备原始公告、明确发布时间且满足托管执行定义的新事件。\n\n## AaaS 与 MaaS / PaaS 边界\n\n- dots 的托管云端计算机、后台任务、连接器与 Enterprise 部署控制属于 AaaS。\n- Kiro Crew 的持久 workspace、共享 crew 和 cloud sessions 构成 AaaS 信号；AWS 通用部署设施本身仍是 PaaS。\n- 只提供模型推理、上下文窗口或 API 价格的更新属于 MaaS，不因支持工具调用就自动进入 AaaS。\n- 本地 harness、第三方 fork 和自托管教程不代表原项目运营托管服务。\n\n## 日期未确认\n\n- [Azure Functions Hosted Skill and Agent Bindings](https://azure.microsoft.com/en-us/updates?id=578845)：官方页仅标注 2026 年 11 月，无法确认日级日期；保留为具备托管生命周期意义的官方候选，不写成 24 小时内发布。\n\n## 未证实传闻\n\n无。未发现值得保留且至少有一个可访问来源的窗口内泄露或传闻。\n\n## 邻近信号观察池\n\n无新增。模型 API、通用云基础设施和本地 Agent harness 的常规更新未提升为 AaaS。\n\n## 趋势\n\n本轮最值得关注的是托管 Agent 的分发层继续下沉：持续执行和云端计算机不再只面向企业开发平台，而开始成为大众订阅的一部分；与此同时，团队级共享 Agent workspace 继续强化长期任务和组织记忆。\n\n## 采集状态\n\n- 已检查来源：14 组，包含 Cognition Devin、xAI/Grok 及七个 Coding Agent / Harness 的托管边界专项。\n- 失败来源：4 类，主要是无窗口内条目、登录限制、发布日期不完整和第三方托管混淆。\n- 初始候选：13 条；最终保留：3 条。\n- 二次补搜：否；最终来源不为 0。\n\n今日扫描完成，共 3 条动态，重点：OpenAI dots 扩展让托管、主动、跨应用 Agent 进入全球 Plus 与更多商业计划。",
+  "sources": [
+    {
+      "title": "Bringing dots to more people in ChatGPT",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+      "source": "OpenAI",
+      "publishedAt": "2026-12-02",
+      "summary": "OpenAI 将具备云端计算机、后台任务和多应用连接能力的 dots 扩展到全球 Plus 及更多商业计划。",
+      "tags": ["AaaS", "Managed Agent", "详见 OpenAI 专题页"]
+    },
+    {
+      "title": "AWS builds new paths from idea to app for developers",
+      "url": "https://aws.amazon.com/blogs/aws/aws-builds-new-paths-from-idea-to-app-for-developers/",
+      "source": "AWS News Blog",
+      "publishedAt": "2026-11-30",
+      "summary": "AWS 宣布 shared Kiro Crew for Teams，并汇总 Kiro Web、cloud sessions、持久 workspace 和 bots。",
+      "tags": ["AaaS", "Kiro", "近三日补充"]
+    },
+    {
+      "title": "Public Preview: Hosted Skill and Agent Bindings for Azure Functions",
+      "url": "https://azure.microsoft.com/en-us/updates?id=578845",
+      "source": "Microsoft Azure Updates",
+      "publishedAt": "",
+      "summary": "Azure Functions 托管 Skill 和 Agent bindings 进入 public preview；官方仅给出月级日期。",
+      "tags": ["Azure", "Managed Agent", "日期未确认"]
+    }
+  ]
+}

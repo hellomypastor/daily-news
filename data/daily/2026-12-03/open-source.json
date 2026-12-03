@@ -1,0 +1,90 @@
+{
+  "slug": "open-source",
+  "title": "今日 AI / Agent 开源项目与技术博客精选",
+  "description": "经过时效验证的 AI、Agent、LLM 开源项目、技术博客与研究精选。",
+  "tags": ["AI", "Agent", "Open Source", "LLM"],
+  "order": 30,
+  "updatedAt": "2026-12-03T11:01:00+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/00858e21e412327e473c9a21ae4c24084179dd6d31110d18abc1fe9db7a5e655/anomalyco/opencode/releases/tag/v2.4.4",
+    "alt": "OpenCode v2.4.4 官方 GitHub Release 的 OpenGraph 预览图",
+    "sourceUrl": "https://github.com/anomalyco/opencode/releases/tag/v2.4.4",
+    "caption": "图片来源：OpenCode 官方 GitHub Release"
+  },
+  "scan": {
+    "checkedSources": [
+      "Cline 官方仓库、Releases、changelog 与最近提交（cline/cline）",
+      "Pi Coding Agent / pi-mono 当前第一方仓库、Releases、packages/coding-agent 与最近提交（earendil-works/pi，原 badlogic/pi-mono）",
+      "DeepSeek Harness / DSH 官方仓库、Releases、文档与最近提交（deepseek-ai/deepseek-harness）",
+      "OpenCode 官方仓库、Releases、changelog 与最近提交（anomalyco/opencode）",
+      "Aider 官方仓库、Releases、changelog 与最近提交（Aider-AI/aider）",
+      "Continue 官方仓库、Releases、changelog 与最近提交（continuedev/continue）",
+      "Roo Code 官方仓库、Releases、changelog 与最近提交（RooCodeInc/Roo-Code）",
+      "Hacker News front/newest 与 Algolia 最近 24 小时提交",
+      "GitHub Trending daily 总榜、Python、TypeScript 与候选项目官方仓库",
+      "arXiv cs.AI / cs.CL / cs.LG 最近列表",
+      "Hugging Face Papers、Blog 与社区文章",
+      "Simon Willison AI feed 与独立模型、推理、Agent 工程博客"
+    ],
+    "failedSources": [
+      "GitHub Trending 不提供稳定发布时间与可复核的逐项日增星数，故只作为热度发现入口",
+      "Pi 当前 monorepo 窗口内提交集中于 P4/Chord 子系统，未发现可归因于 coding-agent 的正式发布",
+      "DeepSeek Harness、Aider、Continue 与 Roo Code 在窗口内未见新的官方 release；未用普通历史页面填充正文",
+      "arXiv 搜索结果未返回可同时核实版本时间、主题相关性和原始页面的窗口内高置信候选",
+      "部分 HN Show 条目只有自述落地页、低互动或缺少技术文档，降级至观察池或不保留"
+    ],
+    "candidateCount": 27,
+    "secondPass": false
+  },
+  "content": "## 今日概览\n\n本轮按 Asia/Shanghai 采集窗口 **2026-12-02 10:46—2026-12-03 10:46** 扫描；技术精选允许回看 48 小时。确认的重点是 OpenCode v2.4.4、Ai2 的 MolmoWeb 2，以及两项 Agent 评测/工程方法更新。以下性能数字均按发布者披露呈现，不把不同 harness 或 judge 下的结果直接解释为模型绝对排名。\n\n## Coding Agent / Harness 雷达\n\n| 项目 | 本轮状态 | 关键判断 |\n|---|---|---|\n| Cline | 无正式发布新增 | 官方仓库、release、changelog 与提交均已检查；窗口内仅见 JetBrains standalone 第三方声明打包修正，不作为产品能力更新。 |\n| Pi Coding Agent / pi-mono | 无 coding-agent 正式发布新增 | 当前第一方仓库已迁至 `earendil-works/pi`；窗口内高频提交主要属于 P4/Chord 子系统，不能据此推断 coding-agent 更新。 |\n| DeepSeek Harness / DSH | 无新增 | 官方 release 最新仍为窗口外的 alpha 版本，未制造条目。 |\n| OpenCode | **v2.4.4** | [官方 release](https://github.com/anomalyco/opencode/releases/tag/v2.4.4) 于 2026-12-03 08:37（上海时间）发布，覆盖 HTTP hook 自定义模型响应、session 深链、远程 worker 更新、sandbox 加固、MCP 韧性与权限策略。 |\n| Aider | 无新增 | 官方 release 与 changelog 未见窗口内发布。 |\n| Continue | 无新增 | 官方 release 与仓库未见窗口内正式版本。 |\n| Roo Code | 无新增 | 官方 release 与仓库未见窗口内正式版本。 |\n\nOpenCode 这一版值得关注的不是单一 UI 改动，而是把网关拦截、远程 worker 运维、权限持久化、sandbox 边界和 MCP 重连放在同一个版本中：这些正是 coding-agent 从本地聊天界面走向可管理执行面的基础设施。\n\n## 已验证技术精选\n\n### 1. OpenCode v2.4.4：远程 worker、权限与 MCP 韧性一起推进\n\n[OpenCode v2.4.4](https://github.com/anomalyco/opencode/releases/tag/v2.4.4) 允许插件通过 `session.http.request` hook 直接返回模型 HTTP 响应，加入 `opencode machine update`、更严格的 workspace sandbox 限制、可保存的自动工具/权限策略，以及实验性 MCP resilience。桌面端同时支持跨服务器 session ID 检索与 `opencode://session/<id>` 深链。对 Harness 工程而言，重点是模型路由、权限、远程执行、session 与 MCP 生命周期开始形成更连贯的控制面。\n\n### 2. MolmoWeb 2：公开训练配方的视觉 Web Agent\n\nAi2 在 [MolmoWeb 2 发布文](https://huggingface.co/blog/allenai/molmoweb2) 中开放 4B、8B、27B 三档模型的权重、训练数据、生成流水线、训练代码和评测 harness。其异步 RL 让训练步骤约快三倍；发布方报告 27B 在 Online-Mind2Web 上由 SFT 后 64.8% 提升至 RL 后 75.3%，在 Odysseys 完全完成率由 37.8% 提升至 46.0%。这些是同一发布团队的评测结果；文章也明确提醒 live website 与 judge 设置会改变可比性。\n\n### 3. EVA-Multilingual：英文语音 Agent 排名不能外推\n\nServiceNow AI 的 [EVA-Bench 多语言扩展](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual) 覆盖 213 个企业场景、9 种语言和 6 套语音 Agent 系统，并加入语言相关 judge 指引。作者报告六系统跨语言平均准确率比英文低 17 个百分点，且没有系统能在全部语言保持高准确度。它提醒工程团队：工具调用正确性、标识符转写、礼貌等级和 code-switching 都应成为语音 Agent 的独立评测维度。\n\n## GitHub Trending\n\n本轮检查了 daily 总榜及 Python、TypeScript 分类。榜单能证明“此刻被展示”，不能证明项目今天发布；页面也未提供稳定可复核的逐项目日增星数，因此不记录数值、不把 Trending 当作发布日期。候选项目均回到官方仓库核对后再决定是否收录。\n\n## Hacker News 讨论\n\nHN newest / Algolia 的窗口内 Agent 条目大多仍处于低互动早期阶段。一个可保留的发现是 [agentic-coding-workflows](https://github.com/abhishekray07/agentic-coding-workflows)：仓库在 12 月 3 日前后创建并被提交到 Show HN，整理带来源的 coding-agent 工作流，但当前只有少量关注，故列为观察池而非成熟项目。\n\n## 论文与研究\n\n本轮 arXiv 未筛出同时满足窗口、主题相关性与可复核原始页面的高置信新论文；不以搜索抓取日期替代论文版本日期。Agent 研究方面，本轮主要保留具有公开模型、数据、代码或 benchmark 方法的 Hugging Face / 机构原文。\n\n## 近 48 小时补充\n\n- Ai2 的 [DR Tulu 2](https://huggingface.co/blog/allenai/dr-tulu2) 发布日标为 2026-12-01，但未披露精确时刻，无法确定是否严格落入 48 小时。发布方开放 4B 深度研究 Agent、DR-Anything 环境生成框架、权重、数据和训练基础设施；其关键方法是用本地模拟搜索环境降低长轨迹 RL 的搜索 API 成本。\n- IBM Research 的 [VAKRA / CUGA Harness 工程复盘](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra) 同样只给出 2026-12-01 日期。文章用相同 GPT-OSS-120B 对照，报告通过逐步函数调用、工具短名单和最终答案流水线把多跳成功率由 19% 提到 52.8%；作者明确说明单次运行、部分估计值与 benchmark 范围限制。\n\n## 日期未确认\n\nDR Tulu 2 与 VAKRA/CUGA 两篇原文均有公开日期、但没有精确时间；在 48 小时边界附近因此不写成“窗口内确定发布”，仅作为近两日候选保留。\n\n## 观察池\n\n- [agentic-coding-workflows](https://github.com/abhishekray07/agentic-coding-workflows)：新建的工作流索引仓库，当前关注度和独立验证都很有限；后续观察其来源质量、维护持续性和是否形成可复现实践。\n- HN 另有 Agent 可观测性、语音控制 coding agent、MCP 驱动开发等 Show HN 候选，但落地页自述多、互动低、技术证据不足，本轮不扩写为事实条目。\n\n## 来源链接\n\n- [OpenCode v2.4.4](https://github.com/anomalyco/opencode/releases/tag/v2.4.4)\n- [MolmoWeb 2](https://huggingface.co/blog/allenai/molmoweb2)\n- [EVA-Bench Goes Multilingual](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual)\n- [DR Tulu 2](https://huggingface.co/blog/allenai/dr-tulu2)\n- [VAKRA / CUGA Harness Engineering](https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra)\n- [agentic-coding-workflows](https://github.com/abhishekray07/agentic-coding-workflows)\n\n## 采集状态\n\n已检查七个指定 Coding Agent / Harness 的官方仓库、release、changelog/文档与近期提交，并检查 HN、GitHub Trending、arXiv、Hugging Face、Simon Willison 及工程博客入口。初始候选 27 条，最终保留 6 个来源（3 条窗口内已验证重点、2 条日期边界候选、1 条观察池）。失败或受限入口及原因已写入 `scan.failedSources`。最终来源不为 0，因此未触发二次补搜（`secondPass=false`）。",
+  "sources": [
+    {
+      "title": "OpenCode v2.4.4",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.4",
+      "source": "OpenCode GitHub",
+      "publishedAt": "2026-12-03 08:37 +08:00",
+      "summary": "官方 release 记录 HTTP hook 自定义模型响应、远程 worker 更新、sandbox、权限、session 深链与 MCP 韧性改进。",
+      "tags": ["Coding Agent", "Harness", "MCP", "Release"]
+    },
+    {
+      "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+      "url": "https://huggingface.co/blog/allenai/molmoweb2",
+      "source": "Ai2 / Hugging Face",
+      "publishedAt": "2026-12-02（原文未披露精确时间）",
+      "summary": "Ai2 开放视觉 Web Agent 的模型、数据、训练代码与评测 harness，并披露异步 RL 与多项评测结果。",
+      "tags": ["Web Agent", "Reinforcement Learning", "Open Source"]
+    },
+    {
+      "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+      "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+      "source": "ServiceNow AI / Hugging Face",
+      "publishedAt": "2026-12-02（原文未披露精确时间）",
+      "summary": "EVA-Multilingual 将 213 个企业语音 Agent 场景扩展到 9 种语言，并量化英文外的准确率与体验下降。",
+      "tags": ["Evaluation", "Voice Agent", "Multilingual"]
+    },
+    {
+      "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+      "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+      "source": "Ai2 / Hugging Face",
+      "publishedAt": "2026-12-01（精确时间未确认）",
+      "summary": "开放 4B 深度研究 Agent 与 DR-Anything 模拟搜索环境框架；因精确发布时间缺失，列入日期边界候选。",
+      "tags": ["日期未确认", "Deep Research", "Agent Training"]
+    },
+    {
+      "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+      "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+      "source": "IBM Research / Hugging Face",
+      "publishedAt": "2026-12-01（精确时间未确认）",
+      "summary": "以相同模型比较 Harness 配置，讨论函数调用、工具短名单和答案流水线；日期边界与单次评测限制已标注。",
+      "tags": ["日期未确认", "Harness", "Benchmark"]
+    },
+    {
+      "title": "A curated list of agentic coding workflows",
+      "url": "https://github.com/abhishekray07/agentic-coding-workflows",
+      "source": "GitHub / Show HN",
+      "publishedAt": "2026-12-03（GitHub 仓库创建与 HN 发现）",
+      "summary": "新建的 coding-agent 工作流索引；当前关注度低、独立验证有限，仅列观察池。",
+      "tags": ["观察池", "Coding Agent", "Workflow"]
+    }
+  ]
+}
