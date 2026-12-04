@@ -1,0 +1,69 @@
+{
+  "slug": "aaas",
+  "title": "AaaS（Agent-as-a-Service）行业动态日报",
+  "description": "托管 Agent、远程异步执行平台及其商业化与生态动态。",
+  "tags": ["AaaS", "Agent", "Cloud Agent", "Managed Agent"],
+  "order": 50,
+  "updatedAt": "2026-12-04T10:48:00+08:00",
+  "scan": {
+    "checkedSources": [
+      "Anthropic Claude Platform release notes、Managed Agents、Agent SDK、Claude Code release（详见 Claude 专题页）",
+      "OpenAI News、ChatGPT release notes、Codex cloud/remote、Agent Builder、Agents SDK 与 API changelog（详见 OpenAI 专题页）",
+      "Cognition Blog、Devin Recent Updates 与 docs：Automations、Scheduled Sessions、environments、machine configuration、concurrency、billing、enterprise access、API/MCP、Cloud Setup 与 integrations（窗口内无新增）",
+      "xAI/SpaceXSI News、Grok Automations、Grok Bot、Grok Build、API docs/changelog、deferred/Batch 与状态页：托管 Agent、异步任务、工具调用、编码、远程执行与企业能力专项（窗口内无新增）",
+      "AWS Bedrock AgentCore release notes、Agent Registry、Runtime、Observability、Evaluations、pricing、Kiro 与 Amazon Q Developer",
+      "Google Vertex/Gemini Enterprise Agent、Agent Engine/Runtime 与 Jules；Microsoft Foundry Agent Service、Copilot Studio、Azure Agent 与 GitHub coding agent",
+      "Cloudflare Agents/Sandboxes/Workers、Replit Agent、Cursor、Factory、Sourcegraph/Amp、Lindy、CrewAI、LangGraph Platform 官方入口",
+      "Cline 官方仓库、Releases 与 changelog：hosted/cloud、后台任务、远程环境、并发、企业控制面与定价专项",
+      "Pi Coding Agent / earendil-works/pi 官方仓库、packages、Releases 与 durable changelog：hosted/cloud 与远程执行专项",
+      "DeepSeek Harness / DSH 官方仓库、Releases 与文档：hosted/cloud 与远程执行专项",
+      "OpenCode、Aider、Continue、Roo Code 第一方仓库、Releases 与文档：hosted/cloud 边界快速检查",
+      "ByteDance Coze/Volcano/Doubao/Trae/Seed；Alibaba Bailian/Qoder/Tongyi/Quark；Tencent Cloud Agent/Hunyuan；Baidu AgentBuilder/Comate；Zhipu、Moonshot/Kimi、MiniMax、DeepSeek 官方入口",
+      "中英文二次搜索：hosted/managed/remote coding agent、asynchronous/background agent、agent runtime、云端 Agent、异步智能体、远程编程智能体、企业 Agent，以及 GitHub 和可信二手报道"
+    ],
+    "failedSources": [
+      "Cognition Devin：Recent Updates 最新条目为 12 月 2 日，窗口内无新增；X 时间线需登录，未用作唯一证据",
+      "xAI/Grok：官方 News、Bot、Build、API 与状态入口未见窗口内新发布；既有能力不跨日重复作背景来源",
+      "AWS AgentCore December 2026 release notes：官方条目未逐项提供日级发布时间，不能确认落入主窗口",
+      "部分中国厂商页面依赖登录或客户端渲染，公开页面缺少可复核的窗口内发布时间",
+      "若干 hosted harness 结果属于第三方 fork、自托管指南或聚合营销页，不能证明原项目提供托管服务"
+    ],
+    "candidateCount": 15,
+    "secondPass": true
+  },
+  "content": "## 今日概览\n\n主采集窗口为 **2026-12-03 10:48 至 2026-12-04 10:48（Asia/Shanghai）**，并补查过去 24–72 小时信号。本轮**没有发现发布时间可精确确认在主窗口内、且满足厂商托管执行生命周期定义的 AaaS 新发布**。第二轮中英文扩搜已完成；最终保留 Claude Managed Agents 的基础设施即代码控制面、AWS AgentCore 的托管运行时更新与成本治理，以及 Claude Code 的企业/远程协作邻近信号，并明确标注时间和边界限制。\n\n## 重点动态\n\n过去 24 小时无小时级时间可确认的 AaaS 重点发布。没有把模型 API、本地 CLI、self-hosted runner、普通 headless 模式或第三方 cloud fork包装成厂商托管服务。\n\n## 远程 / 云端 Agent 执行\n\n| 平台 | 本轮状态 | AaaS 证据与限制 |\n|---|---|---|\n| Anthropic Claude Managed Agents | 日期未确认 | 12 月 3 日官方 [Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview) 宣布 Terraform provider beta，可管理 agents、environments、vaults、skills；在 Bedrock 侧可管理 agents、memory stores 与 memories。它是托管 Agent 控制面更新，但原页没有小时，无法确认是否晚于窗口起点；**详见 Claude 专题页**。 |\n| AWS Bedrock AgentCore | 日期未确认 | [December 2026 release notes](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html) 列出 Rust SDK、第三方 guardrails、Agent Registry workload quarantine 等托管运行时能力；页面未给每条日级日期，不能写成 24 小时发布。 |\n| Cognition Devin | 无新增 | 已显式检查异步/调度、Automations、Scheduled Sessions、环境、机器配置、并发、计费、企业接入、API/MCP、Cloud Setup 与集成；Recent Updates 最新日期为 12 月 2 日。 |\n| xAI Grok Bot / Grok Build | 无新增 | 已查托管 Agent、异步任务、工具使用、编码/远程执行、API 与企业能力；官方新闻入口未见窗口内新条目，普通模型/API 更新不属于本页。 |\n| OpenAI Codex cloud / Agent 平台 | 无 AaaS 新增 | 已查 News、ChatGPT/Codex 更新、Agent Builder/SDK 与 API changelog；窗口内 health alerts 等 API 运维变化不是新的托管 Agent 生命周期能力，详见 OpenAI 专题页。 |\n\n## 海外厂商\n\n### Cognition Devin 必查结果\n\nCognition [Recent Updates](https://docs.devin.ai/release-notes/overview) 最新公开条目为 12 月 2 日。本轮仍逐项检查 Automations、Scheduled Sessions、环境、machine configuration、并发/队列、billing、Enterprise、API/MCP、Cloud Setup、Slack/Teams 与代码托管集成，截止时间前没有新条目；因此不为证明‘已检查’而重复昨日旧来源。\n\n### xAI / Grok 必查结果\n\n已显式检查 xAI/SpaceXSI News、Grok Automations、Grok Bot、Grok Build、API 文档/changelog、deferred/Batch 与状态入口。官方新闻列表在本轮没有新的托管远程环境、持久异步任务、并发队列、企业控制面或 Agent 定价发布。普通 Grok 模型/API 变化属于行业专题；仅出现 tool use 或 coding 字样不足以证明 AaaS。\n\n### AWS AgentCore：托管控制面继续细化，但日期粒度不足\n\nAWS 的 [AgentCore December 2026 release notes](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html) 显示，Rust SDK 可把 Agent 托管到 Runtime，并处理后台任务 busy 状态与 warmup hook；Policy 增加第三方 guardrail 与流式响应检查；Agent Registry 可隔离异常 workload、停止 live sessions。这些都直接关系到托管执行生命周期、身份、安全与运维，但官方汇总页没有为每条提供日级发布日期，故只列入日期未确认。\n\n### Coding Agent / Harness 云端边界检查\n\n- **Cline、Pi Coding Agent / pi、DeepSeek Harness / DSH：** 已查第一方仓库、release、changelog 与文档。Cline 的既有 Cloud、Pi 的 durable/本地能力、DSH 的桌面与仓库功能，本轮没有新的、可确认由供应方托管执行生命周期、远程环境、并发或企业控制面的发布。\n- **OpenCode、Aider、Continue、Roo Code：** 已快速检查第一方入口。OpenCode v2.4.4 等本地 harness 更新留在开源专题；本地 worker/background job、headless、自托管服务和第三方 cloud fork不视为原项目 AaaS。\n\nGoogle、Microsoft/GitHub、Cloudflare、Replit、Cursor、Factory、Sourcegraph/Amp、Lindy、CrewAI 与 LangGraph Platform 官方入口亦已检查，未找到时间与 AaaS 边界同时可核验的主窗口新事件。\n\n## 中国市场（ByteDance 优先）\n\n字节 Coze/火山引擎/Doubao/Trae/Seed、阿里 Bailian/Qoder/通义/夸克、腾讯云 Agent/Hunyuan、百度 AgentBuilder/Comate、智谱、Moonshot/Kimi、MiniMax 与 DeepSeek 均已检查。公开入口未发现同时具备原始公告、明确窗口内时间且满足托管执行定义的新事件；搜索抓取时间没有被当作发布时间。\n\n## AaaS 与 MaaS / PaaS 边界\n\n- **纳入 AaaS：** 厂商管理 Agent 执行环境、异步/定时任务、生命周期、并发、记忆、可观测性、企业控制或商业计费。\n- **不纳入：** 单纯模型/API、本地 CLI/IDE/headless、客户自管 runner、通用云资源和第三方托管 fork。\n- Terraform 控制面与 Agent Registry/Runtime 更新可影响 AaaS 的部署和治理；但发布时间不足时仍不能伪装成 24 小时确定事实。\n\n## 日期未确认\n\n### Claude Managed Agents Terraform provider beta\n\n[Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview) 明确标注 12 月 3 日，并说明 provider 能管理 Managed Agents 的 agents、environments、vaults、skills，以及 Bedrock 上的 agents、memory stores 与 memories。由于缺少小时级时间，无法判断是否落在 10:48 之后；证据状态为**日期确认、窗口归属未确认**，详见 Claude 专题页。\n\n### AWS AgentCore 12 月托管运行时更新\n\n[AgentCore release notes](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html) 只给出 December 2026 月份分组，没有为 Rust SDK、Policy 和 Registry quarantine 等条目显示日级时间。功能本身由 AWS 官方文档确认，但不能确定是否属于本轮 24 小时。\n\n## 近三日补充\n\n### AgentCore 增加 Agent 与 fleet 成本可见性\n\nAWS 于 12 月 1 日发布 [AgentCore cost visibility](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/)：Agent Registry 可跨 AWS accounts 查看 agent 成本与使用，Observability 可按 session、trace、span 拆分模型推理、compute、memory、gateway 与 tools 的估算成本，并支持 CloudWatch 成本告警；Evaluations 的内置和自定义 evaluator 价格分别下调 10 倍与 3 倍。该更新具备 AaaS 可观测性、规模化治理和定价证据；由于官方仅给日期且接近 72 小时边界，保守列为近三日补充，不作为主窗口发布。\n\n## 未证实传闻\n\n无。本轮没有值得保留且至少有一个可访问证据来源的 AaaS 泄露或传闻。\n\n## 邻近信号观察池\n\n### Claude Code v2.1.336：企业配置与 Remote Control 权限流\n\nAnthropic 官方 [Claude Code v2.1.336](https://github.com/anthropics/claude-code/releases/tag/v2.1.336) 于上海时间 12 月 4 日 04:16 发布，支持企业 Admin Console 下发 hooks/status line 和第三方云连接 base URL，Remote Control 可处理进程内 agent teammate 的权限请求，并修复云会话稳定性问题。它增强企业治理与远程协作，但 release 没有宣布新的厂商托管执行环境、并发服务或 AaaS 定价，因此只作为邻近信号；**详见 Claude 专题页**。\n\n## 趋势判断\n\n本轮值得关注的不是新的 Agent 品牌，而是托管层继续补齐基础设施即代码、安全隔离、成本拆分和企业治理。判断产品是否为 AaaS，仍要看供应方是否管理执行环境与任务生命周期，不能从 ‘cloud’、‘remote’ 或 ‘background’ 字样直接推断。\n\n## 来源链接\n\n1. [Anthropic：Claude Platform release notes（日期未确认，详见 Claude 专题页）](https://platform.claude.com/docs/en/release-notes/overview)\n2. [AWS：Amazon Bedrock AgentCore release notes（日期未确认）](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html)\n3. [AWS：AgentCore agent/fleet cost visibility（近三日补充）](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/)\n4. [Anthropic：Claude Code v2.1.336（邻近信号，详见 Claude 专题页）](https://github.com/anthropics/claude-code/releases/tag/v2.1.336)\n\n## 采集状态\n\n- **已检查来源：** 13 组，包含 Cognition Devin、xAI/Grok 与七个 Coding Agent / Harness 的托管边界专项，以及海外、中国主要平台官方入口。\n- **失败来源：** 5 类，主要是无窗口内条目、登录/客户端渲染限制、发布日期粒度不足，以及第三方托管与原项目能力混淆。\n- **初始候选数：** 15；**保留来源数：** 4（两条日期未确认、一条近三日补充、一条邻近信号）。\n- **二次补搜：** 是。因没有小时级时间可确认的 24 小时 AaaS 动态，已扩大中英文关键词，切换官方 release notes、文档、GitHub 第一方仓库与可信二手入口；仍未发现可提升为主窗口事实的新托管 Agent 发布。\n- **图片检查：** 已检查四个保留来源；AWS What's New 仅提供通用站点插图，其余为文档/release 页面，没有适合作为本条新闻、来源明确的公开配图，因此本页不配置 image。\n\n今日扫描完成，共 **4** 条动态，重点：托管 Agent 平台在基础设施即代码、安全隔离和成本治理上继续成熟，但主窗口没有可精确确认的新产品发布。",
+  "sources": [
+    {
+      "title": "Claude Platform release notes: Terraform provider beta",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-03",
+      "summary": "Terraform provider beta 可管理 Claude Managed Agents 的 agents、environments、vaults、skills 与 Bedrock 侧 memory resources；缺小时级时间。",
+      "tags": ["AaaS", "Managed Agents", "Terraform", "日期未确认", "详见 Claude 专题页"]
+    },
+    {
+      "title": "Release notes for Amazon Bedrock AgentCore",
+      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html",
+      "source": "AWS",
+      "publishedAt": "",
+      "summary": "December 2026 汇总列出 Rust SDK、第三方 guardrails 与 Agent Registry workload quarantine，但未给逐条日级时间。",
+      "tags": ["AaaS", "AgentCore", "Managed Runtime", "日期未确认"]
+    },
+    {
+      "title": "Amazon Bedrock AgentCore adds cost visibility for every agent and fleet, plus lower-cost evaluations",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/",
+      "source": "AWS",
+      "publishedAt": "2026-12-01",
+      "summary": "AgentCore 增加 agent/fleet/session/trace/span 成本可见性与告警，并降低 Evaluations 价格；接近 72 小时边界。",
+      "tags": ["AaaS", "AgentCore", "Observability", "Pricing", "近三日补充"]
+    },
+    {
+      "title": "Claude Code v2.1.336",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+      "source": "Anthropic / GitHub",
+      "publishedAt": "2026-12-04 04:16 +08:00",
+      "summary": "加入企业配置下发、第三方云连接 base URL、Remote Control agent teammate 权限流并修复云会话；属于邻近治理信号，不是新托管服务。",
+      "tags": ["邻近信号", "Claude Code", "Enterprise", "Remote Control", "详见 Claude 专题页"]
+    }
+  ]
+}

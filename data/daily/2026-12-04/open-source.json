@@ -1,0 +1,96 @@
+{
+  "slug": "open-source",
+  "title": "今日 AI / Agent 开源项目与技术博客精选",
+  "description": "经过时效验证的 AI、Agent、LLM 开源项目、技术博客与研究精选。",
+  "tags": ["AI", "Agent", "Open Source", "LLM"],
+  "order": 30,
+  "updatedAt": "2026-12-04T10:48:00+08:00",
+  "image": {
+    "url": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/Tb7Gm0zs0ibw3PsL9fTyU.png",
+    "alt": "MolmoWeb 2 开放视觉网页 Agent 的项目示意图",
+    "sourceUrl": "https://huggingface.co/blog/allenai/molmoweb2",
+    "caption": "图片来源：Ai2 / Hugging Face 官方文章"
+  },
+  "scan": {
+    "checkedSources": [
+      "Cline 官方仓库与 Releases（cline/cline）",
+      "Pi Coding Agent / Pi 官方仓库（原 badlogic/pi-mono，现重定向至 earendil-works/pi）",
+      "DeepSeek Harness / DSH 官方仓库与 Releases（deepseek-ai/DeepSeek-Harness）",
+      "OpenCode 官方仓库与 Releases（anomalyco/opencode）",
+      "Aider 官方仓库与 Releases（Aider-AI/aider）",
+      "Continue 官方仓库与 Releases（continuedev/continue）",
+      "Roo Code 官方仓库与 Releases（RooCodeInc/Roo-Code）",
+      "GitHub Trending overall / Python / TypeScript",
+      "Hacker News newest 与 Algolia 最近提交",
+      "arXiv cs.LG / cs.AI recent",
+      "Hugging Face Papers 与 Blog",
+      "Simon Willison Weblog"
+    ],
+    "failedSources": [
+      "GitHub Trending 分类页：页面内容动态且无法稳定核对逐项日增星数，因此未记录 stars/day",
+      "Pi 原仓库地址：GitHub API 返回永久重定向，已跟随至当前官方仓库 earendil-works/pi",
+      "部分项目仅有近期提交而无正式发布说明：不把普通提交包装成版本动态"
+    ],
+    "candidateCount": 18,
+    "secondPass": false
+  },
+  "content": "## 今日概览\n\n本轮窗口截止 2026-12-04 10:48（Asia/Shanghai）。开源侧最值得关注的是开放网页 Agent 的训练与评测材料、OpenCode 的 harness/权限/远程 worker 更新，以及两组面向 Agent 的新评测。下列厂商自报成绩均按其公开评测口径转述，不据此推出‘追平’或‘超过’的泛化结论。\n\n## Coding Agent / Harness 雷达\n\n| 项目 | 状态 | 本轮结论 |\n|---|---|---|\n| Cline | 无新增 | 已检查 [官方仓库与 Releases](https://github.com/cline/cline/releases)；48 小时内未见新正式 release。 |\n| Pi Coding Agent / Pi | 仓库迁移后持续提交 | 原 `badlogic/pi-mono` 已永久重定向至 [earendil-works/pi](https://github.com/earendil-works/pi)；窗口内有实现与测试提交，但未发现可独立核验的正式 release，故不作为版本新闻展开。 |\n| DeepSeek Harness / DSH | 无新增 | 已检查 [官方 Releases](https://github.com/deepseek-ai/DeepSeek-Harness/releases)；最新可见 alpha 版本早于本轮 48 小时窗口。 |\n| OpenCode | **正式更新** | [v2.4.4](https://github.com/anomalyco/opencode/releases/tag/v2.4.4) 于 2026-12-03 08:37（上海时间）发布，覆盖 HTTP hook 自定义模型响应、会话深链、权限策略、MCP 韧性、remote worker 更新和沙箱收紧等 harness 核心能力。 |\n| Aider | 无新增 | 已检查 [官方 Releases](https://github.com/Aider-AI/aider/releases)，窗口内无新版本。 |\n| Continue | 无新增 | 已检查 [官方 Releases](https://github.com/continuedev/continue/releases)，窗口内无新版本。 |\n| Roo Code | 无新增 | 已检查 [官方 Releases](https://github.com/RooCodeInc/Roo-Code/releases)，窗口内无新版本。 |\n\n## 已验证亮点\n\n### 1. MolmoWeb 2 开放视觉网页 Agent 的训练配方\n\nAi2 在 [MolmoWeb 2 官方文章](https://huggingface.co/blog/allenai/molmoweb2) 中开放 4B、8B、27B 三档模型的权重、训练数据、数据生成管线、训练代码和评测 harness。文章称其异步强化学习设置让训练步骤约快 3 倍，并报告 27B 模型在 Online-Mind2Web 上从 SFT 后的 64.8% 提升到 RL 后的 75.3%。这些数值来自发布方评测；其价值在于可复现的长时程浏览训练与拒绝训练材料，而非跨系统的绝对排名。\n\n### 2. OpenCode v2.4.4 强化插件、权限和远程执行面\n\n[OpenCode v2.4.4 发布说明](https://github.com/anomalyco/opencode/releases/tag/v2.4.4) 显示，插件可直接回答模型 HTTP 请求，桌面/TUI 可按 ID 跳转会话并使用深链；核心还加入 managed permission actions、remote worker 更新、MCP 韧性实验能力与更严格的 workspace sandbox 约束。对 Coding Agent harness 而言，这批变化同时触及模型路由、权限、MCP、会话和远程 worker 生命周期。\n\n### 3. Molmo 3 开放 3D grounding 模型、数据与训练代码\n\nAi2 的 [Molmo 3 官方发布](https://huggingface.co/blog/allenai/molmo3) 开放 4B、8B 模型、训练数据和代码，把深度/表面方向估计、多视角对应、点选、分割与 3D 框等能力放进同一视觉语言家族。发布方给出了与闭源及开源模型的多项对比，但这些结果应结合其技术报告和统一评测设置阅读。\n\n### 4. VisionPsy2 面向端侧视觉 Agent 的亚 10 亿参数模型\n\nTether AI Research 在 [VisionPsy2 官方文章](https://huggingface.co/blog/qvac/visionpsy2-blog) 发布 850M 与 490M 两档开放权重模型，并提供 Transformers、vLLM、llama.cpp 与 QVAC SDK 路径。其端侧延迟、内存和 26 项基准数字均为发布方测量；值得关注的是 Apache 2.0 权重与 GGUF 使本地视觉 Agent 的感知层更易部署。\n\n## GitHub Trending\n\n已检查 overall、Python、TypeScript 当日列表。由于分类页动态渲染且本轮无法稳定核对项目的逐日星数，没有记录易波动的 stars/day，也不把‘今日 Trending’误写为‘今日发布’。\n\n## HN 讨论\n\nHN newest / Algolia 窗口内出现多条 Agent 展示与评测提交，但多数互动很低。较有技术指向的是 FantasticML 论文的提交讨论；其正式证据以 arXiv 原文为准，见下一节。未使用低互动 Show HN 的营销表述作为已验证事实。\n\n## 论文与研究\n\n- [FantasticML](https://arxiv.org/abs/2612.03329) 于 2026-12-02 提交，提出由领域专家深度参与的 48 项前沿机器学习研究任务与评分方法。论文称前沿模型在多数任务上能找到超过既有人类 SOTA 的方法，但专家审查认为多数改进更偏广度、较少诊断既有方法为何不足；这为‘研究 Agent’提供了比自动生成题目更严格的验证框架。\n- [EVA-Multilingual](https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual) 将 213 个企业语音 Agent 场景扩展到 9 种语言，并给出语言感知评测工具。发布方报告所有六个受测系统在非英语上的平均准确率与体验指标均下降，提醒语音 Agent 不应仅依赖英语榜单。\n- [Voice Code Bench](https://huggingface.co/blog/voice-code-bench) 已加入 Hugging Face Open ASR Leaderboard，包含 300 段真人职场录音和 1,482 个关键实体，用 Entity Match 补足 WER 无法体现命令、路径、账号等精确值错误的问题。\n\n## 较旧文章重新浮现\n\n本轮未发现同时满足‘原文早于 7 天、过去 24 小时在 HN 明显重新升温’的可靠候选。\n\n## 日期未确认\n\n- Pi 当前仓库窗口内可见多笔实现和测试提交，但没有对应的稳定 release/changelog 日期可用于版本级总结；仅记录为仓库活跃信号。\n\n## 观察池\n\n- HN 上出现若干新 Agent benchmark 和 Show HN 项目，现阶段互动与独立复核不足，暂不转述其性能或安全结论。\n- GitHub Trending 是当日热度快照，不等同于项目在当日发布；本轮未稳定取得分类页的可复核增星数据。\n\n## 来源链接\n\n正文已直接链接全部原始来源；同页 URL 已去重。\n\n## 采集状态\n\n- 检查窗口：2026-12-02 10:48 至 2026-12-04 10:48（Asia/Shanghai；技术亮点按 48 小时规范）。\n- 已检查：七个 Coding Agent / Harness 的官方仓库与 release/changelog；GitHub Trending overall/Python/TypeScript；HN newest/Algolia；arXiv；Hugging Face Papers/Blog；Simon Willison。\n- 失败/限制：Trending 动态页无法稳定复核日增星数；Pi 原 URL 已重定向；无正式发布说明的普通提交未包装成版本新闻。\n- 初始候选 18 条，最终保留 7 个唯一来源；最终来源非 0，未触发二次补搜（`secondPass=false`）。",
+  "sources": [
+    {
+      "title": "OpenCode v2.4.4",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.4",
+      "source": "OpenCode GitHub",
+      "publishedAt": "2026-12-03 08:37 +08:00",
+      "summary": "正式版本覆盖插件 HTTP hook、权限、会话、MCP 韧性、远程 worker 与沙箱等 harness 能力。",
+      "tags": ["Coding Agent", "Harness", "OpenCode"]
+    },
+    {
+      "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+      "url": "https://huggingface.co/blog/allenai/molmoweb2",
+      "source": "Ai2 / Hugging Face",
+      "publishedAt": "2026-12-02",
+      "summary": "开放视觉网页 Agent 的模型、数据、训练代码、数据管线与评测 harness。",
+      "tags": ["Web Agent", "RL", "Open Source"]
+    },
+    {
+      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "url": "https://huggingface.co/blog/allenai/molmo3",
+      "source": "Ai2 / Hugging Face",
+      "publishedAt": "2026-12-03",
+      "summary": "发布开放的 4B/8B 视觉语言模型、训练数据与代码，覆盖 3D grounding 和空间推理。",
+      "tags": ["VLM", "3D", "Open Weights"]
+    },
+    {
+      "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+      "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+      "source": "Tether AI Research / Hugging Face",
+      "publishedAt": "2026-12-03",
+      "summary": "发布 850M 与 490M 端侧视觉语言模型、开放权重和多种部署路径。",
+      "tags": ["VLM", "On-device", "Open Weights"]
+    },
+    {
+      "title": "Fantastic ML Discoveries and Where to Find Them",
+      "url": "https://arxiv.org/abs/2612.03329",
+      "source": "arXiv",
+      "publishedAt": "2026-12-02 15:38 +08:00",
+      "summary": "提出专家验证的 48 项前沿机器学习研究任务，用于评估研究型 Agent。",
+      "tags": ["Research Agent", "Evaluation", "Benchmark"]
+    },
+    {
+      "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+      "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+      "source": "ServiceNow AI / Hugging Face",
+      "publishedAt": "2026-12-02",
+      "summary": "将企业语音 Agent 评测扩展到 9 种语言和 213 个场景。",
+      "tags": ["Voice Agent", "Evaluation", "Multilingual"]
+    },
+    {
+      "title": "Voice Code Bench joins the Open ASR Leaderboard",
+      "url": "https://huggingface.co/blog/voice-code-bench",
+      "source": "Hugging Face / Besimple AI",
+      "publishedAt": "2026-12-02",
+      "summary": "以关键实体精确恢复率补足 WER，评估语音工作流中的命令、路径和标识符。",
+      "tags": ["Voice Agent", "ASR", "Benchmark"]
+    }
+  ]
+}
