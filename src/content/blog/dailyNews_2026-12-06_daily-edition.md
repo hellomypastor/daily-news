@@ -1,7 +1,7 @@
 ---
 title: "Daily News 精选日报 · 2026-12-06"
 date: "2026-12-06T00:00:00+08:00"
-updatedAt: "2026-12-06T10:49:19+08:00"
+updatedAt: "2026-12-06T11:18:16+08:00"
 description: "2026-12-06 的 Claude、OpenAI、开源、AI 行业与 AaaS 五大主题精选。"
 featuredTitle: "Daily News 精选日报 · 2026-12-06"
 featuredUrl: "https://www.anthropic.com/news/joint-statement-cryptography"
@@ -42,7 +42,7 @@ tags:
 
 ## 今日 AI / Agent 开源项目与技术博客精选
 
-**[DeepSeek Harness v0.2.3-alpha.4](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4)**。Alpha 版本新增受沙箱约束的远程 SSH Environment 与会话续跑插件，并改进 Computer Use、子智能体错误回传、MCP 管理和插件升级。 经过时效验证的 AI、Agent、LLM 开源项目、技术博客与研究精选。
+**[DeepSeek Harness v0.2.3-alpha.4](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4)**。Alpha 版本新增受沙箱约束的远程 SSH Environment 与会话续跑插件，补齐 Telegram/QQ/飞书机器人接入，并改进 Computer Use、子智能体错误回传、MCP 管理和插件升级。 经过时效验证的 AI、Agent、LLM 开源项目、技术博客与研究精选。
 
 <figure class="source-image">
   <a href="https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4"><img src="https://opengraph.githubassets.com/1/deepseek-ai/DeepSeek-Harness" alt="DeepSeek Harness GitHub 仓库的 OpenGraph 项目预览图" loading="lazy" /></a>
@@ -64,6 +64,11 @@ tags:
 
 ## AaaS（Agent-as-a-Service）行业动态日报
 
-**[xAI Status History: Grok Build Cloud Agents and Automations incident](https://status.x.ai/history?incident=cursor-desktop%2Fps_502521fc26eb22b9)**。xAI 状态页记录 Grok Build Automations、Cloud Agents 与 Desktop 的 chat/agent 请求错误及 API model outage。 托管 Agent、远程异步执行平台及其商业化与生态动态。
+**[Reuse memory and history across sessions | OpenAI API](https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history)**。OpenAI Agents API 正式支持跨会话 memory_stores（带版本并发控制笔记）与 history_stores（跨会话对话检索），补齐托管 Agent 的持久状态控制面。 托管 Agent、远程异步执行平台及其商业化与生态动态。
+
+<figure class="source-image">
+  <a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history"><img src="https://developers.openai.com/og/api/docs/guides/agents-api/sessions/memory-and-history.png" alt="OpenAI Developers 官方文档“跨会话复用记忆与历史（Reuse memory and history across sessions）”配图" loading="lazy" /></a>
+  <figcaption><a href="https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history">图片来源：OpenAI Developers 官方文档</a></figcaption>
+</figure>
 
 [阅读完整专题日报](/blog/dailynews_2026-12-06_aaas)
