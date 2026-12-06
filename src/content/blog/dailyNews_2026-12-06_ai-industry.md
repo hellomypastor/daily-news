@@ -1,7 +1,7 @@
 ---
 title: "主流 AI / Agent 厂商技术动态日报"
 date: "2026-12-06T00:00:00+08:00"
-updatedAt: "2026-12-06T10:50:00+08:00"
+updatedAt: "2026-12-06T10:49:19+08:00"
 description: "主流 AI 厂商、研究机构、Agent 平台和技术播客的最新动态。"
 featuredTitle: "MiniMax Research: Finance Last Exam — Can Frontier AI Survive an MD’s Final Sign-Off?"
 featuredUrl: "https://www.minimax.io/blog/finance-last-exam"

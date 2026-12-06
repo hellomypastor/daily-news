@@ -1,7 +1,7 @@
 ---
 title: "AaaS（Agent-as-a-Service）行业动态日报"
 date: "2026-12-06T00:00:00+08:00"
-updatedAt: "2026-12-06T10:55:00+08:00"
+updatedAt: "2026-12-06T10:49:19+08:00"
 description: "托管 Agent、远程异步执行平台及其商业化与生态动态。"
 featuredTitle: "xAI Status History: Grok Build Cloud Agents and Automations incident"
 featuredUrl: "https://status.x.ai/history?incident=cursor-desktop%2Fps_502521fc26eb22b9"

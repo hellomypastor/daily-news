@@ -1,7 +1,7 @@
 ---
 title: "Daily News 精选日报 · 2026-12-06"
 date: "2026-12-06T00:00:00+08:00"
-updatedAt: "2026-12-06T10:55:00+08:00"
+updatedAt: "2026-12-06T10:49:19+08:00"
 description: "2026-12-06 的 Claude、OpenAI、开源、AI 行业与 AaaS 五大主题精选。"
 featuredTitle: "Daily News 精选日报 · 2026-12-06"
 featuredUrl: "https://www.anthropic.com/news/joint-statement-cryptography"

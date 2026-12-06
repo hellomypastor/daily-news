@@ -4,7 +4,7 @@
   "description": "托管 Agent、远程异步执行平台及其商业化与生态动态。",
   "tags": ["AaaS", "Agent", "Cloud Agent", "Managed Agent"],
   "order": 50,
-  "updatedAt": "2026-12-06T10:55:00+08:00",
+  "updatedAt": "2026-12-06T10:49:19+08:00",
   "scan": {
     "checkedSources": [
       "Anthropic Managed Agents、Claude Code cloud/remote、Agent SDK、Skills（详见 Claude 专题页）",
