@@ -20,12 +20,7 @@ tags:
 
 ## Claude 全家桶过去 24 小时动态与口碑日报
 
-**[How Claude is accelerating protein design and analytical chemistry](https://www.anthropic.com/research/Claude-accelerates-protein-design)**。官方报告 Claude 蛋白 binder 设计与 NMR/LC-MS 分析实验；页面只显示 2026-08-18，时分未确认，指标为官方自报。 Claude 编码、Agent、模型、桌面与企业生态的每日动态和社区口碑。
-
-<figure class="source-image">
-  <a href="https://www.anthropic.com/research/Claude-accelerates-protein-design"><img src="https://cdn.sanity.io/images/4zrzovbb/website/e3758f1bc27af0786f4249cc1ab194fc2c6cce63-3840x2160.png" alt="Claude 设计的蛋白质 binder 排列成 Anthropic 字样" loading="lazy" /></a>
-  <figcaption><a href="https://www.anthropic.com/research/Claude-accelerates-protein-design">图片来源：Anthropic</a></figcaption>
-</figure>
+**[Claude Code v2.1.234](https://github.com/anthropics/claude-code/releases/tag/v2.1.234)**。新增 GitLab MR 状态、用量重置自动续跑，并修复 Remote Control、安全、权限和 Windows 等问题。 Claude 编码、Agent、模型、桌面与企业生态的每日动态和社区口碑。
 
 [阅读完整专题日报](/blog/dailynews_2026-08-19_claude)
 
@@ -59,11 +54,6 @@ tags:
 
 ## AaaS（Agent-as-a-Service）行业动态日报
 
-**[Building Shared Memory for AI Agents in Notion](https://www.notion.com/blog/building-shared-memory-for-ai-agents-in-notion)**。Notion 介绍 MIT 项目 Lore 的共享 Agent 记忆；属于开源记忆层，不是托管 Agent 发布。 托管 Agent、远程异步执行平台及其商业化与生态动态。
-
-<figure class="source-image">
-  <a href="https://www.notion.com/blog/building-shared-memory-for-ai-agents-in-notion"><img src="https://images.ctfassets.net/spoqsaf9291f/3KcypMugRMDnYguXzeAcKm/da0e5d9d74872fbf0769a50432fe9e8e/Lore.jpg" alt="Lore 将 Agent 对话、决策、任务和持久事实整理为 Notion 共享记忆的文章配图" loading="lazy" /></a>
-  <figcaption><a href="https://www.notion.com/blog/building-shared-memory-for-ai-agents-in-notion">图片来源：Notion</a></figcaption>
-</figure>
+**[Microsoft Agent Framework .NET 1.18.0](https://github.com/microsoft/agent-framework/releases/tag/dotnet-1.18.0)**。正式 release 增加 Foundry hosted session 与用户身份透传，并允许 Agent 选择并发工具调用；直接涉及托管沙箱连续性和多用户隔离。 托管 Agent、远程异步执行平台及其商业化与生态动态。
 
 [阅读完整专题日报](/blog/dailynews_2026-08-19_aaas)

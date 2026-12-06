@@ -3,13 +3,11 @@ title: "AaaS（Agent-as-a-Service）行业动态日报"
 date: "2026-08-22T00:00:00+08:00"
 updatedAt: "2026-08-22T22:02:00+08:00"
 description: "托管 Agent、远程异步执行平台及其商业化与生态动态。"
-featuredTitle: "Scaling cloud migrations with agentic AI on Amazon Bedrock AgentCore"
-featuredUrl: "https://aws.amazon.com/blogs/machine-learning/scaling-cloud-migrations-with-agentic-ai-on-amazon-bedrock-agentcore/"
-featuredSummary: "展示 AgentCore runtime、会话隔离、身份、策略、记忆与可观测承载多 Agent 迁移流程；页面只给日期。 托管 Agent、远程异步执行平台及其商业化与生态动态。"
-featuredTags: ["AaaS","AgentCore","日期未确认"]
-featuredImage: "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/08/12/ML-20875-featured-image.png"
-featuredImageAlt: "AWS 多智能体迁移框架架构示意图"
-featuredImageCaption: "图片来源：AWS Machine Learning Blog"
+featuredTitle: "Claude Code v2.1.239"
+featuredUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.239"
+featuredSummary: "强化云会话 plan mode、远程 MCP 重连、长 hook keep-alive、同步插件与跨机器会话消息。 托管 Agent、远程异步执行平台及其商业化与生态动态。"
+featuredPublishedAt: "2026-08-22 03:54 +08:00"
+featuredTags: ["AaaS","Claude Code","Cloud Session"]
 tags:
   - "24-72h"
   - "较旧背景"

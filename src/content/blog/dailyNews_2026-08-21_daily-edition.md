@@ -64,11 +64,6 @@ tags:
 
 ## AaaS（Agent-as-a-Service）行业动态日报
 
-**[Cloudflare Agents 0.21.0](https://github.com/cloudflare/agents/releases/tag/agents%400.21.0)**。新增 Workflow retention 透传、子 Agent canonical URL、请求流式转发、Browser Tools 与 observability 变化；略超 72 小时边界。 托管 Agent、远程异步执行平台及其商业化与生态动态。
-
-<figure class="source-image">
-  <a href="https://github.com/cloudflare/agents/releases/tag/agents%400.21.0"><img src="https://opengraph.githubassets.com/d59a679de616df830145e5c84121ca1c0005bdfb8d41f0400999d84e7e5958a3/cloudflare/agents/releases/tag/agents%400.21.0" alt="Cloudflare Agents 0.21.0 GitHub release preview" loading="lazy" /></a>
-  <figcaption><a href="https://github.com/cloudflare/agents/releases/tag/agents%400.21.0">图片来源：Cloudflare Agents / GitHub</a></figcaption>
-</figure>
+**[Claude Code v2.1.238](https://github.com/anthropics/claude-code/releases/tag/v2.1.238)**。新增 self-hosted runner 延迟关停与代理鉴权，并集中修复 Remote Control、跨会话消息和 runner 生命周期。 托管 Agent、远程异步执行平台及其商业化与生态动态。
 
 [阅读完整专题日报](/blog/dailynews_2026-08-21_aaas)

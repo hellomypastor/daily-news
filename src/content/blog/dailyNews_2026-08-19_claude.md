@@ -3,13 +3,11 @@ title: "Claude 全家桶过去 24 小时动态与口碑日报"
 date: "2026-08-19T00:00:00+08:00"
 updatedAt: "2026-08-19T22:22:00+08:00"
 description: "Claude 编码、Agent、模型、桌面与企业生态的每日动态和社区口碑。"
-featuredTitle: "How Claude is accelerating protein design and analytical chemistry"
-featuredUrl: "https://www.anthropic.com/research/Claude-accelerates-protein-design"
-featuredSummary: "官方报告 Claude 蛋白 binder 设计与 NMR/LC-MS 分析实验；页面只显示 2026-08-18，时分未确认，指标为官方自报。 Claude 编码、Agent、模型、桌面与企业生态的每日动态和社区口碑。"
-featuredTags: ["Claude","Science","Life Sciences","Date Unconfirmed"]
-featuredImage: "https://cdn.sanity.io/images/4zrzovbb/website/e3758f1bc27af0786f4249cc1ab194fc2c6cce63-3840x2160.png"
-featuredImageAlt: "Claude 设计的蛋白质 binder 排列成 Anthropic 字样"
-featuredImageCaption: "图片来源：Anthropic"
+featuredTitle: "Claude Code v2.1.234"
+featuredUrl: "https://github.com/anthropics/claude-code/releases/tag/v2.1.234"
+featuredSummary: "新增 GitLab MR 状态、用量重置自动续跑，并修复 Remote Control、安全、权限和 Windows 等问题。 Claude 编码、Agent、模型、桌面与企业生态的每日动态和社区口碑。"
+featuredPublishedAt: "2026-08-18 04:20 +08:00"
+featuredTags: ["Claude Code"]
 tags:
   - "Agent"
   - "Agent SDK"
