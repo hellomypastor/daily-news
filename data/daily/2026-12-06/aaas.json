@@ -1,0 +1,48 @@
+{
+  "slug": "aaas",
+  "title": "AaaS（Agent-as-a-Service）行业动态日报",
+  "description": "托管 Agent、远程异步执行平台及其商业化与生态动态。",
+  "tags": ["AaaS", "Agent", "Cloud Agent", "Managed Agent"],
+  "order": 50,
+  "updatedAt": "2026-12-06T10:55:00+08:00",
+  "scan": {
+    "checkedSources": [
+      "Anthropic Managed Agents、Claude Code cloud/remote、Agent SDK、Skills（详见 Claude 专题页）",
+      "OpenAI agent-building products、ChatGPT agents、Codex cloud/remote（详见 OpenAI 专题页）",
+      "Google Vertex Agent、Gemini/Antigravity/Jules；Microsoft Copilot Studio/Azure Agent services",
+      "Replit Agent、Cursor、Lindy、CrewAI、LangGraph Platform、GitHub coding agent、Amazon Q Developer",
+      "Cloudflare Agents/Sandboxes/Computer/Workers、Factory、Sourcegraph/Amp",
+      "Cognition Devin 官方 news、docs、changelog：托管异步执行、环境、并发、定价、企业接入与集成",
+      "xAI/Grok News、Docs、API、status、GitHub：托管 Agent、异步任务、工具与远程执行",
+      "Cline、Pi Coding Agent、DeepSeek Harness/DSH、OpenCode、Aider、Continue、Roo Code 的 hosted/cloud 证据",
+      "ByteDance Coze/Volcano/Doubao/Trae/Seed；Alibaba Bailian/Qoder/Tongyi/Quark",
+      "Tencent Yuanbao/Hunyuan/Cloud、Baidu AgentBuilder/Comate、Zhipu、Moonshot/Kimi、MiniMax、DeepSeek"
+    ],
+    "failedSources": [
+      "Cognition 部分 changelog/docs 依赖客户端渲染，搜索未返回窗口内可确认的新条目",
+      "X/xAI 社交时间线未登录访问不稳定，改查 xAI 官方 status、News、Docs 与 API 入口",
+      "部分中国平台发布页缺少公开精确时间或依赖登录，未把搜索摘要当作事实"
+    ],
+    "candidateCount": 7,
+    "secondPass": false
+  },
+  "content": "## 今日概览\n\n采集窗口：**2026-12-05 10:45 至 2026-12-06 10:45（Asia/Shanghai）**。本轮确认到一项 AaaS 运维信号：xAI 官方状态页记录 Grok Build 的 Automations、Cloud Agents 与 Desktop 出现约 33 分钟的 chat/agent 请求错误，另有 API/model outage。它不是产品发布，但直接反映托管 Agent 控制面的可靠性。Cognition Devin 已按托管异步执行、环境、并发、定价、企业接入与集成逐项检查，未发现窗口内可核实的新公告。\n\n## Top items\n\n| 平台 | 动态 | 证据状态 | AaaS 意义 |\n|---|---|---|---|\n| xAI / Grok Build | [官方状态历史](https://status.x.ai/history?incident=cursor-desktop%2Fps_502521fc26eb22b9) 记录 Automations、Cloud Agents、Desktop 的 chat/agent 请求错误，以及同日 API model outage | 官方状态页；12 月 5 日更新 | 事件直接涉及云端 Agent 与自动化执行面，说明监控、重试和故障隔离是 AaaS 生产采用的核心能力；普通 Grok 模型/API 动态未因此误归为 AaaS。 |\n\n## 远程 / 云端 Agent 执行\n\n除上述 xAI 运行事件外，本窗口没有发现可由厂商原文与明确日期共同确认的新 GA、托管运行时、并发或定价发布。Anthropic 与 OpenAI 的云端/远程 Agent 入口均已检查，相关产品细节分别**详见 Claude 专题页**与**详见 OpenAI 专题页**。\n\n## 海外厂商\n\nCognition Devin 的官方产品新闻、文档和更新入口已显式检查，覆盖托管异步执行、环境、并发、定价、企业接入和集成；本窗口无新增，不重复旧资料。Google、Microsoft、Replit、Cursor、Lindy、CrewAI、LangGraph、GitHub、Amazon Q、Cloudflare、Factory 与 Sourcegraph/Amp 也完成检查，未找到更高置信度的当日新发布。\n\n## 中国市场（含字节跳动）\n\n字节跳动 Coze/Volcano/Doubao/Trae/Seed 已优先检查；阿里 Bailian/Qoder/Tongyi/Quark、腾讯、百度、智谱、Moonshot/Kimi、MiniMax 与 DeepSeek 也完成扫描。本窗口未发现带公开精确时间且满足“平台托管或管理 Agent 执行生命周期”定义的新条目。\n\n## Coding Agent / Harness 的 AaaS 边界\n\nCline、Pi Coding Agent、DeepSeek Harness/DSH、OpenCode、Aider、Continue 与 Roo Code 均按 hosted/cloud、后台或定时任务、远程环境、并发、企业控制面和定价检查。本轮没有新的官方托管证据；本地 CLI、IDE 或 harness release 不进入 AaaS，详见开源专题页。\n\n## AaaS vs MaaS / PaaS\n\n模型 API 更新本身属于 MaaS；通用容器或 GPU 服务本身属于 PaaS。只有服务实际托管或管理 Agent 的任务、环境、生命周期、并发、观测或企业控制面时才进入正文。\n\n## 日期未确认\n\n- Render 发布了 [Host your own background coding agent on Render](https://render.com/articles/host-your-own-background-coding-agent-on-render)，提供基于 OpenCode 的远程 Agent 模板，并明确提醒它不是 hardened sandbox。页面可公开访问，但未找到可靠的页面发布日期，因此仅列为“日期未确认”，不作为当日发布事实。\n\n## 未证实传闻\n\n本轮没有达到记录价值的单一来源泄露或传闻。\n\n## 邻近信号观察池\n\nAmazon Ergo 服务卡与若干托管 Agent 比较文章属于较旧或二手背景；本轮不跨日重复为新动态。MiniMax 的 Finance Last Exam 是 Agent 能力评测而非托管执行服务，详见行业专题页。\n\n## 趋势\n\n当托管 Agent 进入自动化和云端运行阶段，状态页事件本身成为重要产品信号：用户需要的不仅是模型能力，也需要可观察、可重试、可隔离的长任务执行控制面。\n\n## 来源链接\n\n- [xAI Status History：Grok Build Cloud Agents / Automations 事件](https://status.x.ai/history?incident=cursor-desktop%2Fps_502521fc26eb22b9)\n- [Render：Host your own background coding agent on Render](https://render.com/articles/host-your-own-background-coding-agent-on-render)（日期未确认）\n\n## 采集状态\n\n已覆盖海外与中国主要托管 Agent 平台，并显式完成 Cognition Devin 与 xAI/Grok 专项检查；同时核查 Cline、Pi、DSH 及四个 Tier 2 harness 是否出现 hosted/cloud 证据。失败入口主要是客户端渲染、未登录社交时间线和缺少精确时间的发布页。初始候选 **7** 条，保留 **2** 条；最终来源不为 0，未触发第二轮扩展搜索。\n\n今日扫描完成，共 **2** 条动态/候选，重点：Grok Cloud Agents 的官方运行事件揭示托管 Agent 可靠性仍是 AaaS 的核心交付面。",
+  "sources": [
+    {
+      "title": "xAI Status History: Grok Build Cloud Agents and Automations incident",
+      "url": "https://status.x.ai/history?incident=cursor-desktop%2Fps_502521fc26eb22b9",
+      "source": "xAI Status",
+      "publishedAt": "2026-12-05 18:59 UTC（状态页更新时间）",
+      "summary": "xAI 状态页记录 Grok Build Automations、Cloud Agents 与 Desktop 的 chat/agent 请求错误及 API model outage。",
+      "tags": ["xAI", "Grok", "Cloud Agent", "Incident"]
+    },
+    {
+      "title": "Host your own background coding agent on Render",
+      "url": "https://render.com/articles/host-your-own-background-coding-agent-on-render",
+      "source": "Render",
+      "publishedAt": "",
+      "summary": "Render 提供基于 OpenCode 的远程后台 coding agent 模板，但页面发布日期无法确认，且官方明确它不是 hardened sandbox。",
+      "tags": ["日期未确认", "Background Agent", "OpenCode", "PaaS"]
+    }
+  ]
+}
