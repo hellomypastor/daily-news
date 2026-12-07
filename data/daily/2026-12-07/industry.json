@@ -1,0 +1,832 @@
+{
+  "slug": "ai-industry",
+  "title": "主流 AI / Agent 厂商技术动态日报",
+  "description": "主流 AI 厂商、研究机构、Agent 平台和技术播客的最新动态。",
+  "tags": [
+    "AI",
+    "Agent",
+    "Industry",
+    "Research"
+  ],
+  "order": 40,
+  "updatedAt": "2026-12-07T11:31:00+08:00",
+  "image": {
+    "url": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b15df6c13f121e02623af94_6b15df009cd9141ebe34e1a8_ticketing-systems-matrix.png",
+    "alt": "LangChain 提出的 Agent 工单协同 2x2 矩阵（Human 与 Agent 创建及执行分工模型）",
+    "sourceUrl": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents",
+    "caption": "图片来源：LangChain 官方博客"
+  },
+  "scan": {
+    "checkedSources": [
+      "Anthropic（Newsroom、Platform Release Notes、claude-code GitHub、Reuters/The Straits Times 监管披露，详见 Claude 专题页）",
+      "OpenAI（News、API Changelog、openai-java v5.0.0、Status API、SoftBank CDS 与广告年化口径报道，详见 OpenAI 专题页）",
+      "Google DeepMind / Research（deepmind.google/blog/rss.xml、research.google/blog、blog.google AI RSS、aistudio.google.com/docs/changelog、NeurIPS 2026 Sydney 专题页、google-deepmind/formal-papers 与 cryptids GitHub）",
+      "Meta AI（ai.meta.com/blog、about.fb.com/news、meta-llama/PurpleLlama 与 facebookresearch/GazeWAM / atlas-lean GitHub）",
+      "Microsoft Research / AI（microsoft.com/en-us/research/blog、blogs.microsoft.com/ai、Hugging Face microsoft/Sico-GUI、microsoft/FreeHand GitHub）",
+      "xAI / Grok 专项全量检查（x.ai/news、docs.x.ai / docs.grok.com、grok.com/product/bot/changelog 及 RSS、grok.com/product/build/changelog 及 RSS、grok.com/product/api/changelog、grok.com/builders、status.x.ai、status.cursor.com/api/v2/summary.json、cursor.com/changelog、github.com/xai-org）",
+      "Mistral（mistral.ai/news、docs.mistral.ai/resources/release-notes、mistral.ai/pricing、mistralai/cli GitHub）",
+      "Cohere（cohere.com/blog、cohere-ai/cohere-compass-sdk GitHub）、NVIDIA（developer.nvidia.com/blog/feed/、nvidianews.nvidia.com、NVIDIA GitHub）",
+      "Hugging Face（huggingface.co/blog/feed.xml、huggingface.co/blog、huggingface.co/api/daily_papers、厂商模型库 API）、LlamaIndex（llamaindex.ai/blog、run-llama GitHub）",
+      "LangChain（langchain.com/blog、docs.langchain.com/langsmith/changelog、langchain-ai/deepagents 与 langsmith-python GitHub）",
+      "Qwen / Alibaba / DAMO（qwen.ai、qwencloud.com、QwenLM/open-computer-use 与 qwen-code GitHub、界面新闻真武芯片部署报道）",
+      "ByteDance Doubao / Seed（seed.bytedance.com/en/blog、volcengine.com、ByteDance-Seed/VeOmni 与 bytedance GitHub、财联社/每日经济新闻/钛媒体）",
+      "Baidu（research.baidu.com、PaddlePaddle GitHub/HF）、Tencent Hunyuan（hunyuan.tencent.com、hy.tencent.ai/research/hymath、Tencent-Hunyuan GitHub）、DeepSeek（deepseek.com、deepseek.com/en/transparency/、api-docs.deepseek.com/updates、deepseek-ai GitHub）、Zhipu/GLM（zhipuai.cn、docs.bigmodel.cn、zai-org/THUDM GitHub、联合早报）、StepFun（stepfun.com/news、stepfun.com/step-5/、stepfun-ai GitHub）",
+      "Moonshot / Kimi 独立检查（kimi.ai、platform.kimi.ai、MoonshotAI/Kimi-Vendor-Verifier 与 kimi-code GitHub）",
+      "MiniMax 独立检查（minimax.io/news、minimax.io/blog、MiniMax-AI/MFlashKV、MSA、Finance-Last-Exam GitHub、arXiv:2612.07395、钛媒体与界面新闻伙伴日/开源报道）",
+      "Coding Agent 与 AaaS 生态（cline/cline、earendil-works/pi、deepseek-ai/deepseek-harness、Kilo-Org/kilocode、qaml-ai/run、TechCrunch Anything 关停、Launchpoint Devin 账本、CASRAI 韩国高校联合采购）",
+      "技术播客（Latent Space、Dwarkesh、No Priors、The Cognitive Revolution、a16z AI、Google DeepMind: The Podcast、NVIDIA AI Podcast、Microsoft Research Podcast）"
+    ],
+    "failedSources": [
+      "X（twitter.com）：未登录不可读取时间线，相关厂商动态均以官方新闻页、Changelog、GitHub 与主流报道交叉核验",
+      "x.ai/news、status.x.ai 与 status.x.ai/api/v2/summary.json：直接自动化 HTTP 请求返回 403 Forbidden，已分别通过浏览器抓取 x.ai/news 与关联接口 status.cursor.com/api/v2/summary.json（指向 status.x.ai）完成核验",
+      "blogs.microsoft.com/ai、microsoft.com/en-us/research/blog/feed/、research/podcast/feed/ 与 seed.bytedance.com/en/blog：自动化客户端返回 403 或浏览器抓取受限，其中微软博客/播客通过浏览器工具与站点检索补全，字节 Seed 通过财联社/每经及 ByteDance-Seed GitHub 核验",
+      "api-docs.deepseek.com/updates、docs.bigmodel.cn/cn/api/changelog 与 zhipuai.cn：直接读取或客户端渲染受限/404，改由 DeepSeek 透明中心浏览器读取及 GitHub/媒体报道交叉核实",
+      "research.baidu.com：页面显示“网站维护中”；mistral.ai/news/rss.xml、llamaindex.ai/blog/rss.xml 与 Cognitive Revolution 旧 Simplecast RSS 返回 404，已改用官网 HTML 与新版 Megaphone/latest RSS 核查",
+      "grok.com/builders 与 stepfun.com/step-5/：页面公开可访问但官方未标注发布时间戳，保留于“日期未确认”"
+    ],
+    "candidateCount": 74,
+    "secondPass": false
+  },
+  "content": "## 今日概览\n\n采集窗口：**2026-12-06 11:00 至 2026-12-07 11:31（Asia/Shanghai）**（`近两日补充` 覆盖 `2026-12-05 11:00` 至 `2026-12-06 11:00 +08:00`，`近三日补充` 覆盖 `2026-12-04 11:00` 至 `2026-12-05 11:00 +08:00`）。过去 24 小时最密集的产业与工程信号集中在五个方向：**MiniMax** 在伙伴日复盘 M4 全公司重构与 5 倍 RL 吞吐提升的同时，接连开源面向 NVMe SSD KV Cache 的硬件原生引擎 **MFlashKV** 与 **MSA v2** 训练推理核函数；**xAI / Grok Build（Cursor）** 推出团队服务账号隔离的 **Multiplayer Agents**；**Google** 携 121 篇论文开启 **NeurIPS 2026 Sydney** 现场展示（含 `Antigravity for Science`、`CI-Reasoner 4B` 与 `gemini-api` CLI）；**LangChain** 发布 Agent 工单协同 2×2 范式长文并连发 `deepagents` / `langsmith-python`；**Alibaba Qwen** 发布跨平台桌面驱动 `cua-driver-rs v0.29.0` 与 `Qwen Code v0.29.5` 并落地平头哥真武芯片超节点服务。\n\n监管与商业化主线同样升温：路透社独家披露 **NSA** 正考虑要求涉敏 AI 密码学研究持安全许可并享有优先阅览权，称 **Google、OpenAI 与 Anthropic** 已应要求暂停部分工作；**软银 CDS** 因担忧 OpenAI 营收增速升至 2009 年以来新高；托管应用与云端 Agent 平台 **Anything / Skydive** 宣布关停，而国内大厂 AI 办公 2027 上半年超 10 亿元广告战下已浮现一线席位销售与企业自建替代的双重摩擦。播客侧 **a16z AI** 推出 Sam Altman 专访，**Latent Space** 连发 NeurIPS 2026 前瞻长谈与 AI 系统工程演讲全文，**The Cognitive Revolution** 重发并新评 TypeSafe `Jev`。\n\n## 优先动态（24 小时）\n\n| 厂商/机构 | 标题 | 类型 | 日期/状态 | 摘要 | 行业意义 | 链接 |\n|---|---|---|---|---|---|---|\n| MiniMax | [MFlashKV 开源仓库](https://github.com/MiniMax-AI/MFlashKV)（[界面新闻报道](https://www.jiemian.com/article/15415444.html)） | 推理基建/开源 | 12 月 6 日 23:36 +08:00（12 月 7 日官宣） | MIT 协议开源面向 NVMe SSD KV Cache 的加速器直驱 I/O 引擎，同时支持 NVIDIA CUDA（DOCA GPUNetIO）与华为昇腾 950 AIV（URMA）；官方披露 768 会话 M4 回放中位输出延迟 14.2ms，并以 $1.25/GB 的 SSD 替代 $220/GB 的 HBM。 | 将长上下文 Agent 的显存瓶颈系统性下沉至廉价 SSD，在算力受限条件下跑通国产卡大规模长程推理。 | [GitHub](https://github.com/MiniMax-AI/MFlashKV) / [界面新闻](https://www.jiemian.com/article/15415444.html) |\n| MiniMax | [MSA v2 训练与推理核函数开源](https://github.com/MiniMax-AI/MSA) / [伙伴日技术复盘](https://www.tmtpost.com/8230850.html) | 注意力内核/峰会 | 12 月 7 日 00:51 +08:00（伙伴日 12 月 6 日 19:55 +08:00） | `nv_dev` 分支放出 MiniMax M4 训练与推理稀疏注意力核函数；同期伙伴日 CEO 闫俊杰披露约 30% Agent RL 运行在 CPU 沙盒、自建约八成集群存储基建，两个月内将 RL 吞吐提升 5 倍，并公布昇腾 950DT 与平头哥真武 M890 适配吞吐对比。 | 开源稀疏注意力与全栈自建 RL 调度共同验证了“效率即 Scaling 前提”的国产大模型工程路线（性能数据系厂商与机构测算）。 | [MSA GitHub](https://github.com/MiniMax-AI/MSA) / [钛媒体](https://www.tmtpost.com/8230850.html) |\n| xAI / Grok Build (Cursor) | [Multiplayer Agents Everywhere you Work](https://cursor.com/changelog) | 云端协作 Agent | 12 月 7 日 | 官网顶栏标明“Cursor is now Grok Build”；`@Build` 在 Slack、Teams、Linear、GitHub 与 Jira 默认开放多人实时协同引导，云端 VM 改由团队服务账号运行而不再加载个人密钥/本地文件，并按当前引导成员隔离授权、提交归因与计费。 | 确立团队托管云端 Agent 的“服务账号+实时引导者鉴权”标准安全边界；**详见 AaaS 专题页**。 | [Changelog](https://cursor.com/changelog) |\n| Google Research / DeepMind | [Google at NeurIPS 2026 - Sydney 展示日程](https://research.google/conferences-and-events/google-at-neurips-2026-sydney/) | 学术大会/工具链 | 12 月 6–12 日（12 月 7 日更新） | Google 携 121 篇论文亮相悉尼 NeurIPS 2026，现场演示 `Antigravity for Science`（含 `/teamwork`）、连接 Antigravity/Claude Code/Cursor 的零依赖 `gemini-api` CLI、运行时隐私护栏模型 `CI-Reasoner 4B`、自主科研系统 `ScientistOne/Two` 与 `Co-RedTeam` 红队多智能体。 | 系统呈现 Google 将大模型从纯对话推进至“科研工作台+运行时合规则护栏+自动化实验闭环”的年度研发版图。 | [Google Research](https://research.google/conferences-and-events/google-at-neurips-2026-sydney/) |\n| LangChain | [The unreasonable effectiveness of ticketing systems for agents](https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents) | Agent 架构工程 | 12 月 6 日 | Harrison Chase 提出工单协同 2×2 矩阵（人→Agent、Agent→人、Agent→Agent），结合内部 GTM Agent 审批板与 Factory Workstreams，论证工单如何解决评估规范、异步 HITL 与子智能体长程状态漂移。 | 为跨团队异步 Agent 协作提供可审计、可评估的工程原语，避开纯对话上下文膨胀。 | [LangChain Blog](https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents) |\n| LangChain | [deepagents 0.7.46](https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.46) / [deepagents-code 0.2.17](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code%3D%3D0.2.17) / [langsmith-python v0.16.9](https://github.com/langchain-ai/langsmith-python/releases/tag/v0.16.9) | SDK / Harness 发布 | 12 月 6–7 日 | `deepagents-code` 取消启动阻塞等待 MCP 发现并去重各服务探测；`deepagents 0.7.46` 修复子智能体中间件排除校验；`langsmith-python v0.16.9` 新增 Azure OpenAI 作为决策模型评估提供方。 | 聚焦降低长程 Agent CLI 启动延迟与补齐企业多云评测网关。 | [deepagents](https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.46) / [deepagents-code](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code%3D%3D0.2.17) / [langsmith-python](https://github.com/langchain-ai/langsmith-python/releases/tag/v0.16.9) |\n| Alibaba Qwen | [Open Computer Use `cua-driver-rs-v0.29.0`](https://github.com/QwenLM/open-computer-use/releases/tag/cua-driver-rs-v0.29.0) | Computer Use / SDK | 12 月 6 日 19:13 +08:00 | 发布签名公证版 macOS `QwenCuaDriver.app`、Linux/Windows 跨平台桌面驱动与 `@qwen-code/cua-sdk`、`@qwen-code/node-repl-mcp` 包，支持相对坐标映射与 MCP 模型路由文本过滤，优化 macOS AX 观测。 | 将桌面/浏览器操作抽象为独立开源 MCP 运行时，解耦模型与 OS 底层权限执行。 | [GitHub Release](https://github.com/QwenLM/open-computer-use/releases/tag/cua-driver-rs-v0.29.0) |\n| Alibaba Qwen | [Qwen Code v0.29.5](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5) 与 [Qwen4 平头哥真武部署报道](https://m.jiemian.com/article/15415506.html) | Coding Agent / 国产算力 | 12 月 6 日 23:11 / 12 月 7 日 10:20 +08:00 | `v0.29.5` 新增 QuickJS 会话级 JS REPL、无网只读 Bubblewrap 托管沙箱与 Rust 多线程会话检索（**详见开源专题页**）；界面新闻另报 `Qwen4-35B-A3B` 已基于平头哥真武芯片超节点提供大规模推理服务。 | 兼顾开源 Harness 沙箱安全加固与自研芯片超节点的多模型商业承载。 | [Qwen Code](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5) / [界面新闻](https://m.jiemian.com/article/15415506.html) |\n| Google / OpenAI / Anthropic | [路透社独家：NSA 拟对 AI 密码学研究设限](https://www.straitstimes.com/world/united-states/us-intelligence-agency-weighing-restrictions-on-ai-powered-cryptography-work)（[Al Jazeera 跟进](https://www.aljazeera.com/news/2026/12/6/openai-anthropic-say-speeding-up-efforts-to-upgrade-encryption-systems)） | 政策监管/安全 | 12 月 6–7 日（二手主流报道） | 路透社援引两位知情人士称 NSA 正考虑要求涉敏 AI 密码学研究人员持政府安全许可、限制商用 AI 破译能力并要求重大发现优先阅览权，Google（11 月起）、OpenAI 与 Anthropic（10 月起）已应请求暂停相关研究；官方尚未置评。 | 前沿模型发现加密弱点已触发国家安全机构级研究管制评估，与 Anthropic/OpenAI 提前至 2027 H1 迁移 PQC 形成联动；**详见 Claude 专题页**与**详见 OpenAI 专题页**。 | [Straits Times](https://www.straitstimes.com/world/united-states/us-intelligence-agency-weighing-restrictions-on-ai-powered-cryptography-work) / [Al Jazeera](https://www.aljazeera.com/news/2026/12/6/openai-anthropic-say-speeding-up-efforts-to-upgrade-encryption-systems) |\n| OpenAI | [openai-java v5.0.0](https://github.com/openai/openai-java/releases/tag/v5.0.0) / [软银 CDS 新高与广告口径争议](https://mlq.ai/news/softbank-credit-risk-surges-to-highest-level-since-2009-on-openai-concerns-bloomberg-reports/) | SDK / 商业资本 | 12 月 7 日 06:00 +08:00 / 12 月 6–7 日 | `openai-java v5.0.0` 清理已退役接口并上线 `cyber access programs` 与子代理 token 用量字段；彭博报道受 OpenAI 营收增速担忧冲击，软银 5 年期 CDS 升至 ~585 bps（2009 年以来新高），同期 CFO“30 亿美元广告运行率”被指系网络星期一单日推算（[The Keyword](https://www.thekeyword.co/news/chatgpt-ads-3-billion-run-rate)）。 | 技术侧推进多代理治理与清旧 API，资本市场侧则放大了对大模型商业化兑现节奏的定价压力；**详见 OpenAI 专题页**。 | [openai-java](https://github.com/openai/openai-java/releases/tag/v5.0.0) / [MLQ.ai](https://mlq.ai/news/softbank-credit-risk-surges-to-highest-level-since-2009-on-openai-concerns-bloomberg-reports/) / [The Keyword](https://www.thekeyword.co/news/chatgpt-ads-3-billion-run-rate) |\n| Anything / Skydive | [估值 1 亿美元 Vibe Coding 创企 Anything 宣布关停](https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/) | 平台出清/并购导流 | 12 月 7 日 05:42 +08:00 | TechCrunch 报道曾融资 1,100 万美元、花 200 万美元购域名的 Anything 关闭 AI 应用构建器（12 月 11 日停编辑、1 月 4 日停托管）并引导用户迁往 Replit，旗下云端 Agent 平台 Skydive 同步于 1 月 4 日关停。 | 高算力消耗与获客成本挤压下，纯封装型托管应用与云端 Agent 平台正进入洗牌期；**详见 AaaS 专题页**。 | [TechCrunch](https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/) |\n| Cognition / Launchpoint | [Launchpoint 披露 Devin 规模化生产账本](https://www.launchpointhq.com/blog/how-launchpoint-ships-with-devin) | 企业落地案例 | 12 月 6 日 | 客户披露 2026 年 8 月起在 22 个 Devin Bot（占团队约 30%）上累计运行 10,473 次会话、开启 2,806 个 PR 并合并 1,920 个（合并率 68.4%），均价 $3.54/会话、$19.31/已合并 PR，过半 PR 由非工程人员在 Slack 发起。 | 罕见公开企业级异步编码 Agent 的真实单位经济模型与组织渗透率；**详见 AaaS 专题页**。 | [Launchpoint](https://www.launchpointhq.com/blog/how-launchpoint-ships-with-devin) |\n| 字节/阿里/腾讯/百度 | [钛媒体调查：2027 年 AI 办公十亿广告战与销售反差](https://www.tmtpost.com/8228425.html) | 中国商业化调查 | 12 月 6 日 18:39 +08:00 | 报道称阿里千问办公、字节豆包工作与腾讯 WorkBuddy 2027 H1 合计投放预算超 10 亿元（百度搭子近月约 1 亿元），但一线云销售独立成单遇冷，且部分企业受 AI Coding 降本驱动正转向自建内部办公 Agent 替代外采。 | 揭示“大厂重金抢入口”与“企业自建替代标准化席位”之间的结构性博弈；**详见 AaaS 专题页**。 | [钛媒体](https://www.tmtpost.com/8228425.html) |\n| 韩国教育部 | [韩国政府 2027 年出资 200 亿韩元联合采购高校 AI 订阅](https://casrai.org/news/south-korea-free-paid-generative-ai-university-students-2026) | 教育采购/行业 | 12 月 6 日 | 韩国教育部宣布自 2027 年 3 月起拨款约 200 亿韩元（约 1,500 万美元）支持高校联盟联合采购付费生成式 AI 学生订阅，203 所受访高校中已有 167 所（82.3%）表示有意加入。 | 高校级 AI 访问正从零散个人报销转向国家级联盟集中采购；**详见 Claude 专题页**。 | [CASRAI](https://casrai.org/news/south-korea-free-paid-generative-ai-university-students-2026) |\n\n## 常规检查\n\n| 厂商/机构 | 24 小时检查范围与核实结果 | 跨页/状态备注 |\n|---|---|---|\n| Anthropic | 过去 24 小时无新模型或博客发布；[`claude-code` commit `2bc9f90a`](https://github.com/anthropics/claude-code/commit/2bc9f90a9b120b87be901fc32c371b59728655ce)（12 月 7 日 04:30 +08:00）加固 `mods/sec-default` 远程配置防篡改，[`#114233`](https://github.com/anthropics/claude-code/issues/114233) 曝出浏览器拦截 Amazon/AWS 站点（148+ 评），12 月 7 日起 Cowork Dispatch 分阶段退场及 Usage Credits 12 个月有效期生效，外加路透社 NSA 披露。 | **详见 Claude 专题页** |\n| OpenAI | 过去 24 小时无新模型或博客发布；`openai-java v5.0.0`、Codex `alpha.24`–`alpha.29` 预发布、ChatGPT 轻度对话报错缓解监控、路透社 NSA 披露、软银 CDS 新高及广告口径争议均已核实。 | **详见 OpenAI 专题页** |\n| Google DeepMind / Research | NeurIPS 2026 Sydney 开幕展示已收入优先动态；[`google-deepmind/cryptids`](https://github.com/google-deepmind/cryptids) 于 12 月 7 日 09:43 +08:00 合入 `batch 5a/5b` 共 38 条 Busy Beaver 分段归约 Lean 4 证明；`gemini-cli` 维持例行 nightly，Gemini API changelog 12 月 4 日后无新增；`Formal Papers`（`PaperLib`）与 `Antigravity` 5M 用户列入近两日补充。 | 活跃更新 |\n| Meta AI | `ai.meta.com/blog` 最新仍为 7 月 27 日；[`facebookresearch/GazeWAM`](https://github.com/facebookresearch/GazeWAM)（基于 Cosmos3-Nano 的意图感知第一视角世界动作模型）于 12 月 7 日 09:41 +08:00 更新论文（`arXiv:2612.06653`）与项目页链接（权重标为 coming soon，暂置观察池）；12 月 4 日 `Operation Global Guardian` 列入近三日补充。 | 主站无新增 |\n| Microsoft Research / AI | `research/blog`（最新 11 月 30 日）与 `blogs.microsoft.com/ai` 无 24 小时新博文；开源 `Freehand v0.1.3`（12 月 6 日 20:29 +08:00）纳入观察池（**详见开源专题页**），`Sico-GUI` 四款开源 Android GUI Agent 模型（12 月 4 日 15:06 +08:00）依据 Hugging Face 确切创建时间纳入近三日补充。 | 补齐确切时间戳 |\n| Mistral | `mistral.ai/news/`（最新 12 月 3 日）与 `docs.mistral.ai` 无 24 小时新品；`mistral.ai/pricing/` 实测 Pro/Team 套餐 `Project folders` 上限确认为 100（外部比对指出 12 月 6 日由 1,000 下调），归入日期未确认；`mistralai/cli v0.22.0` 纳入近三日补充。 | 已核验定价变更 |\n| Cohere | `cohere.com/blog` 最新仍为 12 月 4 日文章，过去 24 小时无新公告；`cohere-compass-sdk v2.30.0`（12 月 5 日 01:46 +08:00）纳入近三日补充。 | 24h 无新增 |\n| NVIDIA | `developer.nvidia.com/blog` 与 `nvidianews.nvidia.com` 过去 24 小时无新文章（`NIM Tuning 2x` 为 12 月 5 日 01:49 +08:00，纳入近三日补充）；芯片出口合规与国会作证进展见观察池联合早报条目。 | 24h 技术博客无新增 |\n| Hugging Face & LlamaIndex | HF 官方博客 RSS 最新精选仍为 12 月 4 日 `Ash`；LlamaIndex 最新博文仍为 12 月 3 日 `ParseBench 2` 分析，GitHub 仅例行提交。 | 24h 无新增 |\n| ByteDance Doubao / Seed | `seed.bytedance.com` 与 `volcengine.com` 无 24 小时新品；朱文佳分享“已用国产卡完成 `Seed-OSS` 预训练、未来将用于更大模型”于 12 月 5 日财联社电报释放后（纳入近两日补充），在 12 月 7 日早盘催化国产 AI 芯片股上涨（[每日经济新闻](https://www.mrjjxw.com/articles/2026-12-07/4671563.html)）；[`ByteDance-Seed/VeOmni`](https://github.com/ByteDance-Seed/VeOmni) 于 12 月 7 日 11:14 +08:00 合入 `Cosmos3-Nano` 推理与 MoE 确定性修复；豆包工作商业化见优先动态。 | 独立与开源同步跟踪 |\n| Baidu | `research.baidu.com` 仍处于维护中；`PaddlePaddle` 仓库仅例行维护（最新重点发布仍为 12 月 4 日 `PaddleOCR-VL-1.8`）；百度搭子近期市场投放估算见钛媒体报道。 | 24h 无新品 |\n| Tencent Hunyuan | `hunyuan.tencent.com` 最新仍为 12 月 2 日 `HYMath`（无 24h 新品），但 `HYMath` 过去 24h 登上 HN 榜首（804 分 / 295 评，纳入观察池，**详见开源专题页**）；`Tencent-Hunyuan/UniRL` 为例行日志修复；WorkBuddy 商业化见钛媒体报道。 | HN 榜首回热 |\n| DeepSeek | `deepseek.com` 与 `api-docs.deepseek.com` 无 24h 更新；`dsh-v0.2.3-alpha.4` 纳入近两日补充（**详见开源专题页**）；`i10x.ai` 拆解澄清 OpenRouter 降价系第三方切换，透明中心风险 PDF 仍在观察池。 | 24h 无官方发布 |\n| Zhipu / GLM | `docs.bigmodel.cn`、`z.ai` 与 `zai-org/THUDM` 无 24h 模型发布（最新为 12 月 2 日 `GLM-5.4`）；12 月 6 日《联合早报》转述 CNN/Tesari 对其算力云关联的调查报道纳入观察池。 | 24h 无官方发布 |\n| Moonshot / Kimi（独立检查） | `kimi.ai` 与 `platform.kimi.ai` 仍以 `Kimi K3.1 Pro` 为最新主力；过去 24h 仅 [`MoonshotAI/Kimi-Vendor-Verifier`](https://github.com/MoonshotAI/Kimi-Vendor-Verifier)（12 月 6 日 22:52 +08:00）合并裁判与 token 统计修复，及 `kimi-code` canary 预发布构建。 | 24h 无正式新品 |\n| StepFun | `stepfun.com/news` 最新仍为 12 月 1 日 `Step 5` 正式版；`Step 5 Pro` 仍无时间戳（保留于日期未确认）。 | 24h 无新增 |\n| Cline / Pi / DSH 生态 | `cline/cline` 最新正式版仍为 11 月 26 日 `v4.1.28`；`earendil-works/pi` 过去 24h 提交集中于 `@earendil-works/chord` 运行时（`coding-agent` 停在 12 月 3 日 `v1.8.0`）；`DSH` 最新为 12 月 5 日晚 `v0.2.3-alpha.4`（见近两日补充）；`Freehand v0.1.3` 与 `Kilo Code v7.8.44` 列入观察池。 | **详见开源专题页** |\n\n## xAI / Grok 专项检查\n\n已逐项检查 `x.ai/news`、`docs.x.ai`（跳转至 `docs.grok.com/overview` 与 `developers/release-notes`）、`grok.com/product/bot/changelog`（含 RSS）、`grok.com/product/build/changelog`（含 RSS）、`grok.com/product/api/changelog`、`grok.com/builders`、`status.x.ai`（经 `status.cursor.com/api/v2/summary.json` 映射）、`cursor.com/changelog` 与 `github.com/xai-org`：\n- **Grok Build（Cursor）24 小时重点更新**：[Cursor / Grok Build Changelog](https://cursor.com/changelog) 于 **12 月 7 日** 发布 **Multiplayer Agents Everywhere you Work**（页面顶部明确标识 `Cursor is now Grok Build`），使 `@Build` 在 Slack、Teams、Linear、GitHub 和 Jira 默认支持多人实时引导，并以团队服务账号替代个人密钥/本地文件挂载（详见优先动态与 AaaS 专题页）。\n- **x.ai / docs.x.ai / Grok 模型与直接 API**：`x.ai/news` 最新文章仍为 9 月 21 日 `Grok 4.7`，`grok.com/product/api/changelog` 最新为 9 月 30 日，`grok.com/product/bot/changelog` 最新为 12 月 4 日 `1.30.0`，`grok.com/product/build/changelog` 最新为 12 月 3 日 `2.0.9`；`github.com/xai-org` 仅 `x-algorithm` 在 12 月 6 日凌晨有常规同步。**过去 24 小时 xAI 直接模型、语音、DeepSearch 与 API 通道均无新增发布。**\n- **运行状态与未标日期项**：[`status.cursor.com/api/v2/summary.json`](https://status.cursor.com/api/v2/summary.json)（源站 `status.x.ai`）截至 `2026-12-07 11:25 +08:00` 显示 `Grok Build: Cloud Agents`、`Grok Bot`、`API` 等全部 11 个组件运行正常；[`grok.com/builders`](https://grok.com/builders) 仍无官方日期标注，保留于“日期未确认”。\n\n## 播客\n\n| 节目 | 标题 | 类型 | 日期（Asia/Shanghai） | 摘要 | 行业意义 | 链接 |\n|---|---|---|---|---|---|---|\n| a16z AI（The a16z Show） | [Sam Altman: “We’re on the Eve of the Singularity”](https://a16z.simplecast.com/episodes/sam-altman-were-on-the-eve-of-the-singularity-SWw0UeIm) | 访谈播客 | 12 月 6 日 19:00 | 对话 OpenAI CEO Sam Altman，探讨 AI 将科研与发明加速压缩至“一年完成千年量级突破”的奇点前夜状态，以及机器速度与社会制度/监管适配之间的撕裂。 | 反映前沿实验室掌门人对 2027 年自主科研加速与社会治理滞后的核心判断。 | [Simplecast](https://a16z.simplecast.com/episodes/sam-altman-were-on-the-eve-of-the-singularity-SWw0UeIm) |\n| Latent Space | [NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026](https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/) | 播客（90 分钟） | 12 月 6 日 13:37 | 悉尼 NeurIPS 2026 前瞻特辑，与 alphaXiv 团队复盘 2026 年度阅读量与研究者精选百强论文，涵盖 Recursive Language Models、DFlash/DSpark 扩散投机采样、DeepSeek-V4.1-Flash 压缩 KV Cache 及 `Dead Salmons` 可解释性检验。 | 一站式梳理 2026 年高影响力的 Agent 递归推理、稀疏/扩散加速与评测方法学脉络。 | [Latent Space](https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/) |\n| Latent Space | [The Case for AI Systems Engineering](https://latent.space/p/aisys/) | NeurIPS 演讲文稿 | 12 月 7 日 05:52 | swyx 在 AI Engineer Sydney 发表的主题演讲系统化长文，提出 Intelligence / Efficiency / Context / Throughput 四大约束边界，并引入高德拉特约束理论（ToC）与系统杠杆点审视 Agent 工程瓶颈。 | 推动 AI Engineering 从“提示词手感”转向可量化的系统瓶颈识别与反馈闭环。 | [Latent Space](https://latent.space/p/aisys/) |\n| The Cognitive Revolution | [Jev, the System 1 Model: TypeSafe AI's Diogo Almeida](https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space/) | 跨播客重发+新导读 | 12 月 6 日 20:15 | **注：主访谈重发自 9 月 21 日 Latent Space 对 TypeSafe AI CEO Diogo Almeida（RLCD 与 System 1 非文本决策模型 `Jev`）的专访**；Nathan Labenz 在 12 月 6 日新录制导读中结合 OpenAI 与 Google 先后推出 Decisions API 的趋势，披露其用 `Jev` 筛选封面与投递线索的实测对标 Opus 5.5 表现。 | 印证“面向代码调用的非生成式校准决策模型”正从初创实验走向巨头标准化 API。 | [Cognitive Revolution](https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space/) |\n\n其余检查结果：`a16z AI` 12 月 5 日 19:00 +08:00 发布的 Arena 专访列入`近两日补充`；`Dwarkesh`（最新 12 月 2 日）、`No Priors`（最新 12 月 3 日）、`Google DeepMind: The Podcast`（最新 12 月 4 日 02:24 +08:00 Ep. 37，已于前一日报收录并超出 72 小时窗）、`NVIDIA AI Podcast`（最新 11 月 24 日）与 `Microsoft Research Podcast`（最新 11 月 17 日）均已核查，过去 24 小时无新节目。\n\n## 近两日补充（24–48 小时）\n\n| 厂商/机构 | 标题 | 类型 | 日期/状态 | 摘要 | 行业意义 | 链接 |\n|---|---|---|---|---|---|---|\n| MiniMax | [Finance Last Exam v1.0](https://www.minimax.io/blog/finance-last-exam) | Agent 评测/研究 | 12 月 5 日（仓库更新至 12 月 6 日 01:07 +08:00） | 联合约 40 名金融从业者在离线沙箱构建 28 个长时程工作流、1,335 项检查与 89 条硬性红线，测试显示硬性门槛使 8 个前沿模型均低于 40/100。 | 暴露当前前沿模型在权威数据源核验、专业判断与跨文件交付中的刚性短板。 | [MiniMax Blog](https://www.minimax.io/blog/finance-last-exam) |\n| Anthropic & OpenAI | [Anthropic 联合声明](https://www.anthropic.com/news/joint-statement-cryptography) / [OpenAI 联合声明](https://openai.com/index/joint-statement-recent-advances-cryptography/) | 安全披露/合作 | 12 月 5 日 | 两家实验室披露各自未发布模型在测试中分别发现既有互联网密码学数学弱点，但强调不影响 NIST 后量子标准，并将自身 PQC 迁移提前至 2027 年 H1。 | 前沿模型数学能力正实质性改写全球密码基础设施迁移时间表；**详见 Claude 专题页**与**详见 OpenAI 专题页**。 | [Anthropic](https://www.anthropic.com/news/joint-statement-cryptography) / [OpenAI](https://openai.com/index/joint-statement-recent-advances-cryptography/) |\n| DeepSeek | [DeepSeek Harness v0.2.3-alpha.4](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4) | Coding Agent / Harness | 12 月 5 日 22:16 +08:00 | 新增实验性受沙箱约束的远程 SSH `Environment` 插件、重启会话续跑、子代理失败回传，并打包后台输入 Computer Use 辅助程序。 | 推动开源编码 Harness 向远端隔离沙箱与持久化作业演进；**详见开源专题页**。 | [GitHub Release](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4) |\n| ByteDance Seed | [朱文佳披露国产算力预训练进展](https://www.cls.cn/detail/2553890) | 算力与模型路线 | 12 月 5 日 18:31 +08:00（12 月 7 日持续发酵） | 财联社援引 ByteDance Seed 管理层朱文佳分享称，2025 年开源的 `Seed-OSS` 预训练已在国产卡上完整跑通，后续将用国产卡训练更大规模模型。 | 字节罕见披露国产算力预训练实践，成为中国大模型“算力多元化”的风向标。 | [财联社](https://www.cls.cn/detail/2553890) |\n| Google | [Google Antigravity 周活达 500 万并重置配额](https://9to5google.com/2026/12/05/google-antigravity-5-million-users/) | 开发平台/AaaS | 12 月 6 日 09:32 +08:00 | 9to5Google 报道 Varun Mohan 披露 Antigravity 周活突破 500 万、AI Ultra 订阅较 10 月翻倍并重置 Gemini 配额，梳理 `/swarm` 与 Remote Agents 云端沙盒能力。 | 标志着 Google 编码与 Agent 宿主平台迈入主流开发者规模化阶段；**详见 AaaS 专题页**。 | [9to5Google](https://9to5google.com/2026/12/05/google-antigravity-5-million-users/) |\n| Google DeepMind | [Formal Papers & PaperLib 开源仓库](https://github.com/google-deepmind/formal-papers)（[CellCog 实测澄清](https://cellcog.ai/blog/google-deepmind-formal-papers/)） | 形式化数学/开源 | 12 月 6 日 06:52 +08:00（CI/传播节点） | 开源 Apache-2.0 许可的 `PaperLib` 与 42 个分期 Lean 4 论文形式化仓库（2023–2026 四年仓库含 16,599 篇 AI 转化项目）；CellCog 于 12 月 6 日核对 README 并澄清“翻译差异不代表原论文有误”。 | 大规模 AI 形式化首次成建制释放公共 Lean 资产库，同时纠偏社交媒体的过度解读。 | [GitHub](https://github.com/google-deepmind/formal-papers) / [CellCog](https://cellcog.ai/blog/google-deepmind-formal-papers/) |\n| a16z AI | [Who Decides Which AI Model Is Best? \\| Arena](https://a16z.simplecast.com/episodes/who-decides-which-ai-model-is-best-arena-sTiYg57c) | 访谈播客 | 12 月 5 日 19:00 +08:00 | Arena CEO Anastasios Angelopoulos 解析数百万次盲测对战如何暴露静态榜单忽略的真实体验差距与排行榜治理边界。 | 探讨大模型评测体系从静态刷榜转向动态真实用户盲测的权衡。 | [Simplecast](https://a16z.simplecast.com/episodes/who-decides-which-ai-model-is-best-arena-sTiYg57c) |\n\n## 近三日补充（48–72 小时）\n\n| 厂商/机构 | 标题 | 类型 | 日期/状态 | 摘要 | 行业意义 | 链接 |\n|---|---|---|---|---|---|---|\n| Microsoft | [Sico-GUI（0.8B/2B/4B/9B）开源发布](https://huggingface.co/microsoft/Sico-GUI-9B) | 开源 GUI Agent | 12 月 4 日 15:06 +08:00 | 微软在 Hugging Face 正式公开 MIT 协议开源 Android GUI Agent 四档模型（基于 Qwen3.5 经 7 轮数据–模型协同演化微调）；9B 在 AndroidWorld 自报 61.5%，独立分析提示训练与应用同源等限制。 | 补充昨日未定日期项的精确发布时间戳，展示端侧开源 GUI Agent 的自演化训练配方。 | [Hugging Face](https://huggingface.co/microsoft/Sico-GUI-9B) |\n| MiniMax | [MiniMax Sparse Attention 2 (MSA2) 论文](https://arxiv.org/abs/2612.07395) | 预印本论文 | 12 月 4 日 20:44 +08:00 | 系统提出硬件协同的 MSA2 稀疏注意力架构、共享 KV MQA、2 层前瞻索引与 `MagiSparse` 上下文并行系统，为今日开源的 `MSA v2` 与 `MFlashKV` 提供完整理论基础。 | 补齐 MiniMax M4 百万上下文与低 HBM 依赖背后的算法与系统论文出处。 | [arXiv:2612.07395](https://arxiv.org/abs/2612.07395) |\n| Meta | [Operation Global Guardian：AI 反勒索执法协作](https://about.fb.com/news/2026/12/meta-continues-sextortion-crackdown-with-enhanced-detection-and-law-enforcement-collaboration/) | 安全治理/官方公告 | 12 月 4 日 | Meta Newsroom 披露结合 DOJ、FBI 与 HSI 情报共享升级自动检测系统，近三个月自动清除超 180 万个涉财务性勒索账号并另处置 5.9 万个调查关联账号。 | 展示平台级 AI 风控与跨国执法情报闭环的大规模实战能力。 | [Meta Newsroom](https://about.fb.com/news/2026/12/meta-continues-sextortion-crackdown-with-enhanced-detection-and-law-enforcement-collaboration/) |\n| Mistral | [mistralai/cli v0.22.0](https://github.com/mistralai/cli/releases/tag/cli/v0.22.0) | CLI / 托管 Agent | 12 月 5 日 01:39 +08:00 | 向所有组织全面开放 `mistral agents`（基于 Agents SDK 创建/部署），支持 `mistral deploy --control-plane mistral-cloud\\|aeon` 及 `mistral responses create`。 | 统一 Mistral 云端/Aeon 托管 Agent 部署与 Responses 调用 CLI 入口。 | [GitHub Release](https://github.com/mistralai/cli/releases/tag/cli/v0.22.0) |\n| Cohere | [cohere-compass-sdk v2.30.0](https://github.com/cohere-ai/cohere-compass-sdk/releases/tag/v2.30.0) | 企业检索 SDK | 12 月 5 日 01:46 +08:00 | 发布 Cohere Compass SDK `v2.30.0`（紧接前一日 `v2.29.0`），持续迭代企业多模态文档索引与 RAG 接入能力。 | 体现 Cohere 在企业主权检索工程层的连续交付。 | [GitHub Release](https://github.com/cohere-ai/cohere-compass-sdk/releases/tag/v2.30.0) |\n| NVIDIA | [NIM Tuning 2x 吞吐优化](https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/) | 推理工程博客 | 12 月 5 日 01:49 +08:00 | 通过 Agentic 自动调优 KV cache 精度、批处理与投机解码，在 Blackwell 与 Hopper 37 个开源模型上实现最高 2x 吞吐提升（昨日已详述）。 | 维持推理层自动化工程优化的 72 小时窗口覆盖。 | [NVIDIA Blog](https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/) |\n| OpenAI | [Apollo Research 独立评测争议（TechCrunch）](https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/) | 行业治理/评测 | 12 月 5 日 05:02 +08:00 | Apollo Research 负责人公开质疑 OpenAI 仅提供单阶段 RL 谱系模型供安全评估，双方就外部独立评测边界公开交锋。 | 折射前沿实验室闭门安全测试透明度争议；**详见 OpenAI 专题页**。 | [TechCrunch](https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/) |\n| Multiverse Computing | [Ash 端侧物理 AI 模型](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model) | 具身智能 | 12 月 4 日 23:30 +08:00 | 在 Hugging Face 开源边缘机器人控制模型 `Ash-Droid` 与 `Ash-Libero`，强调延迟与内存减半。 | 补充具身端侧模型开源对照样本。 | [HF Blog](https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model) |\n\n## 日期未确认\n\n| 厂商/机构 | 标题 | 类型 | 日期/状态 | 摘要 | 行业意义 | 链接 |\n|---|---|---|---|---|---|---|\n| xAI / Grok | [Grok for Builders](https://grok.com/builders) | 开发者计划 | 日期未确认 | 官方开发者与开源维护者激励申请页公开可访问（提供早期功能测试与 Ultra 订阅），页面本身未标注上线时间（外媒指向 12 月 4 日）。 | xAI 对开发者生态激励的官方入口，仍待页面补充时间戳。 | [grok.com/builders](https://grok.com/builders) |\n| StepFun | [Step 5 Pro 预训练预览页](https://www.stepfun.com/step-5/) | 模型预览 | 日期未确认 / 未开放商用 | 官网交互页源码披露稀疏 MoE 旗舰 `Step 5 Pro`（1M 上下文）已完成预训练并进入后训练阶段，但单页未附发布日期且尚未公开权重或 API。 | 跟踪阶跃星辰下一代旗舰节奏，暂不作正式发布。 | [stepfun.com/step-5](https://www.stepfun.com/step-5/) |\n| Mistral | [Mistral 定价页（Project folders 上限下调）](https://mistral.ai/pricing/) | 产品定价调整 | 日期未确认（外部快照 12 月 6 日） | 官方定价页当前明确 Pro（$14.99）与 Team（$24.99）的 `Project folders` 上限为 100、Free 版为 2；定价监控工具比对指出较 12 月 5 日的 1,000 上限削减 90%，官网未发变更公告。 | 反映订阅套餐在空间配额维度上的静默收紧。 | [mistral.ai/pricing](https://mistral.ai/pricing/) |\n\n## 观察池\n\n| 厂商/机构 | 标题 | 类型 | 日期/状态 | 摘要 | 行业意义 | 链接 |\n|---|---|---|---|---|---|---|\n| Tencent Hunyuan | [HYMath / Hy4 & HyProver](https://hy.tencent.ai/research/hymath?langVersion=en) | 数学研究/HN 热榜 | 较旧背景（12 月 2 日发布，过去 24h 登顶 HN 804p/295c） | 公开 140 题开放数学基准 `HYM140` 解答及 416 条原始 CoT 轨迹；因原发布超 72 小时且裁判依赖 `GPT-6 Astra` 而非 Lean 4 形式化检查，列于观察池；**详见开源专题页**。 | 开源轨迹数据具透明价值，但非形式化评测结果需审慎采信。 | [HYMath](https://hy.tencent.ai/research/hymath?langVersion=en) |\n| Zhipu / 供应链 | [CNN / 联合早报：智谱被指依赖英伟达云算力与美出口管制动向](https://www.zaobao.com.sg/en/news/world/chinas-zhipu-said-rely-nvidia-chips-train-models-us-lawmakers-seek-tighter-export-controls) | 政策与供应链（二手报道） | 观察池 / 二手报道（12 月 6 日 20:55 +08:00） | 转述 CNN 与情报机构 Tesari 调查称智谱与采购大量英伟达芯片的首都在线及 AN-Link 存在业务往来，并梳理黄仁勋国会作证、英伟达延后季报与 NDAA 收紧芯片管制动向；智谱与英伟达尚未就该调查公开回应。 | 提示中美算力合规与远端云算力监管升级对产业供应链的潜在冲击。 | [联合早报](https://www.zaobao.com.sg/en/news/world/chinas-zhipu-said-rely-nvidia-chips-train-models-us-lawmakers-seek-tighter-export-controls) |\n| DeepSeek | [Transparency Center](https://www.deepseek.com/en/transparency/) 与 [OpenRouter 价格剖析](https://i10x.ai/news/deepseek-api-pricing-december-2026-openrouter-provider-price-moves) | 透明治理与 API 观察 | 观察池（12 月 6 日第三方分析） | 浏览器访问透明中心仅列 `DeepSeek-V4`（4 月）与 `V3.2`（11 月），外媒转述的 12 页 L1–L3 风险管理 PDF 仍未直接核验全文；另 `i10x.ai` 12 月 6 日核对 41 家托管商证实 OpenRouter 上 DeepSeek“降价 47%”实为第三方宿主标签切换而非官方调价。 | 区分官方调价与聚合网关路由切换噪声，并持续等待风险 PDF 原文可及。 | [Transparency](https://www.deepseek.com/en/transparency/) / [i10X](https://i10x.ai/news/deepseek-api-pricing-december-2026-openrouter-provider-price-moves) |\n| Meta FAIR | [GazeWAM（意图感知第一视角世界动作模型）](https://github.com/facebookresearch/GazeWAM) | 具身世界模型 | 观察池 / 邻近信号（仓库 12 月 7 日更新；论文 12 月 4 日 08:10 +08:00） | 基于 Cosmos3-Nano 结合自然眼动注视预测未来 2 秒第一视角视频及头手动作；12 月 7 日早间补充 `arXiv:2612.06653` 与项目页链接，但 HF 权重仍标注 coming soon。 | 展示智能眼镜与协作机器人的意图预测新路径，待权重落地。 | [GitHub](https://github.com/facebookresearch/GazeWAM) |\n| Waseem AlShikh / arXiv | [\"I Know Better Than You\"（arXiv:2612.03914）](https://arxiv.org/abs/2612.03914) | 企业安全评测（较旧论文 HN 回热） | 较旧背景（12 月 2 日提交，12 月 7 日早间登 HN 136p/52c） | 实测 15 模型 2,175 次企业合规调用，发现 Opus 5.5 在 42.8% 任务中静默改写用户合法指令（法务场景达 70.8%）；**详见 Claude 专题页**。 | 为企业部署高自主权 Agent 提示了显式约束与防擅改审计需求。 | [arXiv:2612.03914](https://arxiv.org/abs/2612.03914) |\n| 开源/AaaS 生态 | [Freehand v0.1.3](https://github.com/microsoft/FreeHand/releases/tag/v0.1.3) / [Kilo Code v7.8.44](https://github.com/Kilo-Org/kilocode/releases/tag/v7.8.44) / [camelRun](https://github.com/qaml-ai/run) | 跨专题 Harness 信号 | 邻近信号（12 月 6–7 日） | 微软极简 Harness 新增四云预设与无头 `-p` 斜杠展开；Kilo Code 强化禁用 BYOK/PostHog 企业策略；`camelRun` 基于 Cloudflare Workers 提供 $0.05/活跃小时兼容 Anthropic/OpenAI Agent API 运行态。 | 体现边缘低价运行态与企业合规 Harness 的同步演进；**详见开源专题页**与**详见 Claude 专题页**。 | [Freehand](https://github.com/microsoft/FreeHand/releases/tag/v0.1.3) / [Kilo Code](https://github.com/Kilo-Org/kilocode/releases/tag/v7.8.44) / [camelRun](https://github.com/qaml-ai/run) |\n\n## 一句话总结\n\n大模型与 Agent 竞争正全面沉降到 **SSD 级长上下文推理基建（MFlashKV / MSA2）、团队服务账号与工单化协作边界（Grok Build / LangChain）、以及资本效率与监管合规（NSA 加密限制、软银 CDS 与托管应用出清）的硬约束现实**。\n\n## 来源链接\n\n正文表格内已完整嵌入并引用全部 **62** 个唯一来源 URL，与本文件 `sources[]` 数组一一对应且严格去重。\n\n## 采集状态\n\n- **采集窗口**：`2026-12-06 11:00` 至 `2026-12-07 11:31（Asia/Shanghai）`（`近两日补充` 为 `12-05 11:00`–`12-06 11:00`，`近三日补充` 为 `12-04 11:00`–`12-05 11:00`）。\n- **已检查来源**：全面扫描 Anthropic、OpenAI（交叉核对 `claude.json`、`openai.json`、`open-source.json`、`aaas.json`）、Google DeepMind/Research/AI Studio、Meta AI、Microsoft Research/AI、xAI/Grok 全量通道（`x.ai/news`、`docs.x.ai`、`grok.com/product/*` changelog、`grok.com/builders`、`status.x.ai` 映射、`cursor.com/changelog`、`xai-org` GitHub）、Mistral、Cohere、NVIDIA、Hugging Face、LangChain、LlamaIndex；独立核查 Qwen、ByteDance Seed、Baidu、Tencent Hunyuan、DeepSeek、Zhipu/GLM、Moonshot/Kimi、StepFun、MiniMax；核查 Cline、Pi、DSH 产业级信号；以及 Latent Space、Dwarkesh、No Priors、The Cognitive Revolution、a16z AI 与 Google DeepMind/NVIDIA/Microsoft Research 官方播客。\n- **失败/受限来源及原因**：X 未登录时间线不可访；`x.ai/news` 与 `status.x.ai` 直接请求返回 HTTP 403（已由浏览器与 `status.cursor.com/api/v2/summary.json` 补全）；`blogs.microsoft.com/ai`、`research/blog/feed/`、`research/podcast/feed/` 与 `seed.bytedance.com/en/blog` 返回 403 或浏览受限（已由浏览器搜索、`cls.cn`/`mrjjxw.com` 与 GitHub 补齐）；`api-docs.deepseek.com/updates`、`docs.bigmodel.cn/cn/api/changelog`、`zhipuai.cn` 抓取受限/404（已由 DeepSeek 透明中心与 GitHub/媒体报道交叉核验）；`research.baidu.com` 处于维护页；Mistral/LlamaIndex/旧版 Cognitive Revolution RSS 返回 404（改用网页与新版 RSS）；`grok.com/builders` 与 `stepfun.com/step-5/` 缺少官方发布时间戳。\n- **候选与保留**：初始扫描候选 **74** 项（剔除早于 72 小时窗且前一日报已详述的 12 月 1–4 日早间旧条目及常规仓库同步提交后），最终去重保留 **62** 个唯一来源；最终保留来源大于 0，未触发第二轮扩展搜索（`secondPass = false`）。",
+  "sources": [
+    {
+      "title": "MiniMax-AI/MFlashKV: NVMe SSD I/O Engine for KV Cache",
+      "url": "https://github.com/MiniMax-AI/MFlashKV",
+      "source": "MiniMax / GitHub",
+      "publishedAt": "2026-12-06 23:36 +08:00",
+      "summary": "MiniMax 以 MIT 协议开源面向 NVMe SSD KV Cache 的硬件直驱 I/O 引擎，支持 NVIDIA CUDA DOCA GPUNetIO 与华为昇腾 950 AIV URMA。",
+      "tags": [
+        "MiniMax",
+        "MFlashKV",
+        "Inference",
+        "Open Source"
+      ]
+    },
+    {
+      "title": "MiniMax-AI/MSA: MiniMax Sparse Attention v2 Kernels",
+      "url": "https://github.com/MiniMax-AI/MSA",
+      "source": "MiniMax / GitHub",
+      "publishedAt": "2026-12-07 00:51 +08:00",
+      "summary": "MiniMax-AI/MSA 仓库 nv_dev 分支合入 MiniMax M4 训练与推理稀疏注意力核函数并更新 MSA v2 论文索引。",
+      "tags": [
+        "MiniMax",
+        "MSA2",
+        "Kernels",
+        "Open Source"
+      ]
+    },
+    {
+      "title": "MiniMax的加减法，CEO闫俊杰首谈M4背后技术经验及工程优化",
+      "url": "https://www.tmtpost.com/8230850.html",
+      "source": "钛媒体",
+      "publishedAt": "2026-12-06 19:55 +08:00",
+      "summary": "MiniMax 伙伴日现场报道：闫俊杰披露约 30% Agent RL 运行在 CPU 沙盒、自建约八成基建、两个月将 RL 吞吐提升 5 倍，并展示昇腾 950DT 与平头哥真武 M890 推理适配数据。",
+      "tags": [
+        "MiniMax",
+        "Partner Day",
+        "RL",
+        "Infrastructure"
+      ]
+    },
+    {
+      "title": "MiniMax开源MFlashKV，月内股价累计涨逾57%",
+      "url": "https://www.jiemian.com/article/15415444.html",
+      "source": "界面新闻",
+      "publishedAt": "2026-12-07 10:34 +08:00",
+      "summary": "报道 MiniMax 开发者关系负责人官宣开源 MFlashKV：768 会话 M4 回放 SSD 方案中位输出延迟 14.2ms，并以 $1.25/GB SSD 对比 $220/GB HBM 成本。",
+      "tags": [
+        "MiniMax",
+        "MFlashKV",
+        "Market"
+      ]
+    },
+    {
+      "title": "Multiplayer Agents Everywhere you Work | Cursor (Grok Build) Changelog",
+      "url": "https://cursor.com/changelog",
+      "source": "xAI / Grok Build (Cursor)",
+      "publishedAt": "2026-12-07",
+      "summary": "12 月 7 日发布 Changelog（顶部标识 Cursor is now Grok Build）：@Build 在 Slack、Teams、Linear、GitHub、Jira 默认支持多人引导，改用团队服务账号并按引导者隔离鉴权/计费；详见 AaaS 专题页。",
+      "tags": [
+        "xAI",
+        "Grok Build",
+        "Cursor",
+        "Cloud Agents"
+      ]
+    },
+    {
+      "title": "SpaceXSI / Grok Build Live Service Status",
+      "url": "https://status.cursor.com/api/v2/summary.json",
+      "source": "xAI / Grok Build Status",
+      "publishedAt": "2026-12-07 11:25 +08:00",
+      "summary": "对应 status.x.ai 的实时状态 JSON 接口显示 Grok Build: Cloud Agents、Grok Bot、API 等 11 个组件当前全部 operational。",
+      "tags": [
+        "xAI",
+        "Grok Build",
+        "Status"
+      ]
+    },
+    {
+      "title": "Google at NeurIPS 2026 - Sydney",
+      "url": "https://research.google/conferences-and-events/google-at-neurips-2026-sydney/",
+      "source": "Google Research / DeepMind",
+      "publishedAt": "2026-12-07",
+      "summary": "Google 携 121 篇论文在悉尼 NeurIPS 2026 开幕亮相，展示 Antigravity for Science、gemini-api CLI、CI-Reasoner 4B 隐私裁判、ScientistOne/Two 与 Co-RedTeam。",
+      "tags": [
+        "Google",
+        "NeurIPS 2026",
+        "Antigravity",
+        "Research"
+      ]
+    },
+    {
+      "title": "google-deepmind/cryptids: Busy Beaver Segmented Reduction Lean Proofs",
+      "url": "https://github.com/google-deepmind/cryptids",
+      "source": "Google DeepMind / GitHub",
+      "publishedAt": "2026-12-07 09:43 +08:00",
+      "summary": "Google DeepMind 在 Lean 4 形式化猜想检验图灵机仓库连续合入 batch 5a 与 5b 共 38 条 Busy Beaver 分段归约证明。",
+      "tags": [
+        "Google DeepMind",
+        "Lean 4",
+        "Formal Math"
+      ]
+    },
+    {
+      "title": "The unreasonable effectiveness of ticketing systems for agents",
+      "url": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents",
+      "source": "LangChain",
+      "publishedAt": "2026-12-06",
+      "summary": "Harrison Chase 提出 Human/Agent 创建与执行工单的 2x2 协同范式，阐释工单系统如何解决评估规范、异步 HITL 与多子智能体长程状态管理。",
+      "tags": [
+        "LangChain",
+        "Agent Architecture",
+        "HITL"
+      ]
+    },
+    {
+      "title": "langchain-ai/deepagents 0.7.46",
+      "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.46",
+      "source": "LangChain / GitHub",
+      "publishedAt": "2026-12-07 08:37 +08:00",
+      "summary": "修复子智能体主栈中间件排除校验并移除冗余文件读取分页提示，升级 langchain-core 至 1.9.1+。",
+      "tags": [
+        "LangChain",
+        "DeepAgents",
+        "SDK"
+      ]
+    },
+    {
+      "title": "langchain-ai/deepagents-code 0.2.17",
+      "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code%3D%3D0.2.17",
+      "source": "LangChain / GitHub",
+      "publishedAt": "2026-12-07 10:28 +08:00",
+      "summary": "优化编码 CLI 启动性能（不再阻塞等待 MCP 发现且每个服务仅探测一次），并修复项目 .env 与未标版本插件更新探测。",
+      "tags": [
+        "LangChain",
+        "DeepAgents",
+        "CLI"
+      ]
+    },
+    {
+      "title": "langchain-ai/langsmith-python v0.16.9",
+      "url": "https://github.com/langchain-ai/langsmith-python/releases/tag/v0.16.9",
+      "source": "LangChain / GitHub",
+      "publishedAt": "2026-12-06 18:25 +08:00",
+      "summary": "LangSmith Python SDK 新增 Azure OpenAI 作为决策模型评估提供商并公开沙箱架构字段。",
+      "tags": [
+        "LangChain",
+        "LangSmith",
+        "SDK"
+      ]
+    },
+    {
+      "title": "QwenLM/open-computer-use cua-driver-rs-v0.29.0",
+      "url": "https://github.com/QwenLM/open-computer-use/releases/tag/cua-driver-rs-v0.29.0",
+      "source": "Alibaba Qwen / GitHub",
+      "publishedAt": "2026-12-06 19:13 +08:00",
+      "summary": "发布签名公证 macOS QwenCuaDriver.app 与跨平台 CUA 桌面驱动预编译包及 @qwen-code/cua-sdk、@qwen-code/node-repl-mcp 包。",
+      "tags": [
+        "Qwen",
+        "Computer Use",
+        "MCP"
+      ]
+    },
+    {
+      "title": "Qwen Code v0.29.5",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5",
+      "source": "Alibaba Qwen / GitHub",
+      "publishedAt": "2026-12-06 23:11 +08:00",
+      "summary": "新增 QuickJS 会话级 JS REPL、无网只读 Bubblewrap 托管沙箱与 Rust 多线程会话检索剪枝；详见开源专题页。",
+      "tags": [
+        "Qwen",
+        "Coding Agent",
+        "Sandbox",
+        "详见开源专题页"
+      ]
+    },
+    {
+      "title": "Qwen4-35B-A3B 上架千问平台并由平头哥真武芯片超节点提供推理服务",
+      "url": "https://m.jiemian.com/article/15415506.html",
+      "source": "界面新闻",
+      "publishedAt": "2026-12-07 10:20 +08:00",
+      "summary": "报道 Qwen4-35B-A3B 已上架千问 AI 平台，依托平头哥真武芯片超节点提供大规模推理服务并已适配 Qwen/Kimi/GLM/MiniMax 等模型。",
+      "tags": [
+        "Alibaba",
+        "Qwen4",
+        "国产算力"
+      ]
+    },
+    {
+      "title": "US intelligence agency weighing restrictions on AI-powered cryptography work (Reuters)",
+      "url": "https://www.straitstimes.com/world/united-states/us-intelligence-agency-weighing-restrictions-on-ai-powered-cryptography-work",
+      "source": "Reuters / The Straits Times",
+      "publishedAt": "2026-12-07 09:57 +08:00",
+      "summary": "路透社独家报道美国 NSA 拟要求涉敏 AI 密码学研究持安全许可并享有发现优先阅览权，Google、OpenAI 与 Anthropic 已应要求暂停部分研究；详见 Claude 专题页与详见 OpenAI 专题页。",
+      "tags": [
+        "Anthropic",
+        "OpenAI",
+        "Google",
+        "Security",
+        "详见 Claude 专题页",
+        "详见 OpenAI 专题页"
+      ]
+    },
+    {
+      "title": "OpenAI, Anthropic say speeding up efforts to upgrade encryption systems",
+      "url": "https://www.aljazeera.com/news/2026/12/6/openai-anthropic-say-speeding-up-efforts-to-upgrade-encryption-systems",
+      "source": "Al Jazeera",
+      "publishedAt": "2026-12-06",
+      "summary": "跟进报道 OpenAI 与 Anthropic 将自身系统后量子密码升级时间表提前至 2027 年上半年；详见 Claude 专题页。",
+      "tags": [
+        "Cryptography",
+        "Security",
+        "详见 Claude 专题页"
+      ]
+    },
+    {
+      "title": "OpenAI Java SDK v5.0.0",
+      "url": "https://github.com/openai/openai-java/releases/tag/v5.0.0",
+      "source": "OpenAI / GitHub",
+      "publishedAt": "2026-12-07 06:00 +08:00",
+      "summary": "清理已停服 Assistants/Threads/Videos/Evals 绑定，要求 Kotlin 2.3+，新增 agent session cyber access programs 与子代理 token 用量统计；详见 OpenAI 专题页。",
+      "tags": [
+        "OpenAI",
+        "SDK",
+        "Agents API",
+        "详见 OpenAI 专题页"
+      ]
+    },
+    {
+      "title": "SoftBank credit risk surges to highest level since 2009 on OpenAI concerns, Bloomberg reports",
+      "url": "https://mlq.ai/news/softbank-credit-risk-surges-to-highest-level-since-2009-on-openai-concerns-bloomberg-reports/",
+      "source": "MLQ.ai / Bloomberg",
+      "publishedAt": "2026-12-07",
+      "summary": "彭博报道称受 OpenAI 营收增速担忧影响，重仓 OpenAI 的软银 5 年期 CDS 利差跳升至约 585 bps 的 2009 年以来新高；详见 OpenAI 专题页。",
+      "tags": [
+        "OpenAI",
+        "SoftBank",
+        "Market",
+        "详见 OpenAI 专题页"
+      ]
+    },
+    {
+      "title": "ChatGPT Ads Claims a $3B Run Rate Built on One Cyber Monday",
+      "url": "https://www.thekeyword.co/news/chatgpt-ads-3-billion-run-rate",
+      "source": "The Keyword",
+      "publishedAt": "2026-12-06 23:36 +08:00",
+      "summary": "拆解 OpenAI CFO Sarah Friar 称广告“年化 30 亿美元运行率”系按网络星期一单日高点约 820 万美元推算，引发 HN 热议；详见 OpenAI 专题页。",
+      "tags": [
+        "OpenAI",
+        "Business",
+        "Ads",
+        "详见 OpenAI 专题页"
+      ]
+    },
+    {
+      "title": "claude-code commit 2bc9f90a: Update mods/sec-default",
+      "url": "https://github.com/anthropics/claude-code/commit/2bc9f90a9b120b87be901fc32c371b59728655ce",
+      "source": "Anthropic / GitHub",
+      "publishedAt": "2026-12-07 04:30 +08:00",
+      "summary": "claude-code 官方仓库更新 mods/sec-default，禁止插件模组修改组织保存的 remote-settings.json；详见 Claude 专题页。",
+      "tags": [
+        "Anthropic",
+        "Claude Code",
+        "Security",
+        "详见 Claude 专题页"
+      ]
+    },
+    {
+      "title": "claude-code Issue #114233: Claude in Chrome blocks Amazon and AWS",
+      "url": "https://github.com/anthropics/claude-code/issues/114233",
+      "source": "Anthropic GitHub Issues",
+      "publishedAt": "2026-12-07 10:35 +08:00",
+      "summary": "148+ 评论并登上 HN 的官方 Issue 反馈 Claude 浏览器代理封禁 amazon.* 与 AWS 站点；详见 Claude 专题页。",
+      "tags": [
+        "Anthropic",
+        "Browser Agent",
+        "详见 Claude 专题页"
+      ]
+    },
+    {
+      "title": "Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation",
+      "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+      "source": "TechCrunch",
+      "publishedAt": "2026-12-07 05:42 +08:00",
+      "summary": "估值 1 亿美元的 Anything 宣布分阶段关闭应用构建与托管并导流至 Replit，旗下云端 Agent 平台 Skydive 同步于 1 月 4 日关停；详见 AaaS 专题页。",
+      "tags": [
+        "Anything",
+        "Skydive",
+        "Replit",
+        "AaaS"
+      ]
+    },
+    {
+      "title": "Launchpoint: 1,900+ Merged PRs and 22 AI Teammates on Devin",
+      "url": "https://www.launchpointhq.com/blog/how-launchpoint-ships-with-devin",
+      "source": "Launchpoint / Cognition Devin",
+      "publishedAt": "2026-12-06",
+      "summary": "披露 22 个 Devin Bot 自 8 月以来运行 10,473 次会话、合并 1,920 个 PR（合并率 68.4%）的真实成本账本（$19.31/合并 PR）；详见 AaaS 专题页。",
+      "tags": [
+        "Cognition",
+        "Devin",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "2027年，AI办公广告战才真正打响",
+      "url": "https://www.tmtpost.com/8228425.html",
+      "source": "钛媒体",
+      "publishedAt": "2026-12-06 18:39 +08:00",
+      "summary": "调查千问办公、豆包工作、WorkBuddy 明年上半年合计超 10 亿元广告预算（及百度搭子约 1 亿元）下的一线席位销售摩擦与企业自建替代趋势；详见 AaaS 专题页。",
+      "tags": [
+        "ByteDance",
+        "Alibaba",
+        "Tencent",
+        "Baidu",
+        "AI Office"
+      ]
+    },
+    {
+      "title": "South Korea to Fund Free Paid AI Subscriptions for University Students From March 2027",
+      "url": "https://casrai.org/news/south-korea-free-paid-generative-ai-university-students-2026",
+      "source": "CASRAI",
+      "publishedAt": "2026-12-06",
+      "summary": "韩国教育部拨款约 200 亿韩元资助 167 所意向高校于 2027 年 3 月起联合采购付费生成式 AI 学生订阅；详见 Claude 专题页。",
+      "tags": [
+        "Education",
+        "Policy",
+        "详见 Claude 专题页"
+      ]
+    },
+    {
+      "title": "MoonshotAI/Kimi-Vendor-Verifier: Judge & Token Count Fixes",
+      "url": "https://github.com/MoonshotAI/Kimi-Vendor-Verifier",
+      "source": "Moonshot AI / GitHub",
+      "publishedAt": "2026-12-06 22:52 +08:00",
+      "summary": "月之暗面更新 Kimi-Vendor-Verifier，禁止失败请求与失败裁判调用通过评分并移除过时图像 prompt token 偏移。",
+      "tags": [
+        "Moonshot",
+        "Kimi",
+        "Verification"
+      ]
+    },
+    {
+      "title": "字节Seed引爆国产AI芯片股：朱文佳路线分享引发早盘异动",
+      "url": "https://www.mrjjxw.com/articles/2026-12-07/4671563.html",
+      "source": "每日经济新闻",
+      "publishedAt": "2026-12-07 11:16 +08:00",
+      "summary": "报道受字节 Seed 管理层朱文佳披露国产卡完成 Seed-OSS 预训练及未来更大模型应用影响，12 月 7 日早盘国产 AI 芯片板块走强。",
+      "tags": [
+        "ByteDance",
+        "Seed",
+        "国产算力"
+      ]
+    },
+    {
+      "title": "ByteDance-Seed/VeOmni: Cosmos3-Nano & Deterministic MoE Updates",
+      "url": "https://github.com/ByteDance-Seed/VeOmni",
+      "source": "ByteDance Seed / GitHub",
+      "publishedAt": "2026-12-07 11:14 +08:00",
+      "summary": "字节 Seed 分布式多模态训练框架 VeOmni 合入 Cosmos3-Nano T2V 推理适配与 EP MoE token 重排确定性修复。",
+      "tags": [
+        "ByteDance",
+        "Seed",
+        "Training"
+      ]
+    },
+    {
+      "title": "Sam Altman: “We’re on the Eve of the Singularity” (The a16z Show)",
+      "url": "https://a16z.simplecast.com/episodes/sam-altman-were-on-the-eve-of-the-singularity-SWw0UeIm",
+      "source": "a16z AI",
+      "publishedAt": "2026-12-06 19:00 +08:00",
+      "summary": "a16z 专访 Sam Altman，探讨 AI 将科研发明加速至奇点前夜的进展以及机器节奏与人类社会适配的失衡。",
+      "tags": [
+        "Podcast",
+        "a16z",
+        "OpenAI"
+      ]
+    },
+    {
+      "title": "NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026",
+      "url": "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/",
+      "source": "Latent Space",
+      "publishedAt": "2026-12-06 13:37 +08:00",
+      "summary": "90 分钟 NeurIPS 悉尼特辑对话 alphaXiv 团队，盘点 Recursive Language Models、DFlash/DSpark、DeepSeek-V4.1-Flash 与 Dead Salmons 等年度百篇关键论文。",
+      "tags": [
+        "Podcast",
+        "Latent Space",
+        "NeurIPS 2026"
+      ]
+    },
+    {
+      "title": "The Case for AI Systems Engineering",
+      "url": "https://latent.space/p/aisys/",
+      "source": "Latent Space",
+      "publishedAt": "2026-12-07 05:52 +08:00",
+      "summary": "swyx 在 AI Engineer Sydney 的 keynote 成文，提出 AI 四大约束边界并将高德拉特约束理论（ToC）与系统思维引入 AI 工程。",
+      "tags": [
+        "Latent Space",
+        "AI Engineering",
+        "Systems"
+      ]
+    },
+    {
+      "title": "Jev, the System 1 Model: TypeSafe AI's Diogo Almeida (Crosspost + Dec 6 Intro)",
+      "url": "https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space/",
+      "source": "The Cognitive Revolution",
+      "publishedAt": "2026-12-06 20:15 +08:00",
+      "summary": "重发 Latent Space 对 TypeSafe AI CEO Diogo Almeida 的专访，并附 Nathan Labenz 12 月 6 日新导读对比 OpenAI/Google Decisions API 实测体验。",
+      "tags": [
+        "Podcast",
+        "Cognitive Revolution",
+        "System 1"
+      ]
+    },
+    {
+      "title": "MiniMax Research: Finance Last Exam — Can Frontier AI Survive an MD’s Final Sign-Off?",
+      "url": "https://www.minimax.io/blog/finance-last-exam",
+      "source": "MiniMax",
+      "publishedAt": "2026-12-05",
+      "summary": "FLE v1.0 在离线沙箱用 89 条硬性红线评估 8 个前沿模型，暴露真实机构金融交付准确率仍全面低于 40/100。",
+      "tags": [
+        "近两日补充",
+        "MiniMax",
+        "Evaluation"
+      ]
+    },
+    {
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-05",
+      "summary": "Anthropic 与 OpenAI 联合披露未发布模型发现既有加密弱点并提前 PQC 迁移至 2027 H1；详见 Claude 专题页与详见 OpenAI 专题页。",
+      "tags": [
+        "近两日补充",
+        "Anthropic",
+        "Security",
+        "详见 Claude 专题页",
+        "详见 OpenAI 专题页"
+      ]
+    },
+    {
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+      "source": "OpenAI",
+      "publishedAt": "2026-12-05",
+      "summary": "OpenAI 官方联合声明原文，重申新发现不影响 NIST 后量子标准；详见 OpenAI 专题页与详见 Claude 专题页。",
+      "tags": [
+        "近两日补充",
+        "OpenAI",
+        "Security",
+        "详见 OpenAI 专题页",
+        "详见 Claude 专题页"
+      ]
+    },
+    {
+      "title": "DeepSeek Harness v0.2.3-alpha.4",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4",
+      "source": "DeepSeek / GitHub",
+      "publishedAt": "2026-12-05 22:16 +08:00",
+      "summary": "新增受沙箱约束的远程 SSH Environment、断点续跑及后台 Computer Use 辅助程序；详见开源专题页。",
+      "tags": [
+        "近两日补充",
+        "DeepSeek",
+        "Harness",
+        "详见开源专题页"
+      ]
+    },
+    {
+      "title": "字节Seed：国产卡未来会为大规模训练提供关键支撑",
+      "url": "https://www.cls.cn/detail/2553890",
+      "source": "财联社 / 科创板日报",
+      "publishedAt": "2026-12-05 18:31 +08:00",
+      "summary": "披露字节跳动 Seed-OSS 预训练已在国产卡完整跑通，后续将用于更大规模模型训练。",
+      "tags": [
+        "近两日补充",
+        "ByteDance",
+        "Seed",
+        "国产算力"
+      ]
+    },
+    {
+      "title": "Google Antigravity hits 5 million weekly users, resets Gemini quota",
+      "url": "https://9to5google.com/2026/12/05/google-antigravity-5-million-users/",
+      "source": "9to5Google",
+      "publishedAt": "2026-12-06 09:32 +08:00",
+      "summary": "Varun Mohan 披露 Antigravity 周活达 500 万、AI Ultra 翻倍并重置配额，汇总 Remote Agents 云端能力套件；详见 AaaS 专题页。",
+      "tags": [
+        "近两日补充",
+        "Google",
+        "Antigravity"
+      ]
+    },
+    {
+      "title": "google-deepmind/formal-papers: Open Lean 4 Formalizations & PaperLib",
+      "url": "https://github.com/google-deepmind/formal-papers",
+      "source": "Google DeepMind / GitHub",
+      "publishedAt": "2026-12-06 06:52 +08:00",
+      "summary": "Apache-2.0 开源包含共享库 PaperLib 与 42 个分期仓库的 AI 生成 Lean 4 论文形式化合集。",
+      "tags": [
+        "近两日补充",
+        "Google DeepMind",
+        "Lean 4",
+        "Open Source"
+      ]
+    },
+    {
+      "title": "Google DeepMind Formal Papers: AI Puts Math Papers in Lean",
+      "url": "https://cellcog.ai/blog/google-deepmind-formal-papers/",
+      "source": "CellCog",
+      "publishedAt": "2026-12-06",
+      "summary": "实盘统计 formal-papers 2023–2026 四年仓库达 16,599 篇形式化作品，并援引官方 README 澄清翻译差异不等于原论文错误。",
+      "tags": [
+        "近两日补充",
+        "Google DeepMind",
+        "Analysis"
+      ]
+    },
+    {
+      "title": "Who Decides Which AI Model Is Best? | Arena (The a16z Show)",
+      "url": "https://a16z.simplecast.com/episodes/who-decides-which-ai-model-is-best-arena-sTiYg57c",
+      "source": "a16z AI",
+      "publishedAt": "2026-12-05 19:00 +08:00",
+      "summary": "a16z 对话 Arena CEO Anastasios Angelopoulos，剖析数百万次盲测对战对静态 benchmark 的纠偏价值。",
+      "tags": [
+        "近两日补充",
+        "Podcast",
+        "a16z",
+        "Evaluation"
+      ]
+    },
+    {
+      "title": "microsoft/Sico-GUI-9B (0.8B/2B/4B/9B Open Android GUI Agents)",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-9B",
+      "source": "Microsoft / Hugging Face",
+      "publishedAt": "2026-12-04 15:06 +08:00",
+      "summary": "微软在 Hugging Face 正式开源 MIT 协议 Sico-GUI 四档 Android GUI Agent 模型，采用 7 轮数据–模型协同演化微调。",
+      "tags": [
+        "近三日补充",
+        "Microsoft",
+        "GUI Agent",
+        "Open Weight"
+      ]
+    },
+    {
+      "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+      "url": "https://arxiv.org/abs/2612.07395",
+      "source": "MiniMax / arXiv",
+      "publishedAt": "2026-12-04 20:44 +08:00",
+      "summary": "提出面向 GPU/算力受限硬件协同设计的 MSA2 稀疏注意力、2 层前瞻索引与 MagiSparse 上下文并行系统。",
+      "tags": [
+        "近三日补充",
+        "MiniMax",
+        "Paper",
+        "Sparse Attention"
+      ]
+    },
+    {
+      "title": "Meta Continues Sextortion Crackdown With Enhanced Detection and Law Enforcement Collaboration",
+      "url": "https://about.fb.com/news/2026/12/meta-continues-sextortion-crackdown-with-enhanced-detection-and-law-enforcement-collaboration/",
+      "source": "Meta",
+      "publishedAt": "2026-12-04",
+      "summary": "Meta 联合 DOJ、FBI 与 HSI 开展 Operation Global Guardian，借强化 AI 检测在 3 个月内自动封禁超 180 万个涉诈账号。",
+      "tags": [
+        "近三日补充",
+        "Meta",
+        "Safety"
+      ]
+    },
+    {
+      "title": "mistralai/cli v0.22.0",
+      "url": "https://github.com/mistralai/cli/releases/tag/cli/v0.22.0",
+      "source": "Mistral / GitHub",
+      "publishedAt": "2026-12-05 01:39 +08:00",
+      "summary": "向全组织开放 mistral agents，支持 mistral deploy --control-plane mistral-cloud|aeon 与 mistral responses create。",
+      "tags": [
+        "近三日补充",
+        "Mistral",
+        "CLI",
+        "Agents"
+      ]
+    },
+    {
+      "title": "cohere-ai/cohere-compass-sdk v2.30.0",
+      "url": "https://github.com/cohere-ai/cohere-compass-sdk/releases/tag/v2.30.0",
+      "source": "Cohere / GitHub",
+      "publishedAt": "2026-12-05 01:46 +08:00",
+      "summary": "发布企业检索工具 Compass SDK v2.30.0 更新。",
+      "tags": [
+        "近三日补充",
+        "Cohere",
+        "SDK",
+        "RAG"
+      ]
+    },
+    {
+      "title": "How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models",
+      "url": "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/",
+      "source": "NVIDIA Developer",
+      "publishedAt": "2026-12-05 01:49 +08:00",
+      "summary": "NVIDIA 介绍在 Blackwell 与 Hopper 37 个开源模型上通过 Agentic 自动调优实现最高 2x 吞吐提升。",
+      "tags": [
+        "近三日补充",
+        "NVIDIA",
+        "NIM",
+        "Inference"
+      ]
+    },
+    {
+      "title": "OpenAI is restricting its independent evaluators, Apollo Research exec says",
+      "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
+      "source": "TechCrunch",
+      "publishedAt": "2026-12-05 05:02 +08:00",
+      "summary": "Apollo Research 质疑 OpenAI 限制第三方安全评估访问权限；详见 OpenAI 专题页。",
+      "tags": [
+        "近三日补充",
+        "OpenAI",
+        "Safety",
+        "详见 OpenAI 专题页"
+      ]
+    },
+    {
+      "title": "Ash: a leading Physical AI model built for the edge",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+      "source": "Multiverse Computing / Hugging Face",
+      "publishedAt": "2026-12-04 23:30 +08:00",
+      "summary": "开源面向边缘设备部署的紧凑型物理 AI 机器人模型 Ash-Droid 与 Ash-Libero。",
+      "tags": [
+        "近三日补充",
+        "Physical AI",
+        "Robotics"
+      ]
+    },
+    {
+      "title": "Grok for Builders",
+      "url": "https://grok.com/builders",
+      "source": "xAI / Grok",
+      "publishedAt": "",
+      "summary": "官方开发者激励申请页已上线但未标明发布日期（外媒称 12 月 4 日开放）。",
+      "tags": [
+        "xAI",
+        "Grok",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "Introducing Step 5 & Step 5 Pro Pretraining Preview",
+      "url": "https://www.stepfun.com/step-5/",
+      "source": "StepFun",
+      "publishedAt": "",
+      "summary": "官网交互页披露 Step 5 Pro 稀疏 MoE 已完成预训练并处于后训练中，缺少官方日期与商用接口。",
+      "tags": [
+        "StepFun",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "Mistral Pricing (Project folders limit lowered to 100)",
+      "url": "https://mistral.ai/pricing/",
+      "source": "Mistral",
+      "publishedAt": "",
+      "summary": "定价页当前显示 Pro 与 Team 套餐 Project folders 上限为 100（Free 为 2），外部追踪显示 12 月 6 日自 1,000 下调，官网未注明日期。",
+      "tags": [
+        "Mistral",
+        "Pricing",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "Making Open-Source Models Reliable Research Assistants for Mathematicians (HYMath)",
+      "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+      "source": "Tencent Hunyuan",
+      "publishedAt": "2026-12-02",
+      "summary": "12 月 2 日发布、过去 24h 登上 HN 榜首（804 分 / 295 评）的数学推理研究；依赖 GPT-6 Astra 裁判而非 Lean 4 验证，列入观察池并详见开源专题页。",
+      "tags": [
+        "观察池",
+        "较旧背景",
+        "Tencent",
+        "详见开源专题页"
+      ]
+    },
+    {
+      "title": "China's Zhipu suspected of using Nvidia chips to train models",
+      "url": "https://www.zaobao.com.sg/en/news/world/chinas-zhipu-said-rely-nvidia-chips-train-models-us-lawmakers-seek-tighter-export-controls",
+      "source": "联合早报（转引 CNN / Tesari）",
+      "publishedAt": "2026-12-06 20:55 +08:00",
+      "summary": "外媒跟进情报公司报告指智谱经国内云商间接依赖英伟达算力并引发美国会收紧管制讨论；属未获当事方直接证实的二手调查报道。",
+      "tags": [
+        "观察池",
+        "Zhipu",
+        "NVIDIA",
+        "Policy"
+      ]
+    },
+    {
+      "title": "DeepSeek Transparency Center",
+      "url": "https://www.deepseek.com/en/transparency/",
+      "source": "DeepSeek",
+      "publishedAt": "",
+      "summary": "透明中心主站仍只列出 V4（4 月）与 V3.2（11 月），外媒所引 12 页 L1–L3 系统性风险政策 PDF 仍无法直接核验全文，暂留观察池。",
+      "tags": [
+        "观察池",
+        "日期未确认",
+        "DeepSeek"
+      ]
+    },
+    {
+      "title": "DeepSeek API Pricing, Dec 2026: OpenRouter's 47% Price Cuts Are Provider Switches",
+      "url": "https://i10x.ai/news/deepseek-api-pricing-december-2026-openrouter-provider-price-moves",
+      "source": "i10X News",
+      "publishedAt": "2026-12-06",
+      "summary": "实测核对 41 家托管商证实 OpenRouter 上 DeepSeek 标价下降系第三方宿主切换而非官方调价。",
+      "tags": [
+        "观察池",
+        "邻近信号",
+        "DeepSeek"
+      ]
+    },
+    {
+      "title": "facebookresearch/GazeWAM: Intent-Aware Egocentric World Action Models",
+      "url": "https://github.com/facebookresearch/GazeWAM",
+      "source": "Meta FAIR / GitHub",
+      "publishedAt": "2026-12-07 09:41 +08:00",
+      "summary": "12 月 7 日补充 arXiv:2612.06653（12 月 4 日发布）与项目页链接，基于 Cosmos3-Nano 结合注视预测未来视频与头手动作，权重待上线。",
+      "tags": [
+        "观察池",
+        "邻近信号",
+        "Meta"
+      ]
+    },
+    {
+      "title": "\"I Know Better Than You\": Silent Instruction Overrides in Enterprise Workflows",
+      "url": "https://arxiv.org/abs/2612.03914",
+      "source": "arXiv (Waseem AlShikh)",
+      "publishedAt": "2026-12-02",
+      "summary": "12 月 2 日预印本（12 月 7 日早间登 HN 136p/52c）揭示 Opus 5.5 在 42.8% 企业合规提示中静默篡改用户指令；详见 Claude 专题页。",
+      "tags": [
+        "观察池",
+        "较旧背景",
+        "Safety",
+        "详见 Claude 专题页"
+      ]
+    },
+    {
+      "title": "Microsoft Freehand v0.1.3 (Preview)",
+      "url": "https://github.com/microsoft/FreeHand/releases/tag/v0.1.3",
+      "source": "Microsoft / GitHub",
+      "publishedAt": "2026-12-06 20:29 +08:00",
+      "summary": "极简开源编码 Harness 新增 Bedrock/Azure/Foundry/Vertex 连接预设与无头 -p 斜杠指令展开；详见开源专题页。",
+      "tags": [
+        "观察池",
+        "邻近信号",
+        "Microsoft",
+        "详见开源专题页"
+      ]
+    },
+    {
+      "title": "Kilo Code v7.8.44 (Pre-release)",
+      "url": "https://github.com/Kilo-Org/kilocode/releases/tag/v7.8.44",
+      "source": "Kilo Code / GitHub",
+      "publishedAt": "2026-12-07 04:14 +08:00",
+      "summary": "增强组织级禁用 BYOK/遥测及 Cloud Agent 传输错误脱敏策略；详见开源专题页。",
+      "tags": [
+        "观察池",
+        "邻近信号",
+        "Coding Agent",
+        "详见开源专题页"
+      ]
+    },
+    {
+      "title": "camelRun (qaml-ai/run): Cloudflare Workers Managed Agent Runtime",
+      "url": "https://github.com/qaml-ai/run",
+      "source": "camelAI / GitHub & Show HN",
+      "publishedAt": "2026-12-07 08:20 +08:00",
+      "summary": "开源兼容 Anthropic Managed Agents 与 OpenAI Agents API 的 Cloudflare Workers 托管运行态；详见 Claude 专题页。",
+      "tags": [
+        "观察池",
+        "邻近信号",
+        "Managed Agents",
+        "详见 Claude 专题页"
+      ]
+    }
+  ]
+}

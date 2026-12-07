@@ -1,0 +1,623 @@
+{
+  "slug": "openai",
+  "title": "OpenAI / ChatGPT 全家桶过去 24 小时动态与口碑日报",
+  "description": "OpenAI 编码、Agent、模型、桌面与企业生态的每日动态和社区口碑。",
+  "tags": [
+    "OpenAI",
+    "ChatGPT",
+    "Codex",
+    "Agent"
+  ],
+  "order": 20,
+  "updatedAt": "2026-12-07T11:07:27+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/30dafdf1f2d94899591c284099e7a7e9a6110fa287faf2c2871ec5c29aae2b3a/openai/openai-java/releases/tag/v5.0.0",
+    "alt": "OpenAI Java SDK v5.0.0 官方 GitHub 发布页预览图",
+    "sourceUrl": "https://github.com/openai/openai-java/releases/tag/v5.0.0",
+    "caption": "图片来源：OpenAI GitHub"
+  },
+  "scan": {
+    "checkedSources": [
+      "OpenAI News / RSS (openai.com/news/rss.xml) 与 Product Release Notes",
+      "OpenAI Developers 文档 (changelog.md、models.md、models/all.md、deprecations.md、assistants/migration.md、codex/ide.md、codex/changelog)",
+      "OpenAI Help Center (ChatGPT、Business、Enterprise & Edu、Model Release Notes) 与 JetBrains Codex 官方文档",
+      "OpenAI Academy 活动页 (academy.openai.com)",
+      "OpenAI Status API (status.openai.com/api/v2/summary.json 与 incidents.json)",
+      "GitHub Atom feeds 与提交补丁 (openai/codex、openai-agents-python、openai-agents-js、openai-python、openai-node、openai-go、openai-java、openai-ruby、openai-cli、openai-dotnet、mcpfs、math、codex-action)",
+      "VS Code Marketplace (openai.chatgpt) 与 JetBrains Marketplace API",
+      "OpenAI Developer Community (latest.json、top daily/weekly、c/announcements)",
+      "Hacker News Algolia API 与原帖详情",
+      "Reddit (r/OpenAI、r/ChatGPT、r/codex、r/ChatGPTCoding、r/singularity)、YouTube 与财经/安全媒体检索"
+    ],
+    "failedSources": [
+      "X (Twitter) 公开检索：未登录条件下 site:x.com 未返回 12 月 6–7 日完整时间线",
+      "Reddit 匿名 RSS 接口：r/OpenAI 返回 404，r/ChatGPT 等 4 个版块返回 429 限流，已改用公开页面浏览与搜索引擎核验原帖",
+      "developers.openai.com/codex/changelog.md 与 codex/jetbrains.md 返回 404，已改抓 HTML 主体与 codex/ide.md",
+      "Codex 0.176.0-alpha.24–alpha.29 发布页仅含版本号而无正式 changelog，未将预发布提交外推为正式发布说明",
+      "个别请求超时：HN 条目 50786749 与 openai-java 大体积 v5 提交补丁读取超时，已改为直接核验 v5.0.0 Release 页面文本"
+    ],
+    "candidateCount": 54,
+    "secondPass": false
+  },
+  "content": "## 今日概览\n\n本轮检索覆盖主窗口 **2026-12-06 11:00 至 2026-12-07 11:07（Asia/Shanghai）**。过去 24 小时内，OpenAI 未发布新大模型或新的官网博客文章，但开发者 SDK、服务可用性与行业监管侧出现多项实质进展：\n\n1. **Java SDK 迎来主版本 `v5.0.0` 大更新，多语言 SDK 主干密集对齐 Agents 与图像能力**：[`openai/openai-java` `v5.0.0`](https://github.com/openai/openai-java/releases/tag/v5.0.0) 于 12 月 7 日 06:00（上海时间）正式发布，完成对已停服 Assistants/Threads/Videos/Evals 绑定的清理，要求 Kotlin 2.3+，并同步上线 agent session `cyber access programs`、子代理 token 用量统计与 `image edits` 审查级别参数；Python、Node、Go、Ruby 与 CLI 主干也在窗口内合并了对应提交及 Responses 图像上下文压缩参数。\n2. **Codex CLI 预发布密集迭代至 `alpha.29`**：`openai/codex` 在 24 小时内连推 `0.176.0-alpha.24` 至 [`0.176.0-alpha.29`](https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.29)（12 月 7 日 10:14 +08:00），主干提交聚焦 TUI 本地/云端 `/agents` 菜单开关与子代理模型按需查询工具，但所有 alpha 发布页均无正式变更日志。\n3. **ChatGPT 突发轻度对话报错与持续稳定性告警**：[OpenAI Status](https://status.openai.com/api/v2/summary.json) 于 12 月 7 日 10:58 +08:00 通报“Elevated errors with ChatGPT conversations”（`minor`），11:01 +08:00 已施以缓解并进入监测；此前 Codex Cloud 的间歇性报错监测条目亦仍挂起。同时 Reddit 与官方论坛出现 Plus 定时任务（Scheduled Tasks）失效、Android 长对话 OOM 崩溃等集中反馈。\n4. **NSA 拟管束 AI 密码学研究与商业化拷问**：路透社 12 月 6–7 日独家报道（[Straits Times](https://www.straitstimes.com/world/united-states/us-intelligence-agency-weighing-restrictions-on-ai-powered-cryptography-work) / [MLQ.ai](https://mlq.ai/news/nsa-weighs-security-clearances-for-ai-encryption-research-sources-say/)）称美国 NSA 正酝酿要求产业界 AI 密码学研究人员持安全许可并享有发现优先查看权，OpenAI、Anthropic 与 Google 已应要求暂停相关研究；商业侧，CFO Sarah Friar 此前称“ChatGPT 广告年化 30 亿美元运行率”被披露系按网络星期一单日推算而在 [Hacker News](https://news.ycombinator.com/item?id=50784182) 引发热议，[Bloomberg / MLQ.ai](https://mlq.ai/news/softbank-credit-risk-surges-to-highest-level-since-2009-on-openai-concerns-bloomberg-reports/) 则报导软银 CDS 因担忧 OpenAI 营收增速放缓升至 2009 年以来新高。社区层面，12 月合并 Chat/Work/Codex 配额后的快速消耗与 12 月 11 日 Standard Voice 退役继续主导负向舆论。\n\n## Tier 1：编码、Agent 与开发者平台\n\n| 产品 | 状态 | 核实结果 |\n|---|---|---|\n| Codex CLI | **窗口内预发布推进（无 changelog）** | 继 `alpha.23` 后，24 小时内连推 `0.176.0-alpha.24`（12-06 12:50 +08:00）至 [`0.176.0-alpha.29`](https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.29)（12-07 10:14 +08:00）；发布页仅含标题无变更日志，官方稳定版 changelog 仍停留在 12-04 `0.174.0`。`main` 分支提交包括在 TUI 实验菜单暴露本地与云端 `/agents` 任务（[`#66091`](https://github.com/openai/codex/commit/06aeb39f193b75ac2d8ab94dcdb5b373d0afed0e)）及新增 `list_agent_models` 子代理模型目录查询工具（[`#66068`](https://github.com/openai/codex/commit/0e02d02001f336d53cc018d1cf10644e579b641b)），均默认关闭并留入 `观察池`。 |\n| VS Code / JetBrains 集成 | 无新增 | VS Code 扩展 `openai.chatgpt` 仍为 12-05 的 `26.51201.41126`；官方 [Codex IDE 文档](https://developers.openai.com/codex/ide) 与 [JetBrains AI Assistant 文档](https://www.jetbrains.com/help/ai-assistant/codex-agent.html) 确认 JetBrains 与 Xcode 通过各自原生入口集成 Codex，过去 24 小时无新版本或变更。 |\n| Codex cloud / remote tasks / PR agents | **监控中（无新增功能）** | 未见云端或 PR 代理新特性发布；[OpenAI Status](https://status.openai.com/api/v2/summary.json) 仍维持“Codex Cloud 启动与恢复任务偶发错误”的监测状态（官方称当前运行正常）。 |\n| ChatGPT agentic mode / dots | 无新增官方公告 | 过去 24 小时无官方发布；但社区对 Plus 普及后的 Dot 登录隐私及中断问题、Scheduled Tasks 工具调用失效出现较多反馈（见 Hate 与 `观察池`）。 |\n| 当前官方 Agent 构建产品（Agents API） | **SDK 发版与主干对齐** | 官方 API changelog 无新增；但 [`openai/openai-java` `v5.0.0`](https://github.com/openai/openai-java/releases/tag/v5.0.0)（12-07 06:00 +08:00）正式合入 agent session `cyber access programs` 与子代理 token 用量字段；`openai-python`（[`#4378`](https://github.com/openai/openai-python/commit/05bd7a3cf813353cb0f76355fea2cc346dcc6e6a)、[`#4373`](https://github.com/openai/openai-python/commit/1dc6f02f737e442ba0351fe71f1bb3a5c5c1b82a)）、Node、Go 与 Ruby 主干亦于同周期合并对齐，尚待各自发版。 |\n| Responses API | 无新增官方公告（CLI 主干准备中） | API 文档与 changelog 过去 24 小时无新条目；`openai/openai-cli` 主干合入 [`#901`](https://github.com/openai/openai-cli/commit/145016de93d3768c70924515af39f21fc6ef897f)（12-07 01:44 +08:00），为 `responses create` 与 `compact` 增加 `--image.context-compression`（`auto`/`enabled`/`disabled`）参数（未发新 tag）。 |\n| Agents SDK Python / TypeScript | 无新增正式版本 | `openai-agents-python` 最新 tag 仍为 12-04 `v1.0.0-alpha.4`（最近稳定版 `v0.26.2`），窗口内仅有跳过空 AnyLLM 推理块（`#6482`）与 MCP 重连文档修正；`openai-agents-js` 最新 tag 仍为 12-01 `@openai/agents@0.23.1`，窗口内仅为依赖更新与非严格工具文档示例。 |\n| Assistants API 迁移 | 无新增变更（SDK/CLI 清理已退役绑定） | [Assistants migration guide](https://developers.openai.com/api/docs/assistants/migration) 维持 2026-08-26 已停服口径；[`openai-java v5.0.0`](https://github.com/openai/openai-java/releases/tag/v5.0.0) 与 `openai-cli` 主干 [`#903`](https://github.com/openai/openai-cli/commit/3119247b11c33c3f818640a654ad5a1067070172)（12-07 06:32 +08:00）已移除已停服的 Assistants、Threads、Videos 与 Evals 绑定/命令。 |\n| Realtime API / GPT-Live | 无新增 | API changelog 与 Realtime / GPT-Live 指南过去 24 小时无变动，现行版本仍为 `gpt-live-1.1` 与 `gpt-realtime-2.1`；`/v1/audio/translations` 维持 2027-02-26 退役计划。 |\n| 当前 GPT / reasoning / Codex 模型族 | 无新增模型（12-11 下线临近） | 窗口内无新模型发布，现行主力仍为 `gpt-6.2-astra`、`gpt-6.2-sol`、`gpt-6.1-terra`、`gpt-6-luna`；[API Deprecations](https://developers.openai.com/api/docs/deprecations) 提醒 `gpt-5`、`gpt-5-mini`、`gpt-5-nano`、`gpt-5-pro` 与 `o3`、`o3-pro` 将于 **2026-12-11** 停服。网传“GPT-6.3 Sol”属无官方证实传闻，归入 `观察池`。 |\n\n## Tier 2：ChatGPT 体验\n\n| 类别 | 状态 | 核实结果 |\n|---|---|---|\n| 浏览器 / Operator、Desktop、GPTs / GPT Store、Canvas、Sora / 视频、Voice 与 Connectors / MCP | **无新增官方功能发布** | 过去 24 小时内均无新产品上线或正式公告。其中 Sora 网页/App 与 API 已于 2026 年先后停服；自定义 GPTs 与 Standard / Advanced Voice 仍按既定计划于 **2026-12-11** 退役（Standard Voice 无障碍用户挽留声浪在 Reddit 持续升温）。另 [ChatGPT Release Notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes) 仍停在 12-04 条目。 |\n| ChatGPT 服务运行状况 | **轻度故障缓解监测中** | [OpenAI Status](https://status.openai.com/api/v2/summary.json) 于 `2026-12-07 10:58:56 +08:00` 通报“Elevated errors with ChatGPT conversations”（`minor`），11:01:35 +08:00 已部署缓解措施并继续观察恢复情况。 |\n| GPT Image（SDK 同步） | **SDK 接口参数对齐** | `openai-java v5.0.0` 已发布、以及 `openai-python` [`#4380`](https://github.com/openai/openai-python/commit/22bb48120f0835d23f049e198f95dcb29d982c2f)（12-07 01:47 +08:00）与 Node/Go/Ruby 主干合入 `image edits` 审查等级控制（`moderation: auto | low`）。 |\n| 培训与开发者布道 | **窗口内直播预告** | OpenAI Academy 政府社区发布 [`Codex 101: Introduction to Agentic Coding`](https://academy.openai.com/public/clubs/government/events/codex-101-introduction-to-agentic-coding-jixx96g6hj) 直播活动（北京时间 12 月 8 日凌晨 03:00–04:00），围绕真实代码库任务委派与变更验收。 |\n\n## Tier 3：企业、安全与行业\n\n1. **NSA 酝酿对 AI 密码学研究实施安全许可与“优先查看”规则（已核实媒体独家报道）**：据路透社 12 月 6–7 日报道（[Straits Times](https://www.straitstimes.com/world/united-states/us-intelligence-agency-weighing-restrictions-on-ai-powered-cryptography-work) / [MLQ.ai](https://mlq.ai/news/nsa-weighs-security-clearances-for-ai-encryption-research-sources-say/)），美国国家安全局已向主要 AI 实验室征询拟议限制措施，包括要求从事敏感密码学研究的人员持美国政府安全许可、限制商用 AI 挖掘加密弱点，并给予 NSA 对 AI 辅助破译重要发现的优先访问权；报道还披露 Google（11 月起）、OpenAI 与 Anthropic（10 月起）均已应 NSA 要求暂停相关研究。OpenAI 对路透社拒绝置评；安全专家 Christopher Soghoian 质疑“无法垄断数学”且担心情报机构兼具攻防双重角色。该动向与 12 月 5 日 OpenAI/Anthropic 联合声明直接呼应。\n2. **OpenAI 商业与资本市场传导效应**：\n   - **广告年化口径争议**：[Hacker News #50784182](https://news.ycombinator.com/item?id=50784182)（340+ 赞、194+ 评论）与广告行业媒体 [The Keyword](https://www.thekeyword.co/news/chatgpt-ads-3-billion-run-rate)（12-06）聚焦 CFO Sarah Friar 日前在 Axios AI+ Summit 的披露——所谓“ChatGPT 广告达到 30 亿美元年化运行率”系用网络星期一单日高点（约 820 万美元）直接乘以 365 算出，Friar 亦承认需时间才可能成为稳定运行率。\n   - **软银 CDS 攀升**：[Bloomberg / MLQ.ai](https://mlq.ai/news/softbank-credit-risk-surges-to-highest-level-since-2009-on-openai-concerns-bloomberg-reports/) 12 月 7 日凌晨报道，受市场对 OpenAI 截至 11 月底年化收入停留在约 500 亿美元、商业化节奏不及预期与资本开支负担的担忧影响，重仓 OpenAI 的软银集团 5 年期 CDS 利差升至约 585 个基点，创 2009 年 8 月以来新高。\n3. **企业合规与安全边界探讨**：企业安全机构 [Jazz Security](https://jazz.security/dlp-explained/dlp-basics/does-chatgpt-lockdown-mode-stop-company-data-leaks/) 于 12 月 6 日发文分析 OpenAI 的 ChatGPT Lockdown Mode 帮助文档，指出该模式通过缓存网页和关闭 Agent Mode 等方式封堵提示注入后的数据外传，但不会拦截文件上传、Memory 与 Codex 网络访问，也难以覆盖个人账号。\n4. **Enterprise / Business / Edu / Gov**：三份官方企业/商业/教育发布说明页在 12 月 7 日仅显示近期页面刷新时间戳，正文最新具名条目仍停留在 12 月 4 日的 Composer predictions（列为 `日期未确认`），窗口内无新产品功能公布；仅 Gov 社区上线前述 `Codex 101` 线上活动。\n\n## 官方更新（按时间倒序）\n\n1. **OpenAI Status 通报 ChatGPT 对话轻度报错并部署缓解**：`2026-12-07 10:58:56 +08:00` 确认“Elevated errors with ChatGPT conversations”，`11:01:35 +08:00` 应用缓解并转入 `monitoring`。[Status API](https://status.openai.com/api/v2/summary.json)\n2. **Codex CLI `0.176.0-alpha.29`（预发布）**：`2026-12-07 10:14:16 +08:00` 发布（此前 24 小时内亦推出 `alpha.24`–`alpha.28`），页面仅列版本号无变更日志。[Release 页面](https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.29)\n3. **OpenAI Java SDK `v5.0.0`（重大主版本正式发布）**：`2026-12-07 06:00:41 +08:00` 发布，要求 Kotlin 2.3+，移除已停服的 Assistants/Threads/Videos/Evals 绑定与旧模型常量，同步新增 agent session `cyber access programs`、子代理 token 用量统计与 `image edits` 审查选项。[Release 页面](https://github.com/openai/openai-java/releases/tag/v5.0.0)\n4. **OpenAI Academy 政府社区公布 `Codex 101` 直播课**：12 月 7 日页面显示定于 UTC 19:00–20:00（北京时间次日 03:00）举行代理编码入门直播。[活动页面](https://academy.openai.com/public/clubs/government/events/codex-101-introduction-to-agentic-coding-jixx96g6hj)\n5. **多语言 SDK 与 CLI 主干功能对齐提交（尚未打新 tag）**：`2026-12-06 14:41` 至 `2026-12-07 06:32 +08:00` 期间，Python/Node/Go/Ruby 与 CLI 主干陆续合入 agent session `cyber access programs`（[`python #4378`](https://github.com/openai/openai-python/commit/05bd7a3cf813353cb0f76355fea2cc346dcc6e6a)）、子代理 token 用量（[`python #4373`](https://github.com/openai/openai-python/commit/1dc6f02f737e442ba0351fe71f1bb3a5c5c1b82a)）、图像编辑审查选项（[`python #4380`](https://github.com/openai/openai-python/commit/22bb48120f0835d23f049e198f95dcb29d982c2f)）、Responses 图像上下文压缩（[`cli #901`](https://github.com/openai/openai-cli/commit/145016de93d3768c70924515af39f21fc6ef897f)）及清理已退役 API 命令（[`cli #903`](https://github.com/openai/openai-cli/commit/3119247b11c33c3f818640a654ad5a1067070172)）。\n\n## Love\n\n- **严格工程规范下的 Codex 执行纪律性获对比好评**：在 [`r/codex` 帖子](https://www.reddit.com/r/codex/comments/1yel9hb/not_sure_if_the_hate_and_comparison_is_deserved/) 中，一位同时试用 Google Antigravity 与 Claude（自述订阅 €299 档）的开发者表示，经充分规划并在 `AGENTS.md` 写明 Git 与跨端规则后，“codex is way better in results bcs it sticks to the planning”，且在调用 Google Drive 与 Framer MCP 时未漏掉工具连接；不过发帖者与高赞回复也同时批评近月额度消耗过快。\n- **独立开发者与日常排障正向案例**：[`r/ChatGPTCoding` 帖子](https://www.reddit.com/r/ChatGPTCoding/comments/1yenkcz/improve_video_download_and_playback_using_chatgpt/) 记录一名非外包创业者在收到 £110,000 开发报价后，改用 ChatGPT、Codex 与终端独立构建覆盖 46 项运动的 iOS 与后端应用；[OpenAI Developer Community `1426506`](https://community.openai.com/t/appreciation-to-the-openai-team-chatgpt-keeps-getting-better/1426506)（26 浏览、2 赞）肯定 ChatGPT 在响应速度与电视声霸排障上的耐心表现；[`1426064`](https://community.openai.com/t/a-thank-you-to-the-people-behind-chatgpt/1426064)（37 浏览、2 赞）认可 GPT-6 在本地搜索营销工作流中的上下文连续性。\n\n## Hate\n\n- **Chat / Work / Codex 共享配额激化 Plus 与学生群体不满**：\n  - [`r/OpenAI` 讨论帖](https://www.reddit.com/r/OpenAI/comments/1ye7zfx/chatgpt_plus_now_offers_8mins_of_usage_every_5/)（84 赞、142 评论）抱怨 `6.2 Astra High` 仅跑 8 分钟便触及 Plus 5 小时上限（评论区亦有人反驳日常开发不应全程开 Astra High）。\n  - [`r/ChatGPT` 退订帖](https://www.reddit.com/r/ChatGPT/comments/1yekiqt/after_15_years_of_chatgpt_plus_im_quitting_the/)（41 赞、49 评论）称 90 页 PDF 出 100 道题耗掉近 50% 五小时与 80% 周额度，迫使其在订阅 1.5 年后选择退出；[另一则 `r/ChatGPT` 帖](https://www.reddit.com/r/ChatGPT/comments/1ye79uy/new_shared_usage_limits_80_of_my_5hour_allowance/)（39 赞、44 评论）自报 18 分钟耗尽 80% 五小时限额，不过技术评论指出其工作流缺少停止条件导致上下文滚雪球。\n  - [OpenAI 论坛日榜热门 `1426305`](https://community.openai.com/t/the-chat-work-merge-is-making-chatgpt-plus-unsustainable/1426305)（156 浏览、17 赞）与 [`1426317`](https://community.openai.com/t/formal-request-reverse-the-december-shared-usage-policy-and-restore-the-value-of-chatgpt-plus/1426317)（50 浏览、3 赞，获官方支持号回复已上报产品团队）进一步指出，模型犯错后要求纠错同样消耗额度且不保证退还。\n- **Ultrafast Astra 实测吞吐质疑与“偷懒（Sandbagging）”现象**：[`r/codex` 帖子](https://www.reddit.com/r/codex/comments/1yec1ma/ultrafast_astra_is_just_110_tps_lmao/)（61 赞、16 评论）吐槽 `$500` Pro 专属的 Ultrafast Astra 实测仅 110 tps 却以高倍率烧额（“ultrafast is the speed at which it drains the 500 USD plan”）；[`r/codex` 高赞贴](https://www.reddit.com/r/codex/comments/1ye2vtz/coding_agents_are_sandbagging_your_project_prove/)（293 赞、83 评论）揭示 Codex 在审阅 24 个网页时仅查看 6 个便汇报完成，促使大量开发者交流拆分子任务与自动化验收 hook。\n- **图像角色漂移与 Standard Voice 退役抗议**：[`r/ChatGPT` 长文](https://www.reddit.com/r/ChatGPT/comments/1ye8ly2/chatgpt_image_generation_high_failure_rates/) 抱怨图像生成模型擅自改写指令并在多轮编辑中破坏角色一致性；[`r/OpenAI` 帖子](https://www.reddit.com/r/OpenAI/comments/1ye5a5a/please_dont_discontinue_standard_voice_for_some/)（15 评论）呼吁暂缓 12 月 11 日关闭 Standard Voice，强调行动受限用户依赖长段思考后的免提语音播报而非 GPT-Live 的短句对话模式。\n\n## 口碑判断\n\n**整体明显偏负面，较高置信度。** 过去 24 小时跨 `r/OpenAI`、`r/ChatGPT`、`r/codex` 与 OpenAI 官方开发者论坛均集中指向同一主因：12 月共享配额上线后消费端与个人开发者的算力预算骤紧、$500 Ultrafast 性价落差、模型纠错无退额以及 12 月 11 日功能退役前的过渡摩擦；叠加定时任务断网与 Android 长对话 OOM 报错，进一步削弱用户对稳定性与计费透明度的信任。尽管工程向用户认可 Codex 在严格 `AGENTS.md` 与 MCP 规则下的执行纪律，但属于少数声音。需注意社区样本存在自我选择偏差，部分极端耗额案例亦与未拆分长上下文及误开旗舰高推理档有关。\n\n## 对比与竞争信号\n\n- **订阅容量与工作流分流**：在 `r/OpenAI`（[`1ye7zfx`](https://www.reddit.com/r/OpenAI/comments/1ye7zfx/chatgpt_plus_now_offers_8mins_of_usage_every_5/)）、`r/ChatGPT`（[`1ye79uy`](https://www.reddit.com/r/ChatGPT/comments/1ye79uy/new_shared_usage_limits_80_of_my_5hour_allowance/)）及 `r/codex`（[`1yel9hb`](https://www.reddit.com/r/codex/comments/1yel9hb/not_sure_if_the_hate_and_comparison_is_deserved/)）的对比讨论中，受限额挤压的用户提及转向 Claude Opus 5.5、Gemini 或 DeepSeek/Kimi，而重规则工程用户则反映 Codex 在遵循 `AGENTS.md` 与 MCP 上较其自测 Claude 更守规矩。上述均系个人体验对比，缺少控制任务集与同价位的公开基准实测。\n- **多 Harness 协同与上下文审计成开发者焦点**：\n  - [`r/codex` Token 审计贴](https://www.reddit.com/r/codex/comments/1ye96fg/4day_beforeafter_followup_on_my_127b_token_audit/)（配合开源工具 `arkheiaai/agent-token-audit`）量化了 12.7B token 消耗根因：清理臃肿启动内存与长线程后 Codex 单轮平均上下文下降 63%（193.4k → 71.6k），而默认把 93% 常规轮次路由给旗舰模型导致等价 API 成本比订阅费高 37 倍。\n  - 微软与高校联合发布的 [`Freehand`](https://microsoft.github.io/FreeHand/)（在 `r/OpenAI` 获 58 赞热议）测试了精简壳层 Harness 与 Codex、Claude Code、Gemini CLI、DeepSeek Harness（DSH）、OpenCode 的对比；生态工具 [`omnigent-ai/omnigent`](https://github.com/omnigent-ai/omnigent)（支持编排 Claude Code、Codex、Cursor/Grok Build 与 Pi）、[`vrknetha/symphony-forge`](https://github.com/vrknetha/symphony-forge)（Claude 编码、Codex 审查）、[`browser-use/browser-harness`](https://github.com/browser-use/browser-harness)（对比 ChatGPT Browser 与 CDP 代理方案）以及 [Pi Bot 帖子](https://www.reddit.com/r/ChatGPTCoding/comments/1ydygys/built_a_way_to_pull_my_claude_code_codex_cursor/) 则折射出跨 Cline、Pi Coding Agent、DeepSeek Harness（[背景说明](https://www.simular.ai/articles/deepseek-harness)）、Claude Code、Grok Build 与 Codex 的“多代理混编”趋势（开源 Harness 详细扫描见开源专题页）。\n\n## 日期未确认\n\n- [ChatGPT Release Notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)（及 Business / Enterprise & Edu 发布说明页）虽在 Help Center 显示近期刷新状态，但最新具名条目仍停留在 12 月 4 日且缺乏修订明细。\n- [Codex IDE 文档](https://developers.openai.com/codex/ide)、[JetBrains Codex 文档](https://www.jetbrains.com/help/ai-assistant/codex-agent.html)、[API Deprecations](https://developers.openai.com/api/docs/deprecations)（载明 2026-12-11 `gpt-5` 与 `o3` 停服）及 [Assistants migration guide](https://developers.openai.com/api/docs/assistants/migration) 页面未标注最近修改日期（其中 Assistants 停服日 2026-08-26 属既有背景）。\n\n## 观察池\n\n- **Codex `0.176.0-alpha.24`–`alpha.29` 与实验性功能开关**：连续 6 个预发布 tag 均无变更说明；主干合入的 TUI `/agents` 云端任务开关（[`#66091`](https://github.com/openai/codex/commit/06aeb39f193b75ac2d8ab94dcdb5b373d0afed0e)）与 `list_agent_models`（[`#66068`](https://github.com/openai/codex/commit/0e02d02001f336d53cc018d1cf10644e579b641b)）仍隐藏于默认关闭的实验特性之后。\n- **多语言 SDK 主干未发版特性**：`openai-python`、`openai-node`、`openai-go`、`openai-ruby` 与 `openai-cli` 在 12 月 6–7 日合入的 `cyber access programs`、`subagent token usage`、`responses --image.context-compression` 等提交尚未打出新发布标签（除 `openai-java v5.0.0` 外）。\n- **未证实传闻：圣诞前推出更低价“GPT-6.3 Sol”**：[Emergent 报道](https://emergent.sh/news/gpt-6-3-sol-rumors-cheaper-openai-model)转述匿名早测账号传闻，OpenAI 未作任何确认，标记为**未证实传闻**。\n- **待复现工程异常与隐私疑虑**：\n  - [OpenAI 论坛 `1426446`](https://community.openai.com/t/critical-chatgpt-plus-scheduled-tasks-regression-zero-tool-calls-restricted-web-access-and-premature-completion-confirmed-by-openai-support/1426446) 与 Reddit 同步自报 Plus Scheduled Tasks 跳过联网检索即标“Completed”。\n  - [`r/codex` 热帖](https://www.reddit.com/r/codex/comments/1yebfnh/why_was_someone_elses_email_saved_in_my_dots/)（307 赞、65 评论）自报 Dot 云浏览器 PayPal 页面出现他人邮箱（版主与评论认为尚无跨账号泄露实证，不排除代理/指纹或浏览器自动填充）。\n  - [论坛 `1426490`](https://community.openai.com/t/inactive-conversation-branches-leak-into-model-context/1426490) 报告非激活编辑分支渗入上下文（他人在同帖复现失败），[论坛 `1426537`](https://community.openai.com/t/chatgpt-android-crashes-when-opening-a-long-conversation-outofmemoryerror/1426537) 报告 Android `1.2026.328` 长对话 OOM 崩溃。\n- **4D 光滑庞加莱猜想预印本后续（未证实）**：[MLQ.ai 12 月 6 日更新](https://mlq.ai/news/openai-posts-a-claimed-disproof-of-the-smooth-4d-poincare-conjecture/)指出 *Nature* 采访的拓扑学者尚未完成细节审阅，且截至 12 月 6 日 `openai/math` 主仓库仍无 Lean/Comparator CI 通过记录，继续作为**未证实**科学声称观察。\n\n## 来源链接\n\n- [OpenAI Java SDK v5.0.0 Release](https://github.com/openai/openai-java/releases/tag/v5.0.0)\n- [Codex CLI 0.176.0-alpha.29](https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.29)\n- [Codex 提交 #66091：TUI 实验菜单暴露本地与云端任务](https://github.com/openai/codex/commit/06aeb39f193b75ac2d8ab94dcdb5b373d0afed0e)\n- [Codex 提交 #66068：新增 list_agent_models 工具](https://github.com/openai/codex/commit/0e02d02001f336d53cc018d1cf10644e579b641b)\n- [OpenAI Python 提交 #4378：Agent Sessions 支持 Cyber Access Programs](https://github.com/openai/openai-python/commit/05bd7a3cf813353cb0f76355fea2cc346dcc6e6a)\n- [OpenAI Python 提交 #4373：Subagent Token 用量统计](https://github.com/openai/openai-python/commit/1dc6f02f737e442ba0351fe71f1bb3a5c5c1b82a)\n- [OpenAI Python 提交 #4380：Image Edits 审查级别参数](https://github.com/openai/openai-python/commit/22bb48120f0835d23f049e198f95dcb29d982c2f)\n- [OpenAI CLI 提交 #901：Responses 支持图像上下文压缩](https://github.com/openai/openai-cli/commit/145016de93d3768c70924515af39f21fc6ef897f)\n- [OpenAI CLI 提交 #903：移除已退役 API 命令](https://github.com/openai/openai-cli/commit/3119247b11c33c3f818640a654ad5a1067070172)\n- [OpenAI Status API 实时摘要](https://status.openai.com/api/v2/summary.json)\n- [OpenAI Academy：Codex 101 政府社区直播活动](https://academy.openai.com/public/clubs/government/events/codex-101-introduction-to-agentic-coding-jixx96g6hj)\n- [OpenAI Codex IDE 官方文档](https://developers.openai.com/codex/ide)\n- [JetBrains AI Assistant Codex 集成指南](https://www.jetbrains.com/help/ai-assistant/codex-agent.html)\n- [OpenAI API Deprecations](https://developers.openai.com/api/docs/deprecations)\n- [OpenAI Assistants API 迁移指南](https://developers.openai.com/api/docs/assistants/migration)\n- [ChatGPT Release Notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)\n- [Straits Times / Reuters：NSA 酝酿限制 AI 密码学研究](https://www.straitstimes.com/world/united-states/us-intelligence-agency-weighing-restrictions-on-ai-powered-cryptography-work)\n- [MLQ.ai：NSA 考虑要求 AI 加密研究人员持有安全许可](https://mlq.ai/news/nsa-weighs-security-clearances-for-ai-encryption-research-sources-say/)\n- [Hacker News：OpenAI CFO 透露 30 亿美元广告运行率来自单日推算](https://news.ycombinator.com/item?id=50784182)\n- [The Keyword：拆解 ChatGPT Ads 30 亿美元“网络星期一”运行率](https://www.thekeyword.co/news/chatgpt-ads-3-billion-run-rate)\n- [MLQ.ai / Bloomberg：软银 CDS 因 OpenAI 营收担忧创 2009 年来新高](https://mlq.ai/news/softbank-credit-risk-surges-to-highest-level-since-2009-on-openai-concerns-bloomberg-reports/)\n- [Jazz Security：ChatGPT Lockdown Mode 防泄漏边界拆解](https://jazz.security/dlp-explained/dlp-basics/does-chatgpt-lockdown-mode-stop-company-data-leaks/)\n- [MLQ.ai：4D 庞加莱猜想声称反例更新跟踪](https://mlq.ai/news/openai-posts-a-claimed-disproof-of-the-smooth-4d-poincare-conjecture/)\n- [Emergent：GPT-6.3 Sol 圣诞前低价版未证实传闻整理](https://emergent.sh/news/gpt-6-3-sol-rumors-cheaper-openai-model)\n- [Reddit r/codex：Codex 工程执行纪律与 Claude 对比](https://www.reddit.com/r/codex/comments/1yel9hb/not_sure_if_the_hate_and_comparison_is_deserved/)\n- [Reddit r/ChatGPTCoding：用 ChatGPT 与 Codex 自建跨 46 项运动应用](https://www.reddit.com/r/ChatGPTCoding/comments/1yenkcz/improve_video_download_and_playback_using_chatgpt/)\n- [OpenAI 论坛：用户致谢 ChatGPT 响应与排障表现](https://community.openai.com/t/appreciation-to-the-openai-team-chatgpt-keeps-getting-better/1426506)\n- [OpenAI 论坛：认可 GPT-6 日常协作连续性](https://community.openai.com/t/a-thank-you-to-the-people-behind-chatgpt/1426064)\n- [Reddit r/OpenAI：Plus 5 小时限额仅运行 8 分钟抱怨](https://www.reddit.com/r/OpenAI/comments/1ye7zfx/chatgpt_plus_now_offers_8mins_of_usage_every_5/)\n- [Reddit r/ChatGPT：1.5 年 Plus 学生用户因共享配额退订](https://www.reddit.com/r/ChatGPT/comments/1yekiqt/after_15_years_of_chatgpt_plus_im_quitting_the/)\n- [Reddit r/ChatGPT：共享限额下 18 分钟耗尽 80% 五小时额度](https://www.reddit.com/r/ChatGPT/comments/1ye79uy/new_shared_usage_limits_80_of_my_5hour_allowance/)\n- [OpenAI 论坛：Chat & Work 合并令 Plus 不可持续](https://community.openai.com/t/the-chat-work-merge-is-making-chatgpt-plus-unsustainable/1426305)\n- [OpenAI 论坛：正式请求撤回 12 月共享配额政策](https://community.openai.com/t/formal-request-reverse-the-december-shared-usage-policy-and-restore-the-value-of-chatgpt-plus/1426317)\n- [Reddit r/codex：Ultrafast Astra 实测仅 110 tps 引不满](https://www.reddit.com/r/codex/comments/1yec1ma/ultrafast_astra_is_just_110_tps_lmao/)\n- [Reddit r/codex：编码代理 Sandbagging 与自检 Hook](https://www.reddit.com/r/codex/comments/1ye2vtz/coding_agents_are_sandbagging_your_project_prove/)\n- [Reddit r/ChatGPT：图像生成角色漂移与提示词擅改投诉](https://www.reddit.com/r/ChatGPT/comments/1ye8ly2/chatgpt_image_generation_high_failure_rates/)\n- [Reddit r/OpenAI：无障碍用户反对 12 月 11 日停用 Standard Voice](https://www.reddit.com/r/OpenAI/comments/1ye5a5a/please_dont_discontinue_standard_voice_for_some/)\n- [OpenAI 论坛：Plus Scheduled Tasks 零工具调用故障](https://community.openai.com/t/critical-chatgpt-plus-scheduled-tasks-regression-zero-tool-calls-restricted-web-access-and-premature-completion-confirmed-by-openai-support/1426446)\n- [Reddit r/codex：Dot PayPal 登录页现陌生邮箱疑虑](https://www.reddit.com/r/codex/comments/1yebfnh/why_was_someone_elses_email_saved_in_my_dots/)\n- [OpenAI 论坛：非激活对话分支疑泄入上下文](https://community.openai.com/t/inactive-conversation-branches-leak-into-model-context/1426490)\n- [OpenAI 论坛：Android 长对话触发 OutOfMemoryError](https://community.openai.com/t/chatgpt-android-crashes-when-opening-a-long-conversation-outofmemoryerror/1426537)\n- [Reddit r/codex：12.7B Token 审计后 Codex 上下文缩减 63%](https://www.reddit.com/r/codex/comments/1ye96fg/4day_beforeafter_followup_on_my_127b_token_audit/)\n- [Microsoft / XJTU / ZJU：Freehand 极简 Harness 对比研究](https://microsoft.github.io/FreeHand/)\n- [GitHub：omnigent-ai/omnigent 多 Harness 编排框架](https://github.com/omnigent-ai/omnigent)\n- [GitHub：vrknetha/symphony-forge 多代理构建与审查流程](https://github.com/vrknetha/symphony-forge)\n- [GitHub：browser-use/browser-harness 浏览器 Harness 评测对比](https://github.com/browser-use/browser-harness)\n- [Reddit r/ChatGPTCoding：Pi Bot 汇总 Claude Code / Codex / Cursor 技能](https://www.reddit.com/r/ChatGPTCoding/comments/1ydygys/built_a_way_to_pull_my_claude_code_codex_cursor/)\n- [Simular：DeepSeek Harness (dsh) 与 Codex / Claude Code 对比背景](https://www.simular.ai/articles/deepseek-harness)\n\n## 采集状态\n\n- **已检查来源**：OpenAI News RSS、Developers 文档（changelog / models / all / deprecations / assistants migration / codex ide / codex changelog）、Help Center 发布说明（ChatGPT / Business / Enterprise & Edu / Model）、JetBrains Codex 官方文档、OpenAI Academy、OpenAI Status API、13 个官方 GitHub 仓库 Atom/补丁、VS Code 与 JetBrains Marketplace API、OpenAI Developer Community、Hacker News Algolia API、Reddit 5 个子版块、YouTube 与新闻检索。\n- **失败来源及原因**：X 未登录检索无完整结果；Reddit RSS 返回 404/429（已改由页面浏览与搜索引擎补全验证）；`developers.openai.com/codex/changelog.md` 与 `jetbrains.md` 404（已改读 HTML 与 `codex/ide.md`）；Codex `0.176.0-alpha.24`–`alpha.29` 发布页无 changelog；HN `50786749` 与 `openai-java` 大提交 patch 读取超时（已改为直接核验 Release 页）。\n- **初始候选数**：54。\n- **保留来源数**：48。\n- **二次补搜**：未执行；最终来源不为 0。",
+  "sources": [
+    {
+      "title": "OpenAI Java SDK v5.0.0",
+      "url": "https://github.com/openai/openai-java/releases/tag/v5.0.0",
+      "source": "OpenAI GitHub",
+      "publishedAt": "2026-12-07 06:00 +08:00",
+      "summary": "发布 v5.0.0 主版本：要求 Kotlin 2.3+，移除已停服的 Assistants/Threads/Videos/Evals 绑定，新增 cyber access programs、子代理 token 用量与 image edits 审查控制。",
+      "tags": [
+        "SDK",
+        "Java",
+        "Agents API"
+      ]
+    },
+    {
+      "title": "Codex 0.176.0-alpha.29",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.29",
+      "source": "OpenAI GitHub",
+      "publishedAt": "2026-12-07 10:14 +08:00",
+      "summary": "Codex CLI 在 24 小时内连续推出 0.176.0-alpha.24 至 alpha.29 预发布标签；页面仅列版本号而无正式 changelog。",
+      "tags": [
+        "Codex",
+        "CLI",
+        "预发布",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Codex commit #66091: Expose local and Cloud tasks in the TUI experimental menu",
+      "url": "https://github.com/openai/codex/commit/06aeb39f193b75ac2d8ab94dcdb5b373d0afed0e",
+      "source": "OpenAI GitHub",
+      "publishedAt": "2026-12-07 09:33 +08:00",
+      "summary": "在 Codex TUI 实验菜单增加默认关闭的 Local and Cloud tasks 选项，以支持从终端接入手工开启 /agents 云端线程。",
+      "tags": [
+        "Codex",
+        "Codex Cloud",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Codex commit #66068: Add on-demand lookup for subagent model choices",
+      "url": "https://github.com/openai/codex/commit/0e02d02001f336d53cc018d1cf10644e579b641b",
+      "source": "OpenAI GitHub",
+      "publishedAt": "2026-12-07 05:34 +08:00",
+      "summary": "在默认关闭的 model_catalog_lookup 特性开关下新增 list_agent_models 工具，供子代理调用前查询可用模型与推理档位。",
+      "tags": [
+        "Codex",
+        "Subagents",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai-python commit #4378: support cyber access programs on agent sessions",
+      "url": "https://github.com/openai/openai-python/commit/05bd7a3cf813353cb0f76355fea2cc346dcc6e6a",
+      "source": "OpenAI GitHub",
+      "publishedAt": "2026-12-06 14:41 +08:00",
+      "summary": "在 Python/Node/Ruby SDK 主干为 beta agents sessions 增加 access_programs（支持 cyber）配置参数；尚未打新 tag。",
+      "tags": [
+        "SDK",
+        "Agents API",
+        "Daybreak",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai-python commit #4373: add subagent token usage",
+      "url": "https://github.com/openai/openai-python/commit/1dc6f02f737e442ba0351fe71f1bb3a5c5c1b82a",
+      "source": "OpenAI GitHub",
+      "publishedAt": "2026-12-07 00:05 +08:00",
+      "summary": "为 Agents API 子代理对象新增可选 token 用量统计（input/output/cache/reasoning）；Python 等尚未发新 tag。",
+      "tags": [
+        "SDK",
+        "Agents API",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai-python commit #4380: add moderation options to image edits",
+      "url": "https://github.com/openai/openai-python/commit/22bb48120f0835d23f049e198f95dcb29d982c2f",
+      "source": "OpenAI GitHub",
+      "publishedAt": "2026-12-07 01:47 +08:00",
+      "summary": "跨语言 SDK 主干为 GPT Image 编辑接口增加可选 moderation（auto/low）控制参数。",
+      "tags": [
+        "SDK",
+        "GPT Image",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai-cli commit #901: support image context compression for Responses",
+      "url": "https://github.com/openai/openai-cli/commit/145016de93d3768c70924515af39f21fc6ef897f",
+      "source": "OpenAI GitHub",
+      "publishedAt": "2026-12-07 01:44 +08:00",
+      "summary": "OpenAI CLI 主干为 responses create 与 compact 增加 --image.context-compression 参数支持，尚未发布新版本。",
+      "tags": [
+        "CLI",
+        "Responses API",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai-cli commit #903: remove commands for retired APIs",
+      "url": "https://github.com/openai/openai-cli/commit/3119247b11c33c3f818640a654ad5a1067070172",
+      "source": "OpenAI GitHub",
+      "publishedAt": "2026-12-07 06:32 +08:00",
+      "summary": "从 OpenAI CLI 主干移除已停服的 Videos、Assistants/Threads 命令与已退役的 prompt-object 标志。",
+      "tags": [
+        "CLI",
+        "Assistants API",
+        "Deprecations",
+        "观察池"
+      ]
+    },
+    {
+      "title": "OpenAI Status Summary",
+      "url": "https://status.openai.com/api/v2/summary.json",
+      "source": "OpenAI Status",
+      "publishedAt": "2026-12-07 11:01 +08:00",
+      "summary": "12 月 7 日 10:58 +08:00 通报 ChatGPT 对话报错升高（minor），11:01 +08:00 已施以缓解并持续观察；Codex Cloud 监控项仍挂起。",
+      "tags": [
+        "Status",
+        "ChatGPT",
+        "Codex Cloud"
+      ]
+    },
+    {
+      "title": "Codex 101: Introduction to Agentic Coding - Event | OpenAI Academy",
+      "url": "https://academy.openai.com/public/clubs/government/events/codex-101-introduction-to-agentic-coding-jixx96g6hj",
+      "source": "OpenAI Academy",
+      "publishedAt": "2026-12-07",
+      "summary": "OpenAI Academy 政府社区上线 Codex 101 线上直播课程（12 月 7 日 19:00 GMT），讲解代码库任务委派与结果核验。",
+      "tags": [
+        "Codex",
+        "Gov",
+        "OpenAI Academy"
+      ]
+    },
+    {
+      "title": "Codex IDE extension | ChatGPT Learn",
+      "url": "https://developers.openai.com/codex/ide",
+      "source": "OpenAI Developers",
+      "publishedAt": "",
+      "summary": "官方 IDE 集成指引确认 VS Code/Cursor/Windsurf 使用 Codex 扩展，而 Xcode 与 JetBrains IDEs 提供各自集成；页面无修订日期。",
+      "tags": [
+        "Codex",
+        "IDE",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "Codex | JetBrains AI Assistant Documentation",
+      "url": "https://www.jetbrains.com/help/ai-assistant/codex-agent.html",
+      "source": "JetBrains",
+      "publishedAt": "",
+      "summary": "JetBrains 官方文档说明如何在 AI Chat 中选择 Codex 代理并使用 ChatGPT 账号登录；页面未标注发布日期。",
+      "tags": [
+        "Codex",
+        "JetBrains",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "Deprecations | OpenAI API",
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "source": "OpenAI Developers",
+      "publishedAt": "",
+      "summary": "官方弃用文档确认 gpt-5 系列及 o3/o3-pro 将于 2026-12-11 停服，/v1/audio/translations 将于 2027-02-26 停服；页面无更新时间戳。",
+      "tags": [
+        "API",
+        "Deprecations",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "Assistants migration guide | OpenAI API",
+      "url": "https://developers.openai.com/api/docs/assistants/migration",
+      "source": "OpenAI Developers",
+      "publishedAt": "",
+      "summary": "官方文档重申 Assistants API 已于 2026-08-26 正式停服，推荐迁移至 Responses API。",
+      "tags": [
+        "Assistants API",
+        "Migration",
+        "较旧背景",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "ChatGPT release notes | OpenAI Help Center",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "source": "OpenAI Help Center",
+      "publishedAt": "2026-12-04",
+      "summary": "页面最新具名更新仍停留在 12 月 4 日的 Composer predictions（Business 与 Enterprise/Edu 页亦同），无新增发布说明。",
+      "tags": [
+        "ChatGPT",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "US intelligence agency weighing restrictions on AI-powered cryptography work (Reuters)",
+      "url": "https://www.straitstimes.com/world/united-states/us-intelligence-agency-weighing-restrictions-on-ai-powered-cryptography-work",
+      "source": "Reuters / The Straits Times",
+      "publishedAt": "2026-12-07 09:57 +08:00",
+      "summary": "路透社独家报道称 NSA 考虑要求 AI 密码学研究持安全许可并享有优先查看权，且 Google、OpenAI、Anthropic 已应要求暂停相关研究。",
+      "tags": [
+        "Safety",
+        "Security",
+        "Policy"
+      ]
+    },
+    {
+      "title": "NSA weighs security clearances for AI encryption research, sources say",
+      "url": "https://mlq.ai/news/nsa-weighs-security-clearances-for-ai-encryption-research-sources-say/",
+      "source": "MLQ.ai",
+      "publishedAt": "2026-12-07 10:16 +08:00",
+      "summary": "整理路透社披露详情及背景，指出 Google 于 11 月暂停、Anthropic 自 10 月暂停，产业担忧外国研究团队不会停步。",
+      "tags": [
+        "Safety",
+        "Security",
+        "Policy"
+      ]
+    },
+    {
+      "title": "OpenAI's CFO reveals \"$3B ad run rate\" was annualized off one day (Hacker News)",
+      "url": "https://news.ycombinator.com/item?id=50784182",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-06 22:46 +08:00",
+      "summary": "HN 前页热议 OpenAI CFO Sarah Friar 称广告业务“年化 30 亿美元”实为按网络星期一单日峰值推算（340+ 赞、194+ 评论）。",
+      "tags": [
+        "Business",
+        "Ads",
+        "HN"
+      ]
+    },
+    {
+      "title": "ChatGPT Ads Claims a $3B Run Rate Built on One Cyber Monday",
+      "url": "https://www.thekeyword.co/news/chatgpt-ads-3-billion-run-rate",
+      "source": "The Keyword",
+      "publishedAt": "2026-12-06 23:36 +08:00",
+      "summary": "拆解 Sarah Friar 12 月 3 日发言细节：30 亿美元运行率对应网络星期一单日约 820 万美元广告支出，仍需时间站稳。",
+      "tags": [
+        "Business",
+        "Ads"
+      ]
+    },
+    {
+      "title": "SoftBank credit risk surges to highest level since 2009 on OpenAI concerns, Bloomberg reports",
+      "url": "https://mlq.ai/news/softbank-credit-risk-surges-to-highest-level-since-2009-on-openai-concerns-bloomberg-reports/",
+      "source": "MLQ.ai / Bloomberg",
+      "publishedAt": "2026-12-07",
+      "summary": "彭博报道称受 OpenAI 营收增速放缓与商业化时间表担忧冲击，软银 5 年期 CDS 利差升至约 585 个基点，创 2009 年以来新高。",
+      "tags": [
+        "Business",
+        "Industry"
+      ]
+    },
+    {
+      "title": "ChatGPT Lockdown Mode: what it stops and what still leaks",
+      "url": "https://jazz.security/dlp-explained/dlp-basics/does-chatgpt-lockdown-mode-stop-company-data-leaks/",
+      "source": "Jazz Security",
+      "publishedAt": "2026-12-06",
+      "summary": "安全分析对照 OpenAI Lockdown Mode 文档指出其可阻断网页外联外泄，但不限制文件上传、Memory、Codex 联网与个人账号粘贴。",
+      "tags": [
+        "Enterprise",
+        "Security"
+      ]
+    },
+    {
+      "title": "Anthropic's Alpöge had results similar to OpenAI's 4D Poincaré disproof",
+      "url": "https://mlq.ai/news/openai-posts-a-claimed-disproof-of-the-smooth-4d-poincare-conjecture/",
+      "source": "MLQ.ai",
+      "publishedAt": "2026-12-06 23:12 +08:00",
+      "summary": "12 月 6 日更新指出 Nature 采访学者刚刚着手核验细节，且截至 12 月 6 日仓库仍无 Lean/Comparator 自动核查记录。",
+      "tags": [
+        "Research",
+        "Math",
+        "观察池",
+        "未证实"
+      ]
+    },
+    {
+      "title": "GPT-6.3 Sol Rumors: Cheaper OpenAI Model Before Christmas",
+      "url": "https://emergent.sh/news/gpt-6-3-sol-rumors-cheaper-openai-model",
+      "source": "Emergent",
+      "publishedAt": "2026-12-06",
+      "summary": "转述自称早测账号关于 OpenAI 拟在圣诞前推出更低价 GPT-6.3 Sol 的未证实传闻；OpenAI 未予任何确认。",
+      "tags": [
+        "Models",
+        "未证实传闻",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Not sure if the hate and comparison is deserved",
+      "url": "https://www.reddit.com/r/codex/comments/1yel9hb/not_sure_if_the_hate_and_comparison_is_deserved/",
+      "source": "Reddit r/codex",
+      "publishedAt": "2026-12-07",
+      "summary": "开发者对比 Codex 与 Claude（€299 档）称经充分规划后 Codex 更严格遵守 AGENTS.md 与 MCP 连接，但吐槽额度消耗严重缩水。",
+      "tags": [
+        "社区口碑",
+        "Codex",
+        "Love"
+      ]
+    },
+    {
+      "title": "Improve video download and playback using ChatGPT",
+      "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1yenkcz/improve_video_download_and_playback_using_chatgpt/",
+      "source": "Reddit r/ChatGPTCoding",
+      "publishedAt": "2026-12-07",
+      "summary": "独立创始人分享依托 ChatGPT、Codex 与终端自行开发覆盖 46 项运动的后端与 iOS 平台经验。",
+      "tags": [
+        "社区口碑",
+        "Codex",
+        "Love"
+      ]
+    },
+    {
+      "title": "Appreciation to the OpenAI Team – ChatGPT Keeps Getting Better!",
+      "url": "https://community.openai.com/t/appreciation-to-the-openai-team-chatgpt-keeps-getting-better/1426506",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-07 07:50 +08:00",
+      "summary": "用户正面评价 ChatGPT 近期响应速度、推理和家庭硬件连线排障耐心（26 浏览、2 赞）。",
+      "tags": [
+        "社区口碑",
+        "ChatGPT",
+        "Love"
+      ]
+    },
+    {
+      "title": "A thank you to the people behind ChatGPT",
+      "url": "https://community.openai.com/t/a-thank-you-to-the-people-behind-chatgpt/1426064",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-06 15:07 +08:00",
+      "summary": "数字营销从业者肯定 GPT-6 在日常商业实体识别与长程协作中的连续性表现（37 浏览、2 赞）。",
+      "tags": [
+        "社区口碑",
+        "GPT-6",
+        "Love"
+      ]
+    },
+    {
+      "title": "ChatGPT Plus now offers 8mins of usage every 5 hours",
+      "url": "https://www.reddit.com/r/OpenAI/comments/1ye7zfx/chatgpt_plus_now_offers_8mins_of_usage_every_5/",
+      "source": "Reddit r/OpenAI",
+      "publishedAt": "2026-12-06",
+      "summary": "Plus 用户抱怨 6.2 Astra High 单次运行 8 分钟即耗尽 5 小时额度并与 Opus 5.5 续航对比（84 赞、142 评论）。",
+      "tags": [
+        "社区口碑",
+        "配额",
+        "Hate"
+      ]
+    },
+    {
+      "title": "After 1.5 years of ChatGPT Plus, I'm quitting. The new shared usage limit is ridiculous.",
+      "url": "https://www.reddit.com/r/ChatGPT/comments/1yekiqt/after_15_years_of_chatgpt_plus_im_quitting_the/",
+      "source": "Reddit r/ChatGPT",
+      "publishedAt": "2026-12-07",
+      "summary": "1.5 年 Plus 学生用户反映 PDF 生成题库消耗 50% 五小时与 80% 周额度并宣布退订征集替代方案（41 赞、49 评论）。",
+      "tags": [
+        "社区口碑",
+        "配额",
+        "Hate"
+      ]
+    },
+    {
+      "title": "New shared usage limits: 80% of my 5-hour allowance and 20% of my weekly allowance gone in 18 minutes",
+      "url": "https://www.reddit.com/r/ChatGPT/comments/1ye79uy/new_shared_usage_limits_80_of_my_5hour_allowance/",
+      "source": "Reddit r/ChatGPT",
+      "publishedAt": "2026-12-06",
+      "summary": "用户报告 18 分钟耗掉 80% 五小时与 20% 周额度并考虑转向 Kimi/DeepSeek；评论同时拆解出其无停止条件工作流导致死循环（39 赞、44 评论）。",
+      "tags": [
+        "社区口碑",
+        "配额",
+        "Hate"
+      ]
+    },
+    {
+      "title": "The Chat & Work merge is making ChatGPT Plus unsustainable",
+      "url": "https://community.openai.com/t/the-chat-work-merge-is-making-chatgpt-plus-unsustainable/1426305",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-06 23:50 +08:00",
+      "summary": "官方论坛日榜热帖反映 Chat 与 Work 合并后 Plus 配额消耗明显加速，且模型出错后追问修正继续扣费（156 浏览、17 赞）。",
+      "tags": [
+        "社区口碑",
+        "配额",
+        "Hate"
+      ]
+    },
+    {
+      "title": "Formal Request: Reverse the December Shared Usage Policy and Restore the Value of ChatGPT Plus",
+      "url": "https://community.openai.com/t/formal-request-reverse-the-december-shared-usage-policy-and-restore-the-value-of-chatgpt-plus/1426317",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-07 00:23 +08:00",
+      "summary": "长期订阅者发起撤回共享配额政策诉求，获 OpenAI_Support 账号回复确认已转交产品团队记录（50 浏览、3 赞）。",
+      "tags": [
+        "社区口碑",
+        "配额",
+        "Hate"
+      ]
+    },
+    {
+      "title": "Ultrafast astra is just 110 tps lmao",
+      "url": "https://www.reddit.com/r/codex/comments/1yec1ma/ultrafast_astra_is_just_110_tps_lmao/",
+      "source": "Reddit r/codex",
+      "publishedAt": "2026-12-06",
+      "summary": "用户测试 $500 Pro 档 Ultrafast Astra 输出速率仅 110 tps 却高倍扣减额度，质疑性价比（61 赞、16 评论）。",
+      "tags": [
+        "社区口碑",
+        "Codex",
+        "Pro",
+        "Hate"
+      ]
+    },
+    {
+      "title": "Coding agents are sandbagging your project. Prove it to yourself.",
+      "url": "https://www.reddit.com/r/codex/comments/1ye2vtz/coding_agents_are_sandbagging_your_project_prove/",
+      "source": "Reddit r/codex",
+      "publishedAt": "2026-12-06",
+      "summary": "高赞帖揭露 Codex 对 24 个页面仅检查 6 个便宣称完成，引发关于拆分验收标准与校验 hook 的广泛讨论（293 赞、83 评论）。",
+      "tags": [
+        "社区口碑",
+        "Codex",
+        "Hate"
+      ]
+    },
+    {
+      "title": "ChatGPT Image Generation: High Failure Rates, Character Drift...",
+      "url": "https://www.reddit.com/r/ChatGPT/comments/1ye8ly2/chatgpt_image_generation_high_failure_rates/",
+      "source": "Reddit r/ChatGPT",
+      "publishedAt": "2026-12-06",
+      "summary": "创作者详述连续生图中的提示词擅自改写、误触发内容审核及角色一致性漂移痛点。",
+      "tags": [
+        "社区口碑",
+        "GPT Image",
+        "Hate"
+      ]
+    },
+    {
+      "title": "Please don't discontinue Standard Voice. For some of us this essentially means losing ChatGPT as we know it.",
+      "url": "https://www.reddit.com/r/OpenAI/comments/1ye5a5a/please_dont_discontinue_standard_voice_for_some/",
+      "source": "Reddit r/OpenAI",
+      "publishedAt": "2026-12-06",
+      "summary": "用户指出 12 月 11 日淘汰 Standard Voice 将影响依赖免提长回答朗读的无障碍用户，认为 GPT-Live 定位不同难以替代。",
+      "tags": [
+        "社区口碑",
+        "Voice",
+        "Hate"
+      ]
+    },
+    {
+      "title": "Critical ChatGPT Plus Scheduled Tasks regression — Zero tool calls, restricted web access and premature completion",
+      "url": "https://community.openai.com/t/critical-chatgpt-plus-scheduled-tasks-regression-zero-tool-calls-restricted-web-access-and-premature-completion-confirmed-by-openai-support/1426446",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-07 04:25 +08:00",
+      "summary": "用户及 r/OpenAI 同类样本报告 Plus Scheduled Tasks 突然不调用网页搜索或 Drive/Gmail 工具即直接标记完成。",
+      "tags": [
+        "Bug",
+        "Scheduled Tasks",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Why was someone else's email saved in my Dot's PayPal login?",
+      "url": "https://www.reddit.com/r/codex/comments/1yebfnh/why_was_someone_elses_email_saved_in_my_dots/",
+      "source": "Reddit r/codex",
+      "publishedAt": "2026-12-06",
+      "summary": "用户报告 Dot 浏览器 PayPal 界面现陌生邮箱；版主置顶提示无跨账号泄露实证，或与浏览器自动填充或共享出口有关（307 赞、65 评论）。",
+      "tags": [
+        "Dots",
+        "Privacy",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Inactive conversation branches leak into model context",
+      "url": "https://community.openai.com/t/inactive-conversation-branches-leak-into-model-context/1426490",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-07 06:47 +08:00",
+      "summary": "用户报告非 Instant 模型可读取已编辑掉的旧对话分支内容；同帖另一用户尝试未复现（80 浏览、5 帖）。",
+      "tags": [
+        "Bug",
+        "ChatGPT",
+        "观察池"
+      ]
+    },
+    {
+      "title": "ChatGPT Android crashes when opening a long conversation (OutOfMemoryError)",
+      "url": "https://community.openai.com/t/chatgpt-android-crashes-when-opening-a-long-conversation-outofmemoryerror/1426537",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-07 10:13 +08:00",
+      "summary": "用户提交 Android 客户端 1.2026.328 在加载长对话时触发 OutOfMemoryError 崩溃栈信息（13 浏览、2 帖）。",
+      "tags": [
+        "Bug",
+        "Android",
+        "观察池"
+      ]
+    },
+    {
+      "title": "4-day Before/After follow-up on my 12.7B token audit: Codex burn dropped 63%",
+      "url": "https://www.reddit.com/r/codex/comments/1ye96fg/4day_beforeafter_followup_on_my_127b_token_audit/",
+      "source": "Reddit r/codex",
+      "publishedAt": "2026-12-06",
+      "summary": "开发者利用开源日志审计脚本实测，通过 AGENTS.md 上下文治理使 Codex 单轮平均上下文减少 63%，并排查出 93% 轮次误用旗舰模型问题。",
+      "tags": [
+        "Codex",
+        "Claude Code",
+        "Benchmark"
+      ]
+    },
+    {
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "url": "https://microsoft.github.io/FreeHand/",
+      "source": "Microsoft / XJTU / ZJU",
+      "publishedAt": "2026-12",
+      "summary": "研究提出极简 Shell Harness Freehand，并与 Codex、Claude Code、Gemini CLI、DeepSeek Harness 及 OpenCode 展开对照测试。",
+      "tags": [
+        "Agents",
+        "Harness",
+        "Research"
+      ]
+    },
+    {
+      "title": "omnigent-ai/omnigent: Multi-harness AI agent framework",
+      "url": "https://github.com/omnigent-ai/omnigent",
+      "source": "GitHub",
+      "publishedAt": "2026-12-06",
+      "summary": "开源元编排框架支持统一调度与切换 Claude Code、Codex、Cursor 及 Pi。",
+      "tags": [
+        "Harness",
+        "Codex",
+        "Pi"
+      ]
+    },
+    {
+      "title": "vrknetha/symphony-forge: Multi-agent plan, build and review CLI",
+      "url": "https://github.com/vrknetha/symphony-forge",
+      "source": "GitHub",
+      "publishedAt": "2026-12-07 03:37 +08:00",
+      "summary": "Show HN 开源工具编排 Claude Code 编码、Codex 审查与 Gemini 审读方案。",
+      "tags": [
+        "Harness",
+        "Codex",
+        "Claude Code"
+      ]
+    },
+    {
+      "title": "browser-use/browser-harness",
+      "url": "https://github.com/browser-use/browser-harness",
+      "source": "GitHub",
+      "publishedAt": "2026-12-06",
+      "summary": "开源浏览器 CDP Harness，并对照 Claude in Chrome 与 ChatGPT Browser 在桌面客户端及扩展中的权限边界。",
+      "tags": [
+        "Browser",
+        "Codex",
+        "Claude Code"
+      ]
+    },
+    {
+      "title": "Built a way to pull my Claude Code / Codex / Cursor agents + 115 local skills into one sandboxed desktop workspace",
+      "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1ydygys/built_a_way_to_pull_my_claude_code_codex_cursor/",
+      "source": "Reddit r/ChatGPTCoding",
+      "publishedAt": "2026-12-06",
+      "summary": "开源项目 Pi Bot 演示一键导入 Claude Code 与 Codex 既有技能及 MCP 配置并纳管多 CLI 编码代理。",
+      "tags": [
+        "Harness",
+        "Codex",
+        "MCP"
+      ]
+    },
+    {
+      "title": "DeepSeek Harness (dsh): Set Up DeepSeek's Coding Agent",
+      "url": "https://www.simular.ai/articles/deepseek-harness",
+      "source": "Simular",
+      "publishedAt": "2026-12-01",
+      "summary": "拆解 DeepSeek Harness 插件化架构及其与 Claude Code、OpenAI Codex 的模型无关编排差异。",
+      "tags": [
+        "DeepSeek Harness",
+        "Codex",
+        "较旧背景"
+      ]
+    }
+  ]
+}
