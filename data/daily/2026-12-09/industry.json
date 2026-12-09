@@ -1,0 +1,1136 @@
+{
+  "slug": "ai-industry",
+  "title": "主流 AI / Agent 厂商技术动态日报",
+  "description": "2026-12-09 行业雷达：Google 发布 Nano Banana 3 与 Magenta RealTime 3；Meta 推出 Muse Ember 1.1；Reflection 完成 Beam 2 预训练；字节梁汝波兼任 Seed 负责人；MiniMax 开源 MiniMax Code 并推 FLE v1.0；Kimi K3.1 Pro 在 UK AISI 攻防靶场比肩 Claude Mythos 5；xAI 发布 Grok Bot 1.9.0。",
+  "tags": [
+    "AI",
+    "Agent",
+    "Industry",
+    "Research"
+  ],
+  "order": 40,
+  "updatedAt": "2026-12-09T11:24:54+08:00",
+  "image": {
+    "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/nano-banana__blog-header__light__16-9.width-1300.png",
+    "alt": "Google 发布新一代图像生成与精准编辑模型 Nano Banana 3 官方题图",
+    "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+    "caption": "图片来源：Google 官方博客"
+  },
+  "scan": {
+    "checkedSources": [
+      "https://blog.google/rss/",
+      "https://deepmind.google/blog/rss.xml",
+      "https://ai.google.dev/gemini-api/docs/changelog",
+      "https://aistudio.google.com/docs/changelog?auto_signin=false",
+      "https://magenta.withgoogle.com/magenta-realtime-3",
+      "https://github.com/google-gemini/gemini-cli/releases",
+      "https://research.meta.ai/",
+      "https://dev.meta.ai/",
+      "https://about.fb.com/news/",
+      "https://github.com/facebookresearch",
+      "https://github.com/meta-llama",
+      "https://blogs.microsoft.com/",
+      "https://www.microsoft.com/en-us/research/blog/",
+      "https://www.microsoft.com/en-us/security/blog/",
+      "https://github.com/microsoft",
+      "https://aws.amazon.com/blogs/machine-learning/",
+      "https://blogs.nvidia.com/",
+      "https://developer.nvidia.com/blog/",
+      "https://github.com/NVlabs",
+      "https://newsroom.amd.com/",
+      "https://reflection.ai/blog",
+      "https://worldlabs.ai/blog",
+      "https://www.perplexity.ai/hub/blog",
+      "https://www.aisi.gov.uk/blog",
+      "https://huggingface.co/blog",
+      "https://allenai.org/blog",
+      "https://openrouter.ai/state-of-ai/2026",
+      "https://x.ai/news",
+      "https://grok.com/news",
+      "https://grok.com/builders",
+      "https://grok.com/product/changelog",
+      "https://grok.com/product/bot/changelog",
+      "https://grok.com/product/grok/changelog",
+      "https://grok.com/product/build/changelog",
+      "https://grok.com/product/api/changelog",
+      "https://docs.grok.com/developers/release-notes",
+      "https://cursor.com/changelog",
+      "https://status.x.ai/api/compat/summary.json",
+      "https://github.com/xai-org",
+      "https://forum.cursor.com/",
+      "https://mistral.ai/news",
+      "https://github.com/mistralai",
+      "https://cohere.com/blog",
+      "https://github.com/cohere-ai",
+      "https://changelog.langchain.com/",
+      "https://docs.langchain.com/langsmith/changelog",
+      "https://github.com/langchain-ai",
+      "https://www.llamaindex.ai/blog",
+      "https://github.com/run-llama",
+      "https://docs.together.ai/docs/changelog",
+      "https://www.alibabacloud.com/help/en/model-studio/",
+      "https://github.com/QwenLM",
+      "https://github.com/alibaba",
+      "https://github.com/modelscope",
+      "https://github.com/bytedance",
+      "https://github.com/PaddlePaddle",
+      "https://github.com/baidu",
+      "https://github.com/Tencent-Hunyuan",
+      "https://github.com/Tencent",
+      "https://github.com/deepseek-ai",
+      "https://github.com/zai-org",
+      "https://github.com/MoonshotAI",
+      "https://stepfun.com/step-5/",
+      "https://github.com/stepfun-ai",
+      "https://github.com/MiniMax-AI",
+      "https://devin.ai/blog",
+      "https://github.com/cline/cline",
+      "https://github.com/earendil-works",
+      "https://github.com/NousResearch/hermes-agent",
+      "https://github.com/anomalyco/opencode",
+      "https://github.com/stablyai/orca",
+      "https://www.latent.space/feed",
+      "https://www.dwarkesh.com/feed",
+      "https://feeds.megaphone.fm/nopriors",
+      "https://feeds.megaphone.fm/RINTP3108857801",
+      "https://feeds.simplecast.com/JGE3yC0V",
+      "https://feeds.simplecast.com/XPOpH7r4",
+      "https://feeds.simplecast.com/JT6pbPkg",
+      "https://feeds.megaphone.fm/nvidiaaipodcast"
+    ],
+    "failedSources": [
+      "https://x.ai/news (直接 HTTP GET 返回 403 Forbidden，已改用 google:browse 完成核验并确认自 9 月 21 日 Grok 4.7 后无新增)",
+      "https://status.x.ai/api/v2/summary.json (直接访问返回 403 Forbidden，已改用 compat/summary.json 核验全部正常)",
+      "https://ai.meta.com/blog/ (返回 HTTP 400 Bad Request，已改用 research.meta.ai、dev.meta.ai 与 about.fb.com/news 完成核验)",
+      "https://hy.tencent.ai/research/hybiobench (返回 HTTP 567 防护拦截，已通过 GitHub Tencent-Hunyuan/HyBioBench 核验 data-v1.0 发布)",
+      "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/ (直接 Python HTTP GET 返回 403，已改用 google:browse 全文核验)",
+      "https://research.baidu.com/ (页面返回“百度研究院 - 网站维护中”，已改用 PaddlePaddle/baidu GitHub 与新闻检索复核，确认无模型/平台新增)",
+      "X / twitter.com (未认证环境无法直接访问，未将其作为独立核验来源)"
+    ],
+    "candidateCount": 118,
+    "secondPass": false
+  },
+  "content": "主采集窗口为 **2026-12-08 11:00 至 2026-12-09 11:22 +08:00**（近两日补充覆盖 24–48 小时，近三日补充覆盖 48–72 小时），全面核验海内外主流 AI / Agent 厂商官方博客、Changelog、GitHub 发布、安全公告、硬件与科研合作、技术播客及编码 Agent 厂商级动态。与昨日基线（`2026-12-08`）严格去重，并按照同日第 1 批专题分工标注 Anthropic/Claude（详见 Claude 专题页）、OpenAI（详见 OpenAI 专题页）及开源编码脚手架（详见开源专题页）。\n\n## 今日概览\n\n过去 24 小时全球 AI 与 Agent 产业呈现「**多模态精准可控生成**」、「**低成本高速执行型子代理**」与「**安全治理与本地沙箱**」三条主线并进的格局：\n\n1. **海外大厂模型与运行时双线落地**：Google 正式推出 **[Nano Banana 3](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)**（原生 RGBA 透明通道、3–6 全画布图层拆解、可编辑 SVG、4K 输出与 8K 超分，部分扩展能力由 Gemini 4 Hydrogen 驱动），并在 AI Studio 上线 **Managed Agents Dashboard** 与 Cron/Webhook 触发；同时发布 2.3B 端到端全双工实时伴奏模型 **Magenta RealTime 3**（MacBook MLX 端侧仅 28 ms/帧）。Meta 发布轻量原生多模态执行模型 **Muse Ember 1.1**，Intelligence Index 提升至 41、单任务成本再降约 50% 至 \\$0.077 且通过稀疏注意力取消长上下文溢价；Reflection AI 完成 839B/39B MoE 模型 **Beam 2 Base**（30.7T token）预训练；World Labs 公开 14B 全能世界模型 **Atlas** 技术报告并计划 2027 年初开源。\n\n2. **中国厂商组织重整与代码/评测/端侧突围**：字节跳动 CEO 梁汝波于 12 月 8 日晚全员信宣布亲自兼任 **Seed Model** 负责人，吴永辉、项亮、时光、朱文佳及谭待向其汇报，即梦/剪映/CapCut 同步接入阿里 HappyWan。**MiniMax** 开源 **MiniMax Code** 脚手架与技术报告（MIT 协议、230 项任务节省 57% token，详见开源专题页）并发布长程金融评估 **Finance Last Exam (FLE v1.0)**；**Moonshot Kimi** 的 **Kimi K3.1 Pro** 成为首个在英国 AISI 新网络靶场表现比肩 Claude Mythos 5 的开源权重模型（详见 Claude 专题页、详见开源专题页）；**腾讯混元**发布 **HyBioBench data-v1.0**，**阶跃星辰** STEPX Neo 官宣支持微信 A2A，**DeepSeek** 三月内连投三家机器人创业公司（宇树、理格万物、上海温宇瓦力）。\n\n3. **xAI / Grok、安全治理与编码 Agent 生态**：xAI 发布 **Grok Bot 1.9.0**（购物流程、Outlook `.eml`、受信任 CA、个人 Tailscale 与 20 轮防死循环上限），但社区同日反馈 Bot Computer 升级后出现 OOM/不可达故障，TypeScript SDK 同步开启 `/v1/realtime` 语音 PR；微软总裁 Brad Smith 发布 AI 安全五步立法白皮书，微软安全团队另披露 ClickFix 攻击首次劫持本地 **OpenCode** 窃密（详见开源专题页）；Cognition 披露 NASA JPL 借 Devin 十周完成 OpenSysML（详见 AaaS 专题页）；OpenRouter 年度报告显示过去一年 3.13 千万亿 token 中 **Agent 流量已占 79%**（详见开源专题页）。\n\n### 核心厂商覆盖速览\n\n| 板块 | 厂商 / 平台 | 今日状态 | 核心摘要与专题归属 |\n| :--- | :--- | :--- | :--- | \n| 海外大厂 | Google / DeepMind | **重点更新** | Nano Banana 3（含 AI Studio Managed Agents Dashboard）、Magenta RealTime 3、Gemini CLI v0.73.0 |\n| 海外大厂 | Meta AI | **重点更新** | Muse Ember 1.1 发布（Intelligence Index 41、稀疏注意力取消长上下文加价）、WhatsApp 端侧 Scam Alert Beta |\n| 海外大厂 | Microsoft / AWS / NVIDIA / AMD | **重点更新** | 微软 AI 安全立法白皮书 & ClickFix-OpenCode 披露；AWS Strands Box / Odyssey B200；NVIDIA 试点 Perplexity Computer / Amazon Ergo / nanolize；AMD 全栈报告 |\n| 海外大厂 | Anthropic / OpenAI | **重点更新（跨专题）** | Anthropic PR 翻倍、Harness 演进与矮行星发现（详见 Claude 专题页）；OpenAI 漏洞响应 220 次与 Update-Aware Reasoning（详见 OpenAI 专题页） |\n| 海外前沿 | Reflection / World Labs / Perplexity / Ai2 / HF / xAI | **重点更新** | Beam 2 Base 预训练、Atlas 14B、Perplexity Security Teammates GA、SPECTER3、HF 后量子 SSH、Grok Bot 1.9.0 |\n| 海外常规 | Mistral / Cohere / LangChain / LlamaIndex / Together AI | **SDK 常规或无新增** | Mistral/Cohere/LangChain 仅 CLI/SDK 小版本；LlamaIndex 12-07 ParseBench-2 补录、今日无新增；Together AI 无新增 |\n| 中国厂商 | 字节跳动 / 阿里 Qwen / 腾讯混元 | **重点更新** | 字节梁汝波兼任 Seed 负责人 & 即梦接入 HappyWan；阿里 qwen-code/skill-up/FunASR 更新；腾讯混元 HyBioBench data-v1.0 & WePocketModel |\n| 中国厂商 | Moonshot Kimi / MiniMax（分列） | **重点更新** | Kimi K3.1 Pro AISI 攻防比肩 Mythos 5 & CLI Canary；MiniMax 开源 MiniMax Code & 发布 FLE v1.0 金融基准 |\n| 中国厂商 | 阶跃星辰 / DeepSeek / 百度 / 智谱 | **重点或无新增** | 阶跃 STEPX Neo 微信 A2A；DeepSeek 连投三家机器人企（DSH 无新增）；百度（官网维护）与智谱无模型/平台级新增 |\n| 编码 Agent | Cognition / Nous / OpenCode / Orca / Cline / Pi / DSH | **生态分化** | Devin×NASA JPL OpenSysML（详见 AaaS 专题页）；Hermes v1.0.0 转正云化；OpenCode v2.4.6、Orca v1.4.299、Cline 仅日常修补、Pi/DSH 无新增（均详见开源专题页） |\n\n---\n\n## 优先动态（24 小时）\n\n| 厂商 / 机构 | 标题 | 类型 | 日期/状态 | 中文摘要 | 为什么重要 | 来源链接 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Google / DeepMind** | Nano Banana 3 发布与全生态落地 | 模型发布 | `2026-12-08`（已确认） | 推出新一代图像生成与精细编辑模型，支持 1M 上下文输入、4K 输出与 8K 超分、原生 RGBA 透明通道、3–6 层全画布分层及可编辑 SVG；官方 Model Card 指出部分扩展能力由 Gemini 4 Hydrogen 驱动，同步登陆 Gemini App、Search、Flow、Antigravity、Vertex AI、Adobe 与 Figma Weave。 | 将 AI 图像生成从「一次性出图」推进至原生图层化、矢量与像素级精确可控工作流，直接嵌入主流创意工具链。 | [Google 官方博客](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/) / [Model Card](https://deepmind.google/models/model-cards/nano-banana-3/) / [Google Cloud](https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3) |\n| **Google AI Studio** | 上线 Managed Agents Dashboard 与 Nano Banana 3 GA | 平台更新 | `2026-12-08`（已确认） | 12 月 8 日上线 `gemini-nano-banana-3` 付费 GA，同时在 **Observe > Agents** 推出 Managed Agents Dashboard，支持可视化观测、修改配置、通过 Cron 定时或 Webhook 触发 API 部署的 Gemini Managed Agents，并可检查 `/workspace` 与出站域名白名单。 | Google 补齐托管式 Agent 的可观测、定时调度与沙箱审计面板，直接对标 Claude Managed Agents 生产化闭环。 | [AI Studio Changelog](https://aistudio.google.com/docs/changelog?auto_signin=false) |\n| **Google Magenta** | Magenta RealTime 3 (MRT3) 开源发布 | 开源模型 | `2026-12-08`–`12-09`（已确认） | 发布 2.3B 参数流式 Encoder-Decoder Transformer 全双工音频伴奏模型，采用 40 ms 帧（25 Hz SpectroStream）、320 ms 因果前瞻与 Distance-Aware Dropout；8-bit 量化加单步蒸馏可在 MacBook 上以 C++/MLX 跑出 28 ms/帧（RTF 0.70），代码 Apache 2.0、权重 CC BY 4.0，配套 macOS HelloA2A 应用。 | 首次把全双工专业级实时音乐交互压入消费级笔记本端侧延迟边界，验证低帧延音频流式生成工程范式。 | [Magenta 官网](https://magenta.withgoogle.com/magenta-realtime-3) / [GitHub v3.0.0](https://github.com/magenta/magenta-realtime/releases/tag/v3.0.0) / [Hugging Face](https://huggingface.co/google/magenta-realtime-3) |\n| **Meta AI** | Muse Ember 1.1 发布：降本 50% 的执行型子代理模型 | 模型发布 | `2026-12-08`（已确认） | 轻量原生多模态模型，Artificial Analysis Intelligence Index 从 1.0 版的 36 升至 41（超过 Haiku 5.5 的 37），Terminal-Bench 4.1-AA 达 54.0、OSWorld 2.1 达 75.7/39.1；单任务平均成本约 \\$0.077（降半），依靠稀疏注意力取消长上下文溢价，定价 \\$0.07/\\$0.35/\\$0.002（每百万输入/输出/缓存 token），12 月 15 日前多平台免费。 | 面向多代理编排中的高频 Subagent 定位清晰，长上下文不加价与 30% 降价将显著压低多步骤编码/执行成本。 | [Meta Research](https://research.meta.ai/blog/muse-ember-1-1) / [Meta Developer](https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1) |\n| **Meta** | WhatsApp 测试端侧模型防骗警报 Scam Alert | 产品安全 | `2026-12-08`（已确认） | 在限量 Beta 测试中引入在手机端本地运行的轻量模型，当非联系人发起高风险对话（如仿冒官方、索要验证码或资金诱导）时弹窗预警，消息内容不离开本地设备。 | 展示社交平台以超小端侧模型落地上亿级用户即时风控的隐私优先路径。 | [Meta Newsroom](https://about.fb.com/news/2026/12/introducing-scam-alert-on-whatsapp/) |\n| **Reflection AI** | 完成 839B/39B MoE「Beam 2 Base」预训练 | 预训练研究 | `2026-12-08`（已确认） | 公布 839B 总参数/39B 激活参数 MoE 模型在 30.7T token 上的预训练细节：采用 4 流范数固定残差、MuonH 优化器、精确分位负载均衡与 GLAD-MTP（推理提速 30–50%），训练有效吞吐率 92.4% 且零回滚，在三套严格去污染保留集上超越所有实测开源基座；目前仍在中/后训练阶段（暂未放权重），呼吁建立独立困惑度公开基准。 | 披露 800B+ 级稀疏 MoE 与 MuonH 大规模零回滚工程细节，并将推理加速提前内嵌进预训练目标。 | [Reflection AI 博客](https://reflection.ai/blog/pretraining-beam2) |\n| **World Labs (AMD 生态)** | Atlas 14B 全能世界模型技术报告 | 研究报告 | `2026-12-08`（已确认） | 公开 14B 参数逐帧自回归扩散模型 Atlas：一次生成多达 128 视角 1280×720 场景、蒸馏至 8 步，通过 RICE 相机编码与尺度锚点统一 3D 重建、3D 生成与 4D 动态合成；Atlas-3D 领跑 7 项深度基准（25.5e-3 AbsRel）并在 Orbia 获 85.8 分，计划 2027 年初开源代码与权重。 | 以统一空间原语打通 3D 重建与 4D 动态仿真，为具身智能与空间计算提供开源基座路线图。 | [World Labs 博客](https://worldlabs.ai/blog/atlas-paper) |\n| **字节跳动** | CEO 梁汝波兼任 Seed Model 负责人并调整 AI 汇报线 | 组织战略 | `2026-12-08`（已确认） | 梁汝波 12 月 8 日晚全员信宣布亲自兼任核心大模型研发团队 Seed Model 负责人，吴永辉、项亮、时光、朱文佳直接向其汇报；火山引擎总裁谭待向梁汝波汇报；韩尚佑转任 AI 新业务孵化，支颖统管战略及剪映/CapCut 全球产品线。 | 一号位下沉直接统管基础模型与云服务，标志字节把底层模型迭代与 AI 应用变现提至最高优先级。 | [证券之星 / 晚点讯息](https://hk.stockstar.com/IG2026120900012125.shtml) |\n| **字节跳动 / 多模型生态** | 即梦、剪映、CapCut 同步上线阿里 HappyWan | 生态集成 | `2026-12-08`（已确认） | 字节旗下即梦 AI、剪映、CapCut 与海外版 Dreamina AI 于 12 月 8 日上线阿里近期发布的视频生成模型 HappyWan，作为平台可选创作模型之一向创作者开放（未证实竞争传闻另列观察池）。 | 反映头部应用平台正从「单家模型封闭」走向多模型路由与外部爆款模型快速接入。 | [观察者网](https://www.guancha.cn/CaiJing/2026_12_08_911587.shtml) |\n| **MiniMax** | 开源 MiniMax Code 并披露技术报告：省 57% Token | 开源/研究 | `2026-12-08`–`12-09`（已确认） | MIT 开源 CLI/Agent 框架与技术报告（基于 M4 检查点评测 8 种脚手架共 230 项任务）：通过 QuickJS Wasm 程序化工具调用（`run_code`）、缓存友好型压缩与 Bunny 多代理编排，在持平 Claude Code 质量下节省 **57% token**、单任务成本降至不到一半（详见开源专题页）。 | 用可量化数据证明在同等基座下，Harness 工程优化可将长程编码代理成本腰斩。 | [MiniMax Code 中文报告](https://github.com/MiniMax-AI/minimax-code/blob/main/README_ZH.md) / [凤凰网](https://i.ifeng.com/c/8yhviqQcLa1) |\n| **MiniMax** | 发布 Finance Last Exam (FLE v1.0) 长程金融基准 | 基准发布 | `2026-12-08`（已确认） | 联合约 40 名金融从业者共建 28 项长程复杂金融任务，覆盖 5 大细分领域与 7 大市场，单任务最多含 587 份含噪虚拟数据室文件，并设置 1,346 项二元核验点及 89 条一票否决硬红线。 | 将金融 Agent 评测从问答推向「多文档交叉核查 + 严格合规红线」的真实投行/投研场景。 | [FLE 官网](https://financelastexam.ai/) / [GitHub 仓库](https://github.com/MiniMax-AI/Finance-Last-Exam) |\n| **Moonshot Kimi / UK AISI** | Kimi K3.1 Pro 网络靶场攻防能力比肩 Claude Mythos 5 | 安全实测 | `2026-12-08`（已确认） | 英国 AI 安全研究所（AISI）实测显示，Kimi K3.1 Pro 成为首个在加固版 `Doing Life`（3/10 次通关，单次 API 成本约 \\$42，对比 Mythos 5 为 2/10）及 `DL Advanced`（1/10 通关且零拒答）比肩 Claude Mythos 5 的开源权重模型；不过两者均未解出高难 `Zero Energy`（详见 Claude 专题页、详见开源专题页）。 | 开源权重模型在复杂渗透链路中首次追平闭源旗舰，促使各国安全机构重新评估开源网络能力基线。 | [UK AISI 博客](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges) |\n| **腾讯混元 / 腾讯** | 发布 HyBioBench data-v1.0 与 WePocketModel | 科研基准/应用 | `2026-12-08`–`12-09`（已确认） | 腾讯混元与生命科学实验室发布 `HyBioBench data-v1.0`，开放 19 项端到端生物医学研究 Agent 评测任务与核验数据集；此外腾讯 `WePocketModel` 同步在官方新闻列表更新端侧社区应用能力。 | 推动 AI4Science 从单点问答迈向可复现的生命科学多步工作流评测。 | [HyBioBench data-v1.0](https://github.com/Tencent-Hunyuan/HyBioBench/releases/tag/data-v1.0) / [WePocketModel](https://github.com/Tencent/WePocketModel) |\n| **阶跃星辰** | STEPX Neo 手机官宣支持微信 A2A 交互 | 终端智能体 | `2026-12-08`（已确认） | 阶跃终端公布 STEPX Neo 硬件与个人智能体「阶跃 Amoo」将支持通过语音授权实现微信生态 Agent-to-Agent（A2A）自动发送消息与语音/视频通话。 | 国内主流消费硬件首次将 A2A 代理间协议打通至国民级社交入口。 | [IT 之家](https://www.ithome.com/1/038/695.htm) |\n| **Microsoft** | Brad Smith 提出 AI 安全五步立法方案，呼吁 2027 年 H1 出台法案 | 政策治理 | `2026-12-08`（已确认） | 微软发布安全白皮书，提议美国国会在 2027 上半年立法：对破密/递归自改进等危险能力设法律红线、对闭源前沿模型施行政府前置评估与叫停权（豁免中小/开源权重模型）、推行算力 KYC、强化 Agent 内部威胁隔离与国际规则协调。 | 微软明确将监管锋芒聚焦「闭源超大算力前沿模型」同时豁免开源生态，成为行业游说风向标。 | [Microsoft 官方博客](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/) |\n| **Microsoft Threat Intelligence** | 披露 ClickFix 攻击劫持本地 OpenCode 窃取加密用户资产 | 安全威胁 | `2026-12-08`（已确认） | 攻击者以伪造 reCAPTCHA 诱导运行 PowerShell，在植入恶意浏览扩展的同时部署每小时轮询的 `run-ai.ps1`，后台静默调用正版 **OpenCode**（配免费模型与伪装成「紧急备份」的 prompt）窃取设备指纹与 Chrome/Edge Cookie（详见开源专题页）。 | 首次记录恶意软件把通用开源 Coding Agent 当作高自由度自适应窃密执行器，提示企业必须对本地 Agent 运行时做权限治理。 | [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/) |\n| **AWS** | Strands Box + Bedrock AgentCore Runtime 多层隔离与 Odyssey B200 加速 | 云基建/Agent | `2026-12-08`（已确认） | 公布三项工程实践：1）Bedrock AgentCore Runtime 的 Firecracker 微虚机结合 Strands Box 内核/Dogwood 策略沙箱与外部 Gateway 凭证注入实现 Agent 零密钥执行；2）Odyssey 世界模型在 EC2 P6-B200 达 13.3 FPS（提速 2.1×）；3）Amazon Transcribe 发布同步低延迟 API。 | 为企业生产级代码/网页 Agent 提供标准化多租户安全参考架构，同时展示 B200 上世界模型实时化进展。 | [Strands Box 方案](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/) / [Odyssey B200](https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/) / [Transcribe 同步 API](https://aws.amazon.com/blogs/machine-learning/get-transcripts-in-seconds-with-the-new-amazon-transcribe-synchronous-api/) |\n| **Perplexity / NVIDIA** | Security Teammates GA；NVIDIA 内部试点超 200 万次与 Portable Computer | 企业代理/端侧 | `2026-12-08`（已确认） | Perplexity 面向企业安全团队正式上线 6 类 **Security Teammates**（含告警分诊、漏洞赏金、依赖安全等，沙箱多模型交叉核验+人工审批）；NVIDIA 同期披露内部 200 万+次 Perplexity Computer 试点（平均 15 动作/会话），并推出基于 DGX/RTX Spark 本地 Nemotron 3.5 Bolt 与 Windows OpenShell 沙箱的 Portable Computer 方案。 | 从大型芯片厂百万级真实工单验证多步骤 Agent 在运维与 SecOps 中的替代价值，并打通端云协同个人工作站。 | [Perplexity Security Teammates](https://www.perplexity.ai/hub/blog/always-on-defense-with-perplexity-teammates) / [NVIDIA × Perplexity](https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/) |\n| **NVIDIA / Amazon / NVlabs** | Amazon Ergo 在 Vera Rubin/Blackwell 调优、Health Validation、Parabricks v4.8 与 nanolize | 基础设施/开源 | `2026-12-08`（已确认） | 1）NVIDIA 联合发布 1.1T MoE / 55B 激活 1M 上下文编码模型 Amazon Ergo 在 Blackwell/Vera Rubin 与 SGLang 上的吞吐调优；2）发布 AI 工厂集群节点体检工具 **Health Validation** 与 **Parabricks v4.8**（DeepSap）；3）NVlabs 开源代码简化代理 **nanolize**，冻结测试下节省 45.3%–58.8% token（详见开源专题页）。 | 覆盖万卡集群硬件体检、超大 MoE 编码推理及自动化代码精简降本全栈环节。 | [Amazon Ergo](https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/) / [Health Validation](https://developer.nvidia.com/blog/evaluating-gpu-node-health-in-ai-factories-with-nvidia-health-validation/) / [Parabricks v4.8](https://developer.nvidia.com/blog/reduce-reference-bias-and-improve-splice-junction-detection-with-nvidia-parabricks-and-deepsap/) / [NVlabs/nanolize](https://github.com/NVlabs/nanolize) |\n| **AllenAI / Hugging Face** | SPECTER3 学术检索模型与 HF Git SSH 后量子加密切换 | 开源/安全 | `2026-12-08`–`12-09`（已确认） | AllenAI 发布 270M–4B 四档 **SPECTER3**（32K 上下文，SPECTER-Bench 54 项实测均分 0.828 nDCG@10）；Hugging Face 于 12 月 9 日 09:00 UTC 将 Hub Git SSH 密钥交换/宿主密钥切至后量子 `mlkem768x25519-sha256` 与 `ssh-mldsa44-ed25519`（均详见开源专题页）。 | 学术文献检索与全球核心模型托管基础设施同步完成长上下文与后量子密码代际升级。 | [SPECTER3](https://huggingface.co/blog/allenai/specter3) / [HF 后量子 SSH](https://huggingface.co/blog/ssh-post-quantum) |\n| **Anthropic** | PR 每 45 天翻倍、Agent Harness 解绑、Workload 鉴权与矮行星发现 | 工程/安全/科研（跨专题） | `2026-12-08`–`12-09`（已确认） | 发布多篇工程与科研文章：内部 PR 量每 45 天翻倍的架构改造、Unhobbling Agent Harnesses 智能体脚手架复盘、零常驻密钥 Workload Authorization Grant 规范、密码分析安全机制，以及协助天文学家从公开档案新发现矮行星（全部细节**详见 Claude 专题页**）。 | 全面展示 Claude Code 大规模内用与零常驻凭证企业治理方案。 | [PRs 翻倍](https://claude.dev/blog/our-prs-doubled-every-45-days/) / [Unhobbling Harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) / [Workload Auth](https://claude.com/resources/articles/workload-authorization-grant) / [密码分析防护](https://claude.com/changelog/cyber-safeguards-cryptanalysis) / [矮行星研究](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data) |\n| **OpenAI** | AI 驱动 220 次漏洞响应、Update-Aware Reasoning 与企业客户案例 | 安全/对齐/企业（跨专题） | `2026-12-08`–`12-09`（已确认） | 披露 GPT-6.2 Astra 在 220 次真实应急漏洞响应中的实战方法论；发表 Update-Aware Reasoning 缓解多轮指令覆盖漂移研究；公布 Perplexity 部署安全 Codex 与对冲基金 Millennium 扩大全员接入案例（全部细节**详见 OpenAI 专题页**）。 | 从防御工程、多轮指令优先级对齐到大金融/AI 公司生产落地形成完整闭环。 | [漏洞响应实战](https://openai.com/index/vulnerability-response-with-ai/) / [Update-Aware Reasoning](https://openai.com/safety-alignment/update-aware-reasoning/) / [Perplexity Codex](https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex/) / [Millennium 案例](https://openai.com/index/millennium-expands-openai-access/) |\n| **Cognition (Devin)** | OpenMBEE 与 NASA JPL 借 Devin 10 周完成 OpenSysML | 工程案例（跨专题） | `2026-12-08`（已确认） | OpenMBEE 与 NASA JPL 联合使用 Devin 在 10 周内完成开源系统建模平台 OpenSysML，在全部 17,228 次代码提交中 **Devin 贡献占比达 80.8%**（**详见 AaaS 专题页**）。 | 航天级系统工程软件验证了多异步编程 Agent 主导大型仓库交付的现实生产力。 | [Devin 官方案例](https://devin.ai/blog/opensysml) |\n| **Canva / Inco AI / White Circle** | Canva 发布重构平台 Cora；Inco AI 获 4500 万美元、White Circle 获 6000 万美元 | 生态产品与融资 | `2026-12-08`（已确认） | Canva 推出彻底重构的 Agentic 设计平台 **Cora**（对比 Canva 2.0 成本降 90%）；推理自动化公司 **Inco AI** 完成 4500 万美元种子轮推进 DFlash 2 优化；Agent 安全公司 **White Circle** 获 DST Global 领投 6000 万美元 A 轮（估值 5 亿美元）。 | 资本与头部 SaaS 同步押注「Agent 推理降本」与「运行时安全护栏」两大赛道。 | [Canva Cora](https://siliconangle.com/2026/12/08/canva-unveils-cora-rebuilding-its-agentic-ai-platform-from-the-ground-up/) / [Inco AI](https://siliconangle.com/2026/12/08/inco-ai-raises-30m-to-automate-ai-inference-optimization-at-scale/) / [White Circle](https://siliconangle.com/2026/12/08/ai-agent-safety-startup-white-circle-closes-60m-investment/) |\n| **DeepSeek** | 三个月内连投三家机器人企业（宇树、理格万物、上海温宇瓦力） | 产业投资 | `2026-12-08`–`12-09`（已确认） | 第一财经与 TechNode 梳理工商信息显示，DeepSeek 近期连续参股上海温宇瓦力机器人（持股 14.3%）、杭州理格万物并向宇树科技出资约 1.41 亿元，三个月内形成具身智能连续布局（融资传闻另见观察池；DSH 开源提交无新增，详见开源专题页）。 | 显示大模型厂商正加速向本体与运动控制端延伸具身智能实验床。 | [第一财经](https://m.yicai.com/news/103473799.html) / [TechNode](https://technode.com/2026/12/08/deepseek-takes-stake-in-shanghai-robotics-startup/) |\n| **AMD** | 发布 Creative Strategies 全栈 AI 调研与高管交接公告 | 生态战略 | `2026-12-08`（已确认） | AMD 联合 Creative Strategies 发布企业 AI 基础设施全栈竞争调研报告，同步公布 CFO 等管理层交接安排。 | 强化软硬一体生态对标英伟达的数据中心话语权。 | [AMD Newsroom](https://newsroom.amd.com/news/creative-strategies-research-supports-amd-full-stack-strategy/) |\n| **OpenRouter** | 2026 年度 State of AI 报告：Agent 占 79% Token 流量 | 行业基准（跨专题） | `2026-12-08`（已确认） | 报告显示平台年路由量达 **3.13 千万亿 token**，其中 Agent 工作负载占比高达 79%；开源权重模型吞吐占 78% token，而闭源模型仍拿走约 75% 营收（详见开源专题页）。 | 揭示当前 AI 算力消费结构已全面由单轮对话切换至高频多轮 Agent 循环。 | [OpenRouter State of AI](https://openrouter.ai/state-of-ai/2026) |\n\n---\n\n## 常规检查\n\n以下为常规 CLI/SDK 维护更新，以及经核验**本窗口无新增**（不重复昨日已报道历史版本）的厂商明细：\n\n| 厂商 / 组织 | 标题 | 类型 | 日期/状态 | 中文摘要 | 为什么重要 | 来源链接 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Google** | Gemini CLI `v0.73.0` | CLI 更新 | `2026-12-08`（已确认） | 常规命令与终端交互工具维护发版，官方博客主更新聚焦 Nano Banana 3 与 AI Studio。 | 保持官方命令行代理工具与新版模型端点同步。 | [gemini-cli v0.73.0](https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0) |\n| **Mistral** | `mistralai/cli` `cli/v0.23.0` | CLI 更新 | `2026-12-08 16:53`（已确认） | 官方 CLI 例行小版本迭代；`mistral.ai/news` 与核心模型仓库本窗口**无新增模型发布**。 | 确认 Mistral 今日仅工具链微调，无重大模型或平台变动。 | [mistralai/cli v0.23.0](https://github.com/mistralai/cli/releases/tag/cli/v0.23.0) |\n| **Cohere** | `cohere-compass-sdk` `v2.31.0` | SDK 更新 | `2026-12-09 03:06`（已确认） | 企业检索平台 Compass SDK 例行发布；Cohere 官方博客本窗口**无新增动态**。 | 企业 RAG 连接器日常维护更新。 | [cohere-compass-sdk v2.31.0](https://github.com/cohere-ai/cohere-compass-sdk/releases/tag/v2.31.0) |\n| **LangChain** | `langchain==1.5.3`、`langgraph 1.3.0` 与 `langsmith-cli v0.7.2` | 框架/CLI 更新 | `2026-12-09`（已确认） | LangChain Python 补丁版 `1.5.3`、LangGraph `1.3.0`（06:33 发布）与 LangSmith CLI `v0.7.2`（08:07 发布）同步推出。 | 主流 Agent 编排与可观测链条保持高频小步迭代。 | [langchain 1.5.3](https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3) / [langgraph 1.3.0](https://github.com/langchain-ai/langgraph/releases/tag/1.3.0) / [langsmith-cli v0.7.2](https://github.com/langchain-ai/langsmith-cli/releases/tag/v0.7.2) |\n| **阿里 / Qwen / ModelScope** | `qwen-code v0.29.7`、`alibaba/skill-up v0.17.0` 与 `FunASR runtime-onnx-v0.4.12` | CLI/生态更新 | `2026-12-08`–`12-09`（已确认） | `qwen-code` 持续迭代至 `v0.29.7`（详见开源专题页），阿里技能编排工具 `skill-up v0.17.0` 与魔搭 `FunASR` ONNX 运行时 `v0.4.12` 发版；百炼 Model Studio 无新模型公告。 | 维持开源编码代理、Agent Skill 框架与本地语音推理工具栈演进。 | [qwen-code v0.29.7](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.7) / [skill-up v0.17.0](https://github.com/alibaba/skill-up/releases/tag/v0.17.0) / [FunASR v0.4.12](https://github.com/modelscope/FunASR/releases/tag/runtime-onnx-v0.4.12) |\n| **Moonshot Kimi（独立检查）** | `kimi-code` CLI / Desktop Canary 连续发布 | 预发布迭代 | `2026-12-08`–`12-09`（已确认） | 月之暗面持续推进 `kimi-code` `2.10.0-canary` 与 `Desktop 1.7.0-canary` 预发布验证（详见开源专题页）；模型层面关注 UK AISI 实测消息。 | 保持独立编码终端与桌面客户端高频体验打磨。 | [kimi-cli releases](https://github.com/MoonshotAI/kimi-cli/releases) |\n| **MiniMax（独立检查）** | `MiniMax-Code-MiniApps` 生态应用目录同步 | 生态更新 | `2026-12-08`–`12-09`（已确认） | 配合 MiniMax Code 开源，持续同步 MiniApps 示例与模板库（独立于 Moonshot 核验）。 | 拓展 MiniMax Code 在轻量垂直应用中的即插即用生态。 | [MiniMax-Code-MiniApps](https://github.com/MiniMax-AI/MiniMax-Code-MiniApps) |\n| **Microsoft** | `FreeHand v0.1.4` 开源发布 | 开源工具（跨专题） | `2026-12-09 08:21`（已确认） | 微软发布轻量开源工具 `FreeHand v0.1.4` 补丁版（详见开源专题页）。 | 补充微软前沿开源实验工具日常迭代。 | [FreeHand v0.1.4](https://github.com/microsoft/FreeHand/releases/tag/v0.1.4) |\n| **OpenAI / Anthropic** | `Codex rust-v0.175.0` 与 `Claude Code v2.1.340` | CLI 更新（跨专题） | `2026-12-08`–`12-09`（已确认） | Codex 发布 `rust-v0.175.0` 及 `openai-go v4.4.0`（详见 OpenAI 专题页）；Claude Code 发布 `v2.1.340`（详见 Claude 专题页）。 | 两大龙头命令行代理工具持续日更演进。 | [Codex rust-v0.175.0](https://github.com/openai/codex/releases/tag/rust-v0.175.0) / [Claude Code v2.1.340](https://github.com/anthropics/claude-code/releases/tag/v2.1.340) |\n| **Coding Agent 生态** | `Hermes Agent v1.0.0` 转正商业化、`OpenCode v2.4.6`、`Orca v1.4.299` | 厂商/生态（跨专题） | `2026-12-08`–`12-09`（已确认） | Nous Research 宣布 `hermes-agent v1.0.0` 正式结束 Beta 并发布收费托管平台 Hermes Cloud；OpenCode 发 `v2.4.6` 与 Rust 客户端预览；Orca 发 `v1.4.299`；**Cline** 仅主干日常修复，**Pi Coding Agent** 与 **DeepSeek Harness (DSH)** 今日**无新增**公司级动态（均详见开源专题页）。 | 独立开源编码代理加速向商业化托管（Hermes Cloud）与原生客户端演进。 | [hermes-agent v1.0.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0) / [opencode v2.4.6](https://github.com/anomalyco/opencode/releases/tag/v2.4.6) / [orca v1.4.299](https://github.com/stablyai/orca/releases/tag/v1.4.299) |\n| **百度（独立检查）** | **无新增**（官网维护中） | 例行核验 | `2026-12-09`（已确认） | `research.baidu.com` 仍处于维护状态；`PaddlePaddle` 与 `baidu` GitHub 仅例行算子/适配提交，无新模型、框架或 Agent 平台发布。 | — | — |\n| **智谱 / Zhipu（独立检查）** | **无新增** | 例行核验 | `2026-12-09`（已确认） | `zai-org` 与 `zcode-plugins` 仅见例行插件配置同步，未见 GLM 新模型、基准或企业平台公告。 | — | — |\n| **Together AI** | **无新增** | 例行核验 | `2026-12-09`（已确认） | 自 12 月 7 日多 LoRA 与 DeepSeek V4.1 Flash 支持更新后，本窗口无新增发布。 | — | — |\n| **LlamaIndex** | **无新增**（12-07 博文见近两日补充） | 例行核验 | `2026-12-09`（已确认） | 继昨日已报的 `liteparse` 版本后，过去 24 小时无新版本或新博文；12 月 7 日遗漏的 ParseBench-2 评估文章已补入近两日补充栏。 | — | — |\n\n---\n\n## xAI / Grok 专项检查\n\n本次对 xAI 与 Grok 全系官方页面、开发者文档、状态端点及 GitHub 组织逐一完成强制独立核验：\n\n| 检查目标 | 状态 | 日期/时间 | 核验结论与摘要 | 为什么重要 | 来源链接 |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **Grok Bot Changelog / Product Changelog** | **今日新增** | `2026-12-08`（已确认） | 发布 **Grok Bot 1.9.0**（含 1.8.0 合并内容）：新增购物车结账能力（Add to cart / Cart / Checkout）、Outlook `.eml` 邮件导出、Computer 环境受信任 CA 证书支持、个人 Tailscale 组网接入、航班行李与退改规则解析、语音通话胶囊界面，并将 Team Bot 防死循环拦截阈值设为连续 20 条消息。 | Grok Bot 正从问答助手转向自带网络代理（Tailscale）与企业证书沙箱的半自主桌面执行环境。 | [Grok Bot Changelog](https://grok.com/product/bot/changelog) / [Product Changelog](https://grok.com/product/changelog) |\n| **xAI TS SDK (`xai-org/xai-sdk-ts`)** | **今日新增 PR** | `2026-12-09 07:30 +08:00`（已确认） | `xai-org/xai-sdk-ts` 提交 **PR #62**，为 TypeScript SDK 新增面向 `/v1/realtime` 端点与 `xai-client-secret.<token>` 鉴权的实时语音（Speech to Speech）WebSocket 客户端实现。 | 预示 xAI 正在补齐前端/全栈实时双向语音代理的官方 SDK 接口层。 | [xai-sdk-ts PR #62](https://github.com/xai-org/xai-sdk-ts/pull/62) |\n| **Grok Bot 社区运维反馈 (`forum.cursor.com`)** | **今日新增事件** | `2026-12-08`（已确认） | 多名用户于 12 月 8 日反映升级 1.9.0 后出现 **Bot Computer 不可达**、工具全超时、更新卡死或容器 OOM 退出，重启 Reset 仍未恢复。 | 暴露本地/云端持久沙箱在引入 CA 证书与网络扩展后存在稳定性与内存回收痛点。 | [Cursor 社区故障帖](https://forum.cursor.com/t/grok-bot-computer-unreachable-since-dec-8-2-30-am-et-all-tools-time-out-update-status-wont-load-reset-not-working/180274) |\n| **版权诉讼（SpaceXSI / xAI）** | **媒体跟进** | `2026-12-07`–`12-08`（已确认） | 《纽约时报》向美联邦法院起诉 SpaceXSI / xAI，指控其未经授权使用数百万篇新闻作品训练 Grok 模型。 | 将版权诉讼范围进一步延展至 SpaceX 关联实体结构下的 xAI 算力与训练数据合规风险。 | [JURIST 报道](https://www.jurist.org/news/2026/12/new-york-times-sues-spacex-over-alleged-ai-misuse-of-copyrighted-materials/) |\n| **x.ai / grok.com / docs / status 其余常规页面** | **无新增** | `2026-12-09`（已确认） | 经 `google:browse` 与直接请求复核：`x.ai/news`（停留在 9 月 21 日 Grok 4.7）、`grok.com/news`（12 月 4 日）、`grok.com/product/grok/changelog`、`grok.com/product/build/changelog`（12 月 5 日 2.0.13）、`grok.com/product/api/changelog`（9 月 30 日）、`docs.grok.com/developers/release-notes`（11 月 19 日）、`cursor.com/changelog`（12 月 7 日）及 `status.x.ai/api/compat/summary.json`（全绿正常）均无新公告。 | — | — |\n\n---\n\n## 播客\n\n本次通过已核实有效官方 RSS 与播客官网完成 8 档主流 AI / 厂商技术播客检查（注：已据此修正昨日混用的 Simplecast / Megaphone 真实 Feed 地址）：\n\n| 播客 | 标题 / 最新集 | 类型 | 日期/状态 | 中文摘要 | 为什么重要 | 来源链接 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Latent Space** | *The State of Agentic Commerce — Jan Čurn, CEO of Apify* | 技术播客 | `2026-12-09 00:00 +08:00`（今日新增） | 专访 Apify CEO Jan Čurn，探讨 AI 网页抓取、浏览器自动化基础设施及「Agent 电商交易协议」落地的反爬、支付授权与数据供给瓶颈。 | 揭示浏览器/抓取基础设施厂商正转型为 Agent 商业交互层的真实商业需求。 | [Latent Space 原文](https://latent.space/p/apify) |\n| **The a16z Show** | *AI Is Hollywood’s Next Pixar Moment — Jeffrey Katzenberg* | 产业播客 | `2026-12-08 19:00 +08:00`（今日新增） | Jeffrey Katzenberg 与 a16z 对谈生成式视频与 AI 工具将如何像当年皮克斯一样重塑好莱坞动画与视觉特效成本结构与制作流程。 | 从好莱坞头部制片人视角界定生成式视频模型在影视工业管线中的真实替代位置。 | [The a16z Show](https://a16z.simplecast.com/episodes/ai-is-hollywoods-next-pixar-moment-jeffrey-katzenberg-sM_jc_NS) |\n| **Dwarkesh / No Priors / Cognitive Revolution / DeepMind / NVIDIA / Microsoft Research** | **无新增**（48–72h 补录见下文） | 例行核验 | `2026-12-09`（已确认） | 经核对 `dwarkesh.com/feed`（12-02）、`feeds.megaphone.fm/nopriors`（12-03）、`feeds.megaphone.fm/RINTP3108857801`（Cognitive Revolution 12-06）、`feeds.simplecast.com/JT6pbPkg`（Google DeepMind 12-03）、`feeds.megaphone.fm/nvidiaaipodcast`（11-24 Ep.304）及微软研究院播客（11-17），过去 24 小时均无新集发布；a16z Frontier Show 12-07 集补入近三日栏。 | — | — |\n\n---\n\n## 近两日补充（24–48 小时）\n\n以下为昨日未收录、且在 24–48 小时窗口内发布的行业动态（与 `2026-12-08` 零重复）：\n\n| 厂商 / 机构 | 标题 | 类型 | 日期/状态 | 中文摘要 | 为什么重要 | 来源链接 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **GitHub** | Copilot Fusion 编码代理基准与 1/3 成本公布 | 工程/基准（跨专题） | `2026-12-07`（已确认） | GitHub 公布 **Copilot Fusion** 在复杂编码基准中的第一名成绩与显著下降的 Token 成本（约为同类方案的三分之一，详见开源专题页）。 | 将主流云端 Git 平台自带代理的性价比拉至新基准线。 | [GitHub 官方博客](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/) |\n| **NVIDIA** | STRATA 全球公里级气象模拟实现 50 倍能效提升 | 科研计算 | `2026-12-08 07:18 +08:00`（已确认） | 详述基于 GPU 加速的全球公里级高分辨率气候仿真模型 STRATA 如何通过算子与数值融合达成相对传统超算 50 倍能效提升。 | 展示 AI 加速物理建模在超大规模科学计算中的成本拐点。 | [NVIDIA Developer Blog](https://developer.nvidia.com/blog/run-global-kilometer-scale-weather-simulations-with-50x-more-energy-efficiency/) |\n| **LlamaIndex** | *Evaluating Document Parsing: Edit Distance to ParseBench-2* | 技术评测 | `2026-12-07`（已确认） | 深入剖析为何传统字符编辑距离难以真实评估复杂多栏表格与版面解析，并阐述升级至 **ParseBench-2** 的结构化评估范式。 | 直接影响企业知识库与文档 Agent 上游 ETL 选型依据。 | [LlamaIndex 博客](https://www.llamaindex.ai/blog/evaluation-how-good-is-a-parse) |\n\n---\n\n## 近三日补充（48–72 小时）\n\n以下为 48–72 小时窗口内漏网的官方音频与国内云厂商计费更新：\n\n| 厂商 / 机构 | 标题 | 类型 | 日期/状态 | 中文摘要 | 为什么重要 | 来源链接 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **a16z Frontier Show** | *P vs. NP, Five Worlds, and What Computation Can’t Do — Tim Roughgarden* | 技术播客 | `2026-12-07 06:50 +08:00`（已确认） | 专访算法与博弈论学者 Tim Roughgarden，从计算复杂性理论与 Impagliazzo「五世界」探讨 AI 推理能力的理论极限。 | 为行业热议的「Scaling 与深度推理极限」提供理论计算机科学视角。 | [a16z Frontier Show](https://web3-with-a16z.simplecast.com/episodes/pnp-five-worlds-NxTsmiXS) |\n| **腾讯混元** | 混元 3D 3.6 定价与纹理分辨率分层计费方案（12-08 生效） | 产品/商业化 | `2026-12-06`（已确认） | 腾讯云公布混元 3D 3.6 模型按纹理分辨率等档位分层计费规则，并于 2026 年 12 月 8 日零时起正式生效。 | 体现国内 3D 生成商业 API 向精细化算力/画质分层定价过渡。 | [凤凰网科技报道](https://news.ifeng.com/c/8ydKUhKvbSr) |\n\n---\n\n## 日期未确认\n\n本次复核昨日标注的 `grok.com/builders` 与 `stepfun.com/step-5/` 页面，两页仍未标注发布日期且内容相对昨日无实质更新（为避免重复统计，本次不将其重新列入当日 `sources`）。其余今日新采集条目均已核实发布日期。\n\n---\n\n## 观察池\n\n以下条目当前尚缺少官方一锤定音、或属于社区静态字符串拆包与市场未证实传闻，仅作信号追踪，**不作为已确认事实**：\n\n| 涉及厂商 | 传闻 / 观察项 | 状态标签 | 中文摘要与核验边界 | 来源链接 |\n| :--- | :--- | :--- | :--- | :--- |\n| **DeepSeek** | 传 DeepSeek 拟按极高估值推进 1,055 亿元融资 | `观察池` / `未证实传闻` | 界面新闻援引市场消息称 DeepSeek 传出百亿级美元规模（约 1,055 亿元人民币）融资动向；目前 DeepSeek 官方尚未予确认，宜仅作一级市场传闻观察。 | [界面新闻报道](https://www.jiemian.com/article/15422301.html) |\n| **字节跳动 / 阿里** | 传火山引擎此前口头要求客户勿在外部模型前首发 HappyWan | `观察池` / `未证实传闻` | 观察者网前述报道同时提及市场流传「字节云侧团队就视频模型首发节奏存在口头博弈」，尚未获字节官方书面证实，与「即梦/剪映正式接入 HappyWan」事实严格区隔。 | [观察者网报道](https://www.guancha.cn/CaiJing/2026_12_08_911587.shtml) |\n| **Anthropic** | Levent Alpöge 借 Claude + Lean 宣称证明 abc 猜想/Vojta 猜想之真伪争议 | `观察池`（详见 Claude 专题页） | 技术分析指出公开 Lean 仓库目前仅包含形式化命题声明而非完整机械化证明，核心步骤尚未获第三方验证。 | [ExplainX 核查分析](https://explainx.ai/blog/levent-alpoge-abc-conjecture-vojta-claude-lean-statements-only-claimed-vs-verified-december-2026) |\n| **OpenAI** | 社区追踪疑似 `GPT-6.3 Astra` / `gpt-saffron` 未公开字符串 | `观察池` / `未证实传闻`（详见 OpenAI 专题页） | 第三方追踪站整理客户端/后端泄露字符串推测下一代微迭代模型代号，OpenAI 官方尚未确认发布计划或命名。 | [kingy.ai 观察汇总](https://kingy.ai/blog/gpt-6-3-release-watch/) |\n| **xAI** | 社区猜测 Grok 4.8 可能于 12 月 9 日左右发布 | `观察池` / `未证实传闻` | Reddit 社区基于近期 API 微调迹象猜测 Grok 4.8 上线窗口；经核 `x.ai/news` 与 `grok.com/news` 均无官方预告。 | [Reddit 社区讨论](https://www.reddit.com/r/accelerate/comments/1yelcm4/grok_48_potentially_launching_december_9th_about/) |\n\n---\n\n## 一句话总结\n\n2026-12-09 行业主线由 Google（Nano Banana 3、AI Studio Managed Agents Dashboard、Magenta RealTime 3）、Meta（Muse Ember 1.1 长上下文平价子代理）、字节（CEO 梁汝波亲自挂帅 Seed Model）、MiniMax（开源降本 57% 的 MiniMax Code 与 FLE v1.0）及 Kimi K3.1 Pro（AISI 靶场追平闭源旗舰）共同领衔，多模态精准可控生成与低成本 Agent 运行时正同步迈入大规模生产周期。\n\n---\n\n## 来源链接\n\n1. [Google — Nano Banana 3 官方博客](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)\n2. [Google DeepMind — Nano Banana 3 Model Card](https://deepmind.google/models/model-cards/nano-banana-3/)\n3. [Google Cloud — Announcing Nano Banana 3](https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3)\n4. [Google AI Studio Changelog](https://aistudio.google.com/docs/changelog?auto_signin=false)\n5. [Google Magenta — Magenta RealTime 3](https://magenta.withgoogle.com/magenta-realtime-3)\n6. [GitHub — magenta-realtime v3.0.0](https://github.com/magenta/magenta-realtime/releases/tag/v3.0.0)\n7. [Hugging Face — google/magenta-realtime-3](https://huggingface.co/google/magenta-realtime-3)\n8. [Meta Research — Muse Ember 1.1](https://research.meta.ai/blog/muse-ember-1-1)\n9. [Meta Developer — Build with Muse Ember 1.1](https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1)\n10. [Meta Newsroom — WhatsApp Scam Alert](https://about.fb.com/news/2026/12/introducing-scam-alert-on-whatsapp/)\n11. [Reflection AI — Pretraining Beam 2](https://reflection.ai/blog/pretraining-beam2)\n12. [World Labs — Atlas Technical Report](https://worldlabs.ai/blog/atlas-paper)\n13. [证券之星 — 字节梁汝波兼任 Seed 负责人](https://hk.stockstar.com/IG2026120900012125.shtml)\n14. [观察者网 — 即梦/剪映上线阿里 HappyWan](https://www.guancha.cn/CaiJing/2026_12_08_911587.shtml)\n15. [GitHub — MiniMax Code 中文技术报告](https://github.com/MiniMax-AI/minimax-code/blob/main/README_ZH.md)\n16. [凤凰网 — MiniMax 开源 MiniMax Code 报道](https://i.ifeng.com/c/8yhviqQcLa1)\n17. [MiniMax — Finance Last Exam (FLE v1.0) 官网](https://financelastexam.ai/)\n18. [GitHub — MiniMax-AI/Finance-Last-Exam](https://github.com/MiniMax-AI/Finance-Last-Exam)\n19. [GitHub — Tencent-Hunyuan/HyBioBench data-v1.0](https://github.com/Tencent-Hunyuan/HyBioBench/releases/tag/data-v1.0)\n20. [GitHub — Tencent/WePocketModel](https://github.com/Tencent/WePocketModel)\n21. [IT 之家 — 阶跃 STEPX Neo 微信 A2A](https://www.ithome.com/1/038/695.htm)\n22. [UK AISI — Kimi K3.1 Pro 网络靶场实测](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges)\n23. [Microsoft — AI safety can't wait 立法白皮书](https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/)\n24. [Microsoft Security Blog — ClickFix 劫持 OpenCode 披露](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)\n25. [AWS — Strands Box on Bedrock AgentCore Runtime](https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/)\n26. [AWS — Odyssey on EC2 P6-B200](https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/)\n27. [AWS — Amazon Transcribe Synchronous API](https://aws.amazon.com/blogs/machine-learning/get-transcripts-in-seconds-with-the-new-amazon-transcribe-synchronous-api/)\n28. [Perplexity — Security Teammates GA](https://www.perplexity.ai/hub/blog/always-on-defense-with-perplexity-teammates)\n29. [NVIDIA — Perplexity Computer 内部试点与 Portable Computer](https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/)\n30. [NVIDIA — Amazon Ergo on Vera Rubin & Blackwell](https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/)\n31. [NVIDIA — Health Validation](https://developer.nvidia.com/blog/evaluating-gpu-node-health-in-ai-factories-with-nvidia-health-validation/)\n32. [NVIDIA — Parabricks & DeepSap](https://developer.nvidia.com/blog/reduce-reference-bias-and-improve-splice-junction-detection-with-nvidia-parabricks-and-deepsap/)\n33. [GitHub — NVlabs/nanolize](https://github.com/NVlabs/nanolize)\n34. [Hugging Face — AllenAI SPECTER3](https://huggingface.co/blog/allenai/specter3)\n35. [Hugging Face — Post-Quantum SSH](https://huggingface.co/blog/ssh-post-quantum)\n36. [Anthropic — Our PRs doubled every 45 days](https://claude.dev/blog/our-prs-doubled-every-45-days/)\n37. [Anthropic — Unhobbling Agent Harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)\n38. [Anthropic — Workload Authorization Grant](https://claude.com/resources/articles/workload-authorization-grant)\n39. [Anthropic — Cyber Safeguards & Cryptanalysis](https://claude.com/changelog/cyber-safeguards-cryptanalysis)\n40. [Anthropic — New Dwarf Planet Hidden in Public Data](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data)\n41. [OpenAI — Vulnerability Response with AI](https://openai.com/index/vulnerability-response-with-ai/)\n42. [OpenAI — Update-Aware Reasoning](https://openai.com/safety-alignment/update-aware-reasoning/)\n43. [OpenAI — Perplexity Builds and Secures Codex](https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex/)\n44. [OpenAI — Millennium Expands OpenAI Access](https://openai.com/index/millennium-expands-openai-access/)\n45. [Cognition — Devin & NASA JPL OpenSysML](https://devin.ai/blog/opensysml)\n46. [SiliconANGLE — Canva Unveils Cora](https://siliconangle.com/2026/12/08/canva-unveils-cora-rebuilding-its-agentic-ai-platform-from-the-ground-up/)\n47. [SiliconANGLE — Inco AI Raises \\$45M Seed](https://siliconangle.com/2026/12/08/inco-ai-raises-30m-to-automate-ai-inference-optimization-at-scale/)\n48. [SiliconANGLE — White Circle Closes \\$60M Series A](https://siliconangle.com/2026/12/08/ai-agent-safety-startup-white-circle-closes-60m-investment/)\n49. [第一财经 — DeepSeek 连投机器人企业梳理](https://m.yicai.com/news/103473799.html)\n50. [TechNode — DeepSeek Takes Stake in Shanghai Robotics Startup](https://technode.com/2026/12/08/deepseek-takes-stake-in-shanghai-robotics-startup/)\n51. [AMD Newsroom — Creative Strategies Full-Stack AI Report](https://newsroom.amd.com/news/creative-strategies-research-supports-amd-full-stack-strategy/)\n52. [OpenRouter — State of AI 2026](https://openrouter.ai/state-of-ai/2026)\n53. [xAI — Grok Bot Changelog (1.9.0)](https://grok.com/product/bot/changelog)\n54. [xAI — Grok Product Changelog](https://grok.com/product/changelog)\n55. [GitHub — xai-org/xai-sdk-ts PR #62](https://github.com/xai-org/xai-sdk-ts/pull/62)\n56. [Cursor Forum — Grok Bot Computer Unreachable Reports](https://forum.cursor.com/t/grok-bot-computer-unreachable-since-dec-8-2-30-am-et-all-tools-time-out-update-status-wont-load-reset-not-working/180274)\n57. [JURIST — NYT Sues SpaceXSI / xAI](https://www.jurist.org/news/2026/12/new-york-times-sues-spacex-over-alleged-ai-misuse-of-copyrighted-materials/)\n58. [GitHub — google-gemini/gemini-cli v0.73.0](https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0)\n59. [GitHub — mistralai/cli v0.23.0](https://github.com/mistralai/cli/releases/tag/cli/v0.23.0)\n60. [GitHub — cohere-ai/cohere-compass-sdk v2.31.0](https://github.com/cohere-ai/cohere-compass-sdk/releases/tag/v2.31.0)\n61. [GitHub — langchain 1.5.3](https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3)\n62. [GitHub — langgraph 1.3.0](https://github.com/langchain-ai/langgraph/releases/tag/1.3.0)\n63. [GitHub — langsmith-cli v0.7.2](https://github.com/langchain-ai/langsmith-cli/releases/tag/v0.7.2)\n64. [GitHub — QwenLM/qwen-code v0.29.7](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.7)\n65. [GitHub — alibaba/skill-up v0.17.0](https://github.com/alibaba/skill-up/releases/tag/v0.17.0)\n66. [GitHub — modelscope/FunASR runtime-onnx-v0.4.12](https://github.com/modelscope/FunASR/releases/tag/runtime-onnx-v0.4.12)\n67. [GitHub — MoonshotAI/kimi-cli releases](https://github.com/MoonshotAI/kimi-cli/releases)\n68. [GitHub — MiniMax-AI/MiniMax-Code-MiniApps](https://github.com/MiniMax-AI/MiniMax-Code-MiniApps)\n69. [GitHub — microsoft/FreeHand v0.1.4](https://github.com/microsoft/FreeHand/releases/tag/v0.1.4)\n70. [GitHub — openai/codex rust-v0.175.0](https://github.com/openai/codex/releases/tag/rust-v0.175.0)\n71. [GitHub — anthropics/claude-code v2.1.340](https://github.com/anthropics/claude-code/releases/tag/v2.1.340)\n72. [GitHub — NousResearch/hermes-agent v1.0.0](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0)\n73. [GitHub — anomalyco/opencode v2.4.6](https://github.com/anomalyco/opencode/releases/tag/v2.4.6)\n74. [GitHub — stablyai/orca v1.4.299](https://github.com/stablyai/orca/releases/tag/v1.4.299)\n75. [Latent Space — The State of Agentic Commerce (Apify)](https://latent.space/p/apify)\n76. [The a16z Show — Jeffrey Katzenberg](https://a16z.simplecast.com/episodes/ai-is-hollywoods-next-pixar-moment-jeffrey-katzenberg-sM_jc_NS)\n77. [GitHub Blog — Copilot Fusion](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/)\n78. [NVIDIA — STRATA Weather Simulation](https://developer.nvidia.com/blog/run-global-kilometer-scale-weather-simulations-with-50x-more-energy-efficiency/)\n79. [LlamaIndex — Evaluating Document Parsing: ParseBench-2](https://www.llamaindex.ai/blog/evaluation-how-good-is-a-parse)\n80. [a16z Frontier Show — Tim Roughgarden](https://web3-with-a16z.simplecast.com/episodes/pnp-five-worlds-NxTsmiXS)\n81. [凤凰网 — 腾讯混元 3D 3.6 分层计费生效](https://news.ifeng.com/c/8ydKUhKvbSr)\n82. [界面新闻 — DeepSeek 融资传闻观察](https://www.jiemian.com/article/15422301.html)\n83. [ExplainX — Levent Alpöge / Claude Lean 声明核查](https://explainx.ai/blog/levent-alpoge-abc-conjecture-vojta-claude-lean-statements-only-claimed-vs-verified-december-2026)\n84. [kingy.ai — GPT-6.3 Astra 社区观察](https://kingy.ai/blog/gpt-6-3-release-watch/)\n85. [Reddit — Grok 4.8 发布时间社区猜测](https://www.reddit.com/r/accelerate/comments/1yelcm4/grok_48_potentially_launching_december_9th_about/)\n\n---\n\n## 采集状态\n\n- **主时间窗**：`2026-12-08 11:00` 至 `2026-12-09 11:22 +08:00`（`近两日补充` 24–48h、`近三日补充` 48–72h；已与昨日 75 条基线完成全量 URL 与内容去重）\n- **候选与收录**：初筛候选 **118** 条，经去重、时效分层与交叉核验后最终收录 **85** 条独立来源（含 4 条标注「观察池」的未证实传闻/待核查条目），未触发二次空结果补搜（`secondPass: false`）\n- **跨专题分工**：Anthropic/Claude 动态标注「详见 Claude 专题页」，OpenAI 动态标注「详见 OpenAI 专题页」，Devin 案例标注「详见 AaaS 专题页」，开源工具与脚手架细节标注「详见开源专题页」\n- **受限或降级替代来源**：\n  - `https://x.ai/news`：直接 HTTP GET 返回 `403 Forbidden`，已改用 `google:browse` 核验并确认停留在 9 月 21 日 Grok 4.7（无新增）\n  - `https://status.x.ai/api/v2/summary.json`：返回 `403 Forbidden`，已改用 `status.x.ai/api/compat/summary.json` 核验全部正常\n  - `https://ai.meta.ai/blog/`：返回 `400 Bad Request`，已改用 `research.meta.ai`、`dev.meta.ai` 与 `about.fb.com/news` 完成核验\n  - `https://hy.tencent.ai/research/hybiobench`：返回 `HTTP 567` 防护拦截，已通过 GitHub `Tencent-Hunyuan/HyBioBench` 完成 `data-v1.0` 发布核验\n  - `https://www.microsoft.com/en-us/security/blog/...`：直接 HTTP GET 返回 `403`，已通过 `google:browse` 完成全文核验\n  - `https://research.baidu.com/`：页面显示「百度研究院 - 网站维护中」，已通过 `PaddlePaddle`/`baidu` GitHub 与新闻检索复核确认无新增\n  - `X / twitter.com`：未认证环境无法直接访问，未将其作为独立核验来源",
+  "sources": [
+    {
+      "title": "Google 发布新一代图像生成与精准编辑模型 Nano Banana 3",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "source": "Google Official Blog",
+      "publishedAt": "2026-12-08",
+      "summary": "发布 Nano Banana 3，支持 1M 上下文输入、4K/8K 输出、原生 RGBA 透明通道、3–6 层全画布分层与可编辑 SVG，并全线接入创意与开发生态。",
+      "tags": [
+        "Google",
+        "多模态",
+        "官方发布"
+      ]
+    },
+    {
+      "title": "Nano Banana 3 Model Card：部分扩展能力由 Gemini 4 Hydrogen 驱动",
+      "url": "https://deepmind.google/models/model-cards/nano-banana-3/",
+      "source": "Google DeepMind",
+      "publishedAt": "2026-12-08",
+      "summary": "DeepMind 官方模型卡披露 Nano Banana 3 派生自 Gemini 3.6 Flash，部分复杂几何与多步控制扩展能力由 Gemini 4 Hydrogen 驱动。",
+      "tags": [
+        "Google DeepMind",
+        "Model Card",
+        "多模态"
+      ]
+    },
+    {
+      "title": "Google Cloud Vertex AI 正式发布 Nano Banana 3",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3",
+      "source": "Google Cloud Blog",
+      "publishedAt": "2026-12-08",
+      "summary": "Google Cloud 公布面向企业创意与生产工作流的 Nano Banana 3 接入方案、硬掩码编辑与字体/色值精准控制。",
+      "tags": [
+        "Google Cloud",
+        "Vertex AI",
+        "企业AI"
+      ]
+    },
+    {
+      "title": "Google AI Studio Changelog：上线 Nano Banana 3 与 Managed Agents Dashboard",
+      "url": "https://aistudio.google.com/docs/changelog?auto_signin=false",
+      "source": "Google AI Studio",
+      "publishedAt": "2026-12-08",
+      "summary": "12 月 8 日上线 gemini-nano-banana-3 付费 GA，并在 Observe > Agents 推出 Managed Agents Dashboard 支持定时 Cron、Webhook 触发与沙箱工作区审计。",
+      "tags": [
+        "Google AI Studio",
+        "Agent",
+        "可观测"
+      ]
+    },
+    {
+      "title": "Google Magenta 发布 2.3B 全双工实时音频伴奏模型 Magenta RealTime 3",
+      "url": "https://magenta.withgoogle.com/magenta-realtime-3",
+      "source": "Google Magenta",
+      "publishedAt": "2026-12-08",
+      "summary": "2.3B 流式 Encoder-Decoder 模型支持 40 ms 帧与 320 ms 前瞻全双工实时伴奏，单步蒸馏与 8-bit 量化后可在 MacBook MLX 端侧 28 ms/帧运行。",
+      "tags": [
+        "Google Magenta",
+        "音频大模型",
+        "端侧AI"
+      ]
+    },
+    {
+      "title": "magenta-realtime v3.0.0：Apache 2.0 开源代码与 macOS HelloA2A 应用",
+      "url": "https://github.com/magenta/magenta-realtime/releases/tag/v3.0.0",
+      "source": "GitHub / magenta",
+      "publishedAt": "2026-12-09",
+      "summary": "开源 MRT3 C++/MLX 推理代码与 macOS 实时音频陪伴示例应用 HelloA2A。",
+      "tags": [
+        "Google Magenta",
+        "开源",
+        "端侧推理"
+      ]
+    },
+    {
+      "title": "Hugging Face — google/magenta-realtime-3 权重发布",
+      "url": "https://huggingface.co/google/magenta-realtime-3",
+      "source": "Hugging Face / Google",
+      "publishedAt": "2026-12-08",
+      "summary": "Google 以 CC BY 4.0 协议开放 Magenta RealTime 3 模型权重与配置文件。",
+      "tags": [
+        "Google Magenta",
+        "开源权重",
+        "Hugging Face"
+      ]
+    },
+    {
+      "title": "Meta AI 发布 Muse Ember 1.1：轻量多模态执行代理模型",
+      "url": "https://research.meta.ai/blog/muse-ember-1-1",
+      "source": "Meta Research",
+      "publishedAt": "2026-12-08",
+      "summary": "Intelligence Index 升至 41、Terminal-Bench 4.1-AA 达 54.0、OSWorld 2.1 达 75.7/39.1，依靠稀疏注意力取消长上下文溢价且单任务成本降至约 0.077 美元。",
+      "tags": [
+        "Meta AI",
+        "Subagent",
+        "多模态"
+      ]
+    },
+    {
+      "title": "Meta Developer：构建与接入 Muse Ember 1.1 指南",
+      "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+      "source": "Meta Developer",
+      "publishedAt": "2026-12-08",
+      "summary": "公布 $0.07/$0.35/$0.002 每百万 token 定价与至 12 月 15 日的免费试用窗口，覆盖 Meta Model API、Muse Code、Google Cloud、OpenRouter 与 Vercel 等。",
+      "tags": [
+        "Meta AI",
+        "API",
+        "定价"
+      ]
+    },
+    {
+      "title": "Meta — WhatsApp 开启端侧模型防骗警报 Scam Alert 测试",
+      "url": "https://about.fb.com/news/2026/12/introducing-scam-alert-on-whatsapp/",
+      "source": "Meta Newsroom",
+      "publishedAt": "2026-12-08",
+      "summary": "在限量 Beta 中用本地小模型识别非联系人诈骗对话并弹窗提示，消息内容不上传云端。",
+      "tags": [
+        "Meta",
+        "端侧AI",
+        "安全"
+      ]
+    },
+    {
+      "title": "Reflection AI 完成 839B/39B MoE「Beam 2 Base」30.7T Token 预训练",
+      "url": "https://reflection.ai/blog/pretraining-beam2",
+      "source": "Reflection AI",
+      "publishedAt": "2026-12-08",
+      "summary": "采用 4 流范数固定残差、MuonH 优化器与 GLAD-MTP 实现 92.4% 训练吞吐率且零回滚，去污染保留集表现超越实测开源基座，暂未发布权重。",
+      "tags": [
+        "Reflection AI",
+        "预训练",
+        "MoE"
+      ]
+    },
+    {
+      "title": "World Labs 发布 14B 全能世界模型 Atlas 技术报告",
+      "url": "https://worldlabs.ai/blog/atlas-paper",
+      "source": "World Labs",
+      "publishedAt": "2026-12-08",
+      "summary": "以 RICE 相机编码与尺度锚点统一 3D 重建、3D 生成与 4D 动态合成（8 步蒸馏生成 128 视角 720p），计划 2027 年初开源。",
+      "tags": [
+        "World Labs",
+        "世界模型",
+        "空间智能"
+      ]
+    },
+    {
+      "title": "字节跳动 CEO 梁汝波全员信宣布亲自兼任 Seed Model 负责人",
+      "url": "https://hk.stockstar.com/IG2026120900012125.shtml",
+      "source": "证券之星 / 晚点讯息",
+      "publishedAt": "2026-12-08",
+      "summary": "梁汝波亲自兼任 Seed Model 负责人，吴永辉、项亮、时光、朱文佳及火山引擎谭待直接向其汇报，韩尚佑转新业务孵化，支颖管战略与剪映/CapCut。",
+      "tags": [
+        "字节跳动",
+        "Seed",
+        "组织调整"
+      ]
+    },
+    {
+      "title": "字节即梦、剪映、CapCut 同步接入阿里 HappyWan 视频模型",
+      "url": "https://www.guancha.cn/CaiJing/2026_12_08_911587.shtml",
+      "source": "观察者网",
+      "publishedAt": "2026-12-08",
+      "summary": "即梦 AI、剪映、CapCut 与 Dreamina 同步上架阿里 HappyWan 模型，顺应多模型路由集成趋势。",
+      "tags": [
+        "字节跳动",
+        "阿里",
+        "多模型生态"
+      ]
+    },
+    {
+      "title": "MiniMax Code 中文技术报告与 MIT 开源框架：Agent 效率提升 57%",
+      "url": "https://github.com/MiniMax-AI/minimax-code/blob/main/README_ZH.md",
+      "source": "GitHub / MiniMax-AI",
+      "publishedAt": "2026-12-08",
+      "summary": "在 M4 检查点评测 8 种脚手架 230 项任务，凭借 QuickJS Wasm PTC 与 Bunny 编排节省 57% token 并使单任务成本减半（详见开源专题页）。",
+      "tags": [
+        "MiniMax",
+        "Coding Agent",
+        "开源"
+      ]
+    },
+    {
+      "title": "凤凰网：MiniMax 开源 MiniMax Code，用脚手架工程压低成本",
+      "url": "https://i.ifeng.com/c/8yhviqQcLa1",
+      "source": "凤凰网科技",
+      "publishedAt": "2026-12-09",
+      "summary": "跟进报道 MiniMax 开源核心自研编程框架 MiniMax Code，披露其与 Claude Code 持平质量下显著降本的表现。",
+      "tags": [
+        "MiniMax",
+        "媒体报道",
+        "Coding Agent"
+      ]
+    },
+    {
+      "title": "MiniMax 发布 Finance Last Exam (FLE v1.0) 长程金融基准官网",
+      "url": "https://financelastexam.ai/",
+      "source": "MiniMax / FLE",
+      "publishedAt": "2026-12-08",
+      "summary": "覆盖 5 大金融领域 7 大市场共 28 项长程任务，最多包含 587 份含噪虚拟数据室文档与 1,346 条二元核验标准。",
+      "tags": [
+        "MiniMax",
+        "金融基准",
+        "评测"
+      ]
+    },
+    {
+      "title": "GitHub — MiniMax-AI/Finance-Last-Exam 官方开源仓库",
+      "url": "https://github.com/MiniMax-AI/Finance-Last-Exam",
+      "source": "GitHub / MiniMax-AI",
+      "publishedAt": "2026-12-08",
+      "summary": "开源 FLE v1.0 金融 Agent 任务描述、核验脚手架及 89 项硬红线合规门控检查逻辑。",
+      "tags": [
+        "MiniMax",
+        "Benchmark",
+        "开源"
+      ]
+    },
+    {
+      "title": "腾讯混元发布 HyBioBench data-v1.0 生命科学 Agent 基准",
+      "url": "https://github.com/Tencent-Hunyuan/HyBioBench/releases/tag/data-v1.0",
+      "source": "GitHub / Tencent-Hunyuan",
+      "publishedAt": "2026-12-08",
+      "summary": "腾讯混元与生命科学实验室发布 19 项端到端生物医学智能体任务及已核验评测资产 data-v1.0。",
+      "tags": [
+        "腾讯混元",
+        "AI4Science",
+        "基准"
+      ]
+    },
+    {
+      "title": "腾讯发布 WePocketModel 社区应用与端侧生态动态",
+      "url": "https://github.com/Tencent/WePocketModel",
+      "source": "GitHub / Tencent",
+      "publishedAt": "2026-12-09",
+      "summary": "腾讯 WePocketModel 更新端侧轻量模型社区应用及端到端工具集成指南。",
+      "tags": [
+        "腾讯",
+        "端侧AI",
+        "开源"
+      ]
+    },
+    {
+      "title": "阶跃星辰 STEPX Neo 手机官宣支持微信 A2A 交互",
+      "url": "https://www.ithome.com/1/038/695.htm",
+      "source": "IT 之家",
+      "publishedAt": "2026-12-08",
+      "summary": "阶跃终端公布个人智能体「阶跃 Amoo」通过语音授权打通微信 Agent-to-Agent 发消息与音视频通话。",
+      "tags": [
+        "阶跃星辰",
+        "A2A",
+        "硬件终端"
+      ]
+    },
+    {
+      "title": "UK AISI 实测 Kimi K3.1 Pro 网络攻防靶场比肩 Claude Mythos 5",
+      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "source": "UK AI Security Institute",
+      "publishedAt": "2026-12-08",
+      "summary": "Kimi K3.1 Pro 在 Doing Life 与 DL Advanced 靶场追平 Claude Mythos 5（单次求解约 $42 API 成本），成为首个达成该水平的开源权重模型（详见 Claude 专题页、详见开源专题页）。",
+      "tags": [
+        "Moonshot Kimi",
+        "UK AISI",
+        "安全评测"
+      ]
+    },
+    {
+      "title": "Microsoft 发布 AI 安全五步立法白皮书，呼吁 2027 年 H1 出台法案",
+      "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+      "source": "Microsoft Official Blog",
+      "publishedAt": "2026-12-08",
+      "summary": "Brad Smith 提出针对闭源前沿模型的前置安全评测、危险能力禁令、算力 KYC 与 Agent 内部威胁隔离等五步立法框架，豁免开源与小模型。",
+      "tags": [
+        "Microsoft",
+        "AI 安全",
+        "政策法规"
+      ]
+    },
+    {
+      "title": "Microsoft Security Blog：ClickFix 攻击滥用本地 OpenCode 窃密",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+      "source": "Microsoft Threat Intelligence",
+      "publishedAt": "2026-12-08",
+      "summary": "披露 ClickFix 攻击链路每小时驱动本地 OpenCode 命令行代理自动采集浏览器 Cookie 与钱包信息并打包外传（详见开源专题页）。",
+      "tags": [
+        "Microsoft",
+        "Agent 安全",
+        "威胁情报"
+      ]
+    },
+    {
+      "title": "AWS：基于 Strands Box 与 Bedrock AgentCore Runtime 构建多层策略隔离代理",
+      "url": "https://aws.amazon.com/blogs/machine-learning/deploy-ai-agents-with-layered-policy-governed-isolation-using-strands-box-on-amazon-bedrock-agentcore-runtime/",
+      "source": "AWS Machine Learning Blog",
+      "publishedAt": "2026-12-08",
+      "summary": "结合 Firecracker 微虚机、Strands Box 内核规则及外部 Gateway 凭证注入，实现无明文凭证与严格出站约束的企业级 Agent 沙箱。",
+      "tags": [
+        "AWS",
+        "Agent 安全",
+        "基础设施"
+      ]
+    },
+    {
+      "title": "AWS：Odyssey 世界模型在 EC2 P6-B200 实现 13.3 FPS 实时推理优化",
+      "url": "https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/",
+      "source": "AWS Machine Learning Blog",
+      "publishedAt": "2026-12-08",
+      "summary": "通过 NVFP4 量化、FlashAttention-3 与 NCCL 优化将交互式世界模型推理从 6.3 FPS 提至 13.3 FPS（2.1 倍加速）。",
+      "tags": [
+        "AWS",
+        "世界模型",
+        "Blackwell"
+      ]
+    },
+    {
+      "title": "AWS：Amazon Transcribe 发布同步低延迟语音转写 API",
+      "url": "https://aws.amazon.com/blogs/machine-learning/get-transcripts-in-seconds-with-the-new-amazon-transcribe-synchronous-api/",
+      "source": "AWS Machine Learning Blog",
+      "publishedAt": "2026-12-08",
+      "summary": "为短音频与实时语音 Agent 管道提供无需轮询 S3 批处理任务的秒级同步转写接口。",
+      "tags": [
+        "AWS",
+        "语音识别",
+        "API"
+      ]
+    },
+    {
+      "title": "Perplexity 面向企业安全团队正式上线 Security Teammates GA",
+      "url": "https://www.perplexity.ai/hub/blog/always-on-defense-with-perplexity-teammates",
+      "source": "Perplexity Blog",
+      "publishedAt": "2026-12-08",
+      "summary": "开放 6 类企业安全协作代理角色，在隔离沙箱内用多前沿模型交叉核验告警证据、梳理修复补丁并在人类审批后执行。",
+      "tags": [
+        "Perplexity",
+        "企业Agent",
+        "SecOps"
+      ]
+    },
+    {
+      "title": "NVIDIA 披露内部超 200 万次 Perplexity Computer 试点与端侧架构",
+      "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
+      "source": "NVIDIA Blog",
+      "publishedAt": "2026-12-08",
+      "summary": "NVIDIA 内部员工已用 Perplexity Computer 运行超 200 万次多步会话，并联合推出基于 DGX/RTX Spark 本地模型与 OpenShell 的便携安全工作站方案。",
+      "tags": [
+        "NVIDIA",
+        "Perplexity",
+        "企业落地"
+      ]
+    },
+    {
+      "title": "NVIDIA 与 Amazon 分享 1.1T MoE 编码模型 Ergo 在 Vera Rubin / Blackwell 调优实践",
+      "url": "https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/",
+      "source": "NVIDIA Developer Blog",
+      "publishedAt": "2026-12-08",
+      "summary": "介绍 1.1T 总参/55B 激活 1M 上下文编码模型 Amazon Ergo 配合 SGLang、MTP 投机采样在 Blackwell 与 Vera Rubin 平台上的吞吐调优。",
+      "tags": [
+        "NVIDIA",
+        "Amazon",
+        "推理优化"
+      ]
+    },
+    {
+      "title": "NVIDIA 发布 AI 工厂万卡节点健康检测套件 Health Validation",
+      "url": "https://developer.nvidia.com/blog/evaluating-gpu-node-health-in-ai-factories-with-nvidia-health-validation/",
+      "source": "NVIDIA Developer Blog",
+      "publishedAt": "2026-12-08",
+      "summary": "自动化扫描算力工厂 GPU 计算、显存、高速互联与散热瓶颈，降低大规模长程训练静默降速风险。",
+      "tags": [
+        "NVIDIA",
+        "算力基建",
+        "运维"
+      ]
+    },
+    {
+      "title": "NVIDIA Parabricks v4.8 集成 DeepSap 提升基因组剪接位点检测精度",
+      "url": "https://developer.nvidia.com/blog/reduce-reference-bias-and-improve-splice-junction-detection-with-nvidia-parabricks-and-deepsap/",
+      "source": "NVIDIA Developer Blog",
+      "publishedAt": "2026-12-08",
+      "summary": "在最新 GPU 加速生物信息工具包 Parabricks 中引入 DeepSap 降低参考基因组偏差。",
+      "tags": [
+        "NVIDIA",
+        "AI4Science",
+        "Parabricks"
+      ]
+    },
+    {
+      "title": "NVlabs/nanolize：冻结测试约束下省 45.3%–58.8% Token 的代码简化代理",
+      "url": "https://github.com/NVlabs/nanolize",
+      "source": "GitHub / NVlabs",
+      "publishedAt": "2026-12-08",
+      "summary": "NVIDIA Research 开源基于强化学习的自动代码瘦身代理，在测试集不回归前提下平均削减近半冗余代码（详见开源专题页）。",
+      "tags": [
+        "NVIDIA Research",
+        "开源",
+        "Coding Agent"
+      ]
+    },
+    {
+      "title": "AllenAI 发布 SPECTER3 学术嵌入模型家族与 SPECTER-Bench 基准",
+      "url": "https://huggingface.co/blog/allenai/specter3",
+      "source": "Hugging Face / AllenAI",
+      "publishedAt": "2026-12-08",
+      "summary": "推出 270M 至 4B 四档支持 32K 上下文的科学文献表示模型，在 54 项检索集组成的 SPECTER-Bench 取得最高 0.828 nDCG@10（详见开源专题页）。",
+      "tags": [
+        "AllenAI",
+        "学术检索",
+        "开源"
+      ]
+    },
+    {
+      "title": "Hugging Face 于 12 月 9 日完成 Git SSH 后量子密钥体系切换",
+      "url": "https://huggingface.co/blog/ssh-post-quantum",
+      "source": "Hugging Face",
+      "publishedAt": "2026-12-09",
+      "summary": "自 12 月 9 日 09:00 UTC 起向 Hub Git SSH 全面启用 mlkem768x25519-sha256 与 ssh-mldsa44-ed25519 后量子密码套件（详见开源专题页）。",
+      "tags": [
+        "Hugging Face",
+        "后量子安全",
+        "基础设施"
+      ]
+    },
+    {
+      "title": "Anthropic：为什么我们的 PR 合并量每 45 天翻倍一次",
+      "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+      "source": "Anthropic Engineering",
+      "publishedAt": "2026-12-08",
+      "summary": "复盘 Anthropic 工程团队大规模采用 Claude Code 后围绕代码审阅、CI 与模块化隔离进行的流程重塑（详见 Claude 专题页）。",
+      "tags": [
+        "Anthropic",
+        "研发效能",
+        "跨专题"
+      ]
+    },
+    {
+      "title": "Anthropic：Unhobbling Agent Harnesses 智能体脚手架松绑演进",
+      "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "source": "Anthropic Engineering",
+      "publishedAt": "2026-12-08",
+      "summary": "总结随着底层模型规划与工具调用能力跃迁，如何精简过去为兜底弱模型设计的硬编码脚手架限制（详见 Claude 专题页）。",
+      "tags": [
+        "Anthropic",
+        "Agent Harness",
+        "跨专题"
+      ]
+    },
+    {
+      "title": "Anthropic：Workload Authorization Grant 零常驻密钥代理鉴权规范",
+      "url": "https://claude.com/resources/articles/workload-authorization-grant",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-08",
+      "summary": "提出基于短效令牌与工作负载身份绑定、避免向自主代理暴露长期静态 API Key 的企业治理模式（详见 Claude 专题页）。",
+      "tags": [
+        "Anthropic",
+        "安全治理",
+        "跨专题"
+      ]
+    },
+    {
+      "title": "Anthropic：面向密码分析能力升级的网络安全防护机制",
+      "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-08",
+      "summary": "披露前沿模型密码分析能力跃迁背景下的分层访问控制、防御侧授权及拦截策略升级（详见 Claude 专题页）。",
+      "tags": [
+        "Anthropic",
+        "安全对齐",
+        "跨专题"
+      ]
+    },
+    {
+      "title": "Anthropic 科研案例：借助 Claude 从公开巡天数据新发现太阳系矮行星",
+      "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+      "source": "Anthropic Research",
+      "publishedAt": "2026-12-08",
+      "summary": "展示 AI 代理从既有公开天文观测数据集中重新发掘出长期未被识别的新矮行星天体（详见 Claude 专题页）。",
+      "tags": [
+        "Anthropic",
+        "AI4Science",
+        "跨专题"
+      ]
+    },
+    {
+      "title": "OpenAI：AI 驱动 220 次真实漏洞响应实战复盘",
+      "url": "https://openai.com/index/vulnerability-response-with-ai/",
+      "source": "OpenAI",
+      "publishedAt": "2026-12-08",
+      "summary": "总结内部防御团队利用 GPT-6.2 Astra 完成 220 起安全漏洞评估、复现与修复验证的管线实践（详见 OpenAI 专题页）。",
+      "tags": [
+        "OpenAI",
+        "安全工程",
+        "跨专题"
+      ]
+    },
+    {
+      "title": "OpenAI：Update-Aware Reasoning 缓解多轮指令漂移评估",
+      "url": "https://openai.com/safety-alignment/update-aware-reasoning/",
+      "source": "OpenAI",
+      "publishedAt": "2026-12-08",
+      "summary": "研究长程代理在用户中途修改规则或补充约束时保持规范一致性的推理对齐能力（详见 OpenAI 专题页）。",
+      "tags": [
+        "OpenAI",
+        "安全对齐",
+        "跨专题"
+      ]
+    },
+    {
+      "title": "OpenAI 企业案例：Perplexity 如何构建与安全加固 Codex 部署",
+      "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex/",
+      "source": "OpenAI",
+      "publishedAt": "2026-12-08",
+      "summary": "披露 Perplexity 在内部软件研发流中规模化接入 Codex 编码代理的权限审计与沙箱隔离细节（详见 OpenAI 专题页）。",
+      "tags": [
+        "OpenAI",
+        "企业落地",
+        "跨专题"
+      ]
+    },
+    {
+      "title": "OpenAI 企业案例：对冲基金 Millennium 扩大全员 OpenAI 接入",
+      "url": "https://openai.com/index/millennium-expands-openai-access/",
+      "source": "OpenAI",
+      "publishedAt": "2026-12-08",
+      "summary": "千亿级资管机构 Millennium 在投研、工程与合规运营团队全面扩大 OpenAI 模型与代理工具部署（详见 OpenAI 专题页）。",
+      "tags": [
+        "OpenAI",
+        "金融落地",
+        "跨专题"
+      ]
+    },
+    {
+      "title": "Cognition：OpenMBEE 与 NASA JPL 借 Devin 十周完成 OpenSysML（占 80.8% 提交）",
+      "url": "https://devin.ai/blog/opensysml",
+      "source": "Cognition / Devin",
+      "publishedAt": "2026-12-08",
+      "summary": "航天系统工程社区 10 周建成开源 SysML v2 平台，全部 17,228 次提交中 Devin 贡献 80.8%（详见 AaaS 专题页）。",
+      "tags": [
+        "Cognition",
+        "Devin",
+        "航天软件"
+      ]
+    },
+    {
+      "title": "Canva 重构推出 Agentic 设计平台 Cora，运行成本降低 90%",
+      "url": "https://siliconangle.com/2026/12/08/canva-unveils-cora-rebuilding-its-agentic-ai-platform-from-the-ground-up/",
+      "source": "SiliconANGLE",
+      "publishedAt": "2026-12-08",
+      "summary": "Canva 将底层设计平台重写为以多步 Agent 为中心的 Cora，宣称推理与工具执行开销较 Canva 2.0 下降 90%。",
+      "tags": [
+        "Canva",
+        "Agent平台",
+        "产品重构"
+      ]
+    },
+    {
+      "title": "Inco AI 完成 4500 万美元种子轮，推进 DFlash 2 推理自动优化",
+      "url": "https://siliconangle.com/2026/12/08/inco-ai-raises-30m-to-automate-ai-inference-optimization-at-scale/",
+      "source": "SiliconANGLE",
+      "publishedAt": "2026-12-08",
+      "summary": "由 B Capital 等参投，聚焦用 Agentic 算子与投机采样技术 DFlash 2 自动降低大模型云端推理延迟与成本。",
+      "tags": [
+        "Inco AI",
+        "推理优化",
+        "投融资"
+      ]
+    },
+    {
+      "title": "AI Agent 安全初创公司 White Circle 完成 6000 万美元 A 轮（估值 5 亿美元）",
+      "url": "https://siliconangle.com/2026/12/08/ai-agent-safety-startup-white-circle-closes-60m-investment/",
+      "source": "SiliconANGLE",
+      "publishedAt": "2026-12-08",
+      "summary": "DST Global 领投，围绕 HALO/RISE 运行时防火墙技术为企业自主 Agent 提供实时越权拦截。",
+      "tags": [
+        "White Circle",
+        "Agent 安全",
+        "投融资"
+      ]
+    },
+    {
+      "title": "第一财经：DeepSeek 三月内连投三家机器人公司（宇树、理格万物、上海温宇瓦力）",
+      "url": "https://m.yicai.com/news/103473799.html",
+      "source": "第一财经",
+      "publishedAt": "2026-12-09",
+      "summary": "工商资料显示 DeepSeek 近三月密集出资参股三家具身智能与机器人产业链企业，合计出资超亿元。",
+      "tags": [
+        "DeepSeek",
+        "具身智能",
+        "产业投资"
+      ]
+    },
+    {
+      "title": "TechNode：DeepSeek 入股上海温宇瓦力机器人公司（持股 14.3%）",
+      "url": "https://technode.com/2026/12/08/deepseek-takes-stake-in-shanghai-robotics-startup/",
+      "source": "TechNode",
+      "publishedAt": "2026-12-08",
+      "summary": "英文科技媒体核实 DeepSeek 入股上海机器人初创企业的工商变更详情与近期生态投资轨迹。",
+      "tags": [
+        "DeepSeek",
+        "机器人",
+        "投资"
+      ]
+    },
+    {
+      "title": "AMD 发布 Creative Strategies 调研报告论证全栈 AI 基础设施路线",
+      "url": "https://newsroom.amd.com/news/creative-strategies-research-supports-amd-full-stack-strategy/",
+      "source": "AMD Newsroom",
+      "publishedAt": "2026-12-08",
+      "summary": "展示企业买家对开放软件栈（ROCm）与硬件多元化的需求增长，同日公告部分高管履新过渡。",
+      "tags": [
+        "AMD",
+        "算力生态",
+        "企业调研"
+      ]
+    },
+    {
+      "title": "OpenRouter 发布 State of AI 2026：3.13 千万亿 Token 中 Agent 占 79%",
+      "url": "https://openrouter.ai/state-of-ai/2026",
+      "source": "OpenRouter",
+      "publishedAt": "2026-12-08",
+      "summary": "年度全网路由器数据显示开源权重模型占 78% token 吞吐量但闭源商用 API 仍占约 75% 收入，Agent 工作流已成绝对主力（详见开源专题页）。",
+      "tags": [
+        "OpenRouter",
+        "行业报告",
+        "Agent"
+      ]
+    },
+    {
+      "title": "xAI 发布 Grok Bot 1.9.0：购物流程、Outlook 导出、CA 证书与个人 Tailscale",
+      "url": "https://grok.com/product/bot/changelog",
+      "source": "xAI / Grok Bot Changelog",
+      "publishedAt": "2026-12-08",
+      "summary": "整合 1.8.0 并新增购物车结账、Outlook .eml、受信任 CA 证书、个人 Tailscale 组网、航班改签解析及 Team Bot 20 轮防循环上限。",
+      "tags": [
+        "xAI",
+        "Grok Bot",
+        "产品更新"
+      ]
+    },
+    {
+      "title": "xAI Grok Product Changelog 同步更新 Grok Bot 1.9.0",
+      "url": "https://grok.com/product/changelog",
+      "source": "xAI / Grok",
+      "publishedAt": "2026-12-08",
+      "summary": "Grok 产品总览日志同步记录 12 月 8 日 Grok Bot 1.9.0 核心能力上线，其余产品线无新增。",
+      "tags": [
+        "xAI",
+        "Grok",
+        "Changelog"
+      ]
+    },
+    {
+      "title": "GitHub — xai-org/xai-sdk-ts PR #62：实时语音 Speech-to-Speech WebSocket 客户端",
+      "url": "https://github.com/xai-org/xai-sdk-ts/pull/62",
+      "source": "GitHub / xai-org",
+      "publishedAt": "2026-12-09",
+      "summary": "xAI TypeScript 官方 SDK 新增 /v1/realtime 语音对讲 WebSocket 客户端与 xai-client-secret 鉴权实现。",
+      "tags": [
+        "xAI",
+        "SDK",
+        "实时语音"
+      ]
+    },
+    {
+      "title": "Cursor Forum：多位用户反馈升级 Grok Bot 1.9.0 后出现 Computer 不可达与 OOM",
+      "url": "https://forum.cursor.com/t/grok-bot-computer-unreachable-since-dec-8-2-30-am-et-all-tools-time-out-update-status-wont-load-reset-not-working/180274",
+      "source": "Cursor Community Forum",
+      "publishedAt": "2026-12-08",
+      "summary": "12 月 8 日版本更新后社区集中反映 Grok Bot Computer 工具全部超时、容器内存耗尽及 Reset 失效问题。",
+      "tags": [
+        "xAI",
+        "Grok Bot",
+        "故障反馈"
+      ]
+    },
+    {
+      "title": "JURIST：纽约时报起诉 SpaceXSI / xAI 涉嫌未经授权训练 Grok",
+      "url": "https://www.jurist.org/news/2026/12/new-york-times-sues-spacex-over-alleged-ai-misuse-of-copyrighted-materials/",
+      "source": "JURIST Legal News",
+      "publishedAt": "2026-12-08",
+      "summary": "《纽约时报》正式就千万级受版权保护新闻语料用于 Grok 模型训练向 SpaceXSI / xAI 提起诉讼。",
+      "tags": [
+        "xAI",
+        "版权诉讼",
+        "合规"
+      ]
+    },
+    {
+      "title": "Google Gemini CLI v0.73.0 发布",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0",
+      "source": "GitHub / google-gemini",
+      "publishedAt": "2026-12-08",
+      "summary": "Google 官方命令行编码工具常规版本迭代与缺陷修复。",
+      "tags": [
+        "Google",
+        "Gemini CLI",
+        "常规检查"
+      ]
+    },
+    {
+      "title": "Mistral AI 官方 CLI v0.23.0 发布",
+      "url": "https://github.com/mistralai/cli/releases/tag/cli/v0.23.0",
+      "source": "GitHub / mistralai",
+      "publishedAt": "2026-12-08",
+      "summary": "Mistral 官方命令行工具发布 v0.23.0；官方博客与模型层面本窗口无新增。",
+      "tags": [
+        "Mistral",
+        "CLI",
+        "常规检查"
+      ]
+    },
+    {
+      "title": "Cohere Compass SDK v2.31.0 发布",
+      "url": "https://github.com/cohere-ai/cohere-compass-sdk/releases/tag/v2.31.0",
+      "source": "GitHub / cohere-ai",
+      "publishedAt": "2026-12-09",
+      "summary": "Cohere 企业检索平台 Compass SDK 常规更新；官方博客本窗口无新增。",
+      "tags": [
+        "Cohere",
+        "SDK",
+        "常规检查"
+      ]
+    },
+    {
+      "title": "LangChain Python v1.5.3 发布",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3",
+      "source": "GitHub / langchain-ai",
+      "publishedAt": "2026-12-09",
+      "summary": "LangChain 核心库常规补丁版本更新。",
+      "tags": [
+        "LangChain",
+        "SDK",
+        "常规检查"
+      ]
+    },
+    {
+      "title": "LangGraph v1.3.0 发布",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.0",
+      "source": "GitHub / langchain-ai",
+      "publishedAt": "2026-12-09",
+      "summary": "LangGraph 状态图编排引擎发布 1.3.0 版本。",
+      "tags": [
+        "LangChain",
+        "LangGraph",
+        "常规检查"
+      ]
+    },
+    {
+      "title": "LangSmith CLI v0.7.2 发布",
+      "url": "https://github.com/langchain-ai/langsmith-cli/releases/tag/v0.7.2",
+      "source": "GitHub / langchain-ai",
+      "publishedAt": "2026-12-09",
+      "summary": "LangSmith 可观测与评测命令行工具发布 v0.7.2。",
+      "tags": [
+        "LangChain",
+        "LangSmith",
+        "常规检查"
+      ]
+    },
+    {
+      "title": "阿里 Qwen qwen-code v0.29.7 发布",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.7",
+      "source": "GitHub / QwenLM",
+      "publishedAt": "2026-12-09",
+      "summary": "通义千问开源命令行编码代理工具例行小版本更新（详见开源专题页）。",
+      "tags": [
+        "阿里 Qwen",
+        "Coding Agent",
+        "常规检查"
+      ]
+    },
+    {
+      "title": "阿里 alibaba/skill-up v0.17.0 发布",
+      "url": "https://github.com/alibaba/skill-up/releases/tag/v0.17.0",
+      "source": "GitHub / alibaba",
+      "publishedAt": "2026-12-08",
+      "summary": "阿里巴巴 Agent 技能管理与编排工具 skill-up 发布 v0.17.0。",
+      "tags": [
+        "阿里",
+        "Agent Skill",
+        "常规检查"
+      ]
+    },
+    {
+      "title": "ModelScope FunASR runtime-onnx-v0.4.12 发布",
+      "url": "https://github.com/modelscope/FunASR/releases/tag/runtime-onnx-v0.4.12",
+      "source": "GitHub / modelscope",
+      "publishedAt": "2026-12-08",
+      "summary": "魔搭社区语音识别框架 FunASR 更新 ONNX 本地推理运行时组件。",
+      "tags": [
+        "阿里 ModelScope",
+        "语音识别",
+        "常规检查"
+      ]
+    },
+    {
+      "title": "Moonshot Kimi Code CLI / Desktop Canary 连续发布",
+      "url": "https://github.com/MoonshotAI/kimi-cli/releases",
+      "source": "GitHub / MoonshotAI",
+      "publishedAt": "2026-12-09",
+      "summary": "月之暗面 kimi-code 推进 2.10.0-canary 与 Desktop 1.7.0-canary 预发布版本迭代（详见开源专题页）。",
+      "tags": [
+        "Moonshot Kimi",
+        "Coding Agent",
+        "常规检查"
+      ]
+    },
+    {
+      "title": "MiniMax-Code-MiniApps 官方生态应用目录更新",
+      "url": "https://github.com/MiniMax-AI/MiniMax-Code-MiniApps",
+      "source": "GitHub / MiniMax-AI",
+      "publishedAt": "2026-12-08",
+      "summary": "配合 MiniMax Code 开源，持续维护生态轻量应用目录与示例。",
+      "tags": [
+        "MiniMax",
+        "生态应用",
+        "常规检查"
+      ]
+    },
+    {
+      "title": "Microsoft FreeHand v0.1.4 发布",
+      "url": "https://github.com/microsoft/FreeHand/releases/tag/v0.1.4",
+      "source": "GitHub / microsoft",
+      "publishedAt": "2026-12-09",
+      "summary": "微软开源实验项目 FreeHand 发布 v0.1.4 维护更新（详见开源专题页）。",
+      "tags": [
+        "Microsoft",
+        "开源",
+        "常规检查"
+      ]
+    },
+    {
+      "title": "OpenAI Codex CLI rust-v0.175.0 发布",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+      "source": "GitHub / openai",
+      "publishedAt": "2026-12-09",
+      "summary": "OpenAI Codex Rust CLI 工具发布新版本（详见 OpenAI 专题页）。",
+      "tags": [
+        "OpenAI",
+        "Codex",
+        "常规检查"
+      ]
+    },
+    {
+      "title": "Anthropic Claude Code v2.1.340 发布",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-09",
+      "summary": "Claude Code CLI 与配套 TypeScript SDK 常规版本发布（详见 Claude 专题页）。",
+      "tags": [
+        "Anthropic",
+        "Claude Code",
+        "常规检查"
+      ]
+    },
+    {
+      "title": "Nous Research hermes-agent v1.0.0 正式版与 Hermes Cloud 商业化发布",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0",
+      "source": "GitHub / NousResearch",
+      "publishedAt": "2026-12-09",
+      "summary": "Hermes Agent 结束 Beta 迈入 1.0 正式版并推出收费托管云服务 Hermes Cloud（详见开源专题页）。",
+      "tags": [
+        "Nous Research",
+        "Coding Agent",
+        "常规检查"
+      ]
+    },
+    {
+      "title": "OpenCode v2.4.6 及 Rust 客户端预览版发布",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.6",
+      "source": "GitHub / anomalyco",
+      "publishedAt": "2026-12-09",
+      "summary": "开源编码代理 OpenCode 同步发布 v2.4.6 与 Rust 重写客户端预览版（详见开源专题页）。",
+      "tags": [
+        "OpenCode",
+        "Coding Agent",
+        "常规检查"
+      ]
+    },
+    {
+      "title": "Orca v1.4.299 编码编排器发布",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.299",
+      "source": "GitHub / stablyai",
+      "publishedAt": "2026-12-09",
+      "summary": "多代理编码编排工具 Orca 发布 v1.4.299（详见开源专题页）。",
+      "tags": [
+        "Orca",
+        "Coding Agent",
+        "常规检查"
+      ]
+    },
+    {
+      "title": "Latent Space 播客：The State of Agentic Commerce（专访 Apify CEO）",
+      "url": "https://latent.space/p/apify",
+      "source": "Latent Space Podcast",
+      "publishedAt": "2026-12-09",
+      "summary": "探讨面向自主采购与电商代理的网页结构化采集、浏览器自动化与交易安全基础设施。",
+      "tags": [
+        "播客",
+        "Latent Space",
+        "Agent"
+      ]
+    },
+    {
+      "title": "The a16z Show：Jeffrey Katzenberg 谈生成式 AI 重塑好莱坞动画产业",
+      "url": "https://a16z.simplecast.com/episodes/ai-is-hollywoods-next-pixar-moment-jeffrey-katzenberg-sM_jc_NS",
+      "source": "The a16z Show",
+      "publishedAt": "2026-12-08",
+      "summary": "好莱坞资深制片人剖析 AI 视频与创意管线对电影成本与生产力拐点的影响。",
+      "tags": [
+        "播客",
+        "a16z",
+        "多模态"
+      ]
+    },
+    {
+      "title": "GitHub Copilot Fusion 在 1/3 成本下登顶编码代理基准",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "source": "GitHub Blog",
+      "publishedAt": "2026-12-07",
+      "summary": "24–48h 补录：GitHub 公布 Copilot Fusion 以同类方案三分之一 token 成本实现开源基准领先（详见开源专题页）。",
+      "tags": [
+        "GitHub",
+        "Coding Agent",
+        "近两日补充"
+      ]
+    },
+    {
+      "title": "NVIDIA STRATA 全球公里级气候模拟实现 50 倍能效提升",
+      "url": "https://developer.nvidia.com/blog/run-global-kilometer-scale-weather-simulations-with-50x-more-energy-efficiency/",
+      "source": "NVIDIA Developer Blog",
+      "publishedAt": "2026-12-08",
+      "summary": "24–48h 补录（12-08 07:18 +08:00）：详述 STRATA 在全 GPU 集群运行全球高分辨率大气仿真实现 50 倍节能。",
+      "tags": [
+        "NVIDIA",
+        "AI4Science",
+        "近两日补充"
+      ]
+    },
+    {
+      "title": "LlamaIndex：从字符编辑距离到 ParseBench-2 文档解析评估演进",
+      "url": "https://www.llamaindex.ai/blog/evaluation-how-good-is-a-parse",
+      "source": "LlamaIndex Blog",
+      "publishedAt": "2026-12-07",
+      "summary": "24–48h 补录：分析为何复杂文档与多栏表格解析需要更贴合语义结构的 ParseBench-2 基准。",
+      "tags": [
+        "LlamaIndex",
+        "RAG",
+        "近两日补充"
+      ]
+    },
+    {
+      "title": "a16z Frontier Show：Tim Roughgarden 谈 P vs. NP 与计算理论边界",
+      "url": "https://web3-with-a16z.simplecast.com/episodes/pnp-five-worlds-NxTsmiXS",
+      "source": "a16z Frontier Show",
+      "publishedAt": "2026-12-07",
+      "summary": "48–72h 补录（12-07 06:50 +08:00）：算法学家从 Impagliazzo 五世界框架剖析计算复杂性与推理模型能力边界。",
+      "tags": [
+        "播客",
+        "a16z",
+        "近三日补充"
+      ]
+    },
+    {
+      "title": "腾讯混元 3D 3.6 定价与纹理分辨率分层计费规则（12 月 8 日生效）",
+      "url": "https://news.ifeng.com/c/8ydKUhKvbSr",
+      "source": "凤凰网科技",
+      "publishedAt": "2026-12-06",
+      "summary": "48–72h 补录：公布腾讯云混元 3D 3.6 模型细粒度按分辨率分层商业计费标准并于 12 月 8 日生效。",
+      "tags": [
+        "腾讯混元",
+        "3D 生成",
+        "近三日补充"
+      ]
+    },
+    {
+      "title": "界面新闻：DeepSeek 拟推进 1,055 亿元融资市场传闻（未获官方确认）",
+      "url": "https://www.jiemian.com/article/15422301.html",
+      "source": "界面新闻",
+      "publishedAt": "2026-12-08",
+      "summary": "一级市场传闻称 DeepSeek 拟按高估值推进大额融资，截至发稿尚未获 DeepSeek 官方确认。",
+      "tags": [
+        "DeepSeek",
+        "观察池",
+        "未证实传闻"
+      ]
+    },
+    {
+      "title": "ExplainX 核查：Levent Alpöge 借 Claude + Lean 宣称证明 abc/Vojta 猜想仍存真伪争议",
+      "url": "https://explainx.ai/blog/levent-alpoge-abc-conjecture-vojta-claude-lean-statements-only-claimed-vs-verified-december-2026",
+      "source": "ExplainX",
+      "publishedAt": "2026-12-08",
+      "summary": "社区技术拆解显示公开 Lean 文件当前仅包含形式化声明而非完整可机验推导过程，尚待数学界审慎核实（详见 Claude 专题页）。",
+      "tags": [
+        "Anthropic",
+        "形式化数学",
+        "观察池"
+      ]
+    },
+    {
+      "title": "kingy.ai：社区追踪疑似 GPT-6.3 Astra / gpt-saffron 未证实字符串",
+      "url": "https://kingy.ai/blog/gpt-6-3-release-watch/",
+      "source": "kingy.ai",
+      "publishedAt": "2026-12-08",
+      "summary": "整理社区对未证实代号与客户端探测字符串的猜测，OpenAI 尚未公布任何发布时间表（详见 OpenAI 专题页）。",
+      "tags": [
+        "OpenAI",
+        "观察池",
+        "未证实传闻"
+      ]
+    },
+    {
+      "title": "Reddit 社区讨论：关于 Grok 4.8 可能于 12 月 9 日发布的未证实猜测",
+      "url": "https://www.reddit.com/r/accelerate/comments/1yelcm4/grok_48_potentially_launching_december_9th_about/",
+      "source": "Reddit",
+      "publishedAt": "2026-12-08",
+      "summary": "社区基于 API 侧动向推测 Grok 4.8 发布窗口，xAI 官网与官方新闻通道均未作任何公告。",
+      "tags": [
+        "xAI",
+        "观察池",
+        "未证实传闻"
+      ]
+    }
+  ]
+}
