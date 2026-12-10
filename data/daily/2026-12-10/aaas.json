@@ -1,0 +1,1103 @@
+{
+  "slug": "aaas",
+  "order": 50,
+  "title": "AaaS（Agent-as-a-Service）行业动态日报",
+  "description": "托管 Agent、远程异步执行平台及其商业化与生态动态。",
+  "tags": [
+    "AaaS",
+    "Agent",
+    "Cloud Agent",
+    "Managed Agent"
+  ],
+  "updatedAt": "2026-12-10T11:25:23+08:00",
+  "image": {
+    "url": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b18cf93671e5aee80c113db_6b18cf7a2a0d1649c4969353_introducing-langsmith-managed-agents-cover.png",
+    "alt": "LangChain 官方博客《Build persistent agents with LangSmith Managed Agents》配图",
+    "sourceUrl": "https://www.langchain.com/blog/langsmith-managed-agents",
+    "caption": "图片来源：LangChain 官方博客（LangSmith Managed Agents）"
+  },
+  "scan": {
+    "checkedSources": [
+      "https://cognition.ai/blog",
+      "https://devin.ai/blog",
+      "https://docs.devin.ai/release-notes/overview",
+      "https://docs.devin.ai/cli/changelog/stable",
+      "https://devin.ai/pricing",
+      "https://status.devin.ai/api/v2/summary.json",
+      "https://status.devin.ai/api/v2/incidents.json",
+      "https://x.ai/news",
+      "https://grok.com/news",
+      "https://grok.com/product/changelog",
+      "https://grok.com/product/bot/changelog",
+      "https://grok.com/product/build/changelog",
+      "https://grok.com/product/api/changelog",
+      "https://docs.x.ai/developers/release-notes",
+      "https://docs.x.ai/build/agents-window/cloud-agent",
+      "https://grok.com/pricing",
+      "https://cursor.com/changelog",
+      "https://status.cursor.com",
+      "https://github.com/cursor/plugins",
+      "https://forum.cursor.com",
+      "https://blog.google",
+      "https://workspace.google.com/blog",
+      "https://cloud.google.com/blog",
+      "https://docs.cloud.google.com/gemini/enterprise/docs/release-notes",
+      "https://discuss.ai.google.dev",
+      "https://www.langchain.com/blog",
+      "https://docs.langchain.com/langsmith/python/managed-agents-deploy.md",
+      "https://github.com/langchain-ai/deepagents",
+      "https://github.com/langchain-ai/langgraph",
+      "https://claude.com/changelog",
+      "https://platform.claude.com/docs/en/release-notes/overview",
+      "https://github.com/anthropics/anthropic-cli",
+      "https://github.com/anthropics/claude-code",
+      "https://github.com/anthropics/claude-agent-sdk-typescript",
+      "https://www.anthropic.com/research",
+      "https://www.microsoft.com/en-us/copilot/blog/copilot-studio/",
+      "https://blog.github.com/changelog/",
+      "https://aws.amazon.com/blogs/machine-learning/",
+      "https://aws.amazon.com/about-aws/whats-new/",
+      "https://aws.amazon.com/blogs/devops/",
+      "https://newsroom.ibm.com",
+      "https://openai.com/news/",
+      "https://github.com/openai/openai-agents-python",
+      "https://github.com/openai/openai-agents-js",
+      "https://github.com/openai/openai-node",
+      "https://github.com/openai/plugins",
+      "https://blog.adobe.com",
+      "https://community.openai.com",
+      "https://www.databricks.com/blog",
+      "https://blog.workday.com",
+      "https://docs.snowflake.com/en/release-notes",
+      "https://developers.cloudflare.com/changelog/",
+      "https://blog.cloudflare.com",
+      "https://docs.replit.com/updates",
+      "https://www.lindy.ai/changelog",
+      "https://blog.crewai.com",
+      "https://ampcode.com/news",
+      "https://factory.com/news",
+      "https://docs.coze.cn",
+      "https://changelog.qoder.com/zh/cli",
+      "https://changelog.qoder.com/zh/qoderwake",
+      "https://chatcut.io/zh/docs/changelog",
+      "https://www.36kr.com",
+      "https://companies.caixin.com",
+      "https://finance.people.com.cn",
+      "https://github.com/cline/cline",
+      "https://cline.bot/cloud",
+      "https://github.com/earendil-works/pi",
+      "https://github.com/deepseek-ai/deepseek-harness",
+      "https://dsh.works",
+      "https://github.com/anomalyco/opencode",
+      "https://github.com/Aider-AI/aider",
+      "https://github.com/OpenHands/OpenHands",
+      "https://github.com/QwenLM/qwen-code",
+      "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+      "https://www.domyn.com/blog",
+      "https://github.com/stablyai/orca"
+    ],
+    "failedSources": [
+      "https://status.x.ai/api/v2/summary.json (HTTP 403，已改查 status.cursor.com)"
+    ],
+    "candidateCount": 128,
+    "secondPass": false
+  },
+  "content": "# AaaS（Agent-as-a-Service）行业动态日报（2026-12-10）\n\n> 覆盖时间窗（Asia/Shanghai）：主窗口 `2026-12-09 11:00 +08:00` 至 `2026-12-10 11:18 +08:00`，辅以 24–72 小时观察池补充，并与同日 Claude、OpenAI、开源专题页交叉对齐（不重复收录昨日 `2026-12-09` 已发条目，除非存在实质性新版本或新事实）。\n\n## 重点动态\n\nGoogle CEO Sundar Pichai 宣布企业级 **Gemini agent** 启动全球分阶段全面上线，并同步开启 **Minis** 预览（[Google 官方博客](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)）。个人版与团队版 Minis 将在未来 10 天陆续推送，其中 Team Minis 拥有独立 Workspace 账号与 `name@agents.yourcompany.com` 专用邮箱、员工级身份标识、默认零权限隔离与人类审批门禁；模型路由层面除默认针对 Gemini 4 Neon 优化外，管理员今日即可选择启用 Anthropic Claude Opus 5.5 / Sonnet 5.5，OpenAI 模型也将于下周进入预览。\n\n- **LangSmith Managed Agents 正式进入 Beta 托管阶段**：LangChain 发布基于开源 Deep Agents 运行时与 LangSmith Agent Server 的托管服务 [LangSmith Managed Agents](https://www.langchain.com/blog/langsmith-managed-agents)，内置三层持久记忆与夜间整理、定时心跳与监控触发、异步子代理集群、出口白名单沙盒及 Context Hub 热更新，支持 Cloud、BYOC 与自托管，并为 2026 年底前新订阅用户免费开放 Plus 计划。\n- **Anthropic 异步工具链正式 GA**：[Async tools](https://claude.com/changelog/async-tools-keep-claude-working) 在 Messages API 正式 GA 并在 Claude Managed Agents 开启公测，配合内置 `wait` 工具与托管 `permission_policy`、Security Center GA 与 CMEK 加密落地，让长耗时构建与测试不阻塞主对话控制流（详见 Claude 专题页）。\n- **Microsoft Copilot Studio 补齐开发与身份闭环**：微软发布 [MCP apps、Agent memory GA 与 `msagent` CLI](https://www.microsoft.com/en-us/copilot/blog/copilot-studio/new-and-improved-mcp-apps-msagent-cli-and-other-powerful-agent-capabilities-in-microsoft-copilot-studio/)，将对话内沙盒微应用、跨会话记忆、Frontier 预览期 Agent 独立 M365 身份、Edge 电脑操作与终端版本化部署连成一体。\n- **AWS Bedrock AgentCore Payments 正式 GA**：[AgentCore Payments](https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/) 统一接入 Stripe、PayPal 与 Amazon Pay，以托管审批弹窗、加密授权凭证与预审批消费上限构建消费级代理支付护栏。\n- **中美大厂转向企业系统级收口**：[36 氪梳理显示](https://www.36kr.com/p/4104919313422211)字节跳动将算力预算提至 2000 亿元以上并组建 AI 原生业务孵化团队，豆包工作开放 21 个工作台且加速扣子向 TRAE 轻量版并轨；[阿里巴巴成立企业 AI 事业部](https://companies.caixin.com/2026-12-09/102513567.html)，由陈宇森统筹千问办公、钉钉、Qoder 与瓴羊。\n\n## 远程/云端 Agent 执行\n\n- **跨终端后台续跑与延迟离线调度**：[Google Cloud 博客披露](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)，Gemini agent 支持在关闭笔记本后继续云端后台执行并于手机端无缝续接，非 Workspace 团队提供 30 天最多 5 席位免费试用（Team Standard）与 5 倍用量 Team Premium。在底层执行方面，[Google 本月基础设施更新](https://cloud.google.com/blog/products/ai-machine-learning/sharing-the-latest-updates-in-gemini-this-month) 正式 GA **Agent Sandbox**（gVisor 隔离）、**Semantic Governance Policy**、**Agent Anomaly Detection** 与 **Verify AI API**，上线 **BYOC**、**Snapshot API**（暂停/分叉/回滚沙盒）及面向长时后台任务的 **Deferred scheduling**（峰谷调度最高降本 50%）；[Gemini Enterprise 发行说明](https://docs.cloud.google.com/gemini/enterprise/docs/release-notes) 也于 12 月 9 日新增 Workflow Builder 为 Agent 节点绑定 Skills 的能力。\n- **LangSmith Managed Agents 工程化部署栈**：配合发布博客，[LangSmith 部署文档](https://docs.langchain.com/langsmith/python/managed-agents-deploy.md) 明确 `mda` CLI 可将代码优先项目编译为托管 LangGraph Agent Server（自动生成 API 与 MCP 端点）并同步 `instructions.md`、`skills/`、`schedules/`、`channels/` 至 Context Hub；上游开源包同日密集更新，[`deepagents==0.7.48`](https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.48) 暴露 skills 列表 SDK 钩子，[`langgraph 1.3.1`](https://github.com/langchain-ai/langgraph/releases/tag/1.3.1) 与 [`sdk==0.4.15`](https://github.com/langchain-ai/langgraph/releases/tag/sdk%3D%3D0.4.15) 优化消息复制与节点索引开销。\n- **Anthropic 异步子代理与 CLI/沙盒收紧**：[Async tools 技术指南](https://claude.com/resources/articles/async-tools) 详解长任务返回 `status: \"running\"` 后由 `wait` 或事件推进的并发模型，[Claude 平台 12 月 9 日发行说明](https://platform.claude.com/docs/en/release-notes/overview) 同步确认 Managed Agents 的 `permission_policy`（`auto` / `always_ask` / `always_allow`）、自托管暂停状态、Admin/Compliance Connectors API Beta 与 Microsoft Purview MIP 敏感度标签，并正式兑现 [M365 写入工具默认 `Always ask`](https://claude.com/changelog/microsoft-365-write-tools-turning-on)。开发者工具链同晨同步发版：[`anthropic-cli v2.18.0`](https://github.com/anthropics/anthropic-cli/releases/tag/v2.18.0)、[`sandboxes-v0.1.2`](https://github.com/anthropics/anthropic-cli/releases/tag/sandboxes-v0.1.2)、[`claude-code v2.1.341`](https://github.com/anthropics/claude-code/releases/tag/v2.1.341)（收紧 `sandbox.credentials.preset` 凭据读取与修复 Remote Control）及 [`claude-agent-sdk-typescript v0.3.341`](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.341)（详见 Claude 专题页）。\n- **Databricks 托管路由与 Snowflake 默认沙盒**：[Databricks Unity Gateway Smart Router](https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router) 通过在 Claude Code 与 Codex 内部嵌入自演化重放评测路由，跨越 17+ 模型动态分发（约 38%–43% 任务路由至开源权重模型），在约 800 名内部工程师生产环境中将编程 Agent 成本压缩约 50%。[Snowflake Cortex Agents](https://docs.snowflake.com/en/release-notes/bcr-bundles/un-bundled/bcr-agent-sandbox-default-on) 自 12 月 9 日起默认强制开启执行沙盒（保留至 2027 年 2 月 20 日的选择退出窗口）。\n- **Cloudflare 共享状态决策与安全审计**：[Cloudflare Agents SDK v0.35.1](https://developers.cloudflare.com/changelog/post/2026-12-09-createai-clef-decisions/) 为 `createAI()` 新增 `ai.decision()` 原语以在多步会话共享状态中执行轻量决策，同日 [重写开源 `security-audit-skill`](https://blog.cloudflare.com/new-security-audit-skill/) 强化在 Claude Code 等环境执行自动化安全核查时的上下文一致性（详见 Claude 专题页、开源专题页）。\n\n## 海外厂商\n\n### Cognition Devin（强制核查）\n\n- **有新增（CLI + 最近一批发布日志）**：[`Devin CLI v3000.17.16`](https://docs.devin.ai/cli/changelog/stable)（12 月 9 日）让 `/handoff` 与 `/pickup` 在 PR 尚未开启前即可在 Cloud 会话间交接，纯文本终端直接输出 Cloud 会话 URL 并从交接 diff 剔除本地敏感凭据；`/cloud-setup` 与 `devin cloud setup` 自动脱敏上传记忆文件中的本地路径、默认不预选内置插件、提交前明示待写入密钥清单并支持更大体积插件；同时修复 WSL2/远程 Linux 下 `devin mcp login` OAuth 异常并增加 `SessionTitle`/`PreCompact` 钩子。此外，[`Devin Release Notes` 12 月 8 日批次](https://docs.devin.ai/release-notes/overview)（前日日报截稿时尚未收录）宣布 Devin Review 停止单条 flag 级 PR 评论并改为双向同步 GitHub 评审摘要、支持 API/MCP 扫描类型过滤与 `Use` 权限取消扫描，Enterprise 拆分 `View groups` 权限并新增 Bitbucket Pipelines 日志与 Linear 私有会话回复唤醒。\n- **无新增官网核查项**：`cognition.ai/blog`、`devin.ai/blog`、`devin.ai/pricing`（$20/$80/$200 三档无变更）与 `status.devin.ai`（`All Systems Operational`，无活跃故障）本时间窗内均无新增。\n\n### xAI / Grok（强制核查）\n\n- **有新增（Grok Bot 1.10.0、Cloud Agent 文档与托管 MCP）**：[`Grok Bot 1.10.0`](https://grok.com/product/bot/changelog)（12 月 9 日，同步见 `grok.com/product/changelog`）为团队管理新增 Bot **Transfer ownership** 所有权转移、组织级 **Private Inference** 强制锁定（不可回切标准模型）、云端桌面 **Tailscale** 短域名与公司 tailnet 自动识别；执行层修复失败例程误报 `running`、等待辅助代理结果后再汇报，**并在 Bot 启动或提及 Cloud Agent 时改发具名链接替代卡片**，且支持队友审批回传及手机端 PR 合并实时状态。同日更新的 [`Grok Build Cloud Agents` 文档](https://docs.x.ai/build/agents-window/cloud-agent) 明确 `@Build`（Slack/Linear）、`@cursor`（GitHub）、`@build`（Bitbucket）及 `.cursor/environment.json` 快照/自托管机器协作规范；[`cursor/plugins#1485`](https://github.com/cursor/plugins/pull/1485) 与 [`cursor/plugins#1477`](https://github.com/cursor/plugins/pull/1477) 等多项 PR 于 12 月 10 日晨接连合入 Oracle Fusion Cloud ERP 与 6 个 OAuth DCR 托管 MCP 连接器。\n- **运营监控与无新增核查项**：`x.ai/news`、`grok.com/news`、`grok.com/product/build/changelog`（最新 12 月 5 日 `2.0.13`）、`grok.com/product/api/changelog`、`docs.x.ai/developers/release-notes`、`grok.com/pricing`、`cursor.com/changelog`（最新 12 月 7 日）及 `status.cursor.com`（全服务正常）本窗口均无新增（`status.x.ai` 返回 HTTP 403 已在 `failedSources` 注明）。\n\n### Google、Anthropic、Microsoft、AWS、OpenAI 与其他企业平台\n\n- **Google 企业生态扩展**：[Workspace 博客](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace) 展示 Gemini agent 嵌入 Gmail AI Inbox 一键处理跨应用工作流（首批企业客户包括 Deloitte、Logitech、AirAsia Next、BBVA、Capgemini）；[Partner Plugins 博客](https://cloud.google.com/blog/topics/partners/introducing-partner-plugins) 正式引入 **20+ 认证合作伙伴插件与 300+ MCP 连接器**，以 Geminiforce（Salesforce/Slack/Tableau）为核心并覆盖 Atlassian、Datadog、GitHub、Linear、Box 等，强制继承企业 OAuth/RBAC 且零训练。\n- **Anthropic 治理、政企订单与安全修复**：除前述异步工具外，Anthropic 发布 [`Security Center GA`](https://claude.com/changelog/security-center-is-generally-available)、[`Unified Claude CMEK GA`](https://claude.com/changelog/unified-claude-works-with-cmek)、[`IP Allowlist API Beta`](https://claude.com/changelog/ip-allowlist-api-beta) 与 [`Multi-Agent Governance 研究`](https://www.anthropic.com/research/multi-agent-governance)（披露内部数千个 Claude Agent 跨团队治理实践，约四成企业已构建多智能体但缺乏统一控制面）；商业与政府侧，美国 CFTC 拟通过 Carahsoft 向 [Claude for Government 授予最高 950 万美元单一来源合同](https://fedscoop.com/cftc-sole-source-anthropic-claude-carahsoft/)，Anthropic 与 Lightspeed 共同投资企业部署商 [Punctua](https://dealroom.co/news/180509-anthropic-and-lightspeed-back-punctua-to-put-claude-to-work/)；安全侧 Black Hat Europe 披露现已修复的 Claude Cowork 沙盒逃逸漏洞 [`CVE-2026-43284`](https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork)（详见 Claude 专题页）。\n- **Microsoft、GitHub 与 EU 合规里程碑**：Copilot Studio 同步推出 M365 管理中心消费限额与 Power Platform Admin Cowork 插件；自 12 月 9 日起，[EU/EFTA 商业租户未主动退出者默认启用 Anthropic 作为 M365 Copilot 子处理方](https://skjldlabs.com/en/blog/claude-pa-som-standard-i-microsoft-365-copilot)；[GitHub Copilot 代码审查严重级别过滤](https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/) 正式 GA。\n- **AWS 与 IBM 联合企业落地**：除 AgentCore Payments 外，[AWS Quick Voice Mode](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-talk-preview/) 开启美东/美西语音异步委派预览；[AWS Transform .NET validation](https://aws.amazon.com/about-aws/whats-new/2026/12/atx-dotnet-validation) 免费提供改造后代码/UI/API 自动校验与修复；[CloudFormation 与 CDK 88 项托管主动护栏](https://aws.amazon.com/blogs/devops/guardrails-for-ai-agents-aws-managed-proactive-controls-in-cloudformation-and-cdk/) 阻止编码与运维 Agent 误删在线资源；[IBM 与 AWS 联合成立转型团队 IATG](https://newsroom.ibm.com/2026-12-09-ibm-and-aws-launch-new-transformation-group-to-help-enterprises-scale-certified-ai-agents-and-prepare-for-quantum-risks)，派驻前线工程师在 Bedrock AgentCore 与 Amazon Connect 上交付认证智能体。\n- **OpenAI 多智能体工程化与生态集成**：[Mazda 与 OpenAI FDE 团队](https://openai.com/index/mazda-openai-automotive-design-astra/) 将流体力学规范封装为 Codex skills 驱动 16 个并行 Agent 协同调优，仿真风阻降低 9.3%；[`openai-agents-python v0.27.0`](https://github.com/openai/openai-agents-python/releases/tag/v0.27.0)、[`@openai/agents@0.23.2`](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.2) 与 [`openai-node v7.72.0`](https://github.com/openai/openai-node/releases/tag/v7.72.0) 同步迭代，[`openai/plugins#441`](https://github.com/openai/plugins/pull/441) 上线 Daybreak Red Team 插件；[Adobe 与 OpenAI](https://blog.adobe.com/en/publish/2026/12/09/adobe-openai-advance-creativity-productivity-customer-experience-agentic-ai) 落地 CX Enterprise Coworker 与 Brand Visibility MCP（详见 OpenAI 专题页）。\n- **Workday 企业 HR/员工体验 Agent**：Workday 正式 GA [Talent Sentiment Agent](https://blog.workday.com/en-us/introducing-talent-sentiment-agent-turn-employee-feedback-into-action.html)，并在 [FY27 Q4 十款 AI 产品路线图](https://blog.workday.com/en-us/10-ai-products-to-add-to-your-2027-wishlist-fy27-q4.html) 中明确 Talent Acquisition Agent（早测）、Sana Concierge/Coach（协同 M365 Copilot）、Workday Agent Harness 与信任校验组件 Agent Passport。\n- **常规检查无新增厂商**：`Replit`（最新 12 月 4 日）、`Lindy`（最新 12 月 4 日）、`CrewAI`（最新 2026 年 6 月）、`Amp`（最新 2025 年 12 月）、`Factory`（最新 11 月 12 日）本窗口均无新动态。\n\n## 中国厂商（重点：字节跳动）\n\n### 字节跳动（重点追踪）\n\n- **组织重整、2000 亿+ 算力加码与“AI 原生”孵化**：[36 氪《AI 进入系统战》报道披露](https://www.36kr.com/p/4104919313422211)（延续前日 Liang Rubo 接管 Seed 后的新线索），原 Seed 负责人吴永辉不再担任一号位，字节同步新设由原抖音负责人韩尚佑领衔的“AI 原生业务孵化团队”及支颖领衔的产品战略线，2026 年算力预算上调超 25% 至 2000 亿元以上，核心指向豆包工作与企业级闭环。\n- **豆包工作与剪映/即梦插件联动**：[人民网报道](http://finance.people.com.cn/n1/2026/1210/c1004-40848593.html) 显示“豆包工作”将 Agent 定位为具备独立飞书账号与可审计权限的“AI 同事”，目前已向企业开放 **21 个专业工作台**；[36 氪同日跟进](http://www.36kr.com/p/4105073477965703) 指出豆包工作已打通剪映与即梦插件，可在企业工作流中自动解析需求并完成视频素材生成。\n- **扣子（Coze）向 TRAE 轻量版并轨倒计时（12 月 11 日节点）**：字节官方升级文档确认，12 月 11 日起个人版扣子将升级为 **TRAE 轻量版**，域名切换为 `lite.trae.cn` 与 `code-lite.trae.cn`（[品牌升级说明](https://docs.coze.cn/coze-brand-upgrade-for-personal)），既有已部署智能体、API 与服务地址保持兼容不变，账号与积分会员体系全面整合至统一豆包-飞书账号体系（[账号升级说明](https://docs.coze.cn/coze-account-upgrade-and-integration)）。\n\n### 阿里、腾讯、独立平台及其他国内厂商\n\n- **阿里成立企业 AI 事业部并迭代 Qoder**：[财新报道确认](https://companies.caixin.com/2026-12-09/102513567.html)阿里巴巴在 Alibaba Token Hub（ATH）下设立企业 AI 事业部，由 34 岁 MuleRun 创始人陈宇森出任负责人，统筹 **千问办公**（企业用户超 5500 万）、**钉钉**、**Qoder**（用户超 800 万、服务数十万企业）与 **瓴羊**，丁宇兼管千问办公与 Qoder 研发，朋新宇组建技术服务团队。产品端，[`Qoder CLI 1.1.109`](https://changelog.qoder.com/zh/cli)（12 月 9 日）新增插件 Rules 加载并**修复托管 MCP 授权后不生效的问题**；[`QoderWake 1.2.30`](https://changelog.qoder.com/zh/qoderwake)（12 月 8 日补充）推出 **WakerFlow 跨设备多 Waker 协作** 与失败节点重试，CloudAgents 与 Agent SDK 无新增。\n- **腾讯 WorkBuddy 与政务标准化推进**：[人民网同篇报道](http://finance.people.com.cn/n1/2026/1210/c1004-40848593.html) 披露腾讯企业级 WorkBuddy 推出**“可观测中心”**，按部门、人员与场景精准核算 Token 与算力成本；**“湾擎”**智能体已在广东省 18 个省直部门试点运行，深圳亦推动发布《人工智能可信办公智能体标准体系》。\n- **ChatCut 接入 HappyWan 与定时任务连接器**：AI 视频 Agent 平台 [`ChatCut 0.12.11`](https://chatcut.io/zh/docs/changelog/2026-12-09-happywan-desktop-0-12-11-resolve-prores-x-drafts) 联合其面向 Claude Code、Codex、Antigravity、Grok Bot 等的 Agent 插件，上线 HappyWan 45 秒视频生成、X 草稿直存以及面向定时任务调度与连接器的自动化能力。\n- **百度、智谱、Moonshot/Kimi、MiniMax、DeepSeek 动态分隔**：上述厂商本窗口均无新增面向企业/开发者的托管 AaaS 产品上线；其中 MiniMax M4 评测与 DeepSeek/Kimi/MiniMax 等大模型厂具身智能人才扩张已分别归入下方邻近信号与行业观察（详见对应专题页）。\n\n## Coding Agent / Harness 的 AaaS 边界\n\n- **Google AI Ultra 配额下探开源/第三方 Harness（托管推理配额边界）**：Google 启动为期 30 天的 [Google AI Ultra 兼容编程 Agent 试点](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/)（至 2027 年 1 月 9 日），首次允许订阅用户将单独月度推理配额接入 **Amp、fx、Hermes Agent、omp、OpenClaw、OpenCode、Pi** 调用 Gemini 4 系列模型；Google 同时明确如 Amp、OpenClaw 等产品仍可针对自有托管增值功能单独收费，且严格禁止复用 Antigravity 登录态与非官方 ACP 插件（详见开源专题页）。\n- **开源 Harness 触及托管/远端执行边界（均标注邻近边界）**：\n  - [`Qwen Code v0.29.8`](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.8) 新增绑定远程 Worker 沙盒的 **Managed WebShell** 内联执行（`!cmd`）以及面向 Managed Agent 技术栈的 OTel 追踪（跨越本地 CLI 与托管执行边界，详见开源专题页）。\n  - [`IBM Research CUGA`](https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up) 开源事件驱动 Harness（Cron、42 类 Push Webhook、Poll）及多IM通道组织级凭据隔离；[`Domyn Agents v0.5.5`](https://www.domyn.com/blog/domyn-agents-open-source-harness-everyone-including-enterprise) 开源基于 Docker 沙盒的企业自托管控制循环；[`Orca v1.4.302`](https://github.com/stablyai/orca/releases/tag/v1.4.302) 增加远程主机 MCP 浏览器 OAuth 登录与多账号故障转移。三者核心运行由用户或企业自托管，尚未形成供应商商业化多租户 AaaS 托管服务（详见开源专题页）。\n- **纯本地 CLI / IDE 无新增云端 AaaS 发行**：逐项核查确认 **Cline**（仅有本地模型管理更新，`cline.bot/cloud` 无新增）、**Pi**（仅本地 `v1.9.0`）、**DeepSeek Harness / DSH**（停留在 12 月 5 日提交，`dsh.works` 无新增）、**OpenCode**（仅本地 `v2.5.0`/`v2.5.1`）、**Aider**、**Continue**、**Roo Code** 与 **OpenHands**（仍停留在 12 月 8 日 `v1.51.0`）本窗口均无新的商业化托管或云端生命周期发布。\n\n## AaaS 与 MaaS/PaaS 边界说明\n\n- **AaaS 纳入标准**：具备供应商或云平台**托管运行时、状态/记忆持久化、异步任务与后台续跑、沙盒隔离与密钥代理、团队 RBAC/审批审计、并发/配额治理及独立商业化计费**（如 Google Minis + Agent Sandbox、LangSmith Managed Agents、Anthropic Async tools + Managed Agents、Copilot Studio Agent accounts + `msagent`、AgentCore Payments、Devin Cloud/CLI 交接、Grok Bot 1.10.0、Qoder/豆包工作）。\n- **MaaS/PaaS 剔除原则**：单纯的模型 API 推理或评测榜单（如 MiniMax M4 榜单成绩、小米 MiMiMo 700B 基座）、缺乏托管 Agent 生命周期管理的纯本地 CLI/开源容器脚本（如未托管化的开源 Harness 工具），以及一般云基础设施算力新闻均不混入核心 AaaS 条目，统一收入下方观察池。\n\n## 日期未确认\n\n- **Anthropic Team/Enterprise 新版并行 Projects 全面切换状态**：[Anthropic 支持文档](https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization) 曾标注 12 月 9 日默认面向 Team/Enterprise 开启，但截至 12 月 10 日公开 `claude.com/changelog` 与平台发行说明尚未发布对应确认公告，暂保留为日期未确认跟踪（详见 Claude 专题页）。\n\n## 未证实传闻\n\n- **字节火山引擎围绕 HappyWan 向市场施压传闻（来源：1 篇争议媒体转引及 1 名匿名销售说法，已遭火山引擎销售团队否认）**：[《国际金融报》报道](https://www.ifnews.com/article/2026/12/10/893170.html) 转引午间已删除的单一海外帖文及财新匿名销售传言，称火山引擎围绕阿里 HappyWan 实施价格或资源排他约束；该说法未经多方实证且已被当事方销售公开否认，且核心指向模型 API 价格竞争（邻近 MaaS 信号）。\n- **Anthropic 内测企业对话 Auto 模型路由器（来源：1 篇二手科技媒体转引第三方追踪）**：[Dataconomy 单一报道](https://dataconomy.com/2026/12/09/anthropic-tests-auto-router-for-claude-enterprise-chats/) 称 Anthropic 正在 Enterprise 会话中测试 `Auto` 自动选模开关，官方尚未公开确认（详见 Claude 专题页）。\n\n## 邻近信号观察池\n\n### 社区运维痛点与配额摩擦（观察池）\n\n- **多平台云端配额与环境故障集中暴露**：[Antigravity 论坛出现多起 ACP 越权封禁反馈](https://discuss.ai.google.dev/t/antigravity-cli-disabled-for-tos-violation-while-run-through-acp-google-ai-ultra/211712) 与 [登出后周配额异常清零投诉](https://discuss.ai.google.dev/t/bug-report-ag-859-update-gemini-weekly-quota-completely-drained-to-0-overnight-while-signed-out-locked-for-3d-10h/211721)；[Cursor 论坛反馈 Cloud Agent 30 秒超时循环](https://forum.cursor.com/t/cursor-desktop-infinite-loop/180322) 与 [Grok Bot 辅助代理浏览器会话强制落回远程端](https://forum.cursor.com/t/grok-bot-computer-use-helpers-forced-into-a-signed-out-remote-xai-browser-sand-external-browser-xai-persists-after-reset/180359)；[OpenAI 社区针对 ChatGPT Business 共享 Chat/Work/Codex 配额的抗议持续发酵](https://community.openai.com/t/chatgpt-businesss-new-shared-usage-limit-is-driving-me-towards-gemini-and-claude/1428629)，Windows Codex Desktop 亦爆出 [连续 20–30 分钟满载重试循环](https://community.openai.com/t/persistent-selected-model-is-at-capacity-20-30-min-retry-loops-on-windows-codex-desktop/1428619)（详见 OpenAI 专题页）。\n\n### 邻近 MaaS / 全网流量 / 评测信号\n\n- **全网 Agent 自动化流量暴增**：[HUMAN Security 11 月 Agentic Traffic 报告](https://www.humansecurity.com/learn/blog/november-2026-agentic-traffic/) 显示 11 月 Agent 访问流量环比增长 **173%**（同比 42 倍、黑五 77 倍），其中 Meta Muse（74%）、ChatGPT Agent 与 Grok 三者合计贡献 89% 流量，凸显企业与电商站点的 Agent 身份治理与反爬博弈。\n- **模型基座与评测侧进展（MaaS）**：[中国信通院“方升”最新评测榜单](https://www.qbitai.com/2026/12/516144.html) 中 MiniMax M4 成为唯一进入全球前十的国产模型；[小米宣布 700B 循环架构基座模型 MiMiMo](https://www.nbd.com.cn/articles/2026-12-10/4674336.html)（详见对应专题页）。\n\n## 趋势研判\n\n1. **“独立 Agent 身份 + 默认最小权限”成为企业 AaaS 新基线**：Google Team Minis 配发独立企业邮箱与组织内注册表、Microsoft Agent accounts、字节豆包工作独立飞书账号与腾讯“湾擎”可信办公标准表明，托管 Agent 正从“借用人类凭据的脚本”正式演进为受审计、可归因成本的“数字员工主体”。\n2. **“异步不阻塞 + 峰谷降本 + 混合路由”决定商业化毛利**：Anthropic Async tools、Google Deferred scheduling（最高省 50%）、Databricks Smart Router（降本约 50% 并分流 38%–43% 至开源模型）以及 OpenAI/Google 共同出现的共享配额摩擦说明，AaaS 下一阶段胜负手在于长程状态挂起恢复与推理成本精细调度，而非单次单模型调用能力。\n3. **国内大厂正式步入“组织合拢 + 闭环交付”深水区**：阿里将千问办公、钉钉、Qoder、瓴羊收归陈宇森统一作战，字节强化 AI 原生孵化并推动扣子与 TRAE 轻量版、豆包工作深度并网，标志中国 AaaS 竞争正式迈向平台级工作台与企业系统交付较量。\n\n## 来源链接\n\n- [Google CEO：企业级 Gemini agent 全球扩量与 Minis 预览](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)\n- [Google Workspace：Gemini agent 与 Minis 集成详情](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace)\n- [Google Cloud：Gemini agent 云端续跑与 Team 商业化方案](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)\n- [Google Cloud：20+ Partner Plugins 与 300+ MCP 连接器](https://cloud.google.com/blog/topics/partners/introducing-partner-plugins)\n- [Google Cloud：Agent Sandbox GA、Snapshot API 与延迟调度降本](https://cloud.google.com/blog/products/ai-machine-learning/sharing-the-latest-updates-in-gemini-this-month)\n- [Gemini Enterprise Release Notes（12 月 9 日 Workflow Skills）](https://docs.cloud.google.com/gemini/enterprise/docs/release-notes)\n- [Google AI Ultra：面向 7 款第三方编程 Agent 开启 30 天配额试点](https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/)\n- [Google AI 开发者论坛：ACP 接入 Ultra 触发 Antigravity CLI 封禁反馈](https://discuss.ai.google.dev/t/antigravity-cli-disabled-for-tos-violation-while-run-through-acp-google-ai-ultra/211712)\n- [Google AI 开发者论坛：Antigravity 周配额登出清零问题反馈](https://discuss.ai.google.dev/t/bug-report-ag-859-update-gemini-weekly-quota-completely-drained-to-0-overnight-while-signed-out-locked-for-3d-10h/211721)\n- [LangChain：发布 LangSmith Managed Agents（Cloud/BYOC Beta）](https://www.langchain.com/blog/langsmith-managed-agents)\n- [LangSmith Managed Agents 官方部署文档（mda CLI 与 Context Hub）](https://docs.langchain.com/langsmith/python/managed-agents-deploy.md)\n- [LangChain deepagents==0.7.48 Release Notes](https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.48)\n- [LangGraph 1.3.1 Release Notes](https://github.com/langchain-ai/langgraph/releases/tag/1.3.1)\n- [LangGraph SDK 0.4.15 Release Notes](https://github.com/langchain-ai/langgraph/releases/tag/sdk%3D%3D0.4.15)\n- [Anthropic：Async tools 正式上线（Messages API GA / Managed Agents 公测）](https://claude.com/changelog/async-tools-keep-claude-working)\n- [Anthropic：Async tools 技术指南](https://claude.com/resources/articles/async-tools)\n- [Claude Platform Release Notes（12 月 9 日批量企业与托管更新）](https://platform.claude.com/docs/en/release-notes/overview)\n- [Anthropic：Security Center 正式 GA](https://claude.com/changelog/security-center-is-generally-available)\n- [Anthropic：Unified Claude 正式支持 CMEK](https://claude.com/changelog/unified-claude-works-with-cmek)\n- [Anthropic：IP Allowlist API Beta 上线](https://claude.com/changelog/ip-allowlist-api-beta)\n- [Anthropic：Microsoft 365 写入工具正式默认设为 Always ask](https://claude.com/changelog/microsoft-365-write-tools-turning-on)\n- [anthropic-cli v2.18.0 Release Notes](https://github.com/anthropics/anthropic-cli/releases/tag/v2.18.0)\n- [anthropic-cli sandboxes-v0.1.2 Release Notes](https://github.com/anthropics/anthropic-cli/releases/tag/sandboxes-v0.1.2)\n- [Claude Code v2.1.341 Release Notes](https://github.com/anthropics/claude-code/releases/tag/v2.1.341)\n- [Claude Agent SDK TypeScript v0.3.341 Release Notes](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.341)\n- [Anthropic Research：多智能体内部治理大规模研究](https://www.anthropic.com/research/multi-agent-governance)\n- [FedScoop：CFTC 拟授出最高 950 万美元 Claude for Government 单一来源合同](https://fedscoop.com/cftc-sole-source-anthropic-claude-carahsoft/)\n- [Dealroom：Anthropic 与 Lightspeed 投资企业级部署服务商 Punctua](https://dealroom.co/news/180509-anthropic-and-lightspeed-back-punctua-to-put-claude-to-work/)\n- [Dark Reading：已修复的 Claude Cowork 沙盒逃逸漏洞 CVE-2026-43284 披露](https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork)\n- [Microsoft Copilot Studio：MCP apps、Agent memory GA 与 msagent CLI](https://www.microsoft.com/en-us/copilot/blog/copilot-studio/new-and-improved-mcp-apps-msagent-cli-and-other-powerful-agent-capabilities-in-microsoft-copilot-studio/)\n- [Skjold Labs：12 月 9 日起 EU/EFTA M365 Copilot 默认启用 Anthropic 子处理方](https://skjldlabs.com/en/blog/claude-pa-som-standard-i-microsoft-365-copilot)\n- [GitHub Changelog：Copilot 代码审查按严重级别过滤正式 GA](https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/)\n- [AWS ML Blog：Bedrock AgentCore Payments GA 支持 Stripe/PayPal/Amazon Pay](https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/)\n- [AWS What's New：AWS Quick Voice Mode 异步语音工作流预览](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-talk-preview/)\n- [AWS What's New：AWS Transform .NET 改造自动验证预览](https://aws.amazon.com/about-aws/whats-new/2026/12/atx-dotnet-validation)\n- [AWS DevOps Blog：CloudFormation 与 CDK 新增 88 项防 Agent 误删主动护栏](https://aws.amazon.com/blogs/devops/guardrails-for-ai-agents-aws-managed-proactive-controls-in-cloudformation-and-cdk/)\n- [IBM Newsroom：IBM 与 AWS 联合成立转型团队 IATG 推动认证 Agent 落地](https://newsroom.ibm.com/2026-12-09-ibm-and-aws-launch-new-transformation-group-to-help-enterprises-scale-certified-ai-agents-and-prepare-for-quantum-risks)\n- [Grok Bot Changelog（12 月 9 日 Grok Bot 1.10.0）](https://grok.com/product/bot/changelog)\n- [xAI Build Docs：Cloud Agents 多人异步与自托管规范更新](https://docs.x.ai/build/agents-window/cloud-agent)\n- [cursor/plugins PR #1485：合入 Oracle Fusion Cloud ERP 托管 MCP](https://github.com/cursor/plugins/pull/1485)\n- [cursor/plugins PR #1477：批量合入 6 个 OAuth DCR 托管 MCP 连接器](https://github.com/cursor/plugins/pull/1477)\n- [Cursor 论坛：Cloud Agent 环境 30 秒超时与桌面端循环异常反馈](https://forum.cursor.com/t/cursor-desktop-infinite-loop/180322)\n- [Cursor 论坛：Grok Bot 辅助代理浏览器强制切回远程未登录会话](https://forum.cursor.com/t/grok-bot-computer-use-helpers-forced-into-a-signed-out-remote-xai-browser-sand-external-browser-xai-persists-after-reset/180359)\n- [Devin CLI Changelog（12 月 9 日 v3000.17.16）](https://docs.devin.ai/cli/changelog/stable)\n- [Devin Release Notes（12 月 8 日 Review 与 Enterprise 权限批次更新）](https://docs.devin.ai/release-notes/overview)\n- [OpenAI：Mazda 借助 Astra 与 Codex skills 构建 16 Agent 仿真流](https://openai.com/index/mazda-openai-automotive-design-astra/)\n- [OpenAI Agents SDK Python v0.27.0 Release Notes](https://github.com/openai/openai-agents-python/releases/tag/v0.27.0)\n- [OpenAI Agents SDK JS @openai/agents@0.23.2 Release Notes](https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.2)\n- [OpenAI Node SDK v7.72.0 Release Notes](https://github.com/openai/openai-node/releases/tag/v7.72.0)\n- [Adobe Blog：与 OpenAI 深度整合 CX Enterprise Coworker 与 Brand Visibility MCP](https://blog.adobe.com/en/publish/2026/12/09/adobe-openai-advance-creativity-productivity-customer-experience-agentic-ai)\n- [openai/plugins PR #441：上线 Daybreak Red Team 安全插件](https://github.com/openai/plugins/pull/441)\n- [OpenAI 社区：ChatGPT Business 共享 Chat/Work/Codex 配额引发企业用户抗议](https://community.openai.com/t/chatgpt-businesss-new-shared-usage-limit-is-driving-me-towards-gemini-and-claude/1428629)\n- [OpenAI 社区：Plus 与 Windows Codex Desktop 满载重试死循环](https://community.openai.com/t/persistent-selected-model-is-at-capacity-20-30-min-retry-loops-on-windows-codex-desktop/1428619)\n- [Databricks：Unity Gateway Smart Router 借托管路由将编程 Agent 成本降约 50%](https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router)\n- [Workday：正式 GA Talent Sentiment Agent](https://blog.workday.com/en-us/introducing-talent-sentiment-agent-turn-employee-feedback-into-action.html)\n- [Workday：FY27 Q4 十款 AI 产品与 Agent Harness/Passport 路线图](https://blog.workday.com/en-us/10-ai-products-to-add-to-your-2027-wishlist-fy27-q4.html)\n- [Snowflake：12 月 9 日起 Cortex Agents 默认开启执行沙盒隔离](https://docs.snowflake.com/en/release-notes/bcr-bundles/un-bundled/bcr-agent-sandbox-default-on)\n- [Cloudflare Changelog：Agents SDK v0.35.1 新增 ai.decision()](https://developers.cloudflare.com/changelog/post/2026-12-09-createai-clef-decisions/)\n- [Cloudflare Blog：重写开源 security-audit-skill 强化安全自动化核查](https://blog.cloudflare.com/new-security-audit-skill/)\n- [扣子官方文档：12 月 11 日起个人版品牌升级为 TRAE 轻量版与域名迁移](https://docs.coze.cn/coze-brand-upgrade-for-personal)\n- [扣子官方文档：账号升级与 TRAE 会员/积分权益整合说明](https://docs.coze.cn/coze-account-upgrade-and-integration)\n- [36 氪：字节设 AI 原生孵化团队与超 2000 亿预算，阿里成立企业 AI 事业部](https://www.36kr.com/p/4104919313422211)\n- [人民网：豆包工作开放 21 个专业工作台，腾讯 WorkBuddy 推可观测中心](http://finance.people.com.cn/n1/2026/1210/c1004-40848593.html)\n- [36 氪：豆包工作接入剪映与即梦插件打通视频工作流](http://www.36kr.com/p/4105073477965703)\n- [财新：阿里成立企业 AI 事业部由陈宇森统筹千问办公、钉钉与 Qoder](https://companies.caixin.com/2026-12-09/102513567.html)\n- [Qoder CLI Changelog（12 月 9 日 1.1.109 修复托管 MCP 授权）](https://changelog.qoder.com/zh/cli)\n- [QoderWake Changelog（12 月 8 日 1.2.30 上线 WakerFlow 跨设备协作）](https://changelog.qoder.com/zh/qoderwake)\n- [ChatCut Changelog（12 月 9 日 0.12.11 与 Agent 插件集成定时任务及 HappyWan）](https://chatcut.io/zh/docs/changelog/2026-12-09-happywan-desktop-0-12-11-resolve-prores-x-drafts)\n- [Qwen Code v0.29.8 Release Notes（Managed WebShell 与 OTel 追踪）](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.8)\n- [IBM Research：开源事件驱动 Harness CUGA 支持 Cron/Webhook 与凭据隔离](https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up)\n- [Domyn：开源企业级 Harness Domyn Agents v0.5.5](https://www.domyn.com/blog/domyn-agents-open-source-harness-everyone-including-enterprise)\n- [Orca v1.4.302 Release Notes（远程主机 MCP 浏览器 OAuth 登录）](https://github.com/stablyai/orca/releases/tag/v1.4.302)\n- [Anthropic 支持文档：Team/Enterprise 新版 Projects 开启状态待核对](https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization)\n- [国际金融报：字节火山引擎围绕 HappyWan 施压传闻（未证实且遭否认）](https://www.ifnews.com/article/2026/12/10/893170.html)\n- [Dataconomy：单一报道称 Anthropic 测试企业对话 Auto 路由器](https://dataconomy.com/2026/12/09/anthropic-tests-auto-router-for-claude-enterprise-chats/)\n- [HUMAN Security：11 月全网 Agent 自动化流量环比激增 173%](https://www.humansecurity.com/learn/blog/november-2026-agentic-traffic/)\n- [量子位：信通院方升评测 MiniMax M4 成唯一入榜前十国产模型](https://www.qbitai.com/2026/12/516144.html)\n- [每日经济新闻：小米推出 700B 循环架构基座模型 MiMiMo](https://www.nbd.com.cn/articles/2026-12-10/4674336.html)\n\n## 采集状态\n\n- 时间窗（Asia/Shanghai）：主窗 `2026-12-09 11:00 +08:00` – `2026-12-10 11:18 +08:00`（辅以 24–72h 观察池与社区运维跟踪）。\n- 强制核查记录：Cognition Devin（`cognition.ai/blog`、`devin.ai/blog`、`devin.ai/pricing`、`status.devin.ai` 无新增；`docs.devin.ai/cli/changelog/stable` `v3000.17.16` 及 `docs.devin.ai/release-notes/overview` 12 月 8 日批次有新增）；xAI / Grok（`x.ai/news`、`grok.com/news`、`grok.com/product/build/changelog`、`grok.com/product/api/changelog`、`docs.x.ai/developers/release-notes`、`grok.com/pricing`、`cursor.com/changelog`、`status.cursor.com` 无新增；`grok.com/product/bot/changelog` `1.10.0`、`docs.x.ai/build/agents-window/cloud-agent` 与 `cursor/plugins` 托管 MCP 有新增；`status.x.ai` 返回 HTTP 403 已改查 `status.cursor.com`）。\n- 跨专题对齐：已核对同日 `claude.json`、`openai.json`、`open-source.json` 并标注 `详见 Claude/OpenAI/开源专题页`。\n- 候选筛选与验证：`candidateCount = 128`，去重与边界收敛后保留 `78` 条；配图 URL 经 `curl -sIL` 验证返回 `HTTP/2 200` 且 `content-type: image/png`。\n\n今日扫描完成，共 78 条动态，重点：Google 全球扩量 Gemini agent 并预览个人/团队 Minis、LangChain 推出 LangSmith Managed Agents Beta、Anthropic Async tools GA、微软 Copilot Studio 上线 MCP apps 与 `msagent` CLI、AWS AgentCore Payments GA，以及字节豆包工作/扣子并轨 TRAE 轻量版与阿里成立企业 AI 事业部。",
+  "sources": [
+    {
+      "title": "Google CEO：企业级 Gemini agent 全球扩量并预览 Minis",
+      "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "source": "Google Blog",
+      "publishedAt": "2026-12-09",
+      "summary": "宣布 Gemini agent 全球分阶段上线并预览具备独立 Workspace 账号与审批门禁的 Personal/Team Minis，默认适配 Gemini 4 Neon 且开放 Claude Opus/Sonnet 5.5。",
+      "tags": [
+        "Google",
+        "Gemini agent",
+        "Minis",
+        "Managed Agent"
+      ]
+    },
+    {
+      "title": "Google Workspace 正式集成 Gemini agent 与 Minis",
+      "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace",
+      "source": "Google Workspace Blog",
+      "publishedAt": "2026-12-09",
+      "summary": "详解 Gemini agent 嵌入 Gmail AI Inbox 与协作套件执行多步工作流，以及 Deloitte、Logitech 等首批企业客户试用情况。",
+      "tags": [
+        "Google Workspace",
+        "Gemini agent",
+        "Minis",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "Google Cloud：Gemini agent 云端连续执行与团队定价方案",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent",
+      "source": "Google Cloud Blog",
+      "publishedAt": "2026-12-09",
+      "summary": "介绍关机后云端持续运行、跨设备续接、MCP 互操作与 Databricks/Snowflake 原位查询，推出 30 天 5 席位 Team Standard 试用与 Team Premium。",
+      "tags": [
+        "Google Cloud",
+        "Cloud Agent",
+        "MCP",
+        "Pricing"
+      ]
+    },
+    {
+      "title": "Google Cloud 推出 20+ 认证合作伙伴插件与 300+ MCP 连接器",
+      "url": "https://cloud.google.com/blog/topics/partners/introducing-partner-plugins",
+      "source": "Google Cloud Blog",
+      "publishedAt": "2026-12-09",
+      "summary": "以 Geminiforce（Salesforce/Slack/Tableau）为首联合 20 余家认证伙伴接入 MCP 生态，强制继承企业 OAuth/RBAC 权限且零训练。",
+      "tags": [
+        "Google Cloud",
+        "MCP",
+        "Enterprise",
+        "RBAC"
+      ]
+    },
+    {
+      "title": "Google Agent Sandbox GA、Snapshot API 与延迟调度降本 50%",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/sharing-the-latest-updates-in-gemini-this-month",
+      "source": "Google Cloud Blog",
+      "publishedAt": "2026-12-09",
+      "summary": "全面 GA gVisor Agent Sandbox、语义治理、异常检测与 Verify AI，并上线 BYOC、Snapshot 暂停回滚及峰谷调度降本 50% 的 Deferred scheduling。",
+      "tags": [
+        "Google Cloud",
+        "Sandbox",
+        "Governance",
+        "BYOC"
+      ]
+    },
+    {
+      "title": "Gemini Enterprise Workflow Builder 支持为 Agent 节点绑定 Skills",
+      "url": "https://docs.cloud.google.com/gemini/enterprise/docs/release-notes",
+      "source": "Google Cloud Docs",
+      "publishedAt": "2026-12-09",
+      "summary": "12 月 9 日发行说明确认企业工作流编排器支持在 Gemini Agent 步骤直接创建或绑定可复用 Skills。",
+      "tags": [
+        "Google Cloud",
+        "Gemini Enterprise",
+        "Skills",
+        "Workflow"
+      ]
+    },
+    {
+      "title": "Google AI Ultra 试点向 7 款第三方编程 Agent 开放月度配额",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "source": "Google Blog",
+      "publishedAt": "2026-12-09",
+      "summary": "开启为期 30 天试点向 Amp、fx、Hermes Agent、omp、OpenClaw、OpenCode、Pi 开放独立 Ultra 推理配额，并严禁复用 Antigravity 登录态。",
+      "tags": [
+        "Google",
+        "Coding Agent",
+        "Quota",
+        "Harness"
+      ]
+    },
+    {
+      "title": "开发者反馈通过非官方 ACP 接入 Ultra 触发 Antigravity CLI 封禁",
+      "url": "https://discuss.ai.google.dev/t/antigravity-cli-disabled-for-tos-violation-while-run-through-acp-google-ai-ultra/211712",
+      "source": "Google AI Forum",
+      "publishedAt": "2026-12-09",
+      "summary": "多名 Google AI Ultra 用户反映经非官方 ACP 通道调用 Antigravity CLI 时被系统以违反服务条款为由禁用。",
+      "tags": [
+        "Google",
+        "Antigravity",
+        "ToS",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Antigravity 社区反馈登出状态下周配额异常清零并锁定 3 天以上",
+      "url": "https://discuss.ai.google.dev/t/bug-report-ag-859-update-gemini-weekly-quota-completely-drained-to-0-overnight-while-signed-out-locked-for-3d-10h/211721",
+      "source": "Google AI Forum",
+      "publishedAt": "2026-12-10",
+      "summary": "用户报告升级 AG 859 后即便客户端处于登出状态，Gemini 周度配额仍隔夜清零且触发 3 天 10 小时锁定期。",
+      "tags": [
+        "Google",
+        "Antigravity",
+        "Quota",
+        "观察池"
+      ]
+    },
+    {
+      "title": "LangChain 发布 LangSmith Managed Agents（Cloud/BYOC Beta）",
+      "url": "https://www.langchain.com/blog/langsmith-managed-agents",
+      "source": "LangChain Blog",
+      "publishedAt": "2026-12-09",
+      "summary": "将 Deep Agents 与 LangSmith Agent Server 结合提供全托管记忆、定时心跳、监控触发、隔离沙盒、Context Hub 与审计治理，Plus 版 2026 年底前免费。",
+      "tags": [
+        "LangChain",
+        "LangSmith",
+        "Managed Agent",
+        "BYOC"
+      ]
+    },
+    {
+      "title": "LangSmith Managed Agents 官方部署与 Context Hub 同步文档",
+      "url": "https://docs.langchain.com/langsmith/python/managed-agents-deploy.md",
+      "source": "LangChain Docs",
+      "publishedAt": "2026-12-09",
+      "summary": "明确使用 mda CLI 编译项目为托管 LangGraph Agent Server 部署（自动暴露 API 与 MCP 端点）并同步 Context Hub 配置。",
+      "tags": [
+        "LangSmith",
+        "Deployment",
+        "CLI",
+        "MCP"
+      ]
+    },
+    {
+      "title": "LangChain deepagents==0.7.48 发布 skills 列表公共 SDK 钩子",
+      "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.48",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-10",
+      "summary": "2026-12-10 06:29 +08:00 发布，为 Deep Agents 运行时暴露公共 SDK skills 列表能力以配合托管代理上下文编排。",
+      "tags": [
+        "LangChain",
+        "Deep Agents",
+        "SDK",
+        "Skills"
+      ]
+    },
+    {
+      "title": "LangGraph 1.3.1 发布图执行消息复制与 ID 索引性能优化",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.1",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-10",
+      "summary": "2026-12-10 09:28 +08:00 发布，减少消息历史复制并优化 ID 索引查询，提升长程持久化状态图执行吞吐。",
+      "tags": [
+        "LangGraph",
+        "Orchestration",
+        "Runtime"
+      ]
+    },
+    {
+      "title": "LangGraph SDK 0.4.15 发布",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/sdk%3D%3D0.4.15",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-10",
+      "summary": "2026-12-10 08:54 +08:00 发布 LangGraph Server 客户端 SDK 同步更新。",
+      "tags": [
+        "LangGraph",
+        "SDK",
+        "Agent Server"
+      ]
+    },
+    {
+      "title": "Anthropic 发布 Async tools（Messages API GA 与 Managed Agents 公测）",
+      "url": "https://claude.com/changelog/async-tools-keep-claude-working",
+      "source": "Anthropic Changelog",
+      "publishedAt": "2026-12-09",
+      "summary": "支持工具异步后台执行且不阻塞主对话与子代理工作流，正式在 Messages API GA 并在 Managed Agents 开启公测。",
+      "tags": [
+        "Anthropic",
+        "Async Tools",
+        "Managed Agent",
+        "GA"
+      ]
+    },
+    {
+      "title": "Anthropic Async tools 技术指南：status running 与内置 wait 工具",
+      "url": "https://claude.com/resources/articles/async-tools",
+      "source": "Anthropic Resources",
+      "publishedAt": "2026-12-09",
+      "summary": "详述异步长任务返回 running 状态及通过内置 wait 或事件通知推进编排，避免在构建或测试等待中空耗控制循环。",
+      "tags": [
+        "Anthropic",
+        "Async Tools",
+        "Orchestration"
+      ]
+    },
+    {
+      "title": "Claude Platform 12 月 9 日批量发布 Managed Agents 权限与合规更新",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "source": "Claude Platform Docs",
+      "publishedAt": "2026-12-09",
+      "summary": "新增 Managed Agents 自定义工具 permission_policy、自托管暂停、Admin/Compliance Connectors API Beta 及 MIP 敏感度标签支持。",
+      "tags": [
+        "Anthropic",
+        "Managed Agent",
+        "Compliance",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "Claude Security Center 正式 GA 提供全局风险与安全姿态面板",
+      "url": "https://claude.com/changelog/security-center-is-generally-available",
+      "source": "Anthropic Changelog",
+      "publishedAt": "2026-12-09",
+      "summary": "企业级安全中心与安全姿态评估正式 GA，集中监控连接器权限、数据合规及代理执行风险。",
+      "tags": [
+        "Anthropic",
+        "Security",
+        "Enterprise",
+        "GA"
+      ]
+    },
+    {
+      "title": "Unified Claude 正式支持客户托管密钥（CMEK）GA",
+      "url": "https://claude.com/changelog/unified-claude-works-with-cmek",
+      "source": "Anthropic Changelog",
+      "publishedAt": "2026-12-09",
+      "summary": "统一企业工作区全面支持客户自管理加密密钥，强化托管代理会话与静态存储合规控制。",
+      "tags": [
+        "Anthropic",
+        "CMEK",
+        "Enterprise",
+        "GA"
+      ]
+    },
+    {
+      "title": "Anthropic 发布 IP Allowlist API Beta（Enterprise/Managed Agents）",
+      "url": "https://claude.com/changelog/ip-allowlist-api-beta",
+      "source": "Anthropic Changelog",
+      "publishedAt": "2026-12-09",
+      "summary": "支持企业以编程方式管理组织与托管代理访问的 IP 白名单策略。",
+      "tags": [
+        "Anthropic",
+        "Security",
+        "Managed Agent",
+        "Beta"
+      ]
+    },
+    {
+      "title": "Claude M365 写入工具正式默认开启并设为 Always ask 审批",
+      "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on",
+      "source": "Anthropic Changelog",
+      "publishedAt": "2026-12-09",
+      "summary": "确认将 Microsoft 365 写入操作默认开放并将权限预设为每次需人类确认。",
+      "tags": [
+        "Anthropic",
+        "Microsoft 365",
+        "HITL",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "anthropic-cli v2.18.0 发布托管代理命令行同步升级",
+      "url": "https://github.com/anthropics/anthropic-cli/releases/tag/v2.18.0",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-10",
+      "summary": "2026-12-10 04:46 +08:00 发布，同步适配最新 Managed Agents API 与 CLI 管理能力。",
+      "tags": [
+        "Anthropic",
+        "CLI",
+        "Managed Agent"
+      ]
+    },
+    {
+      "title": "anthropic-cli sandboxes-v0.1.2 发布沙盒管理组件更新",
+      "url": "https://github.com/anthropics/anthropic-cli/releases/tag/sandboxes-v0.1.2",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-10",
+      "summary": "同步推送 Anthropic 托管沙盒生命周期管理组件版本更新。",
+      "tags": [
+        "Anthropic",
+        "Sandbox",
+        "CLI"
+      ]
+    },
+    {
+      "title": "Claude Code v2.1.341 收紧沙盒凭据读取并修复 Remote Control",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-10",
+      "summary": "增加 customHeadersHelper，收紧 sandbox.credentials.preset 对 SSH/云凭据的默认访问，并修复 Remote Control 远程会话问题。",
+      "tags": [
+        "Anthropic",
+        "Claude Code",
+        "Sandbox",
+        "Remote Control"
+      ]
+    },
+    {
+      "title": "Claude Agent SDK TypeScript v0.3.341 发布",
+      "url": "https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.341",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-10",
+      "summary": "2026-12-10 同步更新 TypeScript Agent SDK，对齐最新权限策略与会话控制特性。",
+      "tags": [
+        "Anthropic",
+        "Agent SDK",
+        "TypeScript"
+      ]
+    },
+    {
+      "title": "Anthropic 发布内部数千个 Claude Agent 多智能体治理研究",
+      "url": "https://www.anthropic.com/research/multi-agent-governance",
+      "source": "Anthropic Research",
+      "publishedAt": "2026-12-09",
+      "summary": "分析内部数千个智能体运行实例与企业调研数据，揭示多智能体快速扩散下的权限漂移与统一控制面缺口。",
+      "tags": [
+        "Anthropic",
+        "Governance",
+        "Multi-Agent"
+      ]
+    },
+    {
+      "title": "美国 CFTC 拟授予最高 950 万美元 Claude for Government 单一来源合同",
+      "url": "https://fedscoop.com/cftc-sole-source-anthropic-claude-carahsoft/",
+      "source": "FedScoop",
+      "publishedAt": "2026-12-09",
+      "summary": "美国商品期货交易委员会计划经 Carahsoft 采购 Claude for Government，覆盖监管数据工作流部署。",
+      "tags": [
+        "Anthropic",
+        "Government",
+        "Commercialization"
+      ]
+    },
+    {
+      "title": "Anthropic 与 Lightspeed 投资企业级 Claude 部署服务商 Punctua",
+      "url": "https://dealroom.co/news/180509-anthropic-and-lightspeed-back-punctua-to-put-claude-to-work/",
+      "source": "Dealroom",
+      "publishedAt": "2026-12-09",
+      "summary": "面向高度受监管企业提供托管 Claude 工作流落地、安全集成与前线工程交付。",
+      "tags": [
+        "Anthropic",
+        "Enterprise",
+        "Deployment"
+      ]
+    },
+    {
+      "title": "Black Hat Europe 披露已修复的 Claude Cowork 沙盒逃逸漏洞",
+      "url": "https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork",
+      "source": "Dark Reading",
+      "publishedAt": "2026-12-09",
+      "summary": "安全团队披露曾影响 Claude Cowork 的 Linux 沙盒逃逸漏洞 CVE-2026-43284，Anthropic 已在桌面端新版提前修复。",
+      "tags": [
+        "Anthropic",
+        "Claude Cowork",
+        "Sandbox",
+        "Security"
+      ]
+    },
+    {
+      "title": "Microsoft Copilot Studio 推出 MCP apps、Agent memory GA 与 msagent CLI",
+      "url": "https://www.microsoft.com/en-us/copilot/blog/copilot-studio/new-and-improved-mcp-apps-msagent-cli-and-other-powerful-agent-capabilities-in-microsoft-copilot-studio/",
+      "source": "Microsoft Copilot Blog",
+      "publishedAt": "2026-12-09",
+      "summary": "新增对话内沙盒 MCP 微应用、跨会话记忆 GA、Frontier 独立 Agent accounts、Edge 浏览器操作、msagent CLI 及 M365 消费限额管控。",
+      "tags": [
+        "Microsoft",
+        "Copilot Studio",
+        "MCP",
+        "Agent Identity"
+      ]
+    },
+    {
+      "title": "微软 12 月 9 日起为未退出 EU/EFTA 租户启用 Anthropic 子处理方",
+      "url": "https://skjldlabs.com/en/blog/claude-pa-som-standard-i-microsoft-365-copilot",
+      "source": "Skjold Labs",
+      "publishedAt": "2026-12-09",
+      "summary": "记录微软在欧洲经济区正式落地默认启用 Anthropic 作为 M365 Copilot 与相关代理服务的子处理方配置变更。",
+      "tags": [
+        "Microsoft",
+        "Anthropic",
+        "Enterprise",
+        "Compliance"
+      ]
+    },
+    {
+      "title": "GitHub Copilot 代码审查按严重级别过滤评论功能正式 GA",
+      "url": "https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/",
+      "source": "GitHub Changelog",
+      "publishedAt": "2026-12-10",
+      "summary": "2026-12-10 06:36 +08:00 正式 GA，支持仓库级按全量、中高或仅高严重级别过滤 Copilot 托管 PR 审查评论。",
+      "tags": [
+        "GitHub",
+        "Copilot",
+        "Code Review",
+        "GA"
+      ]
+    },
+    {
+      "title": "AWS Bedrock AgentCore Payments GA：统一集成 Stripe、PayPal 与 Amazon Pay",
+      "url": "https://aws.amazon.com/blogs/machine-learning/enable-safe-agentic-payments-through-your-agent-with-agentcore-payments/",
+      "source": "AWS ML Blog",
+      "publishedAt": "2026-12-10",
+      "summary": "通过单一托管 API 与审批小组件、AgentCore Identity 凭据隔离及限额校验打通消费级代理安全支付。",
+      "tags": [
+        "AWS",
+        "AgentCore",
+        "Payments",
+        "GA"
+      ]
+    },
+    {
+      "title": "AWS Quick Voice Mode 预览：异步委派多步研究与邮件撰写任务",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-talk-preview/",
+      "source": "AWS What's New",
+      "publishedAt": "2026-12-10",
+      "summary": "美东与美西区域上线预览，支持语音下达异步多步工作任务并于完成后通过屏幕人工确认发出。",
+      "tags": [
+        "AWS",
+        "AWS Quick",
+        "Async Agent",
+        "HITL"
+      ]
+    },
+    {
+      "title": "AWS Transform .NET 现代化改造自动验证功能上线预览",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/atx-dotnet-validation",
+      "source": "AWS What's New",
+      "publishedAt": "2026-12-10",
+      "summary": "在 8 个区域免费预览自动代码完整性检查、UI 截图比对与 API 回归校验及自动修复能力。",
+      "tags": [
+        "AWS",
+        "AWS Transform",
+        "Coding Agent",
+        "Preview"
+      ]
+    },
+    {
+      "title": "AWS CloudFormation 与 CDK 新增 88 项防 Agent 误删托管主动护栏",
+      "url": "https://aws.amazon.com/blogs/devops/guardrails-for-ai-agents-aws-managed-proactive-controls-in-cloudformation-and-cdk/",
+      "source": "AWS DevOps Blog",
+      "publishedAt": "2026-12-10",
+      "summary": "在基础设施即代码部署路径内置 88 项默认 Warn 级别主动规则，防止编码与运维 Agent 误删在用 DynamoDB 等核心资源。",
+      "tags": [
+        "AWS",
+        "Guardrails",
+        "CloudFormation",
+        "Agent Safety"
+      ]
+    },
+    {
+      "title": "IBM 与 AWS 联合成立转型团队 IATG 加速认证企业 Agent 部署",
+      "url": "https://newsroom.ibm.com/2026-12-09-ibm-and-aws-launch-new-transformation-group-to-help-enterprises-scale-certified-ai-agents-and-prepare-for-quantum-risks",
+      "source": "IBM Newsroom",
+      "publishedAt": "2026-12-09",
+      "summary": "组建前线交付单元围绕 Bedrock AgentCore 与 Amazon Connect 构建带审计合规认证的企业级智能体。",
+      "tags": [
+        "IBM",
+        "AWS",
+        "AgentCore",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "Grok Bot 1.10.0 发布 Team Bot 所有权转移、Private Inference 锁定与 Tailscale 增强",
+      "url": "https://grok.com/product/bot/changelog",
+      "source": "Grok Changelog",
+      "publishedAt": "2026-12-09",
+      "summary": "12 月 9 日发布 Team Bot 所有权移交、组织锁定 Private Inference、云桌面 Tailscale 企业网络识别，并优化云端 Agent 具名链接显示与失败状态标记。",
+      "tags": [
+        "xAI",
+        "Grok Bot",
+        "Cloud Agent",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "xAI Build Cloud Agents 文档更新多人异步协作与自托管工作区规范",
+      "url": "https://docs.x.ai/build/agents-window/cloud-agent",
+      "source": "xAI Docs",
+      "publishedAt": "2026-12-09",
+      "summary": "12 月 9 日更新规范 @Build、@cursor、@build 多通道触发、.cursor/environment.json 快照隔离与自托管机器连接行为。",
+      "tags": [
+        "xAI",
+        "Grok Build",
+        "Cloud Agent",
+        "Docs"
+      ]
+    },
+    {
+      "title": "cursor/plugins PR #1485 合入 Oracle Fusion Cloud ERP 托管 MCP",
+      "url": "https://github.com/cursor/plugins/pull/1485",
+      "source": "GitHub PR",
+      "publishedAt": "2026-12-10",
+      "summary": "2026-12-10 09:50 +08:00 合入，经 Merge 为 Cursor/Grok Cloud Agent 生态新增由 Cursor 托管的 Oracle Fusion Cloud ERP 连接器。",
+      "tags": [
+        "xAI",
+        "Cursor",
+        "MCP",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "cursor/plugins PR #1477 批量合入 6 个 OAuth DCR 托管 MCP 连接器",
+      "url": "https://github.com/cursor/plugins/pull/1477",
+      "source": "GitHub PR",
+      "publishedAt": "2026-12-10",
+      "summary": "2026-12-10 02:28 +08:00 合入，为托管插件市场新增 6 个基于动态客户端注册的 OAuth 远程 MCP。",
+      "tags": [
+        "xAI",
+        "Cursor",
+        "MCP",
+        "OAuth"
+      ]
+    },
+    {
+      "title": "Cursor 论坛反馈 Cloud Agent 工作区 30 秒超时与桌面端循环异常",
+      "url": "https://forum.cursor.com/t/cursor-desktop-infinite-loop/180322",
+      "source": "Cursor Forum",
+      "publishedAt": "2026-12-09",
+      "summary": "用户报告在触发 Cloud Agent 工作区解析时出现 30 秒超时与桌面端重复拉起循环问题。",
+      "tags": [
+        "xAI",
+        "Cursor",
+        "Cloud Agent",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Cursor 论坛反馈 Grok Bot 辅助代理浏览器会话强制落回远程未登录端",
+      "url": "https://forum.cursor.com/t/grok-bot-computer-use-helpers-forced-into-a-signed-out-remote-xai-browser-sand-external-browser-xai-persists-after-reset/180359",
+      "source": "Cursor Forum",
+      "publishedAt": "2026-12-09",
+      "summary": "社区成员反馈 Grok Bot computer-use 子代理即使执行重置后仍持续被切回远程无登录态 xAI 沙盒浏览器。",
+      "tags": [
+        "xAI",
+        "Grok Bot",
+        "Browser Use",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Devin CLI v3000.17.16 支持预 PR 阶段 Cloud 会话交接与密钥脱敏",
+      "url": "https://docs.devin.ai/cli/changelog/stable",
+      "source": "Devin Docs",
+      "publishedAt": "2026-12-09",
+      "summary": "12 月 9 日发布：支持尚未开 PR 的 /handoff 与 /pickup 云端交接、剔除本地凭据、脱敏记忆路径及声明待上传密钥清单。",
+      "tags": [
+        "Cognition",
+        "Devin",
+        "Cloud Agent",
+        "CLI"
+      ]
+    },
+    {
+      "title": "Devin 12 月 8 日发行说明：Review 机制重构与企业权限细分",
+      "url": "https://docs.devin.ai/release-notes/overview",
+      "source": "Devin Docs",
+      "publishedAt": "2026-12-08",
+      "summary": "停用逐 flag PR 评论并同步 GitHub 评审到 Review UI，支持 API/MCP 扫描过滤及 View groups 权限细分。",
+      "tags": [
+        "Cognition",
+        "Devin",
+        "Enterprise",
+        "观察池"
+      ]
+    },
+    {
+      "title": "OpenAI：Mazda 借助 Astra 与 Codex skills 构建 16 Agent 并行仿真流",
+      "url": "https://openai.com/index/mazda-openai-automotive-design-astra/",
+      "source": "OpenAI",
+      "publishedAt": "2026-12-10",
+      "summary": "OpenAI 前线工程师将工程规范封装为 Codex skills 驱动仿真软件，16 个并行代理通过共享消息板协同将 CX-5 仿真风阻降 9.3%。",
+      "tags": [
+        "OpenAI",
+        "Codex",
+        "Skills",
+        "Multi-Agent"
+      ]
+    },
+    {
+      "title": "OpenAI Agents SDK Python v0.27.0 正式发布（同步预览 v1.0 alpha）",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-10",
+      "summary": "更新生产线稳定版 Agents SDK Python，同夜 v1.0.0-alpha.6 预览移除默认 max_turns 并引入 MCP Guardian。",
+      "tags": [
+        "OpenAI",
+        "Agents SDK",
+        "Python"
+      ]
+    },
+    {
+      "title": "OpenAI Agents SDK JS @openai/agents@0.23.2 发布",
+      "url": "https://github.com/openai/openai-agents-js/releases/tag/%40openai%2Fagents%400.23.2",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-10",
+      "summary": "2026-12-10 02:29 +08:00 同步发布 TypeScript/JS Agents SDK 修复与能力对齐更新。",
+      "tags": [
+        "OpenAI",
+        "Agents SDK",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "OpenAI Node SDK v7.72.0 支持子代理 Token 统计与网络权限字段",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.72.0",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-10",
+      "summary": "补充子代理调用的独立 Token 用量汇总与 cyber 访问控制字段，方便托管代理成本归因。",
+      "tags": [
+        "OpenAI",
+        "SDK",
+        "Subagent",
+        "Observability"
+      ]
+    },
+    {
+      "title": "Adobe 与 OpenAI 深度整合 CX Enterprise Coworker 与 Brand MCP",
+      "url": "https://blog.adobe.com/en/publish/2026/12/09/adobe-openai-advance-creativity-productivity-customer-experience-agentic-ai",
+      "source": "Adobe Blog",
+      "publishedAt": "2026-12-09",
+      "summary": "围绕企业营销与客户体验场景打通 Adobe CX Enterprise Coworker、Brand Visibility MCP 与 Creative Cloud 本地连接能力。",
+      "tags": [
+        "OpenAI",
+        "Adobe",
+        "Enterprise",
+        "MCP"
+      ]
+    },
+    {
+      "title": "openai/plugins PR #441 上线 Daybreak Red Team 安全红队插件",
+      "url": "https://github.com/openai/plugins/pull/441",
+      "source": "GitHub PR",
+      "publishedAt": "2026-12-10",
+      "summary": "官方插件库新增面向企业代理与安全测试工作流的 Daybreak Red Team 扩展。",
+      "tags": [
+        "OpenAI",
+        "Plugins",
+        "Security"
+      ]
+    },
+    {
+      "title": "OpenAI 社区反馈 ChatGPT Business 共享 Chat/Work/Codex 配额引发流失",
+      "url": "https://community.openai.com/t/chatgpt-businesss-new-shared-usage-limit-is-driving-me-towards-gemini-and-claude/1428629",
+      "source": "OpenAI Community",
+      "publishedAt": "2026-12-09",
+      "summary": "多名团队管理员质疑 ChatGPT Business 将对话、Work 与 Codex 合并同一共享配额，致高频用户考虑转向竞品。",
+      "tags": [
+        "OpenAI",
+        "ChatGPT Business",
+        "Quota",
+        "观察池"
+      ]
+    },
+    {
+      "title": "OpenAI 社区反馈 Plus 与 Windows Codex Desktop 持续 20-30 分钟满载重试",
+      "url": "https://community.openai.com/t/persistent-selected-model-is-at-capacity-20-30-min-retry-loops-on-windows-codex-desktop/1428619",
+      "source": "OpenAI Community",
+      "publishedAt": "2026-12-09",
+      "summary": "部分 Plus 与 Windows Codex Desktop 开发者遭遇连续 Selected model is at capacity 重试死循环导致任务中断。",
+      "tags": [
+        "OpenAI",
+        "Codex",
+        "Reliability",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Databricks Unity Gateway Smart Router 借托管路由将编程 Agent 成本降约 50%",
+      "url": "https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router",
+      "source": "Databricks Blog",
+      "publishedAt": "2026-12-09",
+      "summary": "在 Claude Code 与 Codex 内通过可自愈重放基准跨 17+ 模型动态选模，约四成任务路由至开源模型并支撑 800 名工程师降本近半。",
+      "tags": [
+        "Databricks",
+        "Smart Router",
+        "Coding Agent",
+        "FinOps"
+      ]
+    },
+    {
+      "title": "Workday 正式 GA Talent Sentiment Agent 将员工反馈转化为行动计划",
+      "url": "https://blog.workday.com/en-us/introducing-talent-sentiment-agent-turn-employee-feedback-into-action.html",
+      "source": "Workday Blog",
+      "publishedAt": "2026-12-09",
+      "summary": "基于 Peakon 员工声音数据自动识别团队留任风险并生成结构化管理者跟进动作。",
+      "tags": [
+        "Workday",
+        "Enterprise Agent",
+        "GA",
+        "HR"
+      ]
+    },
+    {
+      "title": "Workday 公布 FY27 Q4 路线图：Talent Acquisition Agent、Harness 与 Passport",
+      "url": "https://blog.workday.com/en-us/10-ai-products-to-add-to-your-2027-wishlist-fy27-q4.html",
+      "source": "Workday Blog",
+      "publishedAt": "2026-12-09",
+      "summary": "系统披露招聘 Agent 早测进展、协同 M365 的 Sana Concierge/Coach 以及 Workday Agent Harness 与信任组件 Agent Passport。",
+      "tags": [
+        "Workday",
+        "Agent Harness",
+        "Enterprise",
+        "Roadmap"
+      ]
+    },
+    {
+      "title": "Snowflake Cortex Agents 12 月 9 日起默认开启执行沙盒隔离",
+      "url": "https://docs.snowflake.com/en/release-notes/bcr-bundles/un-bundled/bcr-agent-sandbox-default-on",
+      "source": "Snowflake Docs",
+      "publishedAt": "2026-12-09",
+      "summary": "行为变更生效日锁定 2026-12-09，Cortex Agents 默认在沙盒隔离下运行外部工具与代码，选择退出窗口至 2027-02-20。",
+      "tags": [
+        "Snowflake",
+        "Cortex Agents",
+        "Sandbox",
+        "Security"
+      ]
+    },
+    {
+      "title": "Cloudflare Agents SDK v0.35.1 新增 ai.decision() 原生决策原语",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-09-createai-clef-decisions/",
+      "source": "Cloudflare Changelog",
+      "publishedAt": "2026-12-09",
+      "summary": "在持久化对话与工作流共享状态树上直接支持 Clef/Clef-flash 轻量节点条件路由。",
+      "tags": [
+        "Cloudflare",
+        "Agents SDK",
+        "State",
+        "Routing"
+      ]
+    },
+    {
+      "title": "Cloudflare 重写开源 security-audit-skill 强化托管编程 Agent 安全核查",
+      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+      "source": "Cloudflare Blog",
+      "publishedAt": "2026-12-09",
+      "summary": "开源重构面向代码库安全审计的标准化 Skill，解决长任务中安全检查规则漂移与漏报问题。",
+      "tags": [
+        "Cloudflare",
+        "Skills",
+        "Security"
+      ]
+    },
+    {
+      "title": "扣子官方文档：12 月 11 日起个人版升级为 TRAE 轻量版并切换域名",
+      "url": "https://docs.coze.cn/coze-brand-upgrade-for-personal",
+      "source": "扣子文档",
+      "publishedAt": "2026-12-09",
+      "summary": "明确 coze.cn 将迁至 lite.trae.cn、code.coze.cn 迁至 code-lite.trae.cn，已发布智能体与现有 API 服务保持稳定不变。",
+      "tags": [
+        "字节跳动",
+        "扣子",
+        "TRAE",
+        "观察池"
+      ]
+    },
+    {
+      "title": "扣子官方文档：统一豆包-飞书账号体系与 TRAE 会员积分权益整合",
+      "url": "https://docs.coze.cn/coze-account-upgrade-and-integration",
+      "source": "扣子文档",
+      "publishedAt": "2026-12-09",
+      "summary": "打通豆包与飞书统一登录，并将原有个人会员分档与积分池并入 TRAE 轻量版体系。",
+      "tags": [
+        "字节跳动",
+        "扣子",
+        "TRAE",
+        "观察池"
+      ]
+    },
+    {
+      "title": "36 氪：字节设 AI 原生孵化团队与超 2000 亿预算，阿里成立企业 AI 事业部",
+      "url": "https://www.36kr.com/p/4104919313422211",
+      "source": "36 氪",
+      "publishedAt": "2026-12-09",
+      "summary": "深度拆解字节由韩尚佑与支颖分别统筹孵化与战略并大幅追加算力资本开支，阿里则将千问办公、钉钉与 Qoder 合拢作战。",
+      "tags": [
+        "字节跳动",
+        "阿里巴巴",
+        "豆包工作",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "人民网：豆包工作开放 21 个专业工作台，腾讯 WorkBuddy 上线可观测中心",
+      "url": "http://finance.people.com.cn/n1/2026/1210/c1004-40848593.html",
+      "source": "人民网",
+      "publishedAt": "2026-12-10",
+      "summary": "豆包工作为“AI 同事”配置独立飞书身份并开放 21 类行业工作台；腾讯 WorkBuddy 可按部门核算开销，湾擎在粤 18 部门试点。",
+      "tags": [
+        "字节跳动",
+        "豆包工作",
+        "腾讯",
+        "WorkBuddy"
+      ]
+    },
+    {
+      "title": "36 氪：豆包工作接入剪映与即梦插件打通视频素材工作流",
+      "url": "http://www.36kr.com/p/4105073477965703",
+      "source": "36 氪",
+      "publishedAt": "2026-12-10",
+      "summary": "将剪映与即梦原子能力封装为豆包工作可编排插件，使企业与创作者团队可在托管工作台中端到端完成脚本到视频出片。",
+      "tags": [
+        "字节跳动",
+        "豆包工作",
+        "Plugins"
+      ]
+    },
+    {
+      "title": "财新：阿里成立企业 AI 事业部由陈宇森挂帅整合千问办公、钉钉与 Qoder",
+      "url": "https://companies.caixin.com/2026-12-09/102513567.html",
+      "source": "财新",
+      "publishedAt": "2026-12-09",
+      "summary": "在 ATH 架构下新设企业 AI 事业部，由 34 岁陈宇森（MuleRun 创始人）统领千问办公、钉钉、Qoder 及瓴羊交付与研发体系。",
+      "tags": [
+        "阿里巴巴",
+        "Qoder",
+        "千问办公",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "Qoder CLI 1.1.109 新增插件 Rules 加载并修复托管 MCP 授权失效",
+      "url": "https://changelog.qoder.com/zh/cli",
+      "source": "Qoder Changelog",
+      "publishedAt": "2026-12-09",
+      "summary": "12 月 9 日发布，重点解决托管 MCP 完成授权后不生效问题并修复 Git Bash 子进程卡死与 Windows 弹窗问题。",
+      "tags": [
+        "阿里巴巴",
+        "Qoder",
+        "MCP",
+        "CLI"
+      ]
+    },
+    {
+      "title": "QoderWake 1.2.30 上线 WakerFlow 跨设备协作与内联产物预览",
+      "url": "https://changelog.qoder.com/zh/qoderwake",
+      "source": "Qoder Changelog",
+      "publishedAt": "2026-12-08",
+      "summary": "支持多设备远端 Waker 任务分派、跨设备文件传递与失败节点重试控制。",
+      "tags": [
+        "阿里巴巴",
+        "QoderWake",
+        "Multi-Agent",
+        "观察池"
+      ]
+    },
+    {
+      "title": "ChatCut 0.12.11 与 Agent 插件集成 HappyWan 45 秒生成及定时任务连接器",
+      "url": "https://chatcut.io/zh/docs/changelog/2026-12-09-happywan-desktop-0-12-11-resolve-prores-x-drafts",
+      "source": "ChatCut Docs",
+      "publishedAt": "2026-12-09",
+      "summary": "强化桌面端及面向 Claude Code、Codex、Grok Bot 等主流编程工具插件的定时调度、草稿流与视频代理连接能力。",
+      "tags": [
+        "ChatCut",
+        "Video Agent",
+        "Plugins",
+        "Automation"
+      ]
+    },
+    {
+      "title": "Qwen Code v0.29.8 推出绑定 Worker 的 Managed WebShell 与 OTel 追踪",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.8",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-10",
+      "summary": "在开源 CLI 中引入绑定远端 Worker 沙盒的内联命令执行与托管 Agent 栈可观测性链路（开源/云边界信号）。",
+      "tags": [
+        "Qwen Code",
+        "Coding Harness",
+        "WebShell",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "IBM Research 开源事件驱动 Harness CUGA 支持 Cron/Webhook 与凭据隔离",
+      "url": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+      "source": "Hugging Face Blog",
+      "publishedAt": "2026-12-10",
+      "summary": "Apache-2.0 开源可唤醒代理底座支持定时任务、42 类 Webhook 与 IM 凭据隔离，属于企业自托管而非厂商多租户 SaaS。",
+      "tags": [
+        "IBM",
+        "CUGA",
+        "Coding Harness",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "Domyn 开源企业级 Agent Harness v0.5.5（Docker 沙盒与自托管控制循环）",
+      "url": "https://www.domyn.com/blog/domyn-agents-open-source-harness-everyone-including-enterprise",
+      "source": "Domyn Blog",
+      "publishedAt": "2026-12-09",
+      "summary": "提供 Apache-2.0 宿主机控制循环与容器沙盒执行框架并基准评测 18 款 Harness，侧重企业私有部署。",
+      "tags": [
+        "Domyn",
+        "Coding Harness",
+        "Open Source",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "Orca v1.4.302 支持远程主机 MCP 浏览器 OAuth 登录与多账号故障转移",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.302",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-10",
+      "summary": "强化自托管/远程开发主机上的 MCP OAuth 认证体验与多凭据切换能力。",
+      "tags": [
+        "Orca",
+        "Coding Harness",
+        "MCP",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "Anthropic Team/Enterprise 新版并行 Projects 12 月 9 日开启状态尚待确认",
+      "url": "https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization",
+      "source": "Claude Help Center",
+      "publishedAt": "2026-12-09",
+      "summary": "帮助中心文章曾注明 12 月 9 日默认面向组织开启新版并行 Projects，但官方公开 changelog 尚未落地确认。",
+      "tags": [
+        "Anthropic",
+        "Projects",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "传闻称字节火山引擎围绕阿里 HappyWan 施压（未证实且遭否认）",
+      "url": "https://www.ifnews.com/article/2026/12/10/893170.html",
+      "source": "国际金融报",
+      "publishedAt": "2026-12-10",
+      "summary": "转引已删海外帖文与单一匿名说法称火山引擎对 HappyWan 竞争施压，火山引擎销售团队已公开否认，且性质属 MaaS 模型定价博弈。",
+      "tags": [
+        "字节跳动",
+        "火山引擎",
+        "未证实传闻",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "单一二手报道称 Anthropic 测试企业对话 Auto 模型路由器",
+      "url": "https://dataconomy.com/2026/12/09/anthropic-tests-auto-router-for-claude-enterprise-chats/",
+      "source": "Dataconomy",
+      "publishedAt": "2026-12-09",
+      "summary": "转引第三方界面追踪称 Anthropic 在 Enterprise 测试自动模型路由功能，尚未获官方确认。",
+      "tags": [
+        "Anthropic",
+        "Routing",
+        "未证实传闻"
+      ]
+    },
+    {
+      "title": "HUMAN Security：11 月全网 Agent 自动化流量环比激增 173%",
+      "url": "https://www.humansecurity.com/learn/blog/november-2026-agentic-traffic/",
+      "source": "HUMAN Security",
+      "publishedAt": "2026-12-09",
+      "summary": "报告显示 11 月 Agent 网络流量同比达 42 倍、黑五达 77 倍，Meta Muse（74%）、ChatGPT Agent 与 Grok 合计占 89%。",
+      "tags": [
+        "Agent Traffic",
+        "Security",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "中国信通院方升评测：MiniMax M4 成唯一入榜前十国产模型",
+      "url": "https://www.qbitai.com/2026/12/516144.html",
+      "source": "量子位",
+      "publishedAt": "2026-12-09",
+      "summary": "模型评测侧动态，显示国产基础模型在工具调用与综合推理上的最新位次变化（属 MaaS 邻近信号）。",
+      "tags": [
+        "MiniMax",
+        "Benchmark",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "小米推出 700B 循环架构基座模型 MiMiMo（邻近 MaaS 信号）",
+      "url": "https://www.nbd.com.cn/articles/2026-12-10/4674336.html",
+      "source": "每日经济新闻",
+      "publishedAt": "2026-12-10",
+      "summary": "小米发布循环架构大模型 MiMiMo，侧重基座推理能力升级而非托管 Agent SaaS 交付。",
+      "tags": [
+        "小米",
+        "MaaS",
+        "邻近信号"
+      ]
+    }
+  ]
+}
