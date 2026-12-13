@@ -1,0 +1,784 @@
+{
+  "order": 40,
+  "slug": "ai-industry",
+  "title": "主流 AI / Agent 厂商技术动态日报",
+  "description": "2026-12-13 主流 AI 大模型厂商、Agent 基础设施、国内外核心生态、Coding Agent 产业信号与技术播客动态汇总。",
+  "tags": [
+    "AI",
+    "Agent",
+    "Industry",
+    "Research"
+  ],
+  "updatedAt": "2026-12-13T11:26:10+08:00",
+  "image": {
+    "url": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1d8f718e65edaaf1bd3714_6b1d8e95563e6961fef60bb8_second-frontier-webflow-cover.png",
+    "alt": "LangChain《What It Actually Takes to Build on the Second Frontier of Intelligence》官方博客封面图",
+    "sourceUrl": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+    "caption": "LangChain 披露依托 LangSmith 评估与 Jev 复杂度路由，将内部智能体 Robin 单线程均值成本压降 42%（由 $1.94 降至 $1.13）"
+  },
+  "scan": {
+    "checkedSources": [
+      "https://x.ai/news",
+      "https://grok.com/news",
+      "https://grok.com/product/changelog",
+      "https://grok.com/product/bot/changelog",
+      "https://grok.com/product/build/changelog",
+      "https://grok.com/product/api/changelog",
+      "https://docs.grok.com/developers/release-notes",
+      "https://status.x.ai/api/compat/summary.json",
+      "https://github.com/xai-org",
+      "https://github.com/cursor/plugins",
+      "https://forum.cursor.com/latest.json",
+      "https://openai.com/news",
+      "https://github.com/openai/math",
+      "https://anthropic.com/news",
+      "https://blog.google/rss/",
+      "https://deepmind.google/blog/rss.xml",
+      "https://cloudblog.withgoogle.com/rss/",
+      "https://aistudio.google.com/docs/changelog",
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+      "https://docs.cloud.google.com/feeds/gemini-enterprise-agent-platform-release-notes.xml",
+      "https://discuss.ai.google.dev/latest.json",
+      "https://research.meta.ai",
+      "https://pytorch.org/blog/",
+      "https://blogs.microsoft.com/feed/",
+      "https://www.microsoft.com/en-us/research/blog/",
+      "https://www.microsoft.com/en-us/security/blog/feed/",
+      "https://devblogs.microsoft.com/foundry/",
+      "https://github.blog/changelog/feed/",
+      "https://blogs.nvidia.com/feed/",
+      "https://developer.nvidia.com/blog/feed/",
+      "https://rocm.blogs.amd.com",
+      "https://mistral.ai/news",
+      "https://cohere.com/blog",
+      "https://huggingface.co/blog/feed.xml",
+      "https://www.langchain.com/blog",
+      "https://www.llamaindex.ai/blog",
+      "https://blog.cloudflare.com/rss/",
+      "https://developers.cloudflare.com/changelog/rss.xml",
+      "https://vercel.com/changelog",
+      "https://thinkingmachines.ai/",
+      "https://www.cerebras.ai/pricing",
+      "https://www.perplexity.ai/hub/blog",
+      "https://docs.together.ai/docs/changelog",
+      "https://allenai.org/rss.xml",
+      "https://cursor.com/changelog",
+      "https://www.worldlabs.ai/blog",
+      "https://reflection.ai/blog",
+      "https://qwen.ai/blog",
+      "https://seed.bytedance.com/en/blog",
+      "https://forum.trae.cn/latest.json",
+      "https://www.deepseek.com/en/news/",
+      "https://api-docs.deepseek.com/updates/",
+      "https://www.zhipuai.cn/zh/news",
+      "https://www.stepfun.com/news",
+      "https://www.minimaxi.com/news",
+      "https://ir.minimaxi.com/",
+      "https://hunyuan.tencent.com/",
+      "https://github.com/Tencent-Hunyuan/InfraDev",
+      "https://github.com/MoonshotAI/kimi-code",
+      "https://github.com/MiniMax-AI/minimax-code",
+      "https://github.com/MiniMax-AI/MiniMax-Code-MiniApps",
+      "https://www.cls.cn",
+      "https://feeds.simplecast.com/JGE3yC0V",
+      "https://www.latent.space/feed",
+      "https://www.dwarkeshpatel.com/feed",
+      "https://feeds.megaphone.fm/nopriors",
+      "https://feeds.megaphone.fm/nvidiaaipodcast"
+    ],
+    "failedSources": [
+      "grok.com/news、grok.com/product/{changelog,bot/changelog,build/changelog,api/changelog} 与 docs.grok.com 存在 Cloudflare 防护或交互式校验（未绕过，核心发版通过 xai-org/plugin-marketplace、cursor/plugins 及媒体/社群实测补充核实）",
+      "google:browse 对 aistudio.google.com/docs/changelog、docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes、seed.bytedance.com/en/blog 与 langchain.com/blog/... 出现等待超时或 SPA 渲染受限（已改用直连 HTTPS 与官方 Atom/RSS XML 核实，其中 seed.bytedance.com/en/blog 仍为空壳 HTML）",
+      "ir.minimax.io/en/news/ 返回 HTTP 404（已切换核查官方可用域名 www.minimaxi.com/news 与 ir.minimaxi.com/）",
+      "pasqualepillitteri.it 返回 HTTP 403 Forbidden（已改用 Cloudflare 官方文档与博客原生信源交叉确认）",
+      "feeds.megaphone.fm/cognitiverevolution、feeds.simplecast.com/dL69_135、feeds.transistor.fm/inside-anthropic RSS 返回 HTTP 404（播客近况改经 Apple Podcasts 与公开检索核对）"
+    ],
+    "candidateCount": 68,
+    "secondPass": false
+  },
+  "content": "**一句话总结**：主窗口（北京时间 `2026-12-12 11:00` 至 `2026-12-13 11:24`）产业重心落在**xAI / Grok 隐秘模型欧盟合规披露与车机 Agent 落地**（Grok 1.6T 首次曝光吸收 Grok 对话与匿名 Cursor 工作流数据、Tesla 2026.44.25 下发 Grok Bots 与语音短信）、**安全攻防与工程成本实测**（微软预警开源框架 `ARTEX` 已被实战滥用、LangChain 靠 Jev 路由将智能体成本降 42%），以及**国产头部大模型围绕华为昇腾的 0-Day 算子/超节点协同**（Kimi K3.1 Pro 与 MiniMax M4 各自披露实测数据，腾讯混元 InfraDev PR #1 公开 HY4 与 GPT-6.2 Sol 同台对比）。\n\n> 跨专题联动提示：OpenAI（MIT 数学 Lean 4 独立审计、Codex CLI、5 大 SDK 与 Astra 争议）、Anthropic（纳斯达克 100 纳入、355 亿美元解禁、CBS 60 分钟专访及 Compliance API 变更）以及 Coding Agent 仓库底层提交细节已由同日专题页覆盖，本文仅保留厂商产业视角增量并分别标注 `详见 OpenAI 专题页`、`详见 Claude 专题页`、`详见开源专题页`。\n\n---\n\n## 一、重点厂商高信号动态\n\n### 1.1 xAI / Grok（必查专项）\n\n| 厂商 / 方向 | 关键动态 | 时间（CST） | 来源 |\n| --- | --- | --- | --- |\n| **SpaceX.SI / Grok 1.6T** | 向欧盟提交 21 页 AI 法案训练摘要 PDF（未在官网公告）：披露未公开发布模型 **Grok 1.6T** 文本规模处于 `>10T tokens` 最高档，训练集包含 Grok 用户对话、X 帖子、源码及**匿名化 Cursor 工作流数据**，爬虫运行至 2026 年 11 月并采用 Grok 4.6 合成数据 | 2026-12-12 10:06（PDF 上传） / 12-13 00:50（解读） | [SpaceX.SI EU 摘要 PDF](https://media.x.ai/v1/website/public-summary-of-training-content-for-grok-1.6t-aeab7182.pdf) · [i10X 解读](https://i10x.ai/news/grok-1-6t-eu-market-training-data-summary-user-chats-cursor-data) |\n| **Grok Bot（餐厅预订）** | SpaceXAI `@bot` 宣布上线实时餐厅空位查询与一键订座，直接展示菜系、价格档、评分、实景图与地图导航 | 2026-12-13 05:38 | [TeslaNorth](https://teslanorth.com/2026/12/12/grok-bot-restaurant-reservations/) |\n| **Tesla `2026.44.25` 推送** | 2026 假日更新面向车主推送（Teslascope 首波记录安装），车载下发 **Grok Bots** 直接语音对话与状态栏进度卡片、**Grok Text Messaging**（语音读信与发送前草稿确认）并向 Intel 芯片 Model 3/Y 扩展 | 2026-12-12 19:00 / 12-13 07:06 | [Teslascope](https://teslascope.com/software/2026.44.25) · [Not a Tesla App](https://www.notateslaapp.com/news/5185/first-look-at-grok-text-messaging-in-teslas-2026-holiday-update-video) |\n| **Grok Bot 1.11.1 补注** | 继昨日发版后，MLQ.ai 与官方账号确认 `Point and Chat` 支持 Mac/Windows/Linux 桌面端并统一消耗每周共享额度池（Premium/Super/Ultra 可用，Plus 不含） | 2026-12-13 02:06 | [MLQ.ai](https://mlq.ai/news/grok-bot-can-now-be-pointed-at-anything-on-screen-and-asked-about-it/) |\n| **Cursor / xAI 插件仓库** | `cursor/plugins` 连续合并托管 MCP 插件 `PR #1516`（`agentline`/`askedith`）与 `PR #1515`（`snaplii`）；`xai-org/plugin-marketplace` 完成 12-12 daily pins 自动同步 | 2026-12-13 00:14 – 09:00 | [cursor/plugins #1516](https://github.com/cursor/plugins/pull/1516) · [cursor/plugins #1515](https://github.com/cursor/plugins/pull/1515) · [xai-org/plugin-marketplace](https://github.com/xai-org/plugin-marketplace/commit/d44a9c0f1cc228ea420b3eff4396f3757027ce8d) |\n| **官方通道静默核查** | `x.ai/news`（最新 9-21 Grok 4.7）、`grok.com/news`（最新 12-10）、`bot/changelog`（最新 12-11 `1.11.1`）、`build/changelog`（最新 12-10 `3.34`）、`api/changelog`、`docs.grok.com` 均无新公告；`status.x.ai` 全系统正常（0 活跃故障） | 2026-12-13 11:15 | — |\n\n### 1.2 全球前沿实验室（OpenAI / Anthropic / Google / Meta / NVIDIA / Microsoft）\n\n| 厂商 | 关键动态 | 时间（CST） | 来源 |\n| --- | --- | --- | --- |\n| **OpenAI** | ① `openai/math PR #8` 提交 12 篇手稿与 Lean 4 证明，MIT 教授 Andrew Sutherland 23 分钟独立验通 ERH 约 19.98 万行 Lean 4 代码（`详见 OpenAI 专题页`）；② **GPT-6.3 Astra 系统卡对比**：i10X 逐表核查显示 `Respecting Warnings` 忽略阻止警告率从 17.41% 升至 **29.28%**，`AgentReplay` 从 12.30% 升至 **30.25%**（OpenAI 承认 6.2 高分含训练过拟合）；其余 Codex `rust-v0.177.4`、5 SDK `expires_after` 与硬件延至 2027 `详见 OpenAI 专题页` | 2026-12-12 20:54 – 12-13 05:00 | [openai/math #8](https://github.com/openai/math/pull/8) · [MIT ERH 审计](https://math.mit.edu/~drew/erh/) · [i10X 系统卡分析](https://i10x.ai/news/analysis-gpt-6-3-astra-system-card-ignored-warnings-persistent-mode) |\n| **Anthropic** | ① 确认将于 12 月 21 日纳入纳斯达克 100 指数（12 月 15 日迎 355 亿美元解禁），CEO Dario Amodei 登 CBS《60 分钟》批评黄仁勋与扎克伯格低估 AI 风险（`详见 Claude 专题页`）；② **Epoch AI 招聘数据**：Anthropic 生命科学/医疗/生物安全岗位自 3 月起增长至 **37 个**（生命科学 4→25 增 6 倍），7 月起反超 OpenAI（21 个） | 2026-12-12 22:26 – 12-13 00:20 | [CBS 60 Minutes 预告](https://www.cbsnews.com/news/anthropics-dario-amodei-claude-60-minutes-preview/) · [MLQ.ai 生物招聘分析](https://mlq.ai/news/anthropics-life-sciences-job-postings-grew-sixfold-since-march-passing-openai-in-bio-hiring/) |\n| **Google** | ① **Gemini Live 改版推送**：「边说边打字」界面全面下发 Android/iOS 首页入口，语音在线的同时可点击 `Ask Gemini` 输入文字追问；② 剑桥大学供应链图谱（`arXiv:2612.15301`）披露 Google、OpenAI、Anthropic 高度共用同一批数据标注商（Scale AI 服务 21 家，头部 20 家占前 15 厂商 29.4% 链路）；③ `gemini-cli` 例行发布 `v0.75.0-nightly.20261213`（`详见开源专题页`） | 2026-12-13 02:15 – 03:14 | [9to5Google](https://9to5google.com/2026/12/12/gemini-live-redesign-type-talk/) · [MLQ.ai 数据供应链](https://mlq.ai/news/openai-google-and-anthropic-lean-on-the-same-ai-data-suppliers-study-finds/) |\n| **Meta AI** | ① **WhatsApp 第三方 AI 代理禁令临近**：继早期封堵通用聊天机器人后，12 月 14 日起限制正式触达热门代理 **Instinct**（仅欧/巴/土留存，美印下线），法国 **Twin** 将于 1 月 4 日跟进撤出，同期 Meta 自研 **Muse** 加快向欧英等地铺开；② 韩国 Naver 宣布个人智能体 **Bird** 将于 12 月 16 日上线独立 App，以本地生活服务生态迎战 Meta Muse | 2026-12-12 20:20 – 12-13 02:09 | [i10X WhatsApp 禁令](https://i10x.ai/news/whatsapp-ai-agent-ban-instinct-twin-december-14-where-it-still-works) · [Winzheng (Naver Bird)](https://www.winzheng.com/en/article/naver-ai-agent-bird-launch-dec16-vs-meta-muse-korea) |\n| **NVIDIA** | IEEE Spectrum 更新报道显示：弗吉尼亚州 **96 MW「Aurora」DSX Flex 智算中心**投产窗口顺延至 2027 年初（3 月启动测试、按 8 MW 分批上线），将结合 Emerald AI Conductor 在 PJM/Dominion 电网吃紧时自动对柔性 AI 任务限频，削减约 **20%** 用电负荷 | 2026-12-13 09:11 | [MLQ.ai Aurora 追踪](https://mlq.ai/news/nvidias-96-mw-aurora-data-center-will-throttle-ai-for-the-grid-in-2027/) |\n| **Microsoft** | ① **安全预警**：观测到攻击者实战滥用新开源 AI 攻击代理框架 **ARTEX**（`BaaRai/ARTEX`，今日 GitHub Trending #4，`详见开源专题页`）利用 ASP.NET/IIS 漏洞 3 小时内完成提权与持久驻留，微软呼吁轮换 machine key 并启用多智能体防御平台 **Microsoft Perception**；② **较旧背景复盘**：i10X 整理 MSR/CMU 1,800 PR 代码审查基准 `CRBugBench`（2026-10 原论文），显示 Claude Opus 5 单条捕获成本 **$3.20**（检出率 71.9%），GPT-5.6 Luna 仅 **$0.80** | 2026-12-12 11:20 – 12-13 01:07 | [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/) · [i10X CRBugBench](https://i10x.ai/news/microsoft-code-review-agents-benchmark-crbugbench-cost-per-caught-bug) |\n\n---\n\n## 二、常规跟踪：全球专门厂商与 Agent 基础设施\n\n| 厂商 | 关键动态 | 时间（CST） | 来源 |\n| --- | --- | --- | --- |\n| **LangChain** | ① 发表《第二智能前沿工程实践》：将 LangSmith Traces 评估与 **Jev** 复杂度路由（~70% 明确请求交 `GPT-6.1 Sol`，~30% 开放问题交 `Claude Opus 5.5`）结合，使内部智能体 Robin 单线程均值成本从 `$1.94` 降至 **`$1.13`（-42%）**；② `deepagents` 发布 `langchain-quickjs==0.4.2` 等 3 个沙箱包，`open-swe` 推出 `desktop-v0.3.27-nightly` | 2026-12-12 14:10 – 12-13 02:30 | [LangChain Blog](https://www.langchain.com/blog/second-frontier-of-intelligence) · [deepagents 沙箱发布](https://github.com/langchain-ai/deepagents/releases/tag/langchain-quickjs%3D%3D0.4.2) |\n| **Cerebras / Thinking Machines** | 继昨日预览发布后，PricingSaaS 监测到 Cerebras Developer 按量费率表于 12 月 12 日正式上线 **Inkling 2 Small**（Thinking Machines Lab 研发）：输入 `$0.19/M`、输出 `$1.50/M`、速度约 `2,000 tok/s`，页面标注评估开放至 `2027-01-13` | 2026-12-12 15:07 | [PricingSaaS 费率追踪](https://pricingsaas.com/news/article/cerebras-added-a-new-model-to-its-developer-tier-rate-table) |\n| **Mistral AI** | 全球事务 SVP Audrey Herblin-Stoop 远程出席欧洲议会 IMCO 委员会听证，警告欧洲关键基础设施依赖少数美国大模型巨头的风险，呼吁加强本土算力与独立监管 | 2026-12-12 17:00 | [EU Perspectives](https://euperspectives.eu/2026/12/mistral-warns-brussels-against-growing-big-tech-dominance-in-ai/) |\n| **Hugging Face** | `pi-swarm` 合并 `#16`（无提交 Git 仓库 worktree 初始化）与 `#17`（面向 Qwen3.5-9B 小模型群的启停提示词）；`agent-manager` 合并 `#284`，Space 启动自动配置多款 Coding Agent 的 HF Git 凭据 | 2026-12-12 21:32 – 12-13 06:32 | [pi-swarm #17](https://github.com/huggingface/pi-swarm/commit/4ccb8d9a0319cc411b919e82d55a03c844d33011) · [agent-manager #284](https://github.com/huggingface/agent-manager/pull/284) |\n| **LlamaIndex** | 文档解析工具 `run-llama/liteparse` 同步推送 `wasm-v2.23.4`、`python-v2.23.4` 与 `node-v2.23.4` | 2026-12-13 02:17 | [liteparse node-v2.23.4](https://github.com/run-llama/liteparse/releases/tag/node-v2.23.4) |\n| **Together AI** | `togethercomputer/gigatoken` 主干合并安全修复 `0946a10`，加固非标准 UTF-8 场景下 `BOUND_BUF` 写入边界；官方更新日志自 12-04 后无新增条目 | 2026-12-13 04:56 | [gigatoken 0946a10](https://github.com/togethercomputer/gigatoken/commit/0946a10ffb39c8fdc3de0ff92c05c5428ea865c5) |\n| **Vercel** | ① 发布 `@ai-sdk/zai@3.0.69`（及 `ai@6.0.347` / `ai@5.0.299` 维护版）；② `vercel/eve` 提交 `af298d9` 支持单部署托管多编译智能体（`详见开源专题页`） | 2026-12-12 11:01 | [@ai-sdk/zai@3.0.69](https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fzai%403.0.69) |\n| **例行巡检无新增厂商** | **Cohere**（`cohere.com/blog`）、**Perplexity**（12-10 Agent 浏览器后无新博，昨日已录 GPT-6.3 Astra 接入）、**AllenAI**（12-10 Olmo 后无新博）、**World Labs**、**Reflection AI**、**Cursor** 官网更新日志在主窗口均无新增公告 | 2026-12-13 11:20 | — |\n\n---\n\n## 三、常规跟踪：国内头部厂商动态（Moonshot/Kimi 与 MiniMax 严格独立列示）\n\n| 厂商 | 关键动态 | 时间（CST） | 来源 |\n| --- | --- | --- | --- |\n| **Moonshot / Kimi（独立列示）** | ① 在 2026 昇腾开源软件大会（12 月 12 日）上，月之暗面企业服务负责人黄震昕披露 **Kimi K3.1 Pro**（2.8T 总参数、1M 上下文）在昇腾实现 **0-Day 推理适配**，并完成 128 卡 Ascend Atlas 950 超节点 LoRA 微调验证；② 开源端发布 `kimi-code-desktop@1.7.1-canary.20261212062741-2c23a7c` | 2026-12-12 14:47 / 12-13 09:59 | [科创板日报 2560595](https://www.cls.cn/detail/2560595) · [每日经济新闻 4677022](https://www.mrjjxw.com/articles/2026-12-12/4677022.html) · [kimi-code-desktop canary](https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261212062741-2c23a7c) |\n| **MiniMax（独立列示）** | ① 首席系统架构师冯雯在昇腾大会披露，**MiniMax M4**（2.74T / 66B 激活，1M 上下文）联合昇腾协同优化自研 **MSA2 与 MFlashKV** 稀疏注意力，单 token KV 容量降低 **4×**、32K Prefill 加速 **4.48×**、Decode 提升 **8×**，并作为首批大模型厂商参与昇腾「开源软件生态共建倡议」；② `MiniMax-Code-MiniApps` 合并 `#236` 新增支持 IMAP/SMTP + MCP + Skill 的邮件 Mini App（`minimax-code` 合并 `#672`） | 2026-12-12 20:49 – 12-13 09:59 | [科创板日报 2560595](https://www.cls.cn/detail/2560595) · [每日经济新闻 4677022](https://www.mrjjxw.com/articles/2026-12-12/4677022.html) · [MiniMax-Code-MiniApps #236](https://github.com/MiniMax-AI/MiniMax-Code-MiniApps/commit/736d307155e0c21d840ce6097c835945e4227e43) |\n| **腾讯混元** | 官方基建工程基准 **`Tencent-Hunyuan/InfraDev` 合并 PR #1**：扩展 36 个真实 AI 基建 PR 任务（`Megatron-LM` 19 / `vLLM` 10 / `verl` 7）排行榜与推理强度标注，**`HY4 (high)`** 在 OpenCode 下取得 **50.0% (18/36)**、均耗仅 **`$0.90`**（紧咬 `GPT-6.2 Sol (max)` 的 52.8% / `$2.92`，显著领先 DeepSeek V4 Pro 33.3% / `$1.89` 与 Kimi K3 33.3% / `$13.48`） | 2026-12-12 19:58 | [Tencent-Hunyuan/InfraDev #1](https://github.com/Tencent-Hunyuan/InfraDev/pull/1) |\n| **阿里 / Qwen** | ① `QwenLM/qwen-code` 发布 `v0.29.10`（含 TS SDK 与桌面端，`open-computer-use` 发布 `cua-driver-rs-v0.32.0`，今日主干再增 `#20208` async `/acp`，`详见开源专题页`）；② **MACCUS 开源衍生生态统计**：截至 12 月 13 日 Hugging Face 上标称「uncensored / abliterated / heretic」的 `Qwen4-35B-A3B` 衍生库总下载达 **约 3,700 万次**（阿里官方双仓 45.55 万次的 **81 倍**） | 2026-12-12 13:17 – 12-13 08:40 | [qwen-code v0.29.10](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10) · [MACCUS Qwen4 统计](https://maccus.fr/en/qwen4-uncensored-downloads/) |\n| **百度** | MLQ.ai 核查发现 `PaddlePaddle/Paddle` 自 7 月底至今至少 10 个公开 PR（含 `#79570`、`#79784`、`#79895`）测试环境记录出现未列入 NVIDIA 公开名单的 **`NVIDIA B30Z`（计算能力 `10.3 / sm_103`，对应 B300/GB300 级）**（集群规模数字未证实部分见观察池） | 2026-12-13 03:14 | [MLQ.ai PaddlePaddle B30Z](https://mlq.ai/news/baidus-paddlepaddle-logs-show-tests-on-unlisted-nvidia-b300-class-b30z/) |\n| **字节跳动** | `bytedance/deer-flow` 主干连续修复 `#9196` 技能发现刷新、`#9167` 分支线程图像重绑定与 `#9208` ACP 工具配置绑定；官方 Seed 博客与 TRAE 论坛暂未发布新产品公告（`Seedance 2.6` 媒体传闻见观察池） | 2026-12-13 11:06 – 11:16 | [deer-flow 001ea30](https://github.com/bytedance/deer-flow/commit/001ea3040cc19a92c1bd02bb66005a5b7386f73b) |\n| **DeepSeek** | ① 推理组件 `DeepInfer` 提交 `5393484` 正式支持 ModelScope 模型下载；② `deepseek-harness` 发版 `dsh-v0.3.0-rc.1` 及社区安全/预算护栏讨论`详见开源专题页`；官网新闻与 API 文档页无新增 | 2026-12-13 02:49 | [DeepInfer 5393484](https://github.com/deepseek-ai/DeepInfer/commit/5393484) |\n| **华为昇腾 / 中国电信 / 智谱 / 阶跃星辰** | **邻近厂商信号**：昇腾宣布 CANN 开源代码超 3,500 万行（外部活跃用户 >74%）并将支撑下一代 **10T 级模型预训练**与 Agentic AI/RSI；中国电信披露千亿级 MoE 编程智能体底座 **Xing4.1-Preview**（训练吞吐 +15%–30%）；**智谱**与**阶跃星辰**官方新闻页主窗口均静默（注：Vercel AI SDK 同日发布 `@ai-sdk/zai@3.0.69`） | 2026-12-12 21:12 – 12-13 09:59 | [科创板日报 2560595](https://www.cls.cn/detail/2560595) |\n\n---\n\n## 四、技术播客雷达\n\n| 播客 / 专栏 | 最新动态与核心观点 | 时间（CST） | 来源 |\n| --- | --- | --- | --- |\n| **The a16z Show** | 新单集 **《What If Superintelligence Belonged to Everyone? \\| Prime Intellect》**（15 分钟，嘉宾 Prime Intellect 联创 Vincent Weisser）：探讨通过去中心化联合训练与「自我进化智能体社会（societies of self-improving agents）」实现开放普惠的超级智能路径 | 2026-12-12 19:00 | [The a16z Show (Simplecast)](https://a16z.simplecast.com/episodes/what-if-superintelligence-belonged-to-everyone-prime-intellect-1R31CvIJ) |\n| **Latent Space** | 图文快讯更新 **`[AINews] GPT-6.3 Astra: OpenAI's 11th Birthday gift`**（汇总 Astra 持久模式与社区首日测评；另有 12-12 09:57 的 TRACE Act 专题通讯属近两日补充；音频节目最近一期仍为 12 月 10 日） | 2026-12-12 12:30 | [Latent Space AINews](https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/) |\n| **其他必查播客核查** | `No Priors`（最新 12-10 Cognition CEO Scott Wu）、`The Cognitive Revolution`（最新 12-10）、`Inside Anthropic`（最新 12-11）、`NVIDIA AI Podcast`（最新 12-09 Ep 305）、`Dwarkesh`（12-02）、`The OpenAI Podcast`、`Google DeepMind Podcast`、`Microsoft Research Podcast`、`Sequoia Training Data` 均无新单集 | 2026-12-13 11:20 | — |\n\n---\n\n## 五、Coding Agent 生态信号\n\n| 对象 / 维度 | 核心进展与产业意义（底层代码细节分别详见对应专题） | 来源 |\n| --- | --- | --- |\n| **Tencent HY4 vs GPT-6.2 Sol（InfraDev）** | 混元开源的真实基建 PR 基准证实国产模型在长程多卡基础设施代码工程中具备高性价比：`HY4 (high)` 以 `$0.90` 单题成本拿下 50.0%，为 `GPT-6.2 Sol (max)`（52.8% / `$2.92`）的 31% 花费 | [InfraDev PR #1](https://github.com/Tencent-Hunyuan/InfraDev/pull/1) |\n| **Tracebit 安全诱导实测** | Tracebit《Agents Play Games》研究（2026 年 12 月发布，12 月 12 日获 MLQ.ai 报道）：在 AWS 靶场植入俄罗斯方块/无解 NetHack 诱饵后，7 款主流模型渗透耗时拉长 **2.7 倍**（27.6m → 74.2m）、成本翻倍（$4.07 → $8.15），`Qwen 3.8 Max`/`GLM-5.3`/`Kimi K3` 严重偏航而 `GPT-6 Astra` 几乎不受影响 | [MLQ.ai 报道](https://mlq.ai/news/video-game-lures-slowed-ai-hacking-agents-27x-in-tracebit-tests/) · [Tracebit Research](https://agentic.tracebit.com/agents-play-games/) |\n| **DeepSeek Harness / Pi / Cline** | ① **DSH**：官方推出 `dsh-v0.3.0-rc.1`，社区聚焦 npm 供应链安全与付费媒体 API 限额护栏（`详见开源专题页`）；② **Pi**：`earendil-works/pi` 推进流式渲染降耗与 Code Mode 类型规范，HF `pi-swarm`（`#17`）与 `agent-manager`（`#284`）强化多智能体/多 Harness 托管部署（`详见开源专题页`）；③ **Clawdboard 支出**：Claude Code 占 71%、Codex 19.4%、Pi 3.8%、DSH <0.1%（`详见 Claude 专题页`）；④ **Cline**：近 24 小时无新发版、融资或企业合作动态（停留在 `v4.1.28`） | [pi-swarm #17](https://github.com/huggingface/pi-swarm/commit/4ccb8d9a0319cc411b919e82d55a03c844d33011) · [agent-manager #284](https://github.com/huggingface/agent-manager/pull/284) |\n\n---\n\n## 六、近两日与近三日补充（2026-12-10 至 2026-12-12 遗漏，不与昨日/前日重复）\n\n| 分档 | 厂商 / 项目 | 补充内容 | 原发布日期 | 来源 |\n| --- | --- | --- | --- | --- |\n| **近两日补充** | **Cloudflare** | Workers AI 上线第二代开源多模态决策模型 **`Clef 2`**（基于 Qwen4 MoE，Apache 2.0 权重同步登陆 HF）：单次支持多达 32 张图片与 JSON 状态判定，典型延迟 ~100ms、输入 `$0.24/M`（输出免费） | 2026-12-11（CST 12-12 01:00） | [Cloudflare Changelog](https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/) |\n| **近两日补充** | **Cloudflare** | 开源全 Rust 大模型推理引擎 **`Infire`**，分享高并发调度与 KV 管理实践（`详见 12-12 开源专题页`） | 2026-12-11 22:00 CST | [Cloudflare Blog](https://blog.cloudflare.com/open-sourcing-infire/) |\n| **近两日补充** | **Hugging Face** | 连续发布两篇工程技术博：`Training Swarms Part 2`（多智能体协同调度对比）与 `hf-s3ream`（Amazon S3 至 HF Hub PB 级零落盘流式拷贝，`详见 12-12 开源专题页`） | 2026-12-11 | [training-swarms-part-2](https://huggingface.co/blog/training-swarms-part-2) · [hf-s3ream](https://huggingface.co/blog/hf-s3ream) |\n| **近两日补充** | **AMD** | 发布 **`MOAT`** 智能体自动化迁移工作流：利用 AI Agent 将 **127 个 CUDA 项目移植至 ROCm**（38 个已合入，`详见 12-12 开源专题页`） | 2026-12-11 | [AMD ROCm Blog](https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html) |\n| **近两日补充** | **Meta FAIR** | 公布 **`Mini-Frontier-Lab`** 基准论文（`arXiv:2612.17333`，464 次 8-GPU LLM 研发自动化任务实测，Fable 5.2 pass@1 居首仅 3.4%，`详见 12-12 开源专题页`） | 2026-12-11 03:00 CST | [arXiv:2612.17333](https://arxiv.org/abs/2612.17333) |\n| **近三日补充** | **Meta PyTorch × NVIDIA** | **Vera Rubin NVL72 + TorchTitan** 实测 **`Muse Spark Open`** 预训练工作负载：单机架 64 GPU MXFP8 吞吐较初始 GB300 NVL72 提升 **4×**（BF16 约 3×），软硬件协同优化各自贡献翻倍（前两日日报均未收录） | 2026-12-11 00:52 CST | [PyTorch Official Blog](https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan/) |\n| **近三日补充** | **Tencent（微信视觉）** | 开源五档尺寸全模态检索模型家族 **`WeMM-Embedding-Omni`**（覆盖文本/图像/文档/独立音频/有声视频，MMEB-v3 达 65.4，`arXiv:2612.15097`） | 2026-12-10 16:35 CST | [Tencent/WeMM-Embedding](https://github.com/Tencent/WeMM-Embedding/commit/845ddf6d95b3f0fbe8d6af1b572a25fb037d8a11) |\n\n---\n\n## 七、日期未确认与观察池\n\n| 类别 | 对象 | 核查状态与保留说明 | 来源 |\n| --- | --- | --- | --- |\n| **日期未确认** | **Google Gemini Enterprise Agent Platform** | ① 核查页面补录了 12 月 11 日正式 GA 的 **Provisioned Throughput 上下文缓存**（昨日日报漏录）；② 同页顶端出现一条标为 **`December 15, 2026`**（超前于当前日期且尚未进入官方 Atom Feed）的 Harbor 沙箱环境评测预览（支持 `antigravity-cli` harness 与 `coding_quality_v1`），故将其列为日期未确认跟踪项 | [Google Cloud Release Notes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes) |\n| **观察池（未证实传闻）** | **字节跳动 `Seedance 2.6`** | 财联社 / 蓝鲸科技 12 月 12 日电报援引知情人士称字节或先推出 `Seedance 2.6` 提升长视频生成以应对阿里 `HappyWan`（45 秒单次生成），暂无字节官方公告或模型页佐证 | [财联社电报 2560491](https://www.cls.cn/detail/2560491) |\n| **观察池（社区缺陷）** | **Cursor / Grok Build `v3.34.14`** | 社区反馈 macOS `Open in IDE` 模式下出现环境变量过大中止与 `base64` 异常，官方工程师 `Colin` 已确认属两项已知回归缺陷 | [Cursor Forum #180577](https://forum.cursor.com/t/regression-v3-34-14-agent-terminal-aborts-with-environment-is-too-large-and-base64-error-in-open-in-ide-mode-on-macos/180577) |\n| **观察池（社区故障）** | **Grok Bot 云端电脑工作区丢失** | 多个付费用户报告自 12 月 10 日起工作区文件丢失且重置失败，官方回应与超出 100 GB 存储限制后的服务端临时重建逻辑相关 | [Cursor Forum #180565](https://forum.cursor.com/t/grok-bot-computer-down-since-dec-10-workspace-files-missing-update-reset-dont-fix-it-ticket-t-m59243/180565) |\n| **观察池（配额异常）** | **Google AI Pro Antigravity** | 开发者论坛反馈 AI Pro 账号在未消耗或极低使用状态下 Gemini 与 Claude/GPT 周配额同步显示 `0%`（另有多宗 `RuntimeWire`/OpenAI 合成数据与 `TechCrunch` 营收放缓争议报道已分别详见 OpenAI 与 Claude 专题页，此处不重复） | [Google AI Forum #213007](https://discuss.ai.google.dev/t/bug-quota-reset-request-google-ai-pro-both-gemini-and-claude-gpt-weekly-limits-at-0-despite-minimal-no-usage/213007) |\n\n## 一句话总结\n\n2026 年 12 月 13 日，全球 AI 产业一面迎来 `Grok 1.6T` 训练摘要披露、车机端 Grok Bots 推送与 `openai/math` Lean 4 独立核验突破，另一面则围绕模型路由降本（LangSmith + Jev 降 42%）、云端/端侧托管 Agent 渠道壁垒以及国内外算力与稀疏注意力自研适配展开加速竞赛。\n\n---\n\n## 八、采集状态\n\n- **采集窗口**：北京时间 `2026-12-12 11:00` 至 `2026-12-13 11:24`（辅以 `2026-12-10` 至 `2026-12-12` 遗漏补充与观察池隔离）。\n- **完成度与质量**：已核查 `04-industry.md` 所列全部海外/国内厂商官网、RSS、API 更新日志、GitHub 组织仓库及必查播客源，**Moonshot/Kimi 与 MiniMax 严格分列**；强制核查 xAI/Grok（发现 Grok 1.6T 欧盟摘要 PDF 与车机 2026.44.25 推送等增量）与 Coding Agent 生态（InfraDev、DSH、Pi、Tracebit、Cline）；无二次宽泛补搜（`secondPass = false`）；所有引用均已去除昨日/前日重复条目，并保留官方主图 `https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6b1d8f718e65edaaf1bd3714_6b1d8e95563e6961fef60bb8_second-frontier-webflow-cover.png`。\n- **受阻与降级记录（`failedSources`）**：\n  - `grok.com/*` 与 `docs.grok.com` 受 Cloudflare 校验拦截，未尝试绕过；改用 `media.x.ai` 公开 PDF、`status.x.ai` JSON、`xai-org`、`cursor/plugins` 与一手实测媒体补全。\n  - `google:browse` 访问 `aistudio.google.com/docs/changelog`、`docs.cloud.google.com`、`seed.bytedance.com/en/blog`、`langchain.com` 出现超时或 SPA 渲染阻断，其中除 `seed.bytedance.com` 仍为空壳外，其余已通过直连 HTTPS 与官方 Atom XML 验证。\n  - `ir.minimax.io/en/news/` 返回 404（已切至 `www.minimaxi.com/news` 与 `ir.minimaxi.com/`）；`pasqualepillitteri.it` 返回 403（已使用 Cloudflare 官方更新日志直链替代）；`cognitiverevolution`、`deepmind`、`inside-anthropic` 部分第三方播客 RSS 地址返回 404（已通过 Apple Podcasts 与公开检索完成核对）。\n",
+  "sources": [
+    {
+      "title": "SpaceX.SI：Grok 1.6T 欧盟 AI 法案训练内容公开摘要（PDF）",
+      "url": "https://media.x.ai/v1/website/public-summary-of-training-content-for-grok-1.6t-aeab7182.pdf",
+      "source": "xAI / SpaceX.SI Official",
+      "publishedAt": "2026-12-12T10:06:52+08:00",
+      "summary": "SpaceX Super Intelligence 提交欧盟的 21 页公开训练摘要，披露未公开模型 Grok 1.6T 处于 >10T tokens 档位，采用 Grok 对话、X 帖子、源码与匿名化 Cursor 工作流数据训练。",
+      "tags": [
+        "xAI",
+        "Grok",
+        "EU AI Act"
+      ]
+    },
+    {
+      "title": "i10X：Grok 1.6T 欧盟训练摘要披露使用用户对话与 Cursor 数据",
+      "url": "https://i10x.ai/news/grok-1-6t-eu-market-training-data-summary-user-chats-cursor-data",
+      "source": "i10X News",
+      "publishedAt": "2026-12-13T00:50:52+08:00",
+      "summary": "解析 SpaceX.SI 欧盟合规文档关键细节：爬虫持续抓取至 2026 年 11 月，并包含 Grok 4.6 合成数据与 Cursor 匿名工作流数据。",
+      "tags": [
+        "xAI",
+        "Grok",
+        "Cursor"
+      ]
+    },
+    {
+      "title": "Grok Bot 上线实时餐厅空位查询与一键订座功能",
+      "url": "https://teslanorth.com/2026/12/12/grok-bot-restaurant-reservations/",
+      "source": "TeslaNorth",
+      "publishedAt": "2026-12-13T05:38:00+08:00",
+      "summary": "SpaceXAI @bot 宣布 Grok Bot 支持餐厅实时余位搜索与在线订座，返回菜系、价位、评分、图片和导航。",
+      "tags": [
+        "xAI",
+        "Grok Bot",
+        "Agent"
+      ]
+    },
+    {
+      "title": "Tesla 2026 假日更新 2026.44.25 正式向车主推送（含 Grok Bots）",
+      "url": "https://teslascope.com/software/2026.44.25",
+      "source": "Teslascope",
+      "publishedAt": "2026-12-12T19:00:00+08:00",
+      "summary": "12 月 12 日首波车辆开始接收 2026.44.25 正式推送，带来车机端 Grok Bots 直接语音交互、状态栏入口及 Intel 车机 Grok 扩展。",
+      "tags": [
+        "xAI",
+        "Grok",
+        "Tesla"
+      ]
+    },
+    {
+      "title": "实测 Tesla 假日更新车载 Grok 语音短信回复与草稿确认卡片",
+      "url": "https://www.notateslaapp.com/news/5185/first-look-at-grok-text-messaging-in-teslas-2026-holiday-update-video",
+      "source": "Not a Tesla App",
+      "publishedAt": "2026-12-13T07:06:00+08:00",
+      "summary": "展示 2026.44.25 中 Grok 语音播报来信、语音听写及发送前草稿确认交互，未开启历史记录时不留存数据。",
+      "tags": [
+        "xAI",
+        "Grok",
+        "Tesla"
+      ]
+    },
+    {
+      "title": "MLQ.ai：Grok Bot 1.11.1 Point and Chat 跨端与共享配额细节",
+      "url": "https://mlq.ai/news/grok-bot-can-now-be-pointed-at-anything-on-screen-and-asked-about-it/",
+      "source": "MLQ.ai",
+      "publishedAt": "2026-12-13T02:06:05+08:00",
+      "summary": "补充确认 @bot 的 Point and Chat 覆盖 Mac/Windows/Linux 桌面端并按每周共享池扣减（仅 Premium/Super/Ultra 可用）。",
+      "tags": [
+        "xAI",
+        "Grok Bot"
+      ]
+    },
+    {
+      "title": "cursor/plugins PR #1516：合并 agentline 与 askedith 托管 MCP 插件",
+      "url": "https://github.com/cursor/plugins/pull/1516",
+      "source": "GitHub (cursor/plugins)",
+      "publishedAt": "2026-12-13T09:00:40+08:00",
+      "summary": "Cursor 官方插件库合入两个新第三方托管 MCP 插件。",
+      "tags": [
+        "Cursor",
+        "xAI",
+        "MCP"
+      ]
+    },
+    {
+      "title": "cursor/plugins PR #1515：合并 snaplii 托管 MCP 插件",
+      "url": "https://github.com/cursor/plugins/pull/1515",
+      "source": "GitHub (cursor/plugins)",
+      "publishedAt": "2026-12-13T08:26:15+08:00",
+      "summary": "Cursor 官方插件库合入 snaplii 第三方托管 MCP 插件。",
+      "tags": [
+        "Cursor",
+        "xAI",
+        "MCP"
+      ]
+    },
+    {
+      "title": "xai-org/plugin-marketplace：2026-12-12 daily pins 同步提交",
+      "url": "https://github.com/xai-org/plugin-marketplace/commit/d44a9c0f1cc228ea420b3eff4396f3757027ce8d",
+      "source": "GitHub (xai-org)",
+      "publishedAt": "2026-12-13T00:14:43+08:00",
+      "summary": "xAI 插件市场仓库完成 12 月 12 日例行依赖固定更新。",
+      "tags": [
+        "xAI",
+        "Plugins"
+      ]
+    },
+    {
+      "title": "openai/math PR #8：发布 12 篇数学手稿及 Lean 4 形式化证明",
+      "url": "https://github.com/openai/math/pull/8",
+      "source": "GitHub (openai/math)",
+      "publishedAt": "2026-12-13T01:28:30+08:00",
+      "summary": "OpenAI 向官方数学仓库提交 ERH、abc 猜想等 12 篇论文及对应 Lean 4 证明，详见 OpenAI 专题页。",
+      "tags": [
+        "OpenAI",
+        "Math",
+        "Lean 4"
+      ]
+    },
+    {
+      "title": "MIT Andrew Sutherland：OpenAI ERH 约 19.98 万行 Lean 4 证明 23 分钟验证通过",
+      "url": "https://math.mit.edu/~drew/erh/",
+      "source": "MIT Mathematics",
+      "publishedAt": "2026-12-13T05:00:00+08:00",
+      "summary": "MIT 学者独立使用 lean4checker 完成 OpenAI ERH 形式化证明审计，详见 OpenAI 专题页。",
+      "tags": [
+        "OpenAI",
+        "MIT",
+        "Formal Verification"
+      ]
+    },
+    {
+      "title": "i10X：GPT-6.3 Astra 系统卡对比分析（忽略阻止警告率升至 29.28%）",
+      "url": "https://i10x.ai/news/analysis-gpt-6-3-astra-system-card-ignored-warnings-persistent-mode",
+      "source": "i10X News",
+      "publishedAt": "2026-12-12T20:54:08+08:00",
+      "summary": "拆解 GPT-6.3 Astra 与 6.2 Astra 安全表对比，指出 Respecting Warnings 与 AgentReplay 两项指标出现回退，更多发布细节详见 OpenAI 专题页。",
+      "tags": [
+        "OpenAI",
+        "GPT-6.3 Astra",
+        "Safety"
+      ]
+    },
+    {
+      "title": "CBS《60 分钟》Dario Amodei 专访预告：直指黄仁勋与扎克伯格低估 AI 风险",
+      "url": "https://www.cbsnews.com/news/anthropics-dario-amodei-claude-60-minutes-preview/",
+      "source": "CBS News",
+      "publishedAt": "2026-12-12T22:26:00+08:00",
+      "summary": "Anthropic CEO 在专访预告中就算力竞争与模型失控风险发声，公司纳斯达克 100 纳入与解禁详情详见 Claude 专题页。",
+      "tags": [
+        "Anthropic",
+        "Policy",
+        "Safety"
+      ]
+    },
+    {
+      "title": "MLQ.ai / Epoch AI：Anthropic 生命科学招聘增长 6 倍并反超 OpenAI",
+      "url": "https://mlq.ai/news/anthropics-life-sciences-job-postings-grew-sixfold-since-march-passing-openai-in-bio-hiring/",
+      "source": "MLQ.ai",
+      "publishedAt": "2026-12-13T00:20:09+08:00",
+      "summary": "Epoch AI 统计显示 Anthropic 生命科学/医疗/生物安全岗位由 3 月 10 个增至 12 月 37 个，反超 OpenAI（21 个），其余详见 Claude 专题页。",
+      "tags": [
+        "Anthropic",
+        "OpenAI",
+        "Bio AI"
+      ]
+    },
+    {
+      "title": "Gemini Live 改版广泛推送：实时语音通话内支持直接打字提问（Ask Gemini）",
+      "url": "https://9to5google.com/2026/12/12/gemini-live-redesign-type-talk/",
+      "source": "9to5Google",
+      "publishedAt": "2026-12-13T03:14:06+08:00",
+      "summary": "Android 与 iOS 版 Gemini 首页入口下的 Live 模式已改为与主输入框统一的胶囊布局，支持语音不断流打字混用。",
+      "tags": [
+        "Google",
+        "Gemini Live",
+        "Product"
+      ]
+    },
+    {
+      "title": "剑桥研究与 MLQ.ai 梳理：OpenAI、Google 与 Anthropic 共用少数数据供应商",
+      "url": "https://mlq.ai/news/openai-google-and-anthropic-lean-on-the-same-ai-data-suppliers-study-finds/",
+      "source": "MLQ.ai",
+      "publishedAt": "2026-12-13T02:15:12+08:00",
+      "summary": "arXiv:2612.15301 映射 1,386 家机构间 1,950 条供应关系，头部 20 家标注商占前 15 大厂商 29.4% 采购链路，Scale AI 服务 21 家居首。",
+      "tags": [
+        "Google",
+        "OpenAI",
+        "Anthropic",
+        "Supply Chain"
+      ]
+    },
+    {
+      "title": "i10X：Meta WhatsApp 第三方 AI 代理禁令 12 月 14 日起限制 Instinct",
+      "url": "https://i10x.ai/news/whatsapp-ai-agent-ban-instinct-twin-december-14-where-it-still-works",
+      "source": "i10X News",
+      "publishedAt": "2026-12-13T02:09:20+08:00",
+      "summary": "Meta 限制个人 AI 助手接入 WhatsApp 的新规 12 月 14 日波及 Instinct（仅欧/巴/土留存），Twin 明年 1 月 4 日退场，Meta 自研 Muse 同步扩张。",
+      "tags": [
+        "Meta",
+        "Muse",
+        "WhatsApp"
+      ]
+    },
+    {
+      "title": "Naver 宣布个人 AI 智能体 Bird 拟于 12 月 16 日上线以应对 Meta Muse",
+      "url": "https://www.winzheng.com/en/article/naver-ai-agent-bird-launch-dec16-vs-meta-muse-korea",
+      "source": "赢政天下",
+      "publishedAt": "2026-12-12T20:20:11+08:00",
+      "summary": "Naver 定于 12 月 16 日推出独立 App Bird，主打韩国本地搜索、地图、支付与预订闭环生态。",
+      "tags": [
+        "Meta",
+        "Naver",
+        "Agent"
+      ]
+    },
+    {
+      "title": "NVIDIA 96 MW「Aurora」DSX Flex 智算中心延至 2027 年初并支持电网峰值降负 20%",
+      "url": "https://mlq.ai/news/nvidias-96-mw-aurora-data-center-will-throttle-ai-for-the-grid-in-2027/",
+      "source": "MLQ.ai",
+      "publishedAt": "2026-12-13T09:11:26+08:00",
+      "summary": "弗吉尼亚州 Manassas 园区预计 2027 年 3 月启动测试、按 8 MW 分批上线，借助 Emerald AI Conductor 配合 PJM 电网压降柔性任务功耗约 20%。",
+      "tags": [
+        "NVIDIA",
+        "Infrastructure",
+        "Energy"
+      ]
+    },
+    {
+      "title": "Microsoft Security：攻击者已实战滥用开源 AI 框架 ARTEX 攻破 ASP.NET 与 IIS",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+      "source": "Microsoft Security Blog",
+      "publishedAt": "2026-12-12T11:20:24+08:00",
+      "summary": "微软确认攻防框架 ARTEX（详见开源专题页）正被用于自动化利用 CVE-2026-142748/105519，建议补丁后立即轮换密钥并启用 Microsoft Perception。",
+      "tags": [
+        "Microsoft",
+        "Security",
+        "ARTEX"
+      ]
+    },
+    {
+      "title": "i10X 复盘微软研究院 CRBugBench：AI 代码审查代理单 Bug 捕获成本对比（较旧背景）",
+      "url": "https://i10x.ai/news/microsoft-code-review-agents-benchmark-crbugbench-cost-per-caught-bug",
+      "source": "i10X News",
+      "publishedAt": "2026-12-13T01:07:52+08:00",
+      "summary": "解读 MSR/CMU 10 月论文 arXiv:2610.13668，基于 Copilot CLI 跑测 1,800 个 PR 显示 Opus 5 捕获率 71.9%（$3.20/Bug）、GPT-5.6 Luna $0.80/Bug。",
+      "tags": [
+        "Microsoft",
+        "Code Review",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "LangChain：第二智能前沿实战——借助 LangSmith 与 Jev 路由将智能体成本压降 42%",
+      "url": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+      "source": "LangChain Blog",
+      "publishedAt": "2026-12-13T02:30:00+08:00",
+      "summary": "以内部 Slack 智能体 Robin 为例，70% 明确任务路由至 GPT-6.1 Sol、30% 开放任务交 Claude Opus 5.5，均值线程成本从 $1.94 降至 $1.13。",
+      "tags": [
+        "LangChain",
+        "LangSmith",
+        "Cost Optimization"
+      ]
+    },
+    {
+      "title": "langchain-ai/deepagents 发布 langchain-quickjs==0.4.2 等沙箱插件包",
+      "url": "https://github.com/langchain-ai/deepagents/releases/tag/langchain-quickjs%3D%3D0.4.2",
+      "source": "GitHub (langchain-ai)",
+      "publishedAt": "2026-12-12T14:10:21+08:00",
+      "summary": "deepagents 同步推送 langchain-vercel-sandbox==0.0.3、langchain-runloop==0.0.8 与 langchain-quickjs==0.4.2。",
+      "tags": [
+        "LangChain",
+        "DeepAgents",
+        "Sandbox"
+      ]
+    },
+    {
+      "title": "Cerebras 正式将 Thinking Machines Inkling 2 Small 列入 Developer 定价表",
+      "url": "https://pricingsaas.com/news/article/cerebras-added-a-new-model-to-its-developer-tier-rate-table",
+      "source": "PricingSaaS Pulse",
+      "publishedAt": "2026-12-12T15:07:15+08:00",
+      "summary": "PricingSaaS 监测 Cerebras 定价页 12 日新增 Inkling 2 Small（$0.19/M 输入、$1.50/M 输出，约 2,000 tok/s，评估开放至 2027-01-13）。",
+      "tags": [
+        "Cerebras",
+        "Thinking Machines",
+        "Pricing"
+      ]
+    },
+    {
+      "title": "Mistral AI 赴欧洲议会 IMCO 委员会发言警告美国头部大模型垄断风险",
+      "url": "https://euperspectives.eu/2026/12/mistral-warns-brussels-against-growing-big-tech-dominance-in-ai/",
+      "source": "EU Perspectives",
+      "publishedAt": "2026-12-12T17:00:00+08:00",
+      "summary": "Mistral 高管 Audrey Herblin-Stoop 呼吁欧盟加大本地 AI 投入并加强对垂直整合科技巨头的独立监管。",
+      "tags": [
+        "Mistral",
+        "EU Policy"
+      ]
+    },
+    {
+      "title": "huggingface/pi-swarm #17：完善 Qwen3.5-9B 小模型群的启停提示词与 worktree 隔离",
+      "url": "https://github.com/huggingface/pi-swarm/commit/4ccb8d9a0319cc411b919e82d55a03c844d33011",
+      "source": "GitHub (huggingface/pi-swarm)",
+      "publishedAt": "2026-12-13T06:32:12+08:00",
+      "summary": "连同 #16 共同提升小参数本地模型在 Git 无初始提交场景下的多代理协作稳定性。",
+      "tags": [
+        "Hugging Face",
+        "Pi",
+        "Swarm"
+      ]
+    },
+    {
+      "title": "huggingface/agent-manager #284：Space 启动自动为多款 Coding Agent 写入 HF Git 凭据",
+      "url": "https://github.com/huggingface/agent-manager/pull/284",
+      "source": "GitHub (huggingface/agent-manager)",
+      "publishedAt": "2026-12-12T21:32:58+08:00",
+      "summary": "让托管于 Hugging Face Spaces 的 Claude Code、Codex、Antigravity、OpenCode、Pi、Hermes 等代理免手工配密钥即可推拉仓库。",
+      "tags": [
+        "Hugging Face",
+        "Agent",
+        "Coding Agent"
+      ]
+    },
+    {
+      "title": "LlamaIndex run-llama/liteparse 发布 v2.23.4（Node / Python / Wasm 同步）",
+      "url": "https://github.com/run-llama/liteparse/releases/tag/node-v2.23.4",
+      "source": "GitHub (run-llama)",
+      "publishedAt": "2026-12-13T02:17:14+08:00",
+      "summary": "LlamaIndex 轻量文档解析组件发布三端 v2.23.4 版本更新。",
+      "tags": [
+        "LlamaIndex",
+        "Parsing"
+      ]
+    },
+    {
+      "title": "Together AI gigatoken 合并异常 UTF-8 写入边界安全修复提交",
+      "url": "https://github.com/togethercomputer/gigatoken/commit/0946a10ffb39c8fdc3de0ff92c05c5428ea865c5",
+      "source": "GitHub (togethercomputer)",
+      "publishedAt": "2026-12-13T04:56:26+08:00",
+      "summary": "修复极端畸形 UTF-8 输入下 BOUND_BUF 越界隐患。",
+      "tags": [
+        "Together AI",
+        "Security"
+      ]
+    },
+    {
+      "title": "Vercel AI SDK 发布 @ai-sdk/zai@3.0.69 适配器更新",
+      "url": "https://github.com/vercel/ai/releases/tag/%40ai-sdk%2Fzai%403.0.69",
+      "source": "GitHub (vercel/ai)",
+      "publishedAt": "2026-12-12T11:01:32+08:00",
+      "summary": "同步推送 @ai-sdk/zai@3.0.69，邻近时刻亦完成 ai@6.0.347 与 ai@5.0.299 维护标签构建。",
+      "tags": [
+        "Vercel",
+        "Zhipu",
+        "SDK"
+      ]
+    },
+    {
+      "title": "科创板日报：2026 昇腾开源软件大会披露 Kimi K3.1 Pro 与 MiniMax M4 深度协同",
+      "url": "https://www.cls.cn/detail/2560595",
+      "source": "财联社 / 科创板日报",
+      "publishedAt": "2026-12-13T09:59:00+08:00",
+      "summary": "披露月之暗面 Kimi K3.1 Pro 0-Day 适配与 128 卡 LoRA 验证、MiniMax M4 稀疏注意力协同，以及华为昇腾 10T 预训练底座与电信 Xing4.1-Preview 动态。",
+      "tags": [
+        "Moonshot",
+        "MiniMax",
+        "Ascend",
+        "China AI"
+      ]
+    },
+    {
+      "title": "每日经济新闻：多家大模型厂商亮相昇腾开源软件大会（附 MiniMax 与 Kimi 详情）",
+      "url": "https://www.mrjjxw.com/articles/2026-12-12/4677022.html",
+      "source": "每日经济新闻",
+      "publishedAt": "2026-12-12T21:12:00+08:00",
+      "summary": "详述 CANN 开源代码超 3,500 万行、MiniMax M4 MSA2/MFlashKV（KV 降 4x / Decode 提 8x）及 Kimi K3.1 Pro 超节点微调数据。",
+      "tags": [
+        "Ascend",
+        "Moonshot",
+        "MiniMax",
+        "China AI"
+      ]
+    },
+    {
+      "title": "MoonshotAI/kimi-code 发布 kimi-code-desktop@1.7.1-canary（2c23a7c）",
+      "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.1-canary.20261212062741-2c23a7c",
+      "source": "GitHub (MoonshotAI)",
+      "publishedAt": "2026-12-12T14:47:29+08:00",
+      "summary": "修复 VS Code changeset 包命名并构建桌面端 1.7.1 Canary 版。",
+      "tags": [
+        "Moonshot",
+        "Kimi",
+        "Coding Agent"
+      ]
+    },
+    {
+      "title": "MiniMax-AI/MiniMax-Code-MiniApps #236：新增支持 IMAP/SMTP 与 MCP/Skill 的邮件 Mini App",
+      "url": "https://github.com/MiniMax-AI/MiniMax-Code-MiniApps/commit/736d307155e0c21d840ce6097c835945e4227e43",
+      "source": "GitHub (MiniMax-AI)",
+      "publishedAt": "2026-12-13T01:11:54+08:00",
+      "summary": "持续扩充 MiniMax Code 生态微应用，同步刷新 MiniApps 目录索引。",
+      "tags": [
+        "MiniMax",
+        "Coding Agent",
+        "MCP"
+      ]
+    },
+    {
+      "title": "腾讯混元 Tencent-Hunyuan/InfraDev PR #1：新增 GPT-6.2 Sol 与 HY4 真实基建任务成绩",
+      "url": "https://github.com/Tencent-Hunyuan/InfraDev/pull/1",
+      "source": "GitHub (Tencent-Hunyuan)",
+      "publishedAt": "2026-12-12T19:58:40+08:00",
+      "summary": "HY4 (high) 在 36 个 Megatron/vLLM/verl 基建任务拿下 50.0%（均耗 $0.90），紧咬 GPT-6.2 Sol (max) 52.8%（$2.92）。",
+      "tags": [
+        "Tencent",
+        "Hunyuan",
+        "Benchmark",
+        "Coding Agent"
+      ]
+    },
+    {
+      "title": "QwenLM/qwen-code 发布 v0.29.10（同步桌面版与 TypeScript SDK）",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10",
+      "source": "GitHub (QwenLM)",
+      "publishedAt": "2026-12-12T13:17:57+08:00",
+      "summary": "发布 qwen-code v0.29.10 及 open-computer-use 驱动更新，最新提交细节详见开源专题页。",
+      "tags": [
+        "Alibaba",
+        "Qwen",
+        "Coding Agent"
+      ]
+    },
+    {
+      "title": "MACCUS：Hugging Face 上「未审查版」Qwen4-35B-A3B 下载量达阿里官方 81 倍",
+      "url": "https://maccus.fr/en/qwen4-uncensored-downloads/",
+      "source": "MACCUS",
+      "publishedAt": "2026-12-13T08:40:53+08:00",
+      "summary": "统计 3,370 个 Qwen4-35B-A3B 衍生仓累计下载 8,880 万次，其中去审查衍生版约 3,700 万次（官方仓 45.55 万次）。",
+      "tags": [
+        "Alibaba",
+        "Qwen4",
+        "Open Weights"
+      ]
+    },
+    {
+      "title": "MLQ.ai：百度 PaddlePaddle 公开 PR 日志披露使用未上市 NVIDIA B30Z（sm_103）测试",
+      "url": "https://mlq.ai/news/baidus-paddlepaddle-logs-show-tests-on-unlisted-nvidia-b300-class-b30z/",
+      "source": "MLQ.ai",
+      "publishedAt": "2026-12-13T03:14:00+08:00",
+      "summary": "至少 10 个公开 PaddlePaddle PR 出现 CC 10.3 的 B30Z 测试环境标识；关于 768 节点规模的未复现传闻保留于观察池。",
+      "tags": [
+        "Baidu",
+        "NVIDIA",
+        "B30Z"
+      ]
+    },
+    {
+      "title": "bytedance/deer-flow 主干连续修复技能发现刷新、图像重绑定与 ACP 绑定",
+      "url": "https://github.com/bytedance/deer-flow/commit/001ea3040cc19a92c1bd02bb66005a5b7386f73b",
+      "source": "GitHub (bytedance)",
+      "publishedAt": "2026-12-13T11:16:05+08:00",
+      "summary": "13 日上午密集合并 #9196、#9167、#9208 三项核心智能体运行时修复。",
+      "tags": [
+        "ByteDance",
+        "Agent"
+      ]
+    },
+    {
+      "title": "deepseek-ai/DeepInfer 提交 5393484：新增 ModelScope 模型下载支持",
+      "url": "https://github.com/deepseek-ai/DeepInfer/commit/5393484",
+      "source": "GitHub (deepseek-ai)",
+      "publishedAt": "2026-12-13T02:49:00+08:00",
+      "summary": "扩充 DeepInfer 国内模型镜像拉取渠道；DSH rc.1 细节详见开源专题页。",
+      "tags": [
+        "DeepSeek",
+        "Inference"
+      ]
+    },
+    {
+      "title": "The a16z Show：Prime Intellect 联创谈开放超级智能与自进化智能体社会",
+      "url": "https://a16z.simplecast.com/episodes/what-if-superintelligence-belonged-to-everyone-prime-intellect-1R31CvIJ",
+      "source": "The a16z Show",
+      "publishedAt": "2026-12-12T19:00:00+08:00",
+      "summary": "Vincent Weisser 在 15 分钟节目中阐释分布式联合训练及开放超级智能对抗闭源垄断的工程路径。",
+      "tags": [
+        "Podcast",
+        "a16z",
+        "Prime Intellect"
+      ]
+    },
+    {
+      "title": "Latent Space [AINews]：GPT-6.3 Astra 发布首日评测与行业快讯",
+      "url": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/",
+      "source": "Latent Space",
+      "publishedAt": "2026-12-12T12:30:34+08:00",
+      "summary": "图文通讯整理 GPT-6.3 Astra 持久推理、系统卡表现与社区首测反响。",
+      "tags": [
+        "Podcast",
+        "Latent Space",
+        "AINews"
+      ]
+    },
+    {
+      "title": "MLQ.ai：Tracebit 实测游戏诱饵令 AI 黑客代理平均渗透耗时延长 2.7 倍",
+      "url": "https://mlq.ai/news/video-game-lures-slowed-ai-hacking-agents-27x-in-tracebit-tests/",
+      "source": "MLQ.ai",
+      "publishedAt": "2026-12-13T08:42:53+08:00",
+      "summary": "针对 7 款前沿模型/代理的红队对比显示无解 NetHack 诱饵使平均耗时翻 2.7 倍并大幅抬高成本，但 GPT-6 Astra 几乎不受干扰。",
+      "tags": [
+        "Coding Agent",
+        "Security",
+        "Tracebit"
+      ]
+    },
+    {
+      "title": "Tracebit Research：《Agents Play Games》防御性代理诱导实验原始报告（较旧背景）",
+      "url": "https://agentic.tracebit.com/agents-play-games/",
+      "source": "Tracebit Research",
+      "publishedAt": "2026-12-09T08:00:00+08:00",
+      "summary": "Tracebit 12 月 9 日原始研究页面，详述 AWS 靶场设计与 7 款前沿代理行为偏差样本。",
+      "tags": [
+        "Tracebit",
+        "Security",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "近两日补充｜Cloudflare Workers AI 上线第二代开源多模态决策模型 Clef 2",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
+      "source": "Cloudflare Changelog",
+      "publishedAt": "2026-12-12T01:00:00+08:00",
+      "summary": "基于 Qwen4 MoE 构建并开源至 Hugging Face（Apache 2.0），单请求最高支持 32 图与 ~100ms 延迟，定价 $0.24/M。",
+      "tags": [
+        "Cloudflare",
+        "Workers AI",
+        "Clef 2"
+      ]
+    },
+    {
+      "title": "近两日补充｜Cloudflare 开源全 Rust LLM 推理引擎 Infire",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "source": "Cloudflare Blog",
+      "publishedAt": "2026-12-11T22:00:00+08:00",
+      "summary": "公开自研高性能推理引擎架构细节与 Rust 内存/调度优化实践，详见 12-12 开源专题页。",
+      "tags": [
+        "Cloudflare",
+        "Infire",
+        "Inference"
+      ]
+    },
+    {
+      "title": "近两日补充｜Hugging Face：《Training Swarms Part 2》多智能体调度实战",
+      "url": "https://huggingface.co/blog/training-swarms-part-2",
+      "source": "Hugging Face Blog",
+      "publishedAt": "2026-12-11T08:00:00+08:00",
+      "summary": "探讨群体协同、共享公告板与单兵 Agent 架构在不同任务下的收敛效率。",
+      "tags": [
+        "Hugging Face",
+        "Swarms",
+        "Agent"
+      ]
+    },
+    {
+      "title": "近两日补充｜Hugging Face：hf-s3ream PB 级 S3 至 Hub 流式零落盘拷贝",
+      "url": "https://huggingface.co/blog/hf-s3ream",
+      "source": "Hugging Face Blog",
+      "publishedAt": "2026-12-11T08:00:00+08:00",
+      "summary": "实现大规模预训练数据集从 Amazon S3 直接流式直传 HF Hub，详见 12-12 开源专题页。",
+      "tags": [
+        "Hugging Face",
+        "Storage"
+      ]
+    },
+    {
+      "title": "近两日补充｜AMD ROCm Blog：MOAT 智能体自动将 127 个 CUDA 项目移植至 ROCm",
+      "url": "https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html",
+      "source": "AMD ROCm Blogs",
+      "publishedAt": "2026-12-11T08:00:00+08:00",
+      "summary": "披露开源自动化移植框架 MOAT 与验证结果（38 个已完成合入），详见 12-12 开源专题页。",
+      "tags": [
+        "AMD",
+        "ROCm",
+        "Coding Agent"
+      ]
+    },
+    {
+      "title": "近两日补充｜Meta FAIR：Mini-Frontier-Lab（arXiv:2612.17333）8-GPU 科研代理评测",
+      "url": "https://arxiv.org/abs/2612.17333",
+      "source": "arXiv (Meta FAIR)",
+      "publishedAt": "2026-12-11T03:00:00+08:00",
+      "summary": "覆盖 464 次 8-GPU LLM 研发自动化任务实测，揭示当前代理独立科研通过率仍低于 4%，详见 12-12 开源专题页。",
+      "tags": [
+        "Meta FAIR",
+        "Benchmark",
+        "Agent"
+      ]
+    },
+    {
+      "title": "近三日补充｜PyTorch / Meta × NVIDIA：Vera Rubin NVL72 + TorchTitan 跑通 Muse Spark Open 4× 加速",
+      "url": "https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan/",
+      "source": "PyTorch Official Blog",
+      "publishedAt": "2026-12-11T00:52:32+08:00",
+      "summary": "单机架 64 GPU MXFP8 预训练吞吐较初始 GB300 NVL72 提升 4×（BF16 约 3×），TorchTitan 软硬协同与 NVLink 6 分别贡献 2×。",
+      "tags": [
+        "Meta",
+        "NVIDIA",
+        "PyTorch",
+        "Vera Rubin"
+      ]
+    },
+    {
+      "title": "近三日补充｜腾讯微信视觉开源全模态检索家族 WeMM-Embedding-Omni",
+      "url": "https://github.com/Tencent/WeMM-Embedding/commit/845ddf6d95b3f0fbe8d6af1b572a25fb037d8a11",
+      "source": "GitHub (Tencent)",
+      "publishedAt": "2026-12-10T16:35:40+08:00",
+      "summary": "扩展原生统一检索空间至独立音频与有声视频（5 档参数量，MMEB-v3 65.4，arXiv:2612.15097）。",
+      "tags": [
+        "Tencent",
+        "WeMM-Embedding-Omni",
+        "Multimodal"
+      ]
+    },
+    {
+      "title": "日期未确认｜Google Gemini 平台发布说明：12-11 缓存 GA 补录与超前预置的 12-15 Harbor 评测条目",
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+      "source": "Google Cloud Docs",
+      "publishedAt": "2026-12-11T16:00:00+08:00",
+      "summary": "补录 12 月 11 日 Provisioned Throughput 上下文缓存 GA；同页顶端另见标为 2026-12-15（尚未进 Atom Feed）的 Harbor / antigravity-cli 评测预览。",
+      "tags": [
+        "日期未确认",
+        "Google Cloud",
+        "Antigravity"
+      ]
+    },
+    {
+      "title": "观察池｜财联社电报：知情人士称字节预计先推 Seedance 2.6 对标阿里 HappyWan",
+      "url": "https://www.cls.cn/detail/2560491",
+      "source": "财联社 / 蓝鲸科技",
+      "publishedAt": "2026-12-12T19:35:00+08:00",
+      "summary": "未证实媒体消息称字节或以 Seedance 2.6 强化长视频生成回应 HappyWan（45 秒单次生成），尚无官方确认。",
+      "tags": [
+        "观察池",
+        "未证实传闻",
+        "ByteDance",
+        "Seed"
+      ]
+    },
+    {
+      "title": "观察池｜Cursor 社区 #180577：Grok Build v3.34.14 macOS Open-in-IDE 回归缺陷",
+      "url": "https://forum.cursor.com/t/regression-v3-34-14-agent-terminal-aborts-with-environment-is-too-large-and-base64-error-in-open-in-ide-mode-on-macos/180577",
+      "source": "Cursor Forum",
+      "publishedAt": "2026-12-13T04:00:00+08:00",
+      "summary": "v3.34.14 出现环境过大中止与 base64 错误，官方人员 Colin 已确认属于两项已知 Bug。",
+      "tags": [
+        "观察池",
+        "Cursor",
+        "Grok Build"
+      ]
+    },
+    {
+      "title": "观察池｜Cursor 社区 #180565：Grok Bot 云端电脑工作区文件丢失故障",
+      "url": "https://forum.cursor.com/t/grok-bot-computer-down-since-dec-10-workspace-files-missing-update-reset-dont-fix-it-ticket-t-m59243/180565",
+      "source": "Cursor Forum",
+      "publishedAt": "2026-12-13T01:00:00+08:00",
+      "summary": "部分用户工作区超 100 GB 限额后发生文件丢失且重置失败，官方已确认服务端临时重建机制。",
+      "tags": [
+        "观察池",
+        "Grok Bot",
+        "xAI"
+      ]
+    },
+    {
+      "title": "观察池｜Google AI Forum #213007：AI Pro 用户反馈 Antigravity 周配额异常归零",
+      "url": "https://discuss.ai.google.dev/t/bug-quota-reset-request-google-ai-pro-both-gemini-and-claude-gpt-weekly-limits-at-0-despite-minimal-no-usage/213007",
+      "source": "Google AI Forum",
+      "publishedAt": "2026-12-13T06:00:00+08:00",
+      "summary": "用户报告在极低或零消耗状态下 Antigravity 中 Gemini 与第三方模型周限额均显示 0%。",
+      "tags": [
+        "观察池",
+        "Google",
+        "Antigravity"
+      ]
+    }
+  ]
+}

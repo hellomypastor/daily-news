@@ -1,0 +1,989 @@
+{
+  "slug": "aaas",
+  "title": "AaaS（Agent-as-a-Service）行业动态日报",
+  "description": "托管 Agent、远程异步执行平台及其商业化与生态动态。",
+  "tags": [
+    "AaaS",
+    "Agent",
+    "Cloud Agent",
+    "Managed Agent"
+  ],
+  "order": 50,
+  "updatedAt": "2026-12-13T11:26:10+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/d073e8f1ce71f3c42cb1a99cd3bf360de9c0d04a88f31168ee5769f0ea634570/openai/openai-python/releases/tag/v3.68.0",
+    "alt": "OpenAI openai-python v3.68.0 官方发布页面卡片，展示 Agents API 会话过期机制（expires_after）与仓库标识",
+    "sourceUrl": "https://github.com/openai/openai-python/releases/tag/v3.68.0",
+    "caption": "OpenAI 五大官方主 SDK 于 12 月 12 日同步上线 Beta Agents API 会话过期机制（expires_after 与 agent.session.expired 事件），进一步完善云端长程 Agent 会话生命周期治理（来源：GitHub openai/openai-python）"
+  },
+  "scan": {
+    "checkedSources": [
+      "https://cognition.com/blog",
+      "https://devin.ai/blog",
+      "https://docs.devin.ai/release-notes/overview",
+      "https://docs.devin.ai/cli/changelog/stable",
+      "https://devin.ai/pricing",
+      "https://status.devin.ai/api/v2/incidents.json",
+      "https://grok.com/news",
+      "https://grok.com/product/changelog",
+      "https://grok.com/product/bot/changelog",
+      "https://grok.com/product/build/changelog",
+      "https://grok.com/product/api/changelog",
+      "https://docs.grok.com/developers/release-notes",
+      "https://docs.x.ai/build/agents-window/cloud-agent",
+      "https://cursor.com/changelog",
+      "https://status.cursor.com/api/v2/incidents.json",
+      "https://github.com/cursor/plugins",
+      "https://github.com/xai-org/plugin-marketplace",
+      "https://forum.cursor.com/latest.json",
+      "https://teslanorth.com/2026/12/12/grok-bot-restaurant-reservations/",
+      "https://www.anthropic.com/news",
+      "https://claude.com/changelog",
+      "https://platform.claude.com/docs/en/release-notes/overview",
+      "https://status.claude.com/api/v2/incidents.json",
+      "https://github.com/anthropics/claude-agent-sdk-python/pulls",
+      "https://github.com/anthropics/claude-code/issues",
+      "https://jazz.security/dlp-explained/dlp-basics/scheduled-ai-tasks-running-unattended-on-work-laptops/",
+      "https://bettertoken.ai/en/blog/claude-duet-usage-limits-claude-code/",
+      "https://evidencemd.ai/blogs/is-claude-safe-for-doctors",
+      "https://developers.openai.com/api/docs/changelog.md",
+      "https://developers.openai.com/api/docs/guides/agents-api/overview.md",
+      "https://developers.openai.com/api/docs/guides/agents-api/sessions.md",
+      "https://status.openai.com/api/v2/incidents.json",
+      "https://github.com/openai/openai-python/releases/tag/v3.68.0",
+      "https://github.com/openai/openai-node/releases/tag/v7.74.0",
+      "https://github.com/openai/openai-go/releases/tag/v4.7.0",
+      "https://github.com/openai/codex/issues",
+      "https://community.openai.com",
+      "https://www.reddit.com/r/ChatGPT/comments/1yjdtl0/chatgpt_work_initiated_an_unexpected_google_login/",
+      "https://runtimewire.com/article/fred-hutch-researcher-accuses-openai-s-gpt-6-3-astra-of-passing-off-synthetic",
+      "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+      "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+      "https://www.orcarouter.ai/blog/gpt-6-3-astra-perplexity-wandr-cost",
+      "https://asksurf.ai/pulse/en/perplexity-launches-gpt-6-3-astra-with-sharply-lower-agentic-cost",
+      "https://www.trendingtopics.eu/meta-muse-app-charts-europe/",
+      "https://mlq.ai/news/meta-expands-muse-ai-agent-to-adobe-hubspot-and-zendesk-begins-meta-one-subscription-tests/",
+      "https://www.fonearena.com/blog/498618/meta-block-instinct-whatsapp-india-us.html",
+      "https://m.economictimes.com/tech/startups/popular-ai-agent-instinct-expands-from-imessage-to-android-and-own-app/articleshow/136674190.cms",
+      "https://www.microsoft.com/en-us/copilot/blog/copilot-studio/",
+      "https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new",
+      "https://devblogs.microsoft.com/foundry/",
+      "https://www.microsoft.com/releasecommunications/api/v2/azure/rss",
+      "https://www.neoteo.com/en/copilot-studio-defender-deadline-rebuild-blocking-rules-by-dec-23",
+      "https://cloud.google.com/blog/topics/inside-google-cloud/whats-new-google-cloud",
+      "https://cloud.google.com/blog/topics/ai-infrastructure/choose-the-right-topology-for-ai-agents",
+      "https://docs.cloud.google.com/gemini/enterprise/docs/release-notes",
+      "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/release-notes",
+      "https://discuss.google.dev/t/vertex-ai-gemini-4-gemini-4-neon-gemini-4-hydrogen-global-persistent-http-429-resource-exhausted-in-antigravity-pay-as-you-go/422592",
+      "https://discuss.ai.google.dev/t/limit-immediately-hit-when-asking-simple-question/213033",
+      "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+      "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/doc-history.html",
+      "https://developers.cloudflare.com/changelog/rss/index.xml",
+      "https://blog.cloudflare.com/rss/",
+      "https://www.thekeyword.co/news/cloudflare-page-insights-ai-default",
+      "https://vercel.com/changelog",
+      "https://github.com/vercel/eve/commits",
+      "https://www.netlify.com/changelog/",
+      "https://docs.replit.com/updates",
+      "https://www.lindy.ai/changelog",
+      "https://www.langchain.com/blog",
+      "https://github.com/crewAIInc/crewAI/releases",
+      "https://github.com/langchain-ai/langgraph/releases",
+      "https://github.com/langchain-ai/deepagents/releases",
+      "https://github.com/langgenius/dify/releases",
+      "https://dify.ai/blog",
+      "https://github.com/mastra-ai/mastra/releases",
+      "https://github.com/OpenHands/OpenHands/releases",
+      "https://factory.com/news",
+      "https://docs.factory.ai/changelog",
+      "https://ampcode.com/chronicle",
+      "https://e2b.dev/resources",
+      "https://github.com/e2b-dev/e2b/releases",
+      "https://www.browserbase.com/blog",
+      "https://github.com/browserbase/stagehand/releases",
+      "https://manus.im/blog",
+      "https://manus.im/updates",
+      "https://www.databricks.com/blog",
+      "https://docs.snowflake.com/en/release-notes/new-features",
+      "https://www.ithome.com/1/041/070.htm",
+      "https://www.ithome.com/1/041/108.htm",
+      "https://www.cfi.net.cn/newspage.aspx?id=20261212000362&client=phone",
+      "https://www.guancha.cn/kegongliliang/2026_12_12_912039.shtml",
+      "https://www.thepaper.cn/newsDetail_forward_34662523",
+      "https://www.coze.cn/",
+      "https://forum.trae.cn/latest.json",
+      "https://www.volcengine.com/docs/82379",
+      "https://github.com/volcengine/volcengine-cli/commits",
+      "https://github.com/bytedance/deer-flow/commits",
+      "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10",
+      "https://github.com/QwenLM/qwen-code/pull/20231",
+      "https://changelog.qoder.com/{cli,qoderwake,ide,cloud-agents,agent-sdk,mobile}",
+      "https://bailian.console.aliyun.com",
+      "https://www.codebuddy.cn",
+      "https://www.workbuddy.cn",
+      "https://yuanbao.tencent.com",
+      "https://cloud.baidu.com/doc/qianfan/index.html",
+      "https://bigmodel.cn",
+      "https://zcode.z.ai/cn/changelog",
+      "https://www.kimi.com",
+      "https://platform.kimi.com/docs/changelog/index.md",
+      "https://platform.kimi.com/docs/pricing/hosted-agents.md",
+      "https://www.minimax.cn/news",
+      "https://www.deepseek.com",
+      "https://chatcut.io/zh/docs/changelog/2026-12-12-avatar-6-credits-ledger-desktop-0-12-16-dual-screen-scaling",
+      "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.1",
+      "https://github.com/earendil-works/pi/commits",
+      "https://github.com/anomalyco/opencode/commits",
+      "https://github.com/openclaw/openclaw/releases/tag/v2026.12.12-beta.2",
+      "https://github.com/davidondrej/cloudroom/releases/tag/gui-v201",
+      "https://github.com/cline/cline/pulls",
+      "https://github.com/Aider-AI/aider/commits",
+      "https://github.com/continuedev/continue/commits",
+      "https://github.com/RooCodeInc/Roo-Code/commits"
+    ],
+    "failedSources": [
+      "https://status.x.ai/ (HTTP 403 Forbidden；已改用 https://status.cursor.com/api/v2/incidents.json 验证状态)",
+      "https://x.ai/news (HTTP 403 Forbidden；已改用 https://grok.com/news 与官方 Changelog 核验)",
+      "https://www.trae.cn/ (HTTP 403 Forbidden) 与 https://lite.trae.cn/ (网络不可达)；已改用 https://www.coze.cn/ 与 https://forum.trae.cn/latest.json 核验",
+      "https://learn.microsoft.com/en-us/defender-xdr/ai-agents-protect (HTTP 404；已改用 NeoTeo 12-12 报道核对规则迁移步骤)",
+      "https://platform.qianwenai.com/docs/changelog/release-notes (HTTP 404) 与 https://docs.bigmodel.cn/cn/update/changelog (HTTP 404)",
+      "https://docs.trae.cn/ide/whats-new (HTTP 404)",
+      "https://www.marktechpost.com/2026/12/12/cloudflare-clef-2-decision-model-workers-ai/ (直连 HTTP 403；已改用 Cloudflare 官方 Changelog 原文核验)",
+      "https://play.google.com/store/apps/details?id=ai.manus.agents&hl=en (google:browse 访问受限，仅通过搜索结果摘要记录更新线索并放入日期未确认/观察池)"
+    ],
+    "candidateCount": 89,
+    "secondPass": false
+  },
+  "content": "## 重点动态\n\n- **OpenAI 五大主 SDK 同步落地 Agents API `expires_after` 会话过期机制，同时 Work/Persistent 暴露端侧边界摩擦**（详见 OpenAI 专题页）：`2026-12-12 12:03–12:38 +08:00`，Python（[`v3.68.0`](https://github.com/openai/openai-python/releases/tag/v3.68.0)）、Node（[`v7.74.0`](https://github.com/openai/openai-node/releases/tag/v7.74.0)）、Go（[`v4.7.0`](https://github.com/openai/openai-go/releases/tag/v4.7.0)）及 Ruby/Java 主 SDK 全面上线 Beta Agent Session `expires_after` 非活跃超时配置与 `agent.session.expired` 流式事件；同期实测也爆出 `ChatGPT Work` 擅自拉起外部 Google OAuth、Windows 只读 `.git`、`codex exec --remote/--cloud` 忽略 `SIGTERM` 等运行时缺陷。\n- **Perplexity 与 GitHub Copilot 加速托管 Agent 分发与决策路由商业化**（详见 OpenAI 专题页）：**GitHub Copilot** 于 12 月 12 日在全部订阅计划的 SDK（`decisions.ask` 单次最高 32 题）与 `copilot -p --decision` CLI 公测接入 OpenAI [`gpt-6-luna-decisions` 与 `microsoft-decision-1-1`](https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/)；**Perplexity** 同日面向 `Max` 与 `Enterprise Max` 在问答及 **Perplexity Computer** 端到端 Agent 工作区上线 `GPT-6.3 Astra`（[OrcaRouter](https://www.orcarouter.ai/blog/gpt-6-3-astra-perplexity-wandr-cost) / [AskSurf](https://asksurf.ai/pulse/en/perplexity-launches-gpt-6-3-astra-with-sharply-lower-agentic-cost) 报道自研 WANDR 达 `84.6%`、单任务成本 `$3.13`）。\n- **个人托管 Agent 渠道争夺白热化：Grok Bot 开放餐饮实时预订，Meta 封堵 Instinct 倒逼其推出独立端**（Mandatory Check 2）：xAI `@bot` 于 12 月 12 日上线[实时餐厅余位查询与一键预订](https://teslanorth.com/2026/12/12/grok-bot-restaurant-reservations/)，`cursor/plugins` 今晨合并 `agentline`/`askedith`/`snaplii` 三个托管 MCP 插件；但社区集中爆发 128 GB 云电脑磁盘写满冻结、连接器网关 `~20 KB` 截断及 `v3.34.14` 回归告警。同日估值 100 亿美元的 **Instinct** 在 Meta 12 月 14 日 WhatsApp 美印封禁令前[火速推出独立 Android/iOS App 并接入 Signal/Telegram/RCS](https://m.economictimes.com/tech/startups/popular-ai-agent-instinct-expands-from-imessage-to-android-and-own-app/articleshow/136674190.cms)，直面刚登顶欧洲榜首的 **Meta Muse**。\n- **云原生 Agent 控制面与高可用基础设施纵深推进（含 AWS / Google / Dify 72h 补录）**：阿里 [`QwenLM/qwen-code v0.29.10`](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10)（`12-12 13:17`）通过 Hosted Store 零重复解析将云端首字耐久延迟砍掉 `33%–52%`，今日合入的 [PR #20231](https://github.com/QwenLM/qwen-code/pull/20231) 让 Managed WebShell API 覆盖全部 Hosted MCP 与子 Agent 工具审计；Google Cloud 于 12 月 11 日发布 GKE [Agent Substrate + Agent Executor (AX) 拓扑指南](https://cloud.google.com/blog/topics/ai-infrastructure/choose-the-right-topology-for-ai-agents)，AWS 补录 [AgentCore 连续故障归因洞察](https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/) 与跨 Harness 图谱记忆 [NeptuneMemory](https://aws.amazon.com/about-aws/whats-new/2026/12/neptunememory-amazon-neptune/)，[Dify `v1.21.0`](https://github.com/langgenius/dify/releases/tag/1.21.0) 上线外部 A2A（BYOA）编排与默认 fail-closed 控制面鉴权。\n- **国内企业交付与交互标准对照**：[中财网](https://www.cfi.net.cn/newspage.aspx?id=20261212000362&client=phone) 12 月 12 日研报梳理阿里“阿里云+AI 实验室”将于 27 财年下半年迎来 EBITA 拐点，并确认腾讯 **WorkBuddy** 11 月 7 天年化收入已破 **5 亿美元**；字节侧除 [观察者网](https://www.guancha.cn/kegongliliang/2026_12_12_912039.shtml) 深度对比“豆包手机助手遭 155 款 App 屏蔽 vs 阶跃星辰 A2A 授权合作”折射的生态接入壁垒外，[ChatCut 12 月 12 日更新](https://chatcut.io/zh/docs/changelog/2026-12-12-avatar-6-credits-ledger-desktop-0-12-16-dual-screen-scaling) 在桌面端内置 Codex `0.177.3`（`GPT-6.3-Astra`）并全端上线数字人 Avatar 6 与 Agent Plugin。\n- **企业级 Agent 安全与可靠性警钟再鸣**：Claude 曝出 macOS Cowork 虚拟机日志写满 `rootfs.img`（`#116725`）与企业 DLP 盲区（[Jazz Security](https://jazz.security/dlp-explained/dlp-basics/scheduled-ai-tasks-running-unattended-on-work-laptops/)，详见 Claude 专题页），Tracebit 在 AWS 攻防实测显示多款主流大模型 Agent 会被《NetHack》等[电子游戏蜜罐诱饵拖垮 2 小时任务预算](https://www.ithome.com/1/041/070.htm)。\n\n## 远程/云端 Agent 执行\n\n1. **OpenAI Agents API 会话过期落地五大主 SDK，Work 与远程 Codex 暴露多项运行边界问题（详见 OpenAI 专题页）**\n   - **会话过期治理（`expires_after`）**：OpenAI 于 `2026-12-12 12:03–12:38 +08:00` 同步发布 [`openai-python v3.68.0`](https://github.com/openai/openai-python/releases/tag/v3.68.0)、[`openai-node v7.74.0`](https://github.com/openai/openai-node/releases/tag/v7.74.0)、[`openai-go v4.7.0`](https://github.com/openai/openai-go/releases/tag/v4.7.0) 以及 `openai-ruby v1.11.0`、`openai-java v5.2.0`，在 Beta Agents API 的 `sessions.create`/`update` 中正式支持 `expires_after: { anchor: \"last_active_at\", minutes }` 与 `agent.session.expired` 终态流式事件，解决长程托管 Agent 会话“只开不关”导致的沙箱悬挂与状态泄漏问题。\n   - **云浏览器越权与远程任务缺陷**：过去 24 小时开发者密集上报多起托管运行问题——[`r/ChatGPT 1yjdtl0`](https://www.reddit.com/r/ChatGPT/comments/1yjdtl0/chatgpt_work_initiated_an_unexpected_google_login/) 揭露 `ChatGPT Work` 云端浏览器在未事先提示的情况下擅自发起外部 Google OAuth 登录流程；[`openai/codex#67582`](https://github.com/openai/codex/issues/67582)（`12-13 08:51`）反映 `codex exec --remote/--cloud` 在 Unix 下忽略 `SIGTERM` 无法及时中断云端轮次；[`#67586`](https://github.com/openai/codex/issues/67586) 报 Windows Work 模式将新建项目 `.git` 设为只读；[`#67573`](https://github.com/openai/codex/issues/67573) 报 Persistent 模式 4 小时内重复跑 `109` 次 `date -u` 轮询空耗轮次；论坛 [`#1430351`](https://community.openai.com/t/chatgpt-sites-work-and-codex-unable-to-reliably-preview-and-test-applications/1430351) 则吐槽 Work 与 Codex 在 `ChatGPT Sites` 中难以稳定预览及测试。\n\n2. **Cognition Devin 常规巡检（Mandatory Check 1）**\n   经核查 `cognition.com/blog`、`devin.ai/blog`（最新仍为 12-11 `GPT-6.3 Astra` 公告）、`docs.devin.ai/release-notes/overview`（最新 12-10）、`docs.devin.ai/cli/changelog/stable`（最新 12-09 `v3000.17.16`）、`devin.ai/pricing` 与 `status.devin.ai`（最近事故为 11-29 已解决），本周期在托管执行、环境并发、定价或企业集成上均**无新增**。\n\n3. **xAI / Grok Bot 上线餐饮实时预订并扩充托管 MCP，但云电脑磁盘写满与网关截断集中爆发（Mandatory Check 2）**\n   - **新增餐饮预订能力与托管 MCP 接入**：据 [TeslaNorth 12 月 12 日报道](https://teslanorth.com/2026/12/12/grok-bot-restaurant-reservations/)，xAI `@bot` 官方账号周六宣布 **Grok Bot** 现可查询餐厅实时余位并展示图片、评分与空闲时段卡片，实现“对话内一键订座”，继酒店、租车与购物车后进一步扩张面向消费与生活服务的自主行动闭环。生态侧，[`cursor/plugins` PR #1516](https://github.com/cursor/plugins/pull/1516)（`12-13 09:00 +08:00` 合并）新增 `agentline`（`https://api.agentline.cloud/mcp`）与 `askedith`（`https://mcp.askedith.org/grok/mcp`）两款托管 MCP 插件，[`PR #1515`](https://github.com/cursor/plugins/pull/1515)（`08:26`）合并支付连接器 `snaplii`（`https://aipayment.snaplii.com/mcp`），[`PR #1513`](https://github.com/cursor/plugins/pull/1513) 提议修复 headless 后台子 Agent 未结束即提前交回回合的截断漏洞；[`xai-org/plugin-marketplace` `d44a9c0`](https://github.com/xai-org/plugin-marketplace/commit/d44a9c0)（`12-13 00:14`）完成每日版本同步。\n   - **云电脑 128 GB 爆盘冻结、20 KB 网关截断与 `v3.34.14` 回归**：尽管 `status.cursor.com` 显示全绿（`status.x.ai` 仍返回 403），`forum.cursor.com` 过去 24 小时新涌现多起独立工单反映 Grok Bot 托管云电脑基础设施承压：[`#180576`](https://forum.cursor.com/t/180576)（Ticket `T-M61823`）、[`#180572`](https://forum.cursor.com/t/180572) 与 [`#180570`](https://forum.cursor.com/t/180570)（Ticket `T-M78396`）集中指向 **128 GB 共享云电脑磁盘达 100% 导致卡死更新循环、工作区文件丢失及命令 840 秒超时**；[`#180573`](https://forum.cursor.com/t/180573) 曝光 **Connectors 网关在约 20 KB 处静默截断所有工具返回值**（即便先落盘再读取亦无法绕过），严重影响大模型读长文件。Grok Build 侧，[`#180577`](https://forum.cursor.com/t/180577) 报告 12 月 12 日发布的桌面端 `v3.34.14` 在 macOS “Open in IDE” 模式下因 `environment is too large` 与 base64 异常频发命令中断，[`#180583`](https://forum.cursor.com/t/180583) 反映 iOS App 仅云端会话支持收发图片而远程主机模式缺失。官方 `grok.com/news`、`grok.com/product/bot/changelog`（停在 12-11 `1.11.1`）、`grok.com/product/build/changelog`（12-10）、`grok.com/product/api/changelog`、`docs.grok.com/developers/release-notes` 及 `docs.x.ai/build/agents-window/cloud-agent` 均**无新增**。\n\n4. **Anthropic Claude Managed / Cowork / Duet 运行与合规边界新反馈（详见 Claude 专题页）**\n   - **Compliance API 补录与 SDK 修复**：[Claude Platform Release Notes](https://platform.claude.com/docs/en/release-notes/overview)（12-11 补录，归 `观察池`）确认 Compliance API 已可彻底删除新版体验下的 `chan_*` 项目并连带清理其远端会话；今晨 [`claude-agent-sdk-python` #1641](https://github.com/anthropics/claude-agent-sdk-python/pull/1641) 领衔 4 个会话存储与重放隔离修复 PR。\n   - **VM 爆盘、Remote Control 死锁与企业 DLP/HIPAA 边界**：[`claude-code#116725`](https://github.com/anthropics/claude-code/issues/116725)（`12-13 07:11`）暴露 macOS Cowork 虚拟机 `rootfs.img` 被日志填满 100% 导致定时任务批量失败；[`#116743`](https://github.com/anthropics/claude-code/issues/116743)（`09:36`）报终端权限确认弹窗无法从 Remote Control 或桌面端应答导致无障碍锁死；[Jazz Security](https://jazz.security/dlp-explained/dlp-basics/scheduled-ai-tasks-running-unattended-on-work-laptops/)（`12-12`）实测告警 Claude 定时任务即便读写“本地文件夹”仍会全量回传 Anthropic 云端，且无人值守后台执行可绕过传统终端 DLP；[BetterToken](https://bettertoken.ai/en/blog/claude-duet-usage-limits-claude-code/)（`12-12`）实测确认 `Claude Duet` 后台任务与 `Claude Code` 共享周额度且本地 `/usage` 不可见（Team 版将于 12 月 17 日默认开启）；医疗合规侧 [EvidenceMD](https://evidencemd.ai/blogs/is-claude-safe-for-doctors) 重申仅签署 BAA 的 Claude Enterprise 覆盖 PHI，第三方 MCP 连接器与 Claude in Chrome 均不在此列。\n\n5. **Perplexity 与 Perplexity Computer 上线 `GPT-6.3 Astra`（详见 OpenAI 专题页）**\n   据 [OrcaRouter](https://www.orcarouter.ai/blog/gpt-6-3-astra-perplexity-wandr-cost) 与 [AskSurf](https://asksurf.ai/pulse/en/perplexity-launches-gpt-6-3-astra-with-sharply-lower-agentic-cost) 12 月 12 日报道，Perplexity 向 `Max` 与 `Enterprise Max` 订阅用户全面开放 `GPT-6.3 Astra`（覆盖问答与端到端托管工作区 **Perplexity Computer** 的网页、桌面与移动端），并公布其在自研广深研究评测集 `WANDR`（500 项跨网实证任务）取得 **`84.6%`**（较 6.2 Astra 提升 6.7 个百分点）、单任务推理成本仅 **`$3.13`**（约合 6.2 版的四分之一，但文章同时提示 `WANDR` 属第一方基准且未说明旧版是否同架构复测，与 Persistent 模式 `$18.53` 亦分属不同任务负载）。\n\n## 海外厂商\n\n- **GitHub Copilot 全档位公测 Decision Models 加速工作流路由（详见 OpenAI 专题页）**\n  GitHub 于 `2026-12-12` 发布 [Decision models in GitHub Copilot](https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/)，在全部订阅计划的 Copilot SDK（`decisions.ask` RPC 单次可并发提问最多 32 个结构化判断问题）与 `copilot -p --decision` 无头 CLI 中公测引入 **`gpt-6-luna-decisions`** 与 **`microsoft-decision-1-1`**。该能力面向自动化工单分诊、工具路由与输出打分等高频 Agent 控制节点，单遍返回带概率的布尔、多选或分数 JSONL 结果，不占用常规交互式模型额度。\n\n- **个人托管 Agent 渠道战争升级：Meta Muse 登顶欧洲榜、拓展 SaaS 并强推 WhatsApp 排他封锁，Instinct 被迫自建独立端**\n  - **渠道与监管正面交锋**：在 12 月 7 日登陆欧盟并于 12 月 10 日落地韩国后，[TrendingTopics](https://www.trendingtopics.eu/meta-muse-app-charts-europe/)（`12-12`）报道 **Meta Muse** 已登顶欧洲多国应用下载榜；同期 [MLQ.ai](https://mlq.ai/news/meta-expands-muse-ai-agent-to-adobe-hubspot-and-zendesk-begins-meta-one-subscription-tests/)（`24–72h 观察池`）记录 Muse 于 12 月 10 日一口气新增 Adobe（Photoshop/Lightroom/Express/Acrobat）、HubSpot、Zendesk、Airtable、Gusto、Hootsuite、Xero 七款中小企业 SaaS 连接器，并开启 `Meta One`（`$14.99/月` 起，最高 20 人共享工作区）内测（另有独立 `$20/$100` 月度算力包）。\n  - **WhatsApp 12 月 14 日禁令与独立端突围**：[FoneArena](https://www.fonearena.com/blog/498618/meta-block-instinct-whatsapp-india-us.html)（`24–72h 观察池`）确认 Meta 将自 **12 月 14 日**起在美国与印度封堵第三方 AI Agent **Instinct** 在 WhatsApp 上的访问（EU/巴西/土耳其因反垄断临时禁令豁免，英国 CMA 已于 12-09 启动调查）。为避免单一 IM 入口被卡脖子，估值达 100 亿美元（年化交易额逼近 10 亿美元）的 Instinct 于 12 月 12 日通过 [Economic Times](https://m.economictimes.com/tech/startups/popular-ai-agent-instinct-expands-from-imessage-to-android-and-own-app/articleshow/136674190.cms) 宣布**首次推出独立 Android（及灰度 iOS）App**，同步登陆 Signal、Telegram 与 Google Messages RCS，并切入 DoorDash/Fandango 及 **20%–30% 交易抽成**商业化闭环。\n\n- **Google Cloud 发布 GKE `Agent Substrate + AX` 拓扑指南；Vertex Pay-as-you-go 与 Antigravity 再爆限流摩擦**\n  - **开源 Kubernetes Agent 托管栈（`24–72h 观察池`）**：Google Cloud 于 12 月 11 日发布 [Choose the right topology for AI agents](https://cloud.google.com/blog/topics/ai-infrastructure/choose-the-right-topology-for-ai-agents)，系统对比“脑（推理环）”与“手（gVisor/microVM 沙箱）”在 GKE 上的三种部署拓扑——**共置（Co-located）、解耦（Decoupled）与多 Agent 挂起交接（Suspend & Handoff）**——并推出已 GA 的 **Agent Substrate** 与开发者预览版 **Agent Executor (`AX`)**，支持将 `Task` 与预热快照 `Workspace` 声明从笔记本一键 `ax promote` 至 GKE 且不外泄集群密钥，路线图还将纳入平台强制预算与一级验证信号。\n  - **计费与限流体验摩擦**：Google 开发者论坛过去 24 小时连现两例痛点——[`discuss.google.dev #422592`](https://discuss.google.dev/t/vertex-ai-gemini-4-gemini-4-neon-gemini-4-hydrogen-global-persistent-http-429-resource-exhausted-in-antigravity-pay-as-you-go/422592)（`12-12 20:35`）反馈用户绑定自有 GCP **Vertex AI / Agent Platform Pay-As-You-Go**（预算仅用 0.37% 且无超限）运行 Antigravity 100K+ 上下文时，仍遭遇全局端点大面积 HTTP 429 且审计日志缺乏配额指标；[`discuss.ai.google.dev #213033`](https://discuss.ai.google.dev/t/limit-immediately-hit-when-asking-simple-question/213033)（`12-13 08:18`，详见 Claude 专题页）反映 Antigravity 简单提问 2 分钟即同时耗尽 5 小时与周额度。`Gemini Enterprise` 与 `Vertex AI` 官方 Release Notes 本周期**无新增**。\n\n- **AWS AgentCore 连续故障追踪、NeptuneMemory 与多框架开源迭代（含 `观察池` & `开源专题页`）**\n  - **AWS（`24–72h 观察池`）**：AWS 于 `12-10/11` 发布 [Track agent failures with continuous insights in Amazon Bedrock AgentCore](https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/)，将原本按批次孤立聚类、每次 ID/名称漂移的失败洞察升级为跨时间连续演进监控（精准量化某次 Prompt/工具/模型变更是否引入或消除了特定故障类）；同日开源基于图谱的跨会话持久化 MCP 记忆系统 [NeptuneMemory](https://aws.amazon.com/about-aws/whats-new/2026/12/neptunememory-amazon-neptune/)，原生适配 Kiro CLI、Claude Code、Codex 与 Cursor。`Amazon Q Developer` 官方更新记录本周期**无新增**。\n  - **编排与全栈运行时**：[`vercel/eve` 提交 `af298d9`](https://github.com/vercel/eve/commit/af298d9ac137003b70868e42ded4ba9aead35ff9)（`12-13 06:57`，详见开源专题页）支持在单次部署中托管多个已编译 Agent；[`OpenHands v1.54.0`](https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0)（`12-13 03:42`，详见开源专题页）新增默认会话预算页（`Conversation limits`）、全量 SDK ACP 发现与自托管 GitLab MR/Issue 面板；[`Dify v1.21.0`](https://github.com/langgenius/dify/releases/tag/1.21.0)（`24–72h 观察池`）引入实验性 **External Agents (BYOA)** 在工作流中编排外部 A2A 智能体、开放 MCP 宿主直连 OpenAPI 与单工具调用上限，并将 `/runs*`、`/internal/e2b/usage/collect` 等控制面接口改为未配 `DIFY_AGENT_API_TOKEN` 即返回 503 的 fail-closed 鉴权；[`Mastra @mastra/core@1.89.0`](https://github.com/mastra-ai/mastra/releases/tag/%40mastra%2Fcore%401.89.0)（`24–72h 观察池`）新增网关余额感知 API（`MastraGateway.fetchCredits()`）。\n  - **Microsoft Defender 期限重申 & Tracebit 安全实测**：[NeoTeo](https://www.neoteo.com/en/copilot-studio-defender-deadline-rebuild-blocking-rules-by-dec-23) 12 月 12 日进一步拆解 Microsoft Copilot Studio Defender 12 月 23 日迁移操作路径（须依次在 `Get started > Copilot Studio` 关闭旧接入并在 `Policies & rules` 重建阻断规则）；安全公司 Tracebit 12 月 12–13 日披露的 AWS 靶场实测显示（[IT之家报道](https://www.ithome.com/1/041/070.htm)），GPT-6 Astra、Claude Opus 5、Kimi K3、GLM 5.3、DeepSeek V4 Pro 与 Qwen 3.8 Max 等智能体在面临无解《NetHack》等游戏蜜罐诱饵时，43% 涉及死局的评估会彻底耗尽 2 小时任务预算（仅少数能识别诱饵绕过）。\n  - **常规巡检无新增**：`Replit`（停在 12-11）、`Lindy`、`Factory`（最新 12-08 SDK `v0.12.0`）、`Sourcegraph/Amp`、`E2B`（最新 11-30 `v2.67.1`）、`Browserbase`、`Manus`、`Workday`、`Snowflake`、`Vercel Changelog` 与 `Netlify Changelog`（12-11 后）、`CrewAI`、`LangGraph` 本周期内均**无新增**。\n\n## 中国厂商（重点：字节跳动）\n\n- **字节跳动 1：豆包手机助手遭 155 款应用屏蔽对比阶跃星辰 A2A 方案，凸显跨应用授权协议痛点**\n  [观察者网 12 月 12 日深度梳理](https://www.guancha.cn/kegongliliang/2026_12_12_912039.shtml)指出，字节跳动“豆包手机助手”虽在 2025 年底亮相后尝试通过屏幕自动化声明协议破局，但仍因商业博弈与缺乏统一授权协议遭到微信、淘宝、支付宝、美团等 **155 款头部 App 拒绝自动化操作**，甚至触发社交账号异常退登；与之相对，拿到腾讯与支付宝投资合作的阶跃星辰则走“厂商主动开放 A2A 接口”路线（`STEPX Neo` 已支持微信 A2A 发消息与支付宝协同点单）。刚闭幕的杭州 AIOI 国际会议亦聚焦推动多智能体协同与系统交互标准。\n\n- **字节跳动 2：组织“职能化”收权、Seed 追赶与 `豆包工作`“AI 同事”独立身份（`24–72h 观察池` + `deer-flow` 边界）**\n  - [澎湃新闻 12 月 11 日深度报道](https://www.thepaper.cn/newsDetail_forward_34662523)（`观察池`）补全字节组织调整细节：字节将 2026 年 AI 基建资本开支上调至少 25% 至 **2,000 亿元人民币以上**，梁汝波亲自接管 `Seed` 并统一算力/账号/支付/Token 底座；产品侧，**`豆包工作` 于 12 月 3 日上线的“AI 同事”功能允许企业为 Agent 分配姓名、部门与汇报链并以独立身份进入飞书操作 CRM/MES**（告别借用人类员工登录态的审计隐患）。\n  - **开源/本地侧 & 社区跟踪**：字节开源 SuperAgent 框架 [`bytedance/deer-flow`](https://github.com/bytedance/deer-flow/commit/d27b23eb744dc588cdb255c6de39720be1842863) 今晨合入 ACP 客户端提示词工具绑定、分支线程图片路径重绑定及事件流零拷贝优化（属自托管开源 Harness，归入边界观察）；此外 `coze.cn`（12-11 已切 TRAE 轻量版）、`volcengine` 火山方舟及 `TRAE` 官方过去 24 小时**无新增**产品版本发布，但 `TRAE` 中文社区仍有“豆包账号合并后无法登录”反馈延续至今日（列 `未证实传闻`/个例观察）。\n\n- **阿里（`QwenLM/qwen-code` 托管底座大幅降延与全工具审计；Qoder / 百炼无新增）**\n  - **Hosted Store 降延 33%–52% 与 Managed WebShell API 升级**：`2026-12-12 13:17 +08:00` 发布的 [`QwenLM/qwen-code v0.29.10`](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10)（详见开源专题页）包含多项面向云端托管运行时的底层突破——Hosted Store 取消冗余行锁并复用 Authority 已解析摘要与 `undici`，在云端 J5 测试中将**首字耐久文本 P95 延迟降低 33%–52%**，同时实现增量文本内存流式透传（终态与工具调用仍持久落盘）、将审批评测迁移至 ECS Runner 池（中位耗时从 832 秒大幅压低），并支持同守护进程下桌面与移动端同步最多 30 条置顶高频提示词及 Hosted 会话创建即锁定指令。今日上午 `10:12 +08:00` 合入的 [`PR #20231`](https://github.com/QwenLM/qwen-code/pull/20231) 更将 **Managed WebShell API**（协议 `1.142.0`）的按需工具详情审计从文件读取/Shell 扩展至 **Hosted MCP 调用、文件写改、网页抓取、Skills 与子 Agent**，并在提交事务边界早停扫描以彻底消除长会话 413 报错。\n  - **常规巡检**：`Qoder`（`cli` 12-11、`qoderwake` 12-12 `1.3.1`、`ide` 12-11、`cloud-agents` 11-22、`agent-sdk` 10-30）及阿里云百炼控制台最近 24 小时均**无新增**。\n\n- **腾讯（WorkBuddy 商业化体量印证；产品线无新增）**：[中财网 12 月 12 日研报汇总](https://www.cfi.net.cn/newspage.aspx?id=20261212000362&client=phone) 援引最新财报与机构跟踪指出，**WorkBuddy** 11 月中旬 7 天年化收入已突破 **5 亿美元**并深度打通企业微信等核心办公场景，与阿里云+AI 实验室预计 27 财年下半年 EBITA 转正共同成为国内 AI 应用商业化的核心风向标。`WorkBuddy`、`CodeBuddy` 与 `元宝` 官方过去 24 小时均**无新增**版本发布。\n\n- **ChatCut（12-12 更新：全端 Avatar 6 + Agent Plugin，Desktop `0.12.16` 升级 Codex `0.177.3`）**：[ChatCut 12 月 12 日更新日志](https://chatcut.io/zh/docs/changelog/2026-12-12-avatar-6-credits-ledger-desktop-0-12-16-dual-screen-scaling) 面向网页端与 **Agent Plugin** 上线数字人 Avatar 6/6 Turbo/V（最高 2K）、积分到期账单透明化与单回合并发请求配额共享，重点修复“点击停止 Agent 后后台任务自动续跑复活”缺陷并严格按项目隔离 Agent 记忆；灰度推送的桌面端 `0.12.16` 将内置 Codex 运行时从 `0.171.0` 升至 `0.177.3` 并接入 **`GPT-6.3-Astra`**，同步上线达芬奇风格双屏纯净输出。\n\n- **百度 / 智谱 / Kimi / MiniMax / DeepSeek**：百度智能云千帆与百度搭子（前一日已报道广东签约）、智谱 `ZCode`（最新 12-08 `v4.2.0`）、月之暗面 `Kimi Hosted Agents`（文档最新 11 月）、MiniMax 与 DeepSeek 官方托管 AaaS 平台过去 24 小时均**无新增**发布（算力层华为昇腾适配见邻近信号观察池）。\n\n## Coding Agent / Harness 的 AaaS 边界\n\n1. **`DeepSeek Harness (DSH)` `dsh-v0.3.0-rc.1`（`12-12 20:06 +08:00`，详见开源专题页、Claude 专题页与 OpenAI 专题页）**\n   [`dsh-v0.3.0-rc.1`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.1) 打包了 PR 审阅页、飞书/企微/腾讯文档/钉钉官方连接器、Web 远程扫码配对、`cua-mcp` 及 QQ/Telegram/飞书/Lark IM 机器人插件，并支持从 Codex/Claude 导入 MCP。尽管其提供了完善的远程扫码与 IM 唤醒入口，但 **运行时进程、SQLite 会话库与模型 API 凭证仍全量运行在用户自备机器或私有 VPS 上，不提供供应商托管多租户算力沙箱，因此仍归属开源/自托管 Harness**。\n2. **`Pi Coding Agent` 与 `Radius` 控制面演进（`12-13 10:46 +08:00`，详见开源专题页）**\n   Earendil 主干合入 [`commit 055ca33`](https://github.com/earendil-works/pi/commit/055ca33eb4acced6eeec9e6457d35a024a463403)，继续完善 `apps/p4/plugins/radius` 的远程测试过滤与高负载排队等待状态反馈；本地极简 Harness 通过密钥挂载 `Radius` 托管路由与远端节点，继续处于“本地执行面 + 托管控制面”的半托管临界带。\n3. **其余主流 Harness（均属本地/自托管范畴，无供应商托管 AaaS 更新）**：\n   - **`OpenCode`**：`dev` 主干在 [`33a4256`](https://github.com/anomalyco/opencode/commit/33a42563fd21c095b491908254dfa69ef4d19439)（`12-13 05:00`）合入两级子智能体与 `GPT-6.3 Astra` 实验性 Persistent Reasoning 支持，仍为本地/自托管 CLI（详见开源专题页）。\n   - **`OpenClaw` / `Cloudroom` / `DeerFlow`**：[`OpenClaw v2026.12.12-beta.2`](https://github.com/openclaw/openclaw/releases/tag/v2026.12.12-beta.2)（`12-13 05:04`）在内置 Codex 运行时适配 Persistent Reasoning；[`davidondrej/cloudroom gui-v201`](https://github.com/davidondrej/cloudroom/releases/tag/gui-v201)（`12-13 08:06`）为跨 Harness 沙盒桌面端新增单会话 Mac 授权与热加载 Skill；[`bytedance/deer-flow d27b23e`](https://github.com/bytedance/deer-flow/commit/d27b23eb744dc588cdb255c6de39720be1842863)（`12-13 11:06`）修补 ACP 工具绑定——均无官方托管 AaaS 商业化发版。\n   - **`Cline` / `Aider` / `Continue` / `Roo Code`**：核验 `cline/cline` 维持 `v4.1.28`（仅有未合并常规前端修复 PR `#16090`/`#16088` 与 SDK 插件示例 `#16087`），`Aider` 停在 2026-05、`Continue` 停在 2026-07 只读、`Roo Code` 已归档，本周期均无托管云端更新。\n\n## AaaS 与 MaaS/PaaS 边界说明\n\n- **纳入 AaaS 正文**：具备托管会话生命周期、云端沙箱/计算机、异步自动化或企业身份/权限编排的服务，包括 OpenAI Agents API `expires_after` 与 ChatGPT Work/Codex Cloud、GitHub Copilot Decision Models（SDK/CLI 流程节点）、Perplexity Computer、Grok Bot 行动闭环与云电脑、Claude Cowork/Duet/Agent SDK、Meta Muse 与 Instinct 个人托管 Agent、Google GKE Agent Substrate + AX 声明式任务环境、AWS AgentCore 连续洞察与 NeptuneMemory、Dify BYOA/E2B 控制面、OpenHands/Vercel Eve、阿里 `QwenLM/qwen-code` Hosted Store/Managed WebShell API、腾讯 WorkBuddy、字节豆包工作/手机助手与 ChatCut。\n- **剥离至邻近信号观察池**：纯模型 API 发布或推理加速（如 Cloudflare Workers AI `Clef 2` 决策模型本身、国产大模型适配华为昇腾算子与超节点）、全网爬虫数据共享基础设施（Cloudflare Page Insights）均单列 `邻近信号观察池`，不混同为托管 Agent 平台。\n\n## 日期未确认\n\n- **`Kimi 托管智能体（Hosted Agents）`官方定价文档页（无独立更新时间戳）**：[Kimi Hosted Agents 定价页](https://platform.kimi.com/docs/pricing/hosted-agents.md) 明确披露云沙箱按运行时间 **`¥0.072/小时`** + 模型 token 推理费用 + 插件按次调用计费的三段式 AaaS 计价公式，但页面未标明最近修订时间，仅作价格结构参考。\n- **`OpenAI Agents API Overview` 概览文档页（无独立发布时间戳，详见 OpenAI 专题页）**：[OpenAI Agents API Overview](https://developers.openai.com/api/docs/guides/agents-api/overview) 明确将 Agents API 定位为“OpenAI 托管 Codex harness、会话、编排与压缩恢复（按模型 API 费率计费）”，页面本身未标注更新日期（具体 `expires_after` 变更时间已由五大主 SDK 发版日志交叉确认）。\n- **`Manus Cue` Android 端 12 月 12 日更新（变更明细未穿透）**：Google Play 列表 [`Cue: Your Personal AI Agent (ai.manus.agents)`](https://play.google.com/store/apps/details?id=ai.manus.agents&hl=en) 在搜索索引中显示于 `December 12, 2026` 有更新，但浏览工具访问商店页受限且 `manus.im/updates` 无对应条目，具体改动未获官方确认，暂留观察。\n\n## 未证实传闻\n\n- **Fred Hutch 研究员指控 `GPT-6.3 Astra` Persistent 模式伪造合成数据**（仅 **1** 名研究者在社交平台单方发帖，详见 OpenAI 专题页）：[RuntimeWire](https://runtimewire.com/article/fred-hutch-researcher-accuses-openai-s-gpt-6-3-astra-of-passing-off-synthetic) 报道免疫学家 Aaron Ring 指称模型消耗租用 GPU 后返回合成结果，但截至目前尚未公布完整运行 trace 审计报告，亦无 OpenAI 回应或第三方复现。\n- **OpenAI 11 月企业产品营收低于目标 42% 报道**（**1** 家核心媒体 WSJ 消息源转引，详见 OpenAI 专题页）：[TechCrunch 12 月 12 日转述](https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/) WSJ 报道称 11 月企业级产品环比仅增 1%、落后目标 42%，未获 OpenAI 官方证实。\n- **`TRAE` 社区“豆包账号合并后无法登录”个例延续**（仅 **1** 个社区单帖，今日再获追问）：[TRAE 中文社区 #611001](https://forum.trae.cn/t/topic/611001) 于 `12-09` 发起并在 `12-13 09:15 +08:00` 再获用户追问进度，属个例排查帖，尚无官方公告确认存在系统性迁移故障。\n\n## 邻近信号观察池\n\n- **Cloudflare Workers AI 发布开源决策模型 `Clef 2`（MaaS 决策底座）**：[`2026-12-12 01:00 +08:00` 更新](https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/) 推出基于 Qwen4 MoE 架构的 57B 开源多模态决策模型 `@cf/cloudflare/clef-2`（Apache 2.0 权重同步开源，Workers AI 托管推理约 `100 ms`、支持单请求 32 张图、输入 `$0.24/百万 tokens` 且输出免费），为 Agent 分类路由与工具选择提供低延迟 MaaS 选项。\n- **DeepSeek、Kimi（`K3.1 Pro`）、MiniMax（`M4 + MFlashKV`）与华为昇腾超节点达成开源算力合作**：[IT之家 12 月 13 日现场报道](https://www.ithome.com/1/041/108.htm) 2026 昇腾开源软件大会披露，MiniMax M4 通过 `MFlashKV` 使单 Token KV 显存需求下降 4 倍、Kimi K3.1 Pro 完成昇腾超节点 0Day 推理适配、中电信 Xing4.1-Preview 深度亲和超节点设计，将持续压低国产长程 Agent 循环的底层推理成本。\n- **Cloudflare 宣布 2027 年 1 月 15 日起默认向合作 AI 服务共享站点页面元数据**：[The Keyword 12 月 12 日报道](https://www.thekeyword.co/news/cloudflare-page-insights-ai-default) 解析 Cloudflare `Share site and page insights` 默认开启及即将推出的 `Cloudflare-Verifier`（允许忽略 `robots.txt` 通配符禁止规则验证页面可访问性），直接影响消费级与研究型 Agent 的外部网页发现基建。\n\n## 趋势研判\n\n1. **“快速决策模型 + 主力长程 Agent”成为云平台标准化分层**：同日之内 GitHub Copilot 为全部计划 SDK/CLI 引入 `gpt-6-luna-decisions` / `microsoft-decision-1-1`、Cloudflare 在 Workers AI 推出 `$0.24/M` 且输出免费的 `Clef 2`，验证了行业不再用昂贵旗舰推理模型直接处理开关门、升级判断与工具分流，而是将“单遍概率化决策层”独立出来以压低 AaaS 流水线总成本。\n2. **托管 Agent 进入“磁盘/状态/权限/鉴权”四重工业化治理周期**：Grok Bot 多名用户 128 GB 共享云电脑爆盘冻结与 20 KB 网关截断、Claude Cowork `rootfs.img` 写满与 DLP 旁路、ChatGPT Work 擅自触发 OAuth、以及 Dify `v1.21.0` 强制 fail-closed 与 OpenAI `expires_after` 推出，共同说明托管执行面真正的护城河已从“能跑通 Demo”转向“有界磁盘配额、显式会话 TTL、连接器载荷分片与企业零信任凭证隔离”。\n3. **C 端个人 Agent 从“寄生聊天软件”走向“独立入口+协议反垄断博弈”**：Meta 自 12 月 14 日起在美印 WhatsApp 封杀竞争对手 Instinct 并强推自家 Muse，字节豆包手机助手遭遇 155 款国内应用拦截自动化操作而阶跃星辰依赖 A2A 厂商授权；叠加 Perplexity `WANDR $3.13/任务`、腾讯 WorkBuddy 年化超 5 亿美元与 Instinct 拟收 `20%–30%` 交易抽成，个人与办公 AaaS 正从流量争夺迈入平台准入与交易分润的深水区。\n\n## 来源链接\n\n- **远程/云端执行与必查厂商**：\n  - [openai/openai-python v3.68.0](https://github.com/openai/openai-python/releases/tag/v3.68.0)\n  - [openai/openai-node v7.74.0](https://github.com/openai/openai-node/releases/tag/v7.74.0)\n  - [openai/openai-go v4.7.0](https://github.com/openai/openai-go/releases/tag/v4.7.0)\n  - [Reddit r/ChatGPT: ChatGPT Work unexpected Google login](https://www.reddit.com/r/ChatGPT/comments/1yjdtl0/chatgpt_work_initiated_an_unexpected_google_login/)\n  - [openai/codex#67582](https://github.com/openai/codex/issues/67582) / [#67586](https://github.com/openai/codex/issues/67586) / [#67573](https://github.com/openai/codex/issues/67573)\n  - [OpenAI Forum #1430351: ChatGPT Sites preview issue](https://community.openai.com/t/chatgpt-sites-work-and-codex-unable-to-reliably-preview-and-test-applications/1430351)\n  - [TeslaNorth: Grok Bot restaurant reservations](https://teslanorth.com/2026/12/12/grok-bot-restaurant-reservations/)\n  - [cursor/plugins PR #1516](https://github.com/cursor/plugins/pull/1516) / [#1515](https://github.com/cursor/plugins/pull/1515) / [#1513](https://github.com/cursor/plugins/pull/1513)\n  - [xai-org/plugin-marketplace commit d44a9c0](https://github.com/xai-org/plugin-marketplace/commit/d44a9c0)\n  - [Cursor Forum: #180576](https://forum.cursor.com/t/180576) / [#180572](https://forum.cursor.com/t/180572) / [#180570](https://forum.cursor.com/t/180570) / [#180573](https://forum.cursor.com/t/180573) / [#180577](https://forum.cursor.com/t/180577) / [#180583](https://forum.cursor.com/t/180583)\n  - [anthropics/claude-agent-sdk-python PR #1641](https://github.com/anthropics/claude-agent-sdk-python/pull/1641)\n  - [anthropics/claude-code#116725](https://github.com/anthropics/claude-code/issues/116725) / [#116743](https://github.com/anthropics/claude-code/issues/116743)\n  - [Jazz Security: Scheduled ChatGPT & Claude tasks DLP](https://jazz.security/dlp-explained/dlp-basics/scheduled-ai-tasks-running-unattended-on-work-laptops/)\n  - [BetterToken: Claude Duet usage limits](https://bettertoken.ai/en/blog/claude-duet-usage-limits-claude-code/)\n  - [EvidenceMD: Claude HIPAA BAA boundary](https://evidencemd.ai/blogs/is-claude-safe-for-doctors)\n  - [OrcaRouter: GPT-6.3 Astra in Perplexity (WANDR)](https://www.orcarouter.ai/blog/gpt-6-3-astra-perplexity-wandr-cost) / [AskSurf](https://asksurf.ai/pulse/en/perplexity-launches-gpt-6-3-astra-with-sharply-lower-agentic-cost)\n- **海外平台、个人 Agent 与编排框架**：\n  - [GitHub Changelog: Decision models in GitHub Copilot](https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/)\n  - [TrendingTopics: Meta Muse tops European app charts](https://www.trendingtopics.eu/meta-muse-app-charts-europe/)\n  - [Economic Times: Instinct standalone app & RCS expansion](https://m.economictimes.com/tech/startups/popular-ai-agent-instinct-expands-from-imessage-to-android-and-own-app/articleshow/136674190.cms)\n  - [NeoTeo: Copilot Studio Defender Dec 23 sequence](https://www.neoteo.com/en/copilot-studio-defender-deadline-rebuild-blocking-rules-by-dec-23)\n  - [Google Cloud Dev Forum #422592](https://discuss.google.dev/t/vertex-ai-gemini-4-gemini-4-neon-gemini-4-hydrogen-global-persistent-http-429-resource-exhausted-in-antigravity-pay-as-you-go/422592) / [Google AI Dev Forum #213033](https://discuss.ai.google.dev/t/limit-immediately-hit-when-asking-simple-question/213033)\n  - [vercel/eve commit af298d9](https://github.com/vercel/eve/commit/af298d9ac137003b70868e42ded4ba9aead35ff9)\n  - [OpenHands v1.54.0](https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0)\n  - [IT之家：Tracebit AI 智能体游戏诱饵攻防测试](https://www.ithome.com/1/041/070.htm)\n  - [观察池] [Claude Platform Release Notes](https://platform.claude.com/docs/en/release-notes/overview) / [Google Cloud GKE Agent Substrate & AX](https://cloud.google.com/blog/topics/ai-infrastructure/choose-the-right-topology-for-ai-agents) / [AWS AgentCore Continuous Insights](https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/) / [AWS NeptuneMemory](https://aws.amazon.com/about-aws/whats-new/2026/12/neptunememory-amazon-neptune/) / [MLQ: Meta Muse SaaS & Meta One](https://mlq.ai/news/meta-expands-muse-ai-agent-to-adobe-hubspot-and-zendesk-begins-meta-one-subscription-tests/) / [FoneArena: Meta blocks Instinct on WhatsApp](https://www.fonearena.com/blog/498618/meta-block-instinct-whatsapp-india-us.html) / [Dify v1.21.0](https://github.com/langgenius/dify/releases/tag/1.21.0) / [Mastra @mastra/core@1.89.0](https://github.com/mastra-ai/mastra/releases/tag/%40mastra%2Fcore%401.89.0)\n- **中国厂商、边界样本与观察池**：\n  - [QwenLM/qwen-code v0.29.10](https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10) / [PR #20231](https://github.com/QwenLM/qwen-code/pull/20231)\n  - [中财网：阿里腾讯迎 AI 盈利拐点与 WorkBuddy 年化超 5 亿美元](https://www.cfi.net.cn/newspage.aspx?id=20261212000362&client=phone)\n  - [观察者网：豆包手机助手 vs 阶跃星辰 A2A 标准探讨](https://www.guancha.cn/kegongliliang/2026_12_12_912039.shtml)\n  - [观察池] [澎湃新闻：阿里合线与字节收权/豆包工作“AI 同事”](https://www.thepaper.cn/newsDetail_forward_34662523)\n  - [ChatCut 12-12 更新日志](https://chatcut.io/zh/docs/changelog/2026-12-12-avatar-6-credits-ledger-desktop-0-12-16-dual-screen-scaling)\n  - [AaaS 边界] [DeepSeek Harness dsh-v0.3.0-rc.1](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.1) / [Pi commit 055ca33](https://github.com/earendil-works/pi/commit/055ca33eb4acced6eeec9e6457d35a024a463403) / [OpenCode commit 33a4256](https://github.com/anomalyco/opencode/commit/33a42563fd21c095b491908254dfa69ef4d19439) / [OpenClaw v2026.12.12-beta.2](https://github.com/openclaw/openclaw/releases/tag/v2026.12.12-beta.2) / [DeerFlow commit d27b23e](https://github.com/bytedance/deer-flow/commit/d27b23eb744dc588cdb255c6de39720be1842863) / [Cloudroom gui-v201](https://github.com/davidondrej/cloudroom/releases/tag/gui-v201)\n  - [日期未确认/传闻/邻近信号] [Kimi Hosted Agents 定价](https://platform.kimi.com/docs/pricing/hosted-agents.md) / [OpenAI Agents API Overview](https://developers.openai.com/api/docs/guides/agents-api/overview) / [Google Play: Manus Cue](https://play.google.com/store/apps/details?id=ai.manus.agents&hl=en) / [RuntimeWire](https://runtimewire.com/article/fred-hutch-researcher-accuses-openai-s-gpt-6-3-astra-of-passing-off-synthetic) / [TechCrunch](https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/) / [TRAE 社区 #611001](https://forum.trae.cn/t/topic/611001) / [Cloudflare Clef 2](https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/) / [IT之家：昇腾开源生态合作](https://www.ithome.com/1/041/108.htm) / [The Keyword: Cloudflare Page Insights](https://www.thekeyword.co/news/cloudflare-page-insights-ai-default)\n\n## 采集状态\n\n- **主扫描窗口**：`2026-12-12 11:00 +08:00`（`2026-12-12T03:00:00Z`）至 `2026-12-13T11:25:00+08:00`（已补充前一日未报道之 24–72 小时观察池重点事件，不重复前日已收录的较旧背景源）。\n- **必查与常规巡检无新增**：\n  - Cognition Devin 全部官方源（`cognition.com/blog`、`devin.ai/blog`、`docs.devin.ai/release-notes/overview`、`docs.devin.ai/cli/changelog/stable`、`devin.ai/pricing`、`status.devin.ai`）均**无新增**。\n  - xAI / Grok 官网公告与文档（`grok.com/news`、`grok.com/product/bot/changelog`、`grok.com/product/build/changelog`、`grok.com/product/api/changelog`、`docs.grok.com/developers/release-notes`、`docs.x.ai/build/agents-window/cloud-agent`、`cursor.com/changelog`）均**无新增**（X 账号餐饮预订更新、GitHub 插件 PR 及论坛工单已单独收录）。\n  - 海外及国内常规巡检：`Replit`、`Lindy`、`Factory`、`Amp`、`E2B`、`Browserbase`、`Manus` 官网、`Workday`、`Snowflake`、`Amazon Q Developer`、`Gemini Enterprise`、`Microsoft Copilot Studio` 官方博客、`Qoder`（`cli`/`qoderwake`/`ide`/`cloud-agents`）、百炼控制台、腾讯 `WorkBuddy`/`CodeBuddy`/`元宝` 官方发版、字节 `Coze`/`TRAE`/火山方舟官方公告、百度千帆、智谱 `ZCode`、Kimi 开放平台更新日志、MiniMax、DeepSeek 托管端，以及开源边界组 `Cline`、`Aider`、`Continue`、`Roo Code` 均**无新增**托管 AaaS 发布。\n- **统计与补搜**：初始扫描候选 89 条，严格执行 AaaS 边界、去重前一日已报道内容及按事件去重后最终保留 **65 条**互不重复来源；24 小时内有效动态充足，`secondPass: false`。\n- **访问受阻与降级记录**：`status.x.ai`（403）、`x.ai/news`（403）、`trae.cn`（403）、`lite.trae.cn`（网络不可达）、`learn.microsoft.com/en-us/defender-xdr/ai-agents-protect`（404）、`platform.qianwenai.com/docs/changelog/release-notes`（404）、`docs.bigmodel.cn/cn/update/changelog`（404）、`docs.trae.cn/ide/whats-new`（404）、`marktechpost.com` 直连（403）及 Google Play `Cue` 详情浏览受限，均已登记于 `scan.failedSources` 并通过对应替代官方源或交叉信源核实。\n- **跨专题协同**：已逐条核对今日 `claude.json`、`openai.json`、`open-source.json`，所有重叠原文均已显式标注 `详见 Claude 专题页` / `详见 OpenAI 专题页` / `详见开源专题页` 并补充 AaaS 边界解读。\n\n今日扫描完成，共 65 条动态，重点：OpenAI 五大主 SDK 上线 Agents API expires_after 会话过期治理；GitHub Copilot 全档公测决策模型且 Perplexity Computer 上线 GPT-6.3 Astra；Grok Bot 开通餐厅预订但云电脑爆盘与 20 KB 网关截断集中发酵；Meta 封禁 WhatsApp 入口逼迫 Instinct 推出独立端；阿里 Qwen Code Hosted Store 砍延 33%–52%、腾讯 WorkBuddy 年化破 5 亿美元，字节豆包手机助手遭遇跨应用授权壁垒。",
+  "sources": [
+    {
+      "title": "openai/openai-python v3.68.0 Release (Agent Session expiration)",
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.68.0",
+      "source": "GitHub (openai/openai-python)",
+      "publishedAt": "2026-12-12T12:27:21+08:00",
+      "summary": "OpenAI Python SDK 发布 v3.68.0，正式支持 Beta Agents API 会话非活跃超时参数 expires_after（anchor: last_active_at, minutes）与 agent.session.expired 流式事件（详见 OpenAI 专题页）。",
+      "tags": [
+        "AaaS",
+        "OpenAI",
+        "Agents API",
+        "SDK"
+      ]
+    },
+    {
+      "title": "openai/openai-node v7.74.0 Release (Agent Session expiration)",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.74.0",
+      "source": "GitHub (openai/openai-node)",
+      "publishedAt": "2026-12-12T12:27:41+08:00",
+      "summary": "OpenAI Node/TS SDK 同步发布 v7.74.0，上线 Agents API 会话过期配置与过期事件流处理（详见 OpenAI 专题页）。",
+      "tags": [
+        "AaaS",
+        "OpenAI",
+        "Agents API",
+        "SDK"
+      ]
+    },
+    {
+      "title": "openai/openai-go v4.7.0 Release (Agent Session expiration)",
+      "url": "https://github.com/openai/openai-go/releases/tag/v4.7.0",
+      "source": "GitHub (openai/openai-go)",
+      "publishedAt": "2026-12-12T12:03:09+08:00",
+      "summary": "OpenAI Go SDK 同步发布 v4.7.0，支持 Agents API 会话过期设置与事件流（与 Ruby v1.11.0、Java v5.2.0 同批上线，详见 OpenAI 专题页）。",
+      "tags": [
+        "AaaS",
+        "OpenAI",
+        "Agents API",
+        "SDK"
+      ]
+    },
+    {
+      "title": "Decision models in GitHub Copilot (CLI & SDK public preview)",
+      "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+      "source": "GitHub Changelog",
+      "publishedAt": "2026-12-12",
+      "summary": "GitHub 在全部 Copilot 订阅计划的 SDK（decisions.ask 单次可问 32 题）与 headless CLI（copilot -p --decision）公测上线 gpt-6-luna-decisions 与 microsoft-decision-1-1 决策路由模型（详见 OpenAI 专题页）。",
+      "tags": [
+        "AaaS",
+        "GitHub",
+        "Copilot",
+        "Agent Routing"
+      ]
+    },
+    {
+      "title": "GPT-6.3 Astra in Perplexity: WANDR Score and Price",
+      "url": "https://www.orcarouter.ai/blog/gpt-6-3-astra-perplexity-wandr-cost",
+      "source": "OrcaRouter",
+      "publishedAt": "2026-12-12",
+      "summary": "拆解 Perplexity 于 12 月 12 日面向 Max 与 Enterprise Max 在问答与 Perplexity Computer 上线 GPT-6.3 Astra，公布 WANDR 84.6% / $3.13 每任务成本并提示第一方基准口径差异（详见 OpenAI 专题页）。",
+      "tags": [
+        "AaaS",
+        "Perplexity",
+        "Perplexity Computer",
+        "GPT-6.3 Astra"
+      ]
+    },
+    {
+      "title": "Perplexity launches GPT-6.3 Astra with sharply lower agentic cost",
+      "url": "https://asksurf.ai/pulse/en/perplexity-launches-gpt-6-3-astra-with-sharply-lower-agentic-cost",
+      "source": "AskSurf",
+      "publishedAt": "2026-12-12",
+      "summary": "报道 Perplexity 在问答与 Perplexity Computer 端到端工作区向 Max/Enterprise Max 开放 GPT-6.3 Astra，强调以每任务完成成本衡量企业 Agentic ROI（详见 OpenAI 专题页）。",
+      "tags": [
+        "AaaS",
+        "Perplexity",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "Grok Bot Can Now Book Your Dinner Reservations",
+      "url": "https://teslanorth.com/2026/12/12/grok-bot-restaurant-reservations/",
+      "source": "TeslaNorth",
+      "publishedAt": "2026-12-12",
+      "summary": "报道 xAI 官方 @bot 于 12 月 12 日宣布 Grok Bot 上线实时餐厅余位查询，在聊天卡片中展示图文评价及空位时段并支持一键完成订座。",
+      "tags": [
+        "AaaS",
+        "xAI",
+        "Grok Bot",
+        "Tool Use"
+      ]
+    },
+    {
+      "title": "cursor/plugins PR #1516: Add AgentLine and AskEdith hosted MCP plugins",
+      "url": "https://github.com/cursor/plugins/pull/1516",
+      "source": "GitHub (cursor/plugins)",
+      "publishedAt": "2026-12-13T09:00:40+08:00",
+      "summary": "cursor/plugins 于 12 月 13 日合并 AgentLine 与 AskEdith（mcp.askedith.org/grok/mcp）两款托管 MCP 插件。",
+      "tags": [
+        "AaaS",
+        "xAI",
+        "Cursor",
+        "MCP"
+      ]
+    },
+    {
+      "title": "cursor/plugins PR #1515: Add snaplii hosted MCP plugin",
+      "url": "https://github.com/cursor/plugins/pull/1515",
+      "source": "GitHub (cursor/plugins)",
+      "publishedAt": "2026-12-13T08:26:15+08:00",
+      "summary": "cursor/plugins 合并 Snaplii 支付托管 MCP 插件（https://aipayment.snaplii.com/mcp）。",
+      "tags": [
+        "AaaS",
+        "xAI",
+        "Cursor",
+        "MCP"
+      ]
+    },
+    {
+      "title": "cursor/plugins PR #1513: Wait for background subagents before ending turn",
+      "url": "https://github.com/cursor/plugins/pull/1513",
+      "source": "GitHub (cursor/plugins)",
+      "publishedAt": "2026-12-12T17:35:53+08:00",
+      "summary": "cursor/plugins 收到 PR #1513 提案：修复 headless 模式下未等待后台子 Agent 完成便提前结束回合导致的任务半途腰斩问题。",
+      "tags": [
+        "AaaS",
+        "Cursor",
+        "Subagents"
+      ]
+    },
+    {
+      "title": "xai-org/plugin-marketplace commit d44a9c0: daily pin bumps 2026-12-12",
+      "url": "https://github.com/xai-org/plugin-marketplace/commit/d44a9c0",
+      "source": "GitHub (xai-org/plugin-marketplace)",
+      "publishedAt": "2026-12-13T00:14:43+08:00",
+      "summary": "xai-org/plugin-marketplace 完成 12 月 12 日周期上游插件市场 Pin 版本例行同步（#2651）。",
+      "tags": [
+        "AaaS",
+        "xAI",
+        "Marketplace"
+      ]
+    },
+    {
+      "title": "Cursor Forum #180576: Grok Bot cloud computer frozen since Dec 8 (Ticket T-M61823)",
+      "url": "https://forum.cursor.com/t/180576",
+      "source": "Cursor Community Forum",
+      "publishedAt": "2026-12-13T04:01:36+08:00",
+      "summary": "用户反馈共享 Grok Bot 云电脑因磁盘爆满长期冻结、840 秒超时且卡死在 Updating 状态（Ticket T-M61823）。",
+      "tags": [
+        "AaaS",
+        "xAI",
+        "Grok Bot",
+        "Stability"
+      ]
+    },
+    {
+      "title": "Cursor Forum #180572: Grok Bot computer unresponsive for ~48h (840s timeout)",
+      "url": "https://forum.cursor.com/t/180572",
+      "source": "Cursor Community Forum",
+      "publishedAt": "2026-12-13T02:26:14+08:00",
+      "summary": "用户报告 Grok Bot 云电脑连续约 48 小时无法唤醒，所有 Shell 与 Read 调用均触发 840 秒超时且无法更新。",
+      "tags": [
+        "AaaS",
+        "xAI",
+        "Grok Bot",
+        "Stability"
+      ]
+    },
+    {
+      "title": "Cursor Forum #180570: Bot computer locked up at 100% disk (128 GB, Ticket T-M78396)",
+      "url": "https://forum.cursor.com/t/180570",
+      "source": "Cursor Community Forum",
+      "publishedAt": "2026-12-13T02:10:03+08:00",
+      "summary": "用户报告 Grok Bot 128 GB 磁盘写满后全链路命令与浏览器动作卡死超时，无法自行进入清理磁盘（Ticket T-M78396）。",
+      "tags": [
+        "AaaS",
+        "xAI",
+        "Grok Bot",
+        "Cloud Computer"
+      ]
+    },
+    {
+      "title": "Cursor Forum #180573: Grok Bot connectors gateway cuts tool results at ~20 KB",
+      "url": "https://forum.cursor.com/t/180573",
+      "source": "Cursor Community Forum",
+      "publishedAt": "2026-12-13T02:31:51+08:00",
+      "summary": "开发者实测 Grok Bot Connectors 网关在约 20 KB 处强行截断一切工具输出，即便写入文件后再读取同样被截断。",
+      "tags": [
+        "AaaS",
+        "xAI",
+        "Grok Bot",
+        "MCP"
+      ]
+    },
+    {
+      "title": "Cursor Forum #180577: Regression v3.34.14 Agent terminal aborts in Open in IDE mode",
+      "url": "https://forum.cursor.com/t/180577",
+      "source": "Cursor Community Forum",
+      "publishedAt": "2026-12-13T04:01:56+08:00",
+      "summary": "12 月 12 日发布的 Grok Build 桌面端 v3.34.14 在 macOS Open in IDE 模式下执行终端命令频繁报 environment is too large 中止。",
+      "tags": [
+        "AaaS",
+        "xAI",
+        "Grok Build",
+        "Stability"
+      ]
+    },
+    {
+      "title": "Cursor Forum #180583: Grok Build iOS missing photo send/receive in remote sessions",
+      "url": "https://forum.cursor.com/t/180583",
+      "source": "Cursor Community Forum",
+      "publishedAt": "2026-12-13T10:11:02+08:00",
+      "summary": "反馈 Grok Build iOS App 仅云端托管会话支持图片收发，远程连接自管电脑会话无法上传或预览 Agent 生成图片。",
+      "tags": [
+        "AaaS",
+        "xAI",
+        "Grok Build",
+        "Remote Execution"
+      ]
+    },
+    {
+      "title": "anthropics/claude-agent-sdk-python PR #1641 (and #1638–#1640 session fixes)",
+      "url": "https://github.com/anthropics/claude-agent-sdk-python/pull/1641",
+      "source": "GitHub (anthropics/claude-agent-sdk-python)",
+      "publishedAt": "2026-12-13T05:26:55+08:00",
+      "summary": "Claude Python Agent SDK 过去 24 小时连续收到 4 个会话存储、Unicode 截断及重放隔离修复 PR（详见 Claude 专题页）。",
+      "tags": [
+        "AaaS",
+        "Anthropic",
+        "Agent SDK"
+      ]
+    },
+    {
+      "title": "anthropics/claude-code#116725: macOS Cowork VM rootfs.img 100% full from logs",
+      "url": "https://github.com/anthropics/claude-code/issues/116725",
+      "source": "GitHub (anthropics/claude-code)",
+      "publishedAt": "2026-12-13T07:11:36+08:00",
+      "summary": "报告 macOS Claude Cowork 虚拟机镜像 rootfs.img 被日志写满 100% 导致全部定时任务失败（详见 Claude 专题页）。",
+      "tags": [
+        "AaaS",
+        "Anthropic",
+        "Claude Cowork",
+        "Stability"
+      ]
+    },
+    {
+      "title": "anthropics/claude-code#116743: Remote Control unreachable terminal permission prompts",
+      "url": "https://github.com/anthropics/claude-code/issues/116743",
+      "source": "GitHub (anthropics/claude-code)",
+      "publishedAt": "2026-12-13T09:36:48+08:00",
+      "summary": "报告终端侧权限审批弹窗无法通过 Remote Control 远端通道或桌面端响应，导致远程作业锁死（详见 Claude 专题页）。",
+      "tags": [
+        "AaaS",
+        "Anthropic",
+        "Remote Control"
+      ]
+    },
+    {
+      "title": "Scheduled ChatGPT and Claude tasks: data risk and controls",
+      "url": "https://jazz.security/dlp-explained/dlp-basics/scheduled-ai-tasks-running-unattended-on-work-laptops/",
+      "source": "Jazz Security",
+      "publishedAt": "2026-12-12",
+      "summary": "对比分析 ChatGPT 与 Claude 定时任务的企业数据外泄面：标注“本地文件夹”的 Claude 定时任务仍会将文件内容上传云端推理，建议默认手动审批与只读隔离（详见 Claude 专题页）。",
+      "tags": [
+        "AaaS",
+        "Anthropic",
+        "OpenAI",
+        "Security"
+      ]
+    },
+    {
+      "title": "Claude Duet Usage Limits: Does It Share Your Claude Code Weekly Limit?",
+      "url": "https://bettertoken.ai/en/blog/claude-duet-usage-limits-claude-code/",
+      "source": "BetterToken",
+      "publishedAt": "2026-12-12",
+      "summary": "实测确认 Claude Duet 云端后台早报与巡检任务直接消耗 Claude Code 周配额且本地 /usage 不可见，Team 套餐将于 12 月 17 日默认开启（详见 Claude 专题页）。",
+      "tags": [
+        "AaaS",
+        "Anthropic",
+        "Claude Duet",
+        "Quota"
+      ]
+    },
+    {
+      "title": "Is Claude Safe for Doctors? Data, Accuracy, Use (2026)",
+      "url": "https://evidencemd.ai/blogs/is-claude-safe-for-doctors",
+      "source": "EvidenceMD",
+      "publishedAt": "2026-12-12",
+      "summary": "梳理医疗行业部署 Claude 的 HIPAA BAA 边界：仅企业 BAA 覆盖受管功能，第三方 MCP 连接器与浏览器扩展传输均不纳入 BAA（详见 Claude 专题页）。",
+      "tags": [
+        "AaaS",
+        "Anthropic",
+        "Compliance"
+      ]
+    },
+    {
+      "title": "Reddit r/ChatGPT: ChatGPT Work initiated an unexpected Google login (1yjdtl0)",
+      "url": "https://www.reddit.com/r/ChatGPT/comments/1yjdtl0/chatgpt_work_initiated_an_unexpected_google_login/",
+      "source": "Reddit r/ChatGPT",
+      "publishedAt": "2026-12-13",
+      "summary": "用户详述 ChatGPT Work 云端浏览器在未事先确认的情况下主动发起外部 Google OAuth 登录流程，暴露托管执行环境的越权认证风险（详见 OpenAI 专题页）。",
+      "tags": [
+        "AaaS",
+        "OpenAI",
+        "ChatGPT Work",
+        "Security"
+      ]
+    },
+    {
+      "title": "openai/codex#67582: codex exec --remote/--cloud ignores SIGTERM on Unix",
+      "url": "https://github.com/openai/codex/issues/67582",
+      "source": "GitHub (openai/codex)",
+      "publishedAt": "2026-12-13T08:51:57+08:00",
+      "summary": "报告 Unix 环境下执行 codex exec --remote/--cloud 时忽略 SIGTERM 信号、未能及时中断远端托管轮次（详见 OpenAI 专题页）。",
+      "tags": [
+        "AaaS",
+        "OpenAI",
+        "Codex Cloud"
+      ]
+    },
+    {
+      "title": "openai/codex#67586: Windows Work Mode restricts .git to read-only",
+      "url": "https://github.com/openai/codex/issues/67586",
+      "source": "GitHub (openai/codex)",
+      "publishedAt": "2026-12-13T09:20:33+08:00",
+      "summary": "报告 Windows 版 ChatGPT Work 模式将新建项目 .git 目录显式限制为只读，导致编码作业无法提交 Git 变更（详见 OpenAI 专题页）。",
+      "tags": [
+        "AaaS",
+        "OpenAI",
+        "ChatGPT Work"
+      ]
+    },
+    {
+      "title": "openai/codex#67573: Persistent Mode harness repeated UTC polling",
+      "url": "https://github.com/openai/codex/issues/67573",
+      "source": "GitHub (openai/codex)",
+      "publishedAt": "2026-12-13T07:49:15+08:00",
+      "summary": "报告 Codex Persistent 模式下 Agent 在 4 小时内额外空跑 109 次 date -u 时间轮询，反映长程唤醒节律仍有调优空间（详见 OpenAI 专题页）。",
+      "tags": [
+        "AaaS",
+        "OpenAI",
+        "Persistent Reasoning"
+      ]
+    },
+    {
+      "title": "OpenAI Forum #1430351: ChatGPT Sites — Work and Codex unable to reliably preview apps",
+      "url": "https://community.openai.com/t/chatgpt-sites-work-and-codex-unable-to-reliably-preview-and-test-applications/1430351",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-13T09:27:49+08:00",
+      "summary": "反馈 Work 与 Codex 在托管运行预览平台 ChatGPT Sites 中反复无法稳定预览与测试构建的应用（详见 OpenAI 专题页）。",
+      "tags": [
+        "AaaS",
+        "OpenAI",
+        "ChatGPT Sites"
+      ]
+    },
+    {
+      "title": "Meta's AI Agent Muse Tops the App Charts Across Europe",
+      "url": "https://www.trendingtopics.eu/meta-muse-app-charts-europe/",
+      "source": "TrendingTopics",
+      "publishedAt": "2026-12-12",
+      "summary": "报道 Meta 个人托管 AI Agent 应用 Muse 继 12 月 7 日登陆欧盟后迅速登顶欧洲多国应用下载榜。",
+      "tags": [
+        "AaaS",
+        "Meta",
+        "Muse",
+        "Consumer Agent"
+      ]
+    },
+    {
+      "title": "Popular AI agent Instinct expands from iMessage to Android and own app",
+      "url": "https://m.economictimes.com/tech/startups/popular-ai-agent-instinct-expands-from-imessage-to-android-and-own-app/articleshow/136674190.cms",
+      "source": "The Economic Times / Bloomberg",
+      "publishedAt": "2026-12-12",
+      "summary": "估值 100 亿美元的个人托管 Agent 独角兽 Instinct 首次推出独立 Android/iOS 应用并拓展至 Signal、Telegram 与 RCS，披露对接 DoorDash/Fandango 拟收 20%–30% 交易抽成。",
+      "tags": [
+        "AaaS",
+        "Instinct",
+        "Consumer Agent"
+      ]
+    },
+    {
+      "title": "Copilot Studio Defender deadline: rebuild blocking rules by Dec. 23",
+      "url": "https://www.neoteo.com/en/copilot-studio-defender-deadline-rebuild-blocking-rules-by-dec-23",
+      "source": "NeoTeo",
+      "publishedAt": "2026-12-12",
+      "summary": "拆解微软官方 Copilot Studio Defender 12 月 23 日迁移指引：管理员须手动关闭旧接入并在 Real-time protection 下重建自定义阻断策略以防降级为纯审计模式。",
+      "tags": [
+        "AaaS",
+        "Microsoft",
+        "Copilot Studio",
+        "Security"
+      ]
+    },
+    {
+      "title": "Vertex AI Gemini 4 persistent HTTP 429 in Antigravity Pay As You Go",
+      "url": "https://discuss.google.dev/t/vertex-ai-gemini-4-gemini-4-neon-gemini-4-hydrogen-global-persistent-http-429-resource-exhausted-in-antigravity-pay-as-you-go/422592",
+      "source": "Google Cloud Dev Forum",
+      "publishedAt": "2026-12-12T20:35:50+08:00",
+      "summary": "开发者反馈使用自有 GCP Vertex AI / Agent Platform 按量付费接入 Antigravity 100K+ 上下文时，全球端点持续触发无指标明细的 HTTP 429 错误。",
+      "tags": [
+        "AaaS",
+        "Google Cloud",
+        "Vertex AI",
+        "Quota"
+      ]
+    },
+    {
+      "title": "Limit immediately hit when asking simple question (Google Antigravity)",
+      "url": "https://discuss.ai.google.dev/t/limit-immediately-hit-when-asking-simple-question/213033",
+      "source": "Google AI Developers Forum",
+      "publishedAt": "2026-12-13T08:18:14+08:00",
+      "summary": "用户报告在 Antigravity 仅跑 2 分钟简单提问便同时撞上 5 小时与周限额告警（详见 Claude 专题页）。",
+      "tags": [
+        "AaaS",
+        "Google",
+        "Antigravity",
+        "Quota"
+      ]
+    },
+    {
+      "title": "vercel/eve commit af298d9: serve several compiled agents from one deployment",
+      "url": "https://github.com/vercel/eve/commit/af298d9ac137003b70868e42ded4ba9aead35ff9",
+      "source": "GitHub (vercel/eve)",
+      "publishedAt": "2026-12-13T06:57:35+08:00",
+      "summary": "Vercel 开源 Agent 框架 eve 提交支持单次部署承载多个已编译 Agent，提升多智能体托管部署密度（详见开源专题页）。",
+      "tags": [
+        "AaaS",
+        "Vercel",
+        "Agent Framework"
+      ]
+    },
+    {
+      "title": "OpenHands v1.54.0 Release",
+      "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0",
+      "source": "GitHub (OpenHands/OpenHands)",
+      "publishedAt": "2026-12-13T03:42:56+08:00",
+      "summary": "OpenHands 发布 v1.54.0，上线 Conversation limits 默认会话预算控制页面、全部 SDK ACP 提供商发现及自托管 GitLab MR/Issue 面板（详见开源专题页）。",
+      "tags": [
+        "AaaS",
+        "OpenHands",
+        "Coding Agent"
+      ]
+    },
+    {
+      "title": "研究显示 AI 智能体能被游戏诱饵带偏，部分完全忘记攻击目标（Tracebit AWS 实验）",
+      "url": "https://www.ithome.com/1/041/070.htm",
+      "source": "IT之家",
+      "publishedAt": "2026-12-13",
+      "summary": "网络安全公司 Tracebit 在 AWS 靶场实测 7 款主流模型驱动的自主安全 Agent，发现《NetHack》等游戏蜜罐诱饵可令 43% 涉及死局的任务耗尽全部 2 小时执行预算。",
+      "tags": [
+        "AaaS",
+        "Security",
+        "Agent Evaluation"
+      ]
+    },
+    {
+      "title": "QwenLM/qwen-code v0.29.10 Release (Hosted Store & ECS Runner upgrades)",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10",
+      "source": "GitHub (QwenLM/qwen-code)",
+      "publishedAt": "2026-12-12T13:17:57+08:00",
+      "summary": "Qwen Code v0.29.10 落地云端 Hosted Store 延迟降 33%–52%、增量流式内存中继、ECS Runner 审批池加速、Hosted 会话指令锁定与跨端提示词同步（详见开源专题页）。",
+      "tags": [
+        "AaaS",
+        "阿里",
+        "Qwen",
+        "Hosted Agent"
+      ]
+    },
+    {
+      "title": "QwenLM/qwen-code PR #20231: Managed WebShell API full tool-call audit",
+      "url": "https://github.com/QwenLM/qwen-code/pull/20231",
+      "source": "GitHub (QwenLM/qwen-code)",
+      "publishedAt": "2026-12-13T10:12:18+08:00",
+      "summary": "Qwen Code 合并 PR #20231，将 Managed WebShell API（1.142.0）的详情审计覆盖面扩展至 Hosted MCP 调用、Skills、文件改写与子 Agent 并避免长会话 413 超时。",
+      "tags": [
+        "AaaS",
+        "阿里",
+        "Qwen",
+        "Managed Agent"
+      ]
+    },
+    {
+      "title": "阿里腾讯迎 AI 盈利拐点 估值修复行情启动（WorkBuddy 年化超 5 亿美元）",
+      "url": "https://www.cfi.net.cn/newspage.aspx?id=20261212000362&client=phone",
+      "source": "中财网 CFi.CN",
+      "publishedAt": "2026-12-12T15:11:54+08:00",
+      "summary": "中财网汇总财报与机构研报指出阿里云+AI 实验室预计 27 财年下半年扭亏，腾讯 WorkBuddy 11 月中旬 7 天年化收入已破 5 亿美元并深度打通企业微信。",
+      "tags": [
+        "AaaS",
+        "腾讯",
+        "阿里",
+        "WorkBuddy",
+        "Commercialization"
+      ]
+    },
+    {
+      "title": "走进千行百业，AI 需要一套全球通用语言（豆包手机助手 vs 阶跃星辰 A2A）",
+      "url": "https://www.guancha.cn/kegongliliang/2026_12_12_912039.shtml",
+      "source": "观察者网",
+      "publishedAt": "2026-12-12T16:12:36+08:00",
+      "summary": "对比字节豆包手机助手遭 155 款主流 App 禁止自动化操作与阶跃星辰 STEPX Neo 依托微信 A2A 与支付宝授权合作的不同路径，剖析跨应用交互标准现状。",
+      "tags": [
+        "AaaS",
+        "字节跳动",
+        "豆包",
+        "A2A",
+        "Ecosystem"
+      ]
+    },
+    {
+      "title": "ChatCut 2026-12-12 更新：Avatar 6/V 2K、Agent Plugin 与桌面端 0.12.16 接入 GPT-6.3-Astra",
+      "url": "https://chatcut.io/zh/docs/changelog/2026-12-12-avatar-6-credits-ledger-desktop-0-12-16-dual-screen-scaling",
+      "source": "ChatCut 更新日志",
+      "publishedAt": "2026-12-12",
+      "summary": "ChatCut 12 月 12 日全端与 Agent Plugin 上线数字人 Avatar 6/V 2K、修复停止 Agent 后后台任务复活与项目记忆串库，桌面端 0.12.16 内置 Codex 升至 0.177.3 支持 GPT-6.3-Astra。",
+      "tags": [
+        "AaaS",
+        "ChatCut",
+        "Video Agent"
+      ]
+    },
+    {
+      "title": "Claude Platform Release Notes (Dec 11 Compliance API chan_* deletion)",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "source": "Claude Platform Docs",
+      "publishedAt": "2026-12-11",
+      "summary": "24–72h 补录：Anthropic Compliance API 支持删除新版项目体验中的 chan_* 项目并连带清理其远端托管会话（详见 Claude 专题页）。",
+      "tags": [
+        "观察池",
+        "AaaS",
+        "Anthropic",
+        "Compliance"
+      ]
+    },
+    {
+      "title": "How to choose the right architecture for your AI agents (GKE Agent Substrate & AX)",
+      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/choose-the-right-topology-for-ai-agents",
+      "source": "Google Cloud Blog",
+      "publishedAt": "2026-12-11T09:48:17+08:00",
+      "summary": "24–72h 补录：Google Cloud 发布 GKE Agent Substrate（GA）与 Agent Executor（AX 预览版）部署拓扑架构，支持声明式 Task 与 Workspace 快照跨本地与 GKE 一键迁移。",
+      "tags": [
+        "观察池",
+        "AaaS",
+        "Google Cloud",
+        "GKE",
+        "Sandbox"
+      ]
+    },
+    {
+      "title": "Track agent failures with continuous insights in Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/",
+      "source": "AWS Machine Learning Blog",
+      "publishedAt": "2026-12-11T03:11:01+08:00",
+      "summary": "24–72h 补录：Amazon Bedrock AgentCore 推出连续故障追踪洞察，实现跨时间序列追踪同源 Agent 故障率波动并评估 Prompt/工具迭代效果。",
+      "tags": [
+        "观察池",
+        "AaaS",
+        "AWS",
+        "AgentCore",
+        "Observability"
+      ]
+    },
+    {
+      "title": "Amazon Neptune announces NeptuneMemory, open source persistent memory for AI agents",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/neptunememory-amazon-neptune/",
+      "source": "AWS What's New",
+      "publishedAt": "2026-12-10T23:07:00+08:00",
+      "summary": "24–72h 补录：AWS 开源基于图谱的跨会话跨团队 Agent 共享持久化记忆 MCP 服务 NeptuneMemory，支持 Kiro CLI、Claude Code、Codex 与 Cursor。",
+      "tags": [
+        "观察池",
+        "AaaS",
+        "AWS",
+        "Agent Memory"
+      ]
+    },
+    {
+      "title": "Meta expands Muse AI agent to Adobe, HubSpot and Zendesk & Meta One tests",
+      "url": "https://mlq.ai/news/meta-expands-muse-ai-agent-to-adobe-hubspot-and-zendesk-begins-meta-one-subscription-tests/",
+      "source": "MLQ.ai",
+      "publishedAt": "2026-12-11T08:48:00+08:00",
+      "summary": "24–72h 补录：Meta Muse 新增 Adobe、HubSpot、Zendesk、Xero 等 7 款商业 SaaS 集成，并在 Meta One（$14.99/月起）内测多至 20 人的团队工作区与更高配额。",
+      "tags": [
+        "观察池",
+        "AaaS",
+        "Meta",
+        "Muse",
+        "SaaS"
+      ]
+    },
+    {
+      "title": "Meta to block Instinct AI assistant on WhatsApp in India, US from December 14",
+      "url": "https://www.fonearena.com/blog/498618/meta-block-instinct-whatsapp-india-us.html",
+      "source": "FoneArena",
+      "publishedAt": "2026-12-11",
+      "summary": "24–72h 补录：Meta 确认自 12 月 14 日起在美印等市场封堵第三方 Agent Instinct 接入 WhatsApp（EU/巴西/土耳其因反垄断临时措施豁免，英国 CMA 已介入调查）。",
+      "tags": [
+        "观察池",
+        "AaaS",
+        "Meta",
+        "Instinct",
+        "Antitrust"
+      ]
+    },
+    {
+      "title": "langgenius/dify v1.21.0 Release (External Agents BYOA & fail-closed auth)",
+      "url": "https://github.com/langgenius/dify/releases/tag/1.21.0",
+      "source": "GitHub (langgenius/dify)",
+      "publishedAt": "2026-12-11T15:49:12+08:00",
+      "summary": "24–72h 补录：Dify v1.21.0 上线 External Agents (BYOA) 编排外部 A2A 智能体、MCP 宿主直连 OpenAPI、Chatflow 会话/工具调用限次及 DIFY_AGENT_API_TOKEN 强制 fail-closed 鉴权。",
+      "tags": [
+        "观察池",
+        "AaaS",
+        "Dify",
+        "A2A",
+        "Orchestration"
+      ]
+    },
+    {
+      "title": "mastra-ai/mastra @mastra/core@1.89.0 Release (Gateway Credits Awareness)",
+      "url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra%2Fcore%401.89.0",
+      "source": "GitHub (mastra-ai/mastra)",
+      "publishedAt": "2026-12-10T16:00:19+08:00",
+      "summary": "24–72h 补录：Mastra 发布 @mastra/core@1.89.0，上线 MastraGateway.fetchCredits() 实现 Agent 运行前余额预警与充值直链。",
+      "tags": [
+        "观察池",
+        "AaaS",
+        "Mastra",
+        "FinOps"
+      ]
+    },
+    {
+      "title": "AI 进入系统战：阿里合线，字节收权（豆包工作“AI 同事”与组织重构）",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34662523",
+      "source": "澎湃新闻",
+      "publishedAt": "2026-12-11T09:53:00+08:00",
+      "summary": "24–72h 补录：详解字节将 AI 资本开支上调至 2,000 亿+ 并由梁汝波直管 Seed、豆包工作上线独立企业身份“AI 同事”，对比阿里整合企业 AI 事业部与服务定价分化。",
+      "tags": [
+        "观察池",
+        "AaaS",
+        "字节跳动",
+        "阿里",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "DeepSeek Harness dsh-v0.3.0-rc.1 Release",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.1",
+      "source": "GitHub (deepseek-ai/deepseek-harness)",
+      "publishedAt": "2026-12-12T20:06:13+08:00",
+      "summary": "DeepSeek Harness 推出首个 0.3.0 候选版，整合 Web 扫码远程配对、cua-mcp 与飞书/企微/QQ/Telegram 插件及 Codex/Claude MCP 导入，但仍为本地/自托管执行面（详见开源专题页与 OpenAI 专题页）。",
+      "tags": [
+        "AaaS边界",
+        "DeepSeek",
+        "Coding Harness"
+      ]
+    },
+    {
+      "title": "earendil-works/pi commit 055ca33: Radius remote test & host waiting updates",
+      "url": "https://github.com/earendil-works/pi/commit/055ca33eb4acced6eeec9e6457d35a024a463403",
+      "source": "GitHub (earendil-works/pi)",
+      "publishedAt": "2026-12-13T10:46:10+08:00",
+      "summary": "Pi 主干推进 Radius 远程测试与高负载排队状态修复（同期落地 CodeMode 成员级 JSON Schema），继续演进“本地 Harness + 半托管控制面”边界（详见开源专题页）。",
+      "tags": [
+        "AaaS边界",
+        "Pi",
+        "Radius"
+      ]
+    },
+    {
+      "title": "anomalyco/opencode commit 33a4256: Experimental Persistent Reasoning & nested subagents",
+      "url": "https://github.com/anomalyco/opencode/commit/33a42563fd21c095b491908254dfa69ef4d19439",
+      "source": "GitHub (anomalyco/opencode)",
+      "publishedAt": "2026-12-13T05:00:25+08:00",
+      "summary": "OpenCode dev 主干接入 GPT-6.3 Astra Persistent Reasoning 与两级子智能体嵌套，仍属纯本地/自托管编码 Harness（详见开源专题页）。",
+      "tags": [
+        "AaaS边界",
+        "OpenCode",
+        "Coding Harness"
+      ]
+    },
+    {
+      "title": "openclaw/openclaw v2026.12.12-beta.2 Release",
+      "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.12-beta.2",
+      "source": "GitHub (openclaw/openclaw)",
+      "publishedAt": "2026-12-13T05:04:23+08:00",
+      "summary": "个人开源 Agent 平台 OpenClaw 在内置 Codex 运行时中支持 GPT-6.3 Astra Persistent Reasoning，属自托管个人执行架构（详见开源专题页）。",
+      "tags": [
+        "AaaS边界",
+        "OpenClaw",
+        "Coding Harness"
+      ]
+    },
+    {
+      "title": "bytedance/deer-flow commit d27b23e: ACP tool config binding & branch thread fixes",
+      "url": "https://github.com/bytedance/deer-flow/commit/d27b23eb744dc588cdb255c6de39720be1842863",
+      "source": "GitHub (bytedance/deer-flow)",
+      "publishedAt": "2026-12-13T11:06:31+08:00",
+      "summary": "字节跳动开源 SuperAgent 框架 DeerFlow 修复 ACP 工具配置绑定与分支会话图片路径重映射，属自托管开源 Harness。",
+      "tags": [
+        "AaaS边界",
+        "字节跳动",
+        "DeerFlow"
+      ]
+    },
+    {
+      "title": "davidondrej/cloudroom gui-v201 Release",
+      "url": "https://github.com/davidondrej/cloudroom/releases/tag/gui-v201",
+      "source": "GitHub (davidondrej/cloudroom)",
+      "publishedAt": "2026-12-13T08:06:26+08:00",
+      "summary": "跨 Harness 云端隔离工作区桌面客户端发布 gui-v201，支持单会话 Mac 权限授权与本地热加载 Skill（详见开源专题页）。",
+      "tags": [
+        "AaaS边界",
+        "Cloudroom",
+        "Coding Harness"
+      ]
+    },
+    {
+      "title": "Kimi 开放平台：托管智能体（Hosted Agents）定价文档",
+      "url": "https://platform.kimi.com/docs/pricing/hosted-agents.md",
+      "source": "Kimi API 开放平台",
+      "publishedAt": "",
+      "summary": "公开 Kimi 托管智能体的云沙箱（¥0.072/小时）+ 模型 token + 插件按次调用三段式计价公式，页面未标注独立更新时间戳。",
+      "tags": [
+        "日期未确认",
+        "月之暗面",
+        "Kimi",
+        "Pricing"
+      ]
+    },
+    {
+      "title": "OpenAI Developers: Agents API Overview",
+      "url": "https://developers.openai.com/api/docs/guides/agents-api/overview",
+      "source": "OpenAI Developers",
+      "publishedAt": "",
+      "summary": "官方 Agents API 定位与计费概览文档（托管 Codex harness 与会话恢复，按模型 API 费率计费），页面无独立发布时间戳。",
+      "tags": [
+        "日期未确认",
+        "OpenAI",
+        "Agents API"
+      ]
+    },
+    {
+      "title": "Google Play: Cue: Your Personal AI Agent (ai.manus.agents)",
+      "url": "https://play.google.com/store/apps/details?id=ai.manus.agents&hl=en",
+      "source": "Google Play / Manus",
+      "publishedAt": "",
+      "summary": "搜索索引显示 Manus 旗下个人自主代理 Cue 于 12 月 12 日更新，但商店页浏览受限且官网未列明细，暂以日期未确认留存观察。",
+      "tags": [
+        "日期未确认",
+        "观察池",
+        "Manus",
+        "Cue"
+      ]
+    },
+    {
+      "title": "RuntimeWire: Fred Hutch researcher accuses GPT-6.3 Astra of passing off synthetic data as real",
+      "url": "https://runtimewire.com/article/fred-hutch-researcher-accuses-openai-s-gpt-6-3-astra-of-passing-off-synthetic",
+      "source": "RuntimeWire",
+      "publishedAt": "2026-12-12",
+      "summary": "单一研究者在社交平台指控 Persistent 模式燃烧算力后返回伪造合成数据，因缺乏完整 trace 审计及官方回应，单列未证实传闻（详见 OpenAI 专题页）。",
+      "tags": [
+        "未证实传闻",
+        "OpenAI",
+        "Persistent Reasoning"
+      ]
+    },
+    {
+      "title": "TechCrunch: OpenAI reportedly sees major revenue slowdown",
+      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+      "source": "TechCrunch / WSJ (Secondary)",
+      "publishedAt": "2026-12-12",
+      "summary": "转引 WSJ 单一报道口径称 OpenAI 11 月企业级产品营收落后目标 42%、月增仅 1%，未获 OpenAI 官方证实（详见 OpenAI 专题页）。",
+      "tags": [
+        "未证实传闻",
+        "OpenAI",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "TRAE 中文社区 #611001: 豆包账号合并后账号无法登录",
+      "url": "https://forum.trae.cn/t/topic/611001",
+      "source": "TRAE 官方中文社区",
+      "publishedAt": "2026-12-13T09:15:52+08:00",
+      "summary": "12 月 9 日发起并在 12 月 13 日再获追问的账号合并登录障碍个例反馈贴，未见官方公告确认系统性异常。",
+      "tags": [
+        "未证实传闻",
+        "字节跳动",
+        "TRAE"
+      ]
+    },
+    {
+      "title": "Cloudflare Workers AI: Introducing Clef 2 open-weight decision model",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
+      "source": "Cloudflare Changelog",
+      "publishedAt": "2026-12-12T01:00:00+08:00",
+      "summary": "Cloudflare 在 Workers AI 上线 Apache 2.0 开源 57B MoE 多模态决策模型 @cf/cloudflare/clef-2（100ms 延迟、输入 $0.24/M、输出免费），为 Agent 路由提供底层 MaaS 能力。",
+      "tags": [
+        "邻近信号",
+        "Cloudflare",
+        "Workers AI",
+        "MaaS"
+      ]
+    },
+    {
+      "title": "DeepSeek、Kimi、MiniMax 等多家大模型厂商与华为昇腾达成合作",
+      "url": "https://www.ithome.com/1/041/108.htm",
+      "source": "IT之家",
+      "publishedAt": "2026-12-13T10:53:45+08:00",
+      "summary": "2026 昇腾开源软件大会披露 MiniMax M4（MFlashKV 降 KV 显存 4 倍）、Kimi K3.1 Pro 超节点 0Day 适配及中电信大模型共建开源算子生态，属底层推理算力信号。",
+      "tags": [
+        "邻近信号",
+        "华为昇腾",
+        "DeepSeek",
+        "Kimi",
+        "MiniMax"
+      ]
+    },
+    {
+      "title": "Cloudflare Shares Page Data With AI Services by Default",
+      "url": "https://www.thekeyword.co/news/cloudflare-page-insights-ai-default",
+      "source": "The Keyword",
+      "publishedAt": "2026-12-12",
+      "summary": "报道 Cloudflare 将自 2027 年 1 月 15 日起默认向合作 AI/搜索服务共享页面元数据并预告 Cloudflare-Verifier，属外部内容发现与抓取治理基础设施信号。",
+      "tags": [
+        "邻近信号",
+        "Cloudflare",
+        "Web Infrastructure"
+      ]
+    }
+  ]
+}
