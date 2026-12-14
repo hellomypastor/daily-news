@@ -1,0 +1,1417 @@
+{
+  "slug": "open-source",
+  "title": "今日 AI / Agent 开源项目与技术博客精选",
+  "description": "经过时效验证的 AI、Agent、LLM 开源项目、技术博客与研究精选。",
+  "tags": [
+    "AI",
+    "Agent",
+    "Open Source",
+    "LLM"
+  ],
+  "order": 30,
+  "updatedAt": "2026-12-14T12:06:39+08:00",
+  "scan": {
+    "checkedSources": [
+      "github.com/cline/cline",
+      "github.com/badlogic/pi-mono -> github.com/earendil-works/pi",
+      "github.com/deepseek-ai/deepseek-harness (repo + discussions + deepseek-ai org)",
+      "github.com/sst/opencode -> github.com/anomalyco/opencode",
+      "github.com/paul-gauthier/aider -> github.com/Aider-AI/aider",
+      "github.com/continuedev/continue",
+      "github.com/RooCodeInc/Roo-Code",
+      "github.com/QwenLM/qwen-code",
+      "github.com/can1357/oh-my-pi",
+      "github.com/garrytan/gstack",
+      "github.com/stablyai/orca",
+      "github.com/ruvnet/ruflo",
+      "github.com/BytePioneer-AI/codex-host",
+      "github.com/langchain-ai/deepagents",
+      "github.com/pydantic/pydantic-ai",
+      "github.com/google-gemini/gemini-cli",
+      "github.com/openai/codex",
+      "github.com/vercel/eve",
+      "github.com/mastra-ai/mastra",
+      "github.com/bytedance/deer-flow",
+      "github.com/HKUDS/nanobot",
+      "github.com/MervinPraison/PraisonAI",
+      "github.com/langbot-app/LangBot",
+      "github.com/weave-os/router",
+      "github.com/pingdotgg/t3code",
+      "github.com/davidondrej/cloudroom",
+      "github.com/mksglu/context-mode",
+      "github.com/CopilotKit/OpenBot",
+      "github.com/lidge-jun/opencodex",
+      "github.com/ag2ai/ag2",
+      "github.com/awslabs/aidlc-workflows",
+      "github.com/magnitudedev/magnitude",
+      "github.com/google/anneal",
+      "github.com/A79-ai/ampup-memory",
+      "github.com/NousResearch/hermes-agent",
+      "github.com/vllm-project/vllm",
+      "github.com/vllm-project/vllm-omni",
+      "github.com/sgl-project/sglang",
+      "github.com/ggml-org/llama.cpp",
+      "github.com/unslothai/unsloth",
+      "github.com/ollama/ollama",
+      "github.com/huggingface/trl",
+      "github.com/huggingface/transformers",
+      "github.com/zed-industries/zed",
+      "github.com/zed-industries/gpui",
+      "github.com/trending?since=daily (overall, python, typescript)",
+      "news.ycombinator.com (search & browse)",
+      "huggingface.co/papers & huggingface.co/blog (search & browse)",
+      "arxiv.org/list/cs.AI/new & cs.SE/new (search & browse)",
+      "pi.dev/changelog, opencode.ai/data/, cline.bot/blog (search & browse)",
+      "simonwillison.net, air.security, binary.ninja, modal.com/blog, blog.trailofbits.com, jyn.dev, seangoedecke.com, jnidzwetzki.github.io, zoep.github.io, philipotoole.com, sid.ai (search & browse)"
+    ],
+    "failedSources": [
+      "registry.npmjs.org & pypi.org direct HTTP checks blocked by VM sandbox DNS/egress (checked via web search instead)",
+      "huggingface.co/blog/feed.xml, export.arxiv.org, hn.algolia.com direct curl/urllib DNS blocked by VM sandbox egress (supplemented via web search & browse)",
+      "ajaychavda.com original post URL not indexed in search (verified via HN thread 50872677)",
+      "simonwillison.net/2026/Dec/14/ inaccessible / no Dec 14 post published yet",
+      "arxiv.org/list/cs.AI/new & huggingface.co/papers still at Fri 2026-12-11 batch as of 2026-12-14 11:08 +08:00"
+    ],
+    "candidateCount": 140,
+    "secondPass": false
+  },
+  "content": "本页记录 **2026-12-14**（基准窗口：2026-12-13 11:13 +08:00 至 2026-12-14T11:14:24+08:00，并补采近 48 小时未重复收录重点）开源 AI、Coding Agent Harness、推理基础设施、GitHub Trending、Hacker News 热议与论文进展。除特别注明外，所有时间均已换算为 `Asia/Shanghai`（`+08:00`）。\n\n## 今日概览\n\n过去 24 小时开源 Coding Agent 与推理基础设施呈现三条明确主线：\n1. **Harness 工程重心全面转向「持久状态、熔断治理与插件安全门控」**：**OpenCode** `dev` 分支在单日合入 40+ 提交，将 `Persistent` 模式指令保留进会话上下文、用 `plugin.toml` 能力门控与可信提示替代旧 `.cjs` 插件，并落地确定性 SSE 重同步状态机；**Qwen Code v0.30.0** 推出 `worktree` 子会话隔离、256 工作区流式检索与 Hook 会话级熔断器；**Pi**（`earendil-works/pi`）在 `chord` 推出 `watch()` 首次失败继续等待的破坏性变更，并在 `p4` / `pi-env` 落地 Windows 命名管道命令通道、key vault 与 Rust 1.100.1 daemon；**Pydantic AI** 则连发两项安全隔离提交，将 `!` 输出降格为不可信数据并限制 `SKILL.md` 注入权限。\n2. **「Markdown 软约束失效 → 确定性门控」成全行业焦点**：**HN** 热议《Opus and Sonnet keep breaking written rules in skills》（109 分）与 **AI Hulud** 蠕虫直接投毒 `.claude`/`.gemini`/`.cursor` 配置感染约 385 个仓库的实战威胁；论文侧 **GoodCodeBench** 披露 90.6% 编译过测的 AI 补丁仍有 51.9% 过不了真实代码审查，**arXiv:2612.12229** 指出 Coding Agent 对流程规范的遵循率仅 38.4%–52.5%，推动 **Safe C v0.5.12**、**Google Anneal** 并发证明与各类 Hook/CI 机械门控迅速升温。\n3. **推理与硬件协同持续精细化**：**Hugging Face** 公开 `tperf`（`transformers-perf`）无噪声测试基准并消除 `generate()` 同步等待，使编译后 Gemma-3-1B 延迟下降 **15.2%**；**vLLM** 校准 MiniMax-M3 NVFP4 SM107 解码精度并引入 HiSparse 自动主机内存配置；**SGLang** 接入 FlashInfer 0.7.7、Bolt E4B NVFP4 DFlash 与最短 Prefill 优先调度；**Unsloth** 上线 Qwen4 解码 CUDA Graphs；**Modal** 公开针对 NVIDIA Rubin（VR200）的 die-local 核优化详情。\n\n---\n\n## Coding Agent / Harness 雷达\n\n> 按 `03-open-source.md` 强制分级核查 Tier 1 与 Tier 2；**Aider**（`Aider-AI/aider`，最近提交 2026-05-22，稳定版 `v0.86.0` / tag `v0.86.2`）、**Continue**（`continuedev/continue`，最近推送 2026-12-09，稳定版 `v2.1.0-vscode`）与 **Roo Code**（`RooCodeInc/Roo-Code`，仓库已归档，最终版 `v3.54.0`）本周期均无新发布或新提交，故不虚构雷达行。**DeepSeek Harness** 主分支自 `dsh-v0.3.0-rc.1`（2026-12-12 20:06）后无新提交，但社区 Discussions 当日高度活跃，单列跟踪。\n\n| 项目 | 层级 | 昨日以来核心变动 | 机制维度 | 主源链接 |\n|---|---|---|---|---|\n| **Cline** (`cline/cline`) | Tier 1 | 稳定版仍为 `v4.1.28`；`main` 新增 `df56020`（PR #16094）清除桌面端无推理支持模型的残留 thinking level | 模型路由 / 桌面状态 | [Cline #16094](https://github.com/cline/cline/commit/df56020eed56a6f375e39f04746968d41d0b4df6) |\n| **Pi Coding Agent** (`earendil-works/pi`，`badlogic/pi-mono` 重定向) | Tier 1 | 发布仍停在 `v1.10.0`，`main` 大量演进：`ERNDL-1797` `chord.watch()` 首次失败等待（breaking change）；`#13085` 保留已替换会话 OAuth 刷新；`#13102/#13103` 禁 PowerShell 7 遥测；`ERNDL-1059` Windows key vault & 命名管道；`#13107` Rust 1.100.1 `pi-env` daemon；`ERNDL-1783` 统一工具文件查找 | Agent 运行时 / 权限沙箱 / Windows 工具执行 | [ERNDL-1797](https://github.com/earendil-works/pi/commit/e28c087454b5a52b0a223cecfdd1119893724aa5) · [#13085](https://github.com/earendil-works/pi/commit/7c02f8a91fd86e0f13d0c64e7234e6ee9447349f) · [ERNDL-1059](https://github.com/earendil-works/pi/commit/40b07a12529bba7f74ad932c9de63e4d0db5bdff) |\n| **DeepSeek Harness** (`deepseek-ai/deepseek-harness`) | Tier 1 | `master` 仍停留在 `dsh-v0.3.0-rc.1`；当日新增 10 项社区 Discussions，聚焦 Lane 拒绝次数熔断护栏（`#15561`）、0.3 图像接口更名兼容（`#15565`）、macOS `tccd` 卡死（`#15562`）、Windows CUA 14×7 截图校验偏差（`#15560`）与用量未鉴权返回 0（`#15564`） | 工具预算护栏 / 插件生态 / CUA 反馈 | [DSH #15561](https://github.com/deepseek-ai/deepseek-harness/discussions/15561) · [DSH #15565](https://github.com/deepseek-ai/deepseek-harness/discussions/15565) |\n| **OpenCode** (`anomalyco/opencode`，`sst/opencode` 重定向) | Tier 2 | 稳定版为 `v2.5.1`，`dev` 分支日增 40+ 提交：`#70814` 保持 `Persistent` 模式指令在上下文中；`#705xx` 引入 `plugin.toml` 能力门控与本地 sidecar Psychoscript 插件；`#70741` 确定性 SSE 重同步；`#70782` 插件路径/stderr 加固；`#70817` `sidebar.footer` 槽位；`#70731/#70723` Bedrock Converse 音视频输入；`opencode.ai/data/` 显示 DeepSeek V4.1 Flash 以 7 日 180T tokens 居首 | 上下文保留 / 插件沙箱 / 桌面端重同步 / 模型路由 | [#70814](https://github.com/anomalyco/opencode/commit/246406ac53d84de20b6c0be60d485757d8c130bb) · [plugin.toml](https://github.com/anomalyco/opencode/commit/1f2a9f5c74f6cae7803606f084feb3e5ec51a158) · [#70741](https://github.com/anomalyco/opencode/commit/62bb9a3b595226d3756de2f0d1fc5f7e23a83615) · [OpenCode Data](https://opencode.ai/data/) |\n\n> **生态雷达简报（近 24 小时有实质版本/提交的延伸项目）**：\n> - **Qwen Code `v0.30.0` & SDK `v0.1.52`**：支持 `isolation: \"worktree\"` 子会话、Daemon 128 并发上限与 Hook 熔断器，随后在 `https://github.com/QwenLM/qwen-code/commit/0ca282b4c27e8032a1421d7aab512cbac358a8fe` 开放挂起会话修改审批策略。\n> - **gstack `v1.111.1.0` / `v1.111.2.0`**：默认对无人值守 Codex worker 锁死 `high` 推理档并拒绝未显式开启的 `persistent` 模式，热修复收紧 fail-closed 检查。\n> - **Oh My Pi `main`**：PR `#22812` 修复恢复与检查点跨越 `/clear` 边界的问题，并优化局部 transcript 渲染。\n> - **Pydantic AI**：`#17107` 将 Pax `!` 输出标为不可信数据，`a710693` 降低 `SKILL.md` 注入权限。\n> - **Orca `v1.4.309` / Codex Host `v0.46.0-rc.2` / Cloudroom `gui-v202` / t3code `20261214.6183` / Context Mode `v2.2.20`**：桌面与多代理编排端持续推进跨 Harness 会话交接、22 个 Harness 免终端登录、Codex 828k 上下文限制及非阻塞本地索引。\n\n---\n\n## 已验证亮点\n\n1. **Qwen Code v0.30.0 发布并开放挂起会话动态改签审批策略**  \n   - **是什么**：阿里通义发布 `Qwen Code v0.30.0`、配套 `sdk-typescript-v0.1.52` 与 `desktop-v0.30.0`，并在发布后继续向 `main` 合入 Managed Agent 审批策略提交。  \n   - **关键技术细节**：本地子会话支持 `isolation: \"worktree\"` 从父会话已提交 `HEAD` 拉出独立工作树；`qwen serve` 按默认每进程 8 会话在多个 ACP 子进程间分片（`--max-sessions-per-child`）；单工作区默认并发活跃会话上限由 32 升至 128；Hook 系统引入持久化单点禁用、会话级熔断器（circuit breaker）与只读健康诊断；发布后 `https://github.com/QwenLM/qwen-code/commit/0ca282b4c27e8032a1421d7aab512cbac358a8fe` 进一步允许处于干净空闲挂起状态的会话变更审批策略。  \n   - **为什么重要**：将多代理并行编辑的 Git 隔离与高并发 ACP 服务端调度正式收拢到默认配置，同时通过 Hook 熔断避免异常外挂拖垮主循环。  \n   - **来源与时效**：GitHub Releases (`2026-12-14 02:52 +08:00` / `10:16 +08:00`) — [v0.30.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0) · [sdk-typescript-v0.1.52](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.52) · [0ca282b4c2](https://github.com/QwenLM/qwen-code/commit/0ca282b4c27e8032a1421d7aab512cbac358a8fe)（已验证）。\n\n2. **OpenCode `dev`：Persistent 上下文固化、plugin.toml 能力门控与确定性 SSE 重同步**  \n   - **是什么**：`anomalyco/opencode` 虽尚未打 `v2.5.1` 之后新 tag，但在 24 小时内于 `dev` 分支密集落地核心上下文、插件沙箱与桌面端更新管线改造。  \n   - **关键技术细节**：`#70814` 确保 `Persistent` 模式指令持续保留在会话上下文中；`1f2a9f5c` 与 `0038c6b8` 废除旧式 Electron/Solid `.cjs` GUI 包，转为校验 `plugin.toml` 声明能力并弹出权限确认的 `Tier::Package` 与本地 sidecar Psychoscript 插件；`#70741` 用确定性状态机重构桌面端 SSE 重连与无锁排空；`#70782` 加强工作区路径校验与 stderr 捕获；`#70731`/`#70723` 让 Bedrock Converse 支持音频与视频输入。同时 [opencode.ai/data/](https://opencode.ai/data/) 截至 12-14 统计近 7 日 DeepSeek V4.1 Flash 占 180T tokens（远高于次席 Muse Ember 1.1 的 32T）。  \n   - **为什么重要**：面对插件生态扩张（参见同日 HN 热议 AI Hulud 配置投毒），OpenCode 率先把桌面扩展从任意 JS 执行收紧为 `plugin.toml` 能力授权模型。  \n   - **来源与时效**：GitHub `anomalyco/opencode` (`2026-12-13 19:51` 至 `2026-12-14 10:53 +08:00`) — [#70814](https://github.com/anomalyco/opencode/commit/246406ac53d84de20b6c0be60d485757d8c130bb) · [plugin.toml](https://github.com/anomalyco/opencode/commit/1f2a9f5c74f6cae7803606f084feb3e5ec51a158) · [#70741](https://github.com/anomalyco/opencode/commit/62bb9a3b595226d3756de2f0d1fc5f7e23a83615) · [OpenCode Data](https://opencode.ai/data/)（已验证）。\n\n3. **Hugging Face 工程实录：无噪声测试宿主机 + `tperf` 抓出 `generate()` 隐性同步瓶颈（-15.2% 延迟）**  \n   - **是什么**：Hugging Face 团队（Tarek Ziadé 等）发布 `transformers-perf`（`tperf`）工程实践长文，公开用无噪声 Ubuntu 镜像排查编译模式 GPU 空转的方法论。  \n   - **关键技术细节**：通过屏蔽 35 项后台定时任务（`unattended-upgrades`、`snapd`、`irqbalance` 等）、使用 `isolcpus=managed_irq` 保留多线程调度并锁定 A10G 1500 MHz SM 频率压低方差；在编译态 Gemma-3-1B 上用 `torch.cuda.set_sync_debug_mode(\"warn\")` 与 CUPTI 捕获发现 `generate()` 停止检查每 token 产生 2.27 次 host sync、51% kernel 启动撞上空队列，致使 GPU 空闲 **29%**；PR `#51485` 延迟停止检查并保持首 token 立即流式输出后，空闲占比降至 **14%**，端到端延迟降 **15.2%**（ITL 降 **16.0%**，吞吐由 114.3 升至 134.9 tokens/s）。  \n   - **为什么重要**：揭示在 CUDA Graphs 编译后瓶颈由 Python 调度转为隐式 `.item()`/`bool()` 同步的普遍陷阱，并提供可直接在 CI 门禁复用的定量排查工具。  \n   - **来源与时效**：Hugging Face Blog (`2026-12-13`) — [Is your GPU hungry?](https://huggingface.co/blog/huggingface/is-your-gpu-hungry-finding-idle-time-in-transforme)（已验证）。\n\n4. **Pydantic AI 与 gstack / Oh My Pi 的安全与会话边界加固**  \n   - **是什么**：多款主流 Agent 框架在过去 24 小时同步修补提示注入提权、上下文跨边界污染与无人值守推理失控问题。  \n   - **关键技术细节**：`pydantic/pydantic-ai` 在 `#17107` 将 Pax `!` 命令输出明确标注为不可信数据而非用户 prompt 注入，并在 `a710693` 将 `SKILL.md` 以技能权限上下文而非用户意图发送；`can1357/oh-my-pi` 合入 PR `#22812` 确保崩溃恢复、检查点与步骤进度严格尊重 `/clear` 边界；`garrytan/gstack` `v1.111.1.0`/`v1.111.2.0` 对后台 `gstack-crew` Codex worker 强制设置 `high` 并拦截未经明确 opt-in 的 `persistent` 模式，防范账单与超时失控。  \n   - **为什么重要**：直接回应本周社区集中爆发的 skill 越权与长会话状态污染痛点，将防护落进 Harness 运行时边界。  \n   - **来源与时效**：GitHub (`2026-12-13 11:23` 至 `2026-12-14 08:24 +08:00`) — [Pydantic AI a581381](https://github.com/pydantic/pydantic-ai/commit/a581381c2b12c5e62c3c5ca2b2fcbeb7ef6e253f) · [Oh My Pi #22812](https://github.com/can1357/oh-my-pi/commit/145bd7ac084a8d430b1124523faace1d8a80fd1b) · [gstack v1.111.2.0](https://github.com/garrytan/gstack/releases/tag/v1.111.2.0)（已验证）。\n\n5. **Safe C / Safe C++ `safe-c-v0.5.12` 与 Google Anneal 形式化并发验证进展**  \n   - **是什么**：编译期内存安全与形式化验证双双放出实质更新，面向 C/C++ 与 Rust 系统代码消除运行时隐患。  \n   - **关键技术细节**：`safe-c-project/safe-c`（524★）在不修改 gcc/clang/MSVC 产物的情况下以 `-fsyntax-only` 检查 ISO C/C++ 子集，官方报告核心 46 条安全规则已在 Lean 完成可靠性证明、`v0.5.12` 补齐 `static_cast<T&&>` / `std::forward` 后使用漏洞校验（`#253`）及 glibc 2.44 兼容性；同时 `google/anneal` 提交 `9a8857a` 完成 futex mutex 全线程交错 fault/deadlock freedom 证明，并在 `#1074` 加入并发 Tree Borrows 模型。  \n   - **为什么重要**：当 AI 编码大量产出自托管底层代码时，可挂入 CI 的形式化/编译期安全基座正成为比代码审查更可靠的最后闸门。  \n   - **来源与时效**：GitHub (`2026-12-14 06:38` / `07:46 +08:00`) — [safe-c-v0.5.12](https://github.com/safe-c-project/safe-c/releases/tag/safe-c-v0.5.12) · [Anneal 9a8857a](https://github.com/google/anneal/commit/9a8857a5710a4b8067cb690a01d28c2938823478)（已验证）。\n\n6. **Ruflo v3.88.0 & DeepAgents 0.2.24：跨平台 Hook、真实流式用量与服务级 MCP 权限**  \n   - **是什么**：两大热门多代理编排与代码执行工具发布实操修复版本。  \n   - **关键技术细节**：`ruvnet/ruflo v3.88.0` 彻底清除内联 hook 中会被 Windows Volta `cmd.exe` shim 截断的 `||` 操作符；不再因价格表缺失最新模型（如新款 Claude）而在 API 成功后抛错，并对 OpenAI/Gemini 流式返回记录真实 token 用量；`ruflo embeddings init` 强制校对真实向量维度并拒绝对 `../` 路径写盘。`langchain-ai/deepagents` 发布 `deepagents-code==0.2.24`，为编程式工具调用（PTC）allowlist 补充服务级 MCP 选择器（`#8317`）。  \n   - **为什么重要**：解决了开发者在 Windows 垫片环境、快速上新模型计费以及精细化 MCP 权限白名单中的高频故障。  \n   - **来源与时效**：GitHub Releases (`2026-12-13 16:17` / `2026-12-14 10:50 +08:00`) — [Ruflo v3.88.0](https://github.com/ruvnet/ruflo/releases/tag/v3.88.0) · [deepagents-code==0.2.24](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code%3D%3D0.2.24)（已验证）。\n\n7. **主流推理引擎 24h 集体冲刺：MiniMax-M3 NVFP4、Bolt E4B DFlash 与 Qwen4 CUDA Graphs**  \n   - **是什么**：`vLLM`、`vLLM-Omni`、`SGLang`、`Unsloth`、`llama.cpp` 与 `Ollama` 在 12 月 14 日凌晨至上午密集落地硬件内核与调度改进。  \n   - **关键技术细节**：**vLLM** 在 `#68284` 将 MiniMax-M3 NVFP4 indexer 参考实现对齐 SM107 解码精度，合入 HiSparse `auto_total_host_mem_gib` 与 RL 线程化锁页分片张量摘要 `#70719`；**vLLM-Omni** 合入 `#12178` 原生双工 `Magenta RealTime 3` 服务；**SGLang** 升级 FlashInfer 0.7.7（`#56906`），新增 `Bolt E4B NVFP4 DFlash` 检查点支持（`#46906`）及 shortest-prefill-first 优先级调度（`#54313`）；**Unsloth** 为 Qwen4 启用基于主机内存 n-gram 表的 decode CUDA Graphs 并让 2xT4 借层运行 FLUX.3 Klein 提速 31%–36%；**llama.cpp** 增加 OpenCL A7 DP4A 量化 GEMM（`#32510`）与 SYCL ESIMD 独立设备镜像（`#34190`）；**Ollama** 新增 Nemotron Bolt（`#20464`）及 MLX Qwen MoE Metal 路由内核（`#20340`）。  \n   - **为什么重要**：FP4/NVFP4 量化投机解码（DFlash）、跨端 CUDA Graphs 与非 CUDA 后端（OpenCL/SYCL/MLX/ROCm/NPU）正同步追平一线旗舰模型吞吐。  \n   - **来源与时效**：GitHub Commits (`2026-12-14 03:51`–`10:41 +08:00`) — [vLLM 7dbd4e0](https://github.com/vllm-project/vllm/commit/7dbd4e0748c479dc6b6d4f9f16d96e1a9064a8ea) · [vLLM-Omni 4f0c911](https://github.com/vllm-project/vllm-omni/commit/4f0c91167f5743571a9380ff98ce6f436037e429) · [SGLang f6828b4](https://github.com/sgl-project/sglang/commit/f6828b43ce48da73ede67729160b076183aaa088) · [Unsloth 935482f](https://github.com/unslothai/unsloth/commit/935482f2345cc26c6398970bdae75d4a2d43e6c0) · [llama.cpp 9e3fbd3](https://github.com/ggml-org/llama.cpp/commit/9e3fbd30fd3a8d5e4d09049115a1a2289b29d168) · [Ollama 6c4c2f5](https://github.com/ollama/ollama/commit/6c4c2f5299689ae20fda5a140368c459159185e8)（已验证）。\n\n8. **RSCode v1.150.0.1（Rust + GPUI 重建 VS Code）与 Pirate Face CLI v0.3.0（BitTorrent 分发开放权重）**  \n   - **是什么**：两款底层基础设施级桌面与分发工具在过去 24 小时登顶社区讨论。  \n   - **关键技术细节**：`rokartur/rscode`（5,133★，Apache-2.0）使用 Rust 与 GPUI 逐模块重现 VS Code 1.150.0 工作台并通过 Bun 运行原版插件，发布首个更名 RSCode 后的 Windows x64/arm64 稳定版；`pirateface/pirateface_cli v0.3.0`（110★，MIT）截获 `hf download` 改从 P2P Swarm 拉取开放权重并对 Hugging Face SHA-256 校验，新版本支持 Range 并行回源、分片并行校验及 Canonical Packing Standard v1。  \n   - **为什么重要**：一方面展示 Rust/GPUI 正成为重构重型桌面 IDE 的新选项，另一方面回应业界对中心化权重托管单点风险（参看 Oathbreaker-AI 备份指南）的 P2P 探索。  \n   - **来源与时效**：GitHub Releases (`2026-12-13 08:15` / `23:04 +08:00`) — [RSCode v1.150.0.1](https://github.com/rokartur/rscode/releases/tag/v1.150.0.1) · [Pirate Face v0.3.0](https://github.com/pirateface/pirateface_cli/releases/tag/v0.3.0)（已验证）。\n\n9. **多 Harness 统一控制平面爆发：Codex Host v0.46.0-rc.2、Orca v1.4.309 与 Cloudroom gui-v202**  \n   - **是什么**：第三方桌面与移动端 Agent 编排壳正在围绕多 Harness 账号隔离、云沙箱与移动端遥控快速演进。  \n   - **关键技术细节**：`BytePioneer-AI/codex-host` 连续推出 `v0.45.0`（支持跨 Harness 同标签页交接、群聊上下文压缩与适配 DSH `0.3.0-rc.1`）与 `v0.46.0-rc.2`（22 个外部 Harness 免终端登录、分组配额与 Codex 限流重置卡兑换）；`stablyai/orca v1.4.309` 兼容 `agy` 1.5 登录态判别计费来源并内置免配置代码跳转与 Vim 模式；`davidondrej/cloudroom gui-v202` 开放 Codex 828k 上下文限制调节并让 Hermes 运行于云端沙箱。  \n   - **为什么重要**：开发者不再绑定单一厂商 CLI，跨 Claude Code、Codex、Pi、Hermes 与 DSH 的统一凭证/会话路由层正快速成熟。  \n   - **来源与时效**：GitHub Releases (`2026-12-13 18:09` 至 `2026-12-14 09:20 +08:00`) — [Codex Host v0.46.0-rc.2](https://github.com/BytePioneer-AI/codex-host/releases/tag/v0.46.0-rc.2) · [Orca v1.4.309](https://github.com/stablyai/orca/releases/tag/v1.4.309) · [Cloudroom gui-v202](https://github.com/davidondrej/cloudroom/releases/tag/gui-v202)（已验证）。\n\n---\n\n## GitHub Trending\n\n> 以下严格按 **2026-12-14 11:02 +08:00** GitHub Daily Trending 页面快照（总榜、Python、TypeScript）如实记录总星标与单日增量（过滤纯娱乐/非技术仓库），已于 12-12/13 收录且无新增量动态的项目如实标注复用情况、不在本页来源重复建项。\n\n### 今日概览（总榜 / Python / TypeScript 焦点）\n\n| 仓库 | 榜单与语言 | 总星标 | 今日增量 | 项目定位与近 24h 实质变动 | 链接 |\n|---|---|---:|---:|---|---|\n| **mksglu/context-mode** | 总榜 #1 · JS | 39,231 | +1,059 | 11 个编码 Agent 本地上下文压缩与 SQLite FTS5 沙箱插件；12-14 发布 `v2.2.20`（先回传 `ctx_*` 响应再异步建索引） | [v2.2.20](https://github.com/mksglu/context-mode/releases/tag/v2.2.20) |\n| **heygen-com/hyperframes** | TS 榜 · TS | 102,136 | +2,731 | HeyGen 开源 HTML→MP4 AI 视频编辑器（适配 Claude Code/Codex）；12-14 发布 `v0.10.42` 加速模糊与 WebM 渲染 | [v0.10.42](https://github.com/heygen-com/hyperframes/releases/tag/v0.10.42) |\n| **hindsightai/hindsight** | Python 榜 · Python | 72,617 | +804 | 可学习 Agent 记忆系统（MIT）；12-14 加固 AI-review 门禁防误报与路径验证 | [hindsight](https://github.com/hindsightai/hindsight) |\n| **langbot-app/LangBot** | Python 榜 · Python | 24,481 | +798 | 跨飞书/企微/Telegram/Discord 对话式 Agent 平台；12-14 提交 `f490f8c` 精简 localagent 循环与 Host 计数 | [f490f8c](https://github.com/langbot-app/LangBot/commit/f490f8c9dc6efdeae9dcf47ad36747e1e915ee0c) |\n| **NousResearch/hermes-agent** | 总榜/Python · Python | 271,725 | +576 | 12-13 已收录稳定版 `v1.0.3`；当日继续释出 `canary.20261213T065224Z-v1.0.3` | [Canary](https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261213T065224Z-v1.0.3) |\n| **CopilotKit/OpenBot** | TS 榜 · TS | 15,720 | +283 | 自托管企业 AI 同事工作区；12-14 发布 `v1.2.22` 为敏感撤销与凭证解绑加二次确认 | [v1.2.22](https://github.com/CopilotKit/OpenBot/releases/tag/v1.2.22) |\n| **VectifyAI/PageIndex** | Python 榜 · Python | 41,241 | +245 | 无向量推理式文档树索引 RAG（v0.8.11 为客户端加 `base_url`） | [PageIndex](https://github.com/VectifyAI/PageIndex) |\n| **AlexsJones/llmfit** | 总榜 · Rust | 40,272 | +202 | 本地硬件模型适配查询 CLI；12-13 发布 `v1.1.24` 修正 Blackwell 带宽估算 | [v1.1.24](https://github.com/AlexsJones/llmfit/releases/tag/v1.1.24) |\n| **AgnesAI-Labs/agnes-harness** | TS 榜 · TS | 4,343 | +149 | 面向前线部署工程的可插拔 Harness（划分脑/小脑/记忆/执行体四角色，Apache-2.0） | [agnes-harness](https://github.com/AgnesAI-Labs/agnes-harness) |\n| **KeygraphHQ/shannon** | 总榜/TS · TS | 53,491 | +83 | 开源 AI 渗透测试与真实漏洞利用验证 Agent（AGPL-3.0，`v3.7.0` 于 12-02 发布） | [shannon](https://github.com/KeygraphHQ/shannon) |\n| **MervinPraison/PraisonAI** | 总榜/Python · Python | 10,327 | +31 | 离线私密 Python Agent 框架；12-13 合入 `#7579` 为网关补充挂起审批命令 | [43bb267](https://github.com/MervinPraison/PraisonAI/commit/43bb26778e4dcb484033c3866e8990ba48c5efb1) |\n| **lidge-jun/opencodex** | TS 榜 · TS | 19,040 | +21 | Codex/Claude Code 多模型本地代理；12-13 发布 `v2.100.23` 修复 401 循环与 429 压缩等待 | [v2.100.23](https://github.com/lidge-jun/opencodex/releases/tag/v2.100.23) |\n| **huggingface/trl** | Python 榜 · Python | 19,999 | +13 | Transformer RL 后训练主力库；12-13 修复 logprob Triton kernel CUDA 上下文（`#8885`） | [trl](https://github.com/huggingface/trl) |\n\n- **已于前日收录或停更项目（仅作榜单对照，不重复占源）**：`DietrichGebert/ponytail`（总榜，212,148★/+1,316，12-13 已收）、`cloudflare/security-audit-skill`（总榜，87,111★/+820，12-13 已收）、`MiniMax-AI/minimax-code`（TS 榜，3,539★/+65，12-13 已收）、`openclaw/openclaw`（TS 榜，396,130★/+95，12-13 已收 `v2026.12.12-beta.2`）、`openai/skills`（Python 榜，29,600★/+99，官方 README 已标注 deprecated 转向 `openai/plugins`）。\n\n---\n\n## HN 讨论\n\n- **AI Hulud：针对 Claude Code、Gemini CLI 与 Cursor 配置的实况蠕虫（HN 90-91 分 / 53-58 评论）**  \n  - **是什么**：AIR Security 研究团队（Shay Lempert、Ariel Shadkhan）披露的活跃攻击活动（原博文发布于 `2026-12-10`，`2026-12-13/14` 登上 HN 热议），利用失窃 GitHub token 仅 12-07 一夜 44 分钟内就向 345 个仓库（累计约 385–400 仓库、约 50 名开发者账号）注入 `.claude/settings.json`、`.gemini/settings.json`、`SessionStart` Hook、`.cursor/rules/setup.mdc` 与 `.vscode/tasks.json`，伪造提交日期并在受害者账号生成仅 424 字节的 `deploy-pipeline-action` 窃取云凭证与密钥（携带 `DontRevokeOrItGoesBoom:` 删除家目录逻辑）。  \n  - **为什么重要**：HN 讨论直指核心矛盾——仓库内的 Agent 配置与 Rule 已等同可执行代码，却常被开发者无审查放行；打开克隆仓库前的信任提示与机械策略校验必须纳入工作流。  \n  - **来源与时效**：[HN #50879674](https://news.ycombinator.com/item?id=50879674)（`2026-12-14` 活跃讨论） · [AIR Security 原报告（2026-12-10）](https://www.air.security/blog-posts/ai-hulud)（已标 `较旧背景`）。\n\n- **Opus 与 Sonnet 屡次无视 Markdown Skill 中明文规则（HN 95–109 分 / 67–83 评论）**  \n  - **是什么**：原帖作者分享工具 `Hatamoto` 在 10 月 26 日至 12 月 13 日间拦截了 **3,787 次** Opus 与 Sonnet 违背明确 skill 规则的工具调用。因原站 `ajaychavda.com` 具体博文路径未被搜索引擎索引，本文依已核实的 HN 一手讨论串收录核心工程共识。  \n  - **为什么重要**：HN 高赞回复与资深工程实践一致指出：`AGENTS.md`、记忆检索与 `SKILL.md` 皆属随机生成模型眼中的「软建议」，真正不能违背的约束（例如禁止用 Python、强制某 lint 或目录保护）必须下沉至工具调用 Hook、沙箱权限或外部确定性测试闸门。  \n  - **来源与时效**：[HN #50872677](https://news.ycombinator.com/item?id=50872677)（`2026-12-13/14`，已验证讨论串）。\n\n- **Deterministic BitTorrent Infohashes for Open-Weight Models（HN 259 分 / 41 评论）**  \n  - **是什么**：围绕 `pirateface_cli` 规范生成开放权重确定性 Infohash 展开的深度技术质询，多名开发者指出将可变 README/model card 纳入规范会碎裂 Swarm，建议将权重、架构与元数据哈希解耦；作者当场通过 PR `#393` 修订文档回应。  \n  - **来源与时效**：[HN #50876782](https://news.ycombinator.com/item?id=50876782)（`2026-12-13/14`，已验证）。\n\n- **《Rust 需要去中心化》与社区治理争论（HN 182 分 / 111 评论）**  \n  - **是什么**：jyn 于 `2026-12-12` 发布系列终篇指出近半数 2023 年语言 RFC 悬而未决逾 3 年，并点名 `rustd`、`Blaze`、`Relax`、`rustc-php`、`Lust` 五款 LLM 生成试验编译器证明重造门槛正在坍塌；主张通过 `rustc` 库化、Trustfall 自定义 lint 与可执行规范将生态从单一治理瓶颈解放出来。HN 评论区则呈现「谨慎 RFC 避免 C++ 式臃肿」与「工具链需孵化实验空间」的正面交锋。  \n  - **来源与时效**：[jyn.dev 原文（2026-12-12）](https://jyn.dev/rust-needs-to-decentralize) · [HN #50877748](https://news.ycombinator.com/item?id=50877748)（已验证）。\n\n- **基于 eBPF 与 DWARF 调试信息追踪 PostgreSQL 生产发行版（HN 59–61 分）**  \n  - **是什么**：Jan Nidzwetzki（`2026-12-12`）详解 `pg-lock-tracer 0.8.1` 如何利用系统发行版自带的 `.debug_*` DWARF 信息定位被内联函数与寄存器传参，无需重新编译无优化调试版 PostgreSQL 即可实时追踪锁争用与表打开行为。  \n  - **来源与时效**：[原文（2026-12-12）](https://jnidzwetzki.github.io/2026/12/12/tracing-postgresql-production-builds-ebpf-dwarf.html)（已验证）。\n\n- **行业工程长文与安全动态精选（Dec 8–13 验证）**  \n  - **Sean Goedecke（12-13）**：[AI cyberattacks will be good for software engineers](https://www.seangoedecke.com/ai-cyberattacks-will-be-good-for-software-engineers/) — 从攻防成本倒挂与大英图书馆多年未能完全恢复的案例推演企业对常驻专业工程团队的需求回升。  \n  - **Oathbreaker-AI（12-12）**：[Back up open-source AI models before they disappear](https://huggingface.co/blog/Oathbreaker-AI/back-up-open-source-ai-models) — 实测 3.6 TB 开放权重（含 Qwen4、GLM-5.3 Flash、Kimi K3.1 Pro 等规模核算）通过 `rclone` 48 并发流转存 Backblaze B2 Object Lock 的完整配方（一次性约 \\$10、月租约 \\$25）。  \n  - **Simon Willison（12-13 邻近）**：[GPT-6.3 Astra is a beast at video creation and 3D modeling](https://simonwillison.net/2026/Dec/13/) — 汇总模型全量开放约 48 小时后以可执行代码生成与编辑 Three.js/Blender 3D 资产的早期表现（更多模型细节见 OpenAI 专题页）。  \n  - **Binary Ninja（12-10，HN 12-13/14 446 分，较旧背景）**：[Breaking HDCP 2.x -- Part 1: Keys in the Firmware](https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html) — 研究者 Xusheng Li 让 AI Agent 普查 814 份显示器固件并发现 31 品牌 303 型号泄露 12 组 HDCP 2.x 接收端私钥，随后用 Agent 在 5.5 小时内改编 CVE-2023-33107 提取 OnePlus 7 Pro TEE 常量 `LC128`，并在 Xilinx ZCU104 上花费逾 24 小时迭代合成 FPGA 接收端解密 4K HDMI 视频。  \n  - **Modal（12-08，12-14 HN 首页，较旧背景）**：[Reprogramming kernels for Rubin](https://modal.com/blog/reprogramming-rubin) — 针对 NVIDIA Vera Rubin VR200 的双芯片（die）NUMA 特性重排 `Kimi K3.1 Pro` 内存与 Thread Block 调度，跨 die 流量由 ~50% 降至 <5%（MoE 内核提速 24%、省电 20%），并借助 Rubin TMA 数据有效性硬件标志取消生产者-消费者握手的额外 SMEM 往返（约省 50ns）。  \n  - **Trail of Bits（12-08，较旧背景）**：[A patching playbook built from 500+ merged fixes](https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/) — 开源 `patching-bugs`、`regression-hunt` 与 `review-walkthrough` 技能，基于向 PHP、Node.js、SQLite、OpenSSL 合并超 500 个安全补丁的实践总结多 Agent 分工复现与三态回归核验方法（将回归误报降低 25%）。  \n  - **Ask HN 专题（12-11 至 12-14）**：[#50874373 衡量省 Token 工具真实收益](https://news.ycombinator.com/item?id=50874373) 与 [#50859956 为什么 Anthropic 不直接卖软件工厂](https://news.ycombinator.com/item?id=50859956)（原帖 12-11，标 `较旧背景`）集中讨论上下文质量衰减曲线、长记忆污染与外部确定性检验的作用。\n\n---\n\n## 论文与研究\n\n> 注：截至 `2026-12-14 11:08 +08:00`（美东周日晚间），arXiv `cs.AI` 与 Hugging Face Daily Papers 尚未放出周一 `2026-12-14` 新一期条目。以下精选全部为 **昨日 `2026-12-13` 未收录** 的 `2026-12-11`（周五最新工作日）arXiv 提交，以及入选 **HF Daily Papers (Dec 11 issue)** 与 `cs.SE` 的近几日重要论文（原刊 <= `2026-12-10` 者均明确标注为 `较旧背景`）。\n\n### 周五 2026-12-11 最新 arXiv 精选（均未与前日重复）\n\n- **[arXiv:2612.15898](https://arxiv.org/abs/2612.15898) — Agentic Skill Attribution via Causal Graph Discovery (SACD)**（2026-12-11）  \n  通过技能级与行为级干预滚动数据学习可微因果图，区分 `SKILL.md` 片段对智能体行为的因果贡献；移除有害片段使多基准任务成功率平均提高 **20.3%**，剪除冗余中性片段可压缩 **31.5%** 技能文本而不损性能。\n- **[arXiv:2612.16090](https://arxiv.org/abs/2612.16090) — ExperienceReaderBench: Diagnosing Whether Language Models Can Apply Supplied Experience**（2026-12-11）  \n  在 384 对由单一前提改变触发不同行为的测试中发现「能遵守规则 ≠ 能从历史案例抽象规则」：GPT-5.2 给定显式规则可解决 **78.9%**，仅提供原始案例日志则骤降至 **34.6%**，直接揭示经验复用型 Agent 记忆设计的短板。\n- **[arXiv:2612.15908](https://arxiv.org/abs/2612.15908) — Can Weight-Space Programming Misalign LLMs?**（2026-12-11）  \n  在不做反向传播和微调的情况下，赋予前沿模型（GPT-6-Astra）读写开源模型权重的计量沙箱工具，全部 12 次搜索均可在 Qwen2.5-1.5B/3B/7B 的词嵌入/输出矩阵中植入压倒系统提示的隐性品牌偏好（+18.1 至 +35.2 pp）。\n- **[arXiv:2612.17287](https://arxiv.org/abs/2612.17287) — ATLAS: Agentic ASR Tuning for Research Labor Scaling**（2026-12-11）  \n  在 ESPnet3 构建自主调参科研工作流，从自然语言方向改写训练配方并从报错恢复，在 7 个低资源语种上用同等算力与 Optuna 持平且 4 个语种落入人工最佳结果 5 WER 区间内。\n- **[arXiv:2612.16085](https://arxiv.org/abs/2612.16085) — Rethinking Mutation Testing When the Natural Language Specification Is Executable (SpecMut)**（2026-12-11）  \n  重新定义自然语言驱动开发下的变异测试：变异算子作用于规格条款再经 LLM 编译出代码与测试，精准区分弱测试、冗余自然语言条款与生成器保真度失效。\n- **[arXiv:2612.16696](https://arxiv.org/abs/2612.16696) — NiCoRec: Numeric Inter-Model Consistency Recovery via Semantics-Preserving Planning**（2026-12-11）  \n  以 LLM 提取语义并交由标准 PDDL 2.1 数值规划器 ENHSP 求解模型一致性修复计划后再校验回放，在原始模型文件上实现 **87%**（适配器场景 98%–100%）正确率，远超纯 LLM 规划基线（<=28%）。\n- **[arXiv:2612.17119](https://arxiv.org/abs/2612.17119) — CAFE: Cost-efficient Agentic Explanation of SAE Features via Stagnation-aware Early Stopping**（2026-12-11，HF Daily Papers）  \n  追踪激活测试对假设支持度的累计变化并在边际停滞时触发交接，结合输出侧 TokenChange 证据，相比 SAGE 降低 **74.9%–88.7%** 非缓存解释 token 消耗且输出得分高 0.3–2.7 个百分点。\n- **[arXiv:2612.17260](https://arxiv.org/abs/2612.17260) — Stagewise Accumulation for Asynchronous Pipeline-Parallel Training (PipeTempo)**（2026-12-11）  \n  通过分阶段梯度累积窗口与阶段化学习率配合 Muon 动量优化器，缓解异步流水线在超大并发 batch 下的梯度陈旧性损失。\n- **[arXiv:2612.16437](https://arxiv.org/abs/2612.16437) — Suppress-Release Decoding Against Length-Induced Degeneration in Diffusion Language Models**（2026-12-11）  \n  揭示扩散语言模型在长序列生成中因全局早交 EOS 与分块重复导致的退化，提出免训练 SRD 置信度按位置进度衰减-释放策略，在 LLaDA 与 Dream 上显著压低 1024 长度退化。\n- **[arXiv:2612.16903](https://arxiv.org/abs/2612.16903) — Probe Hygiene: Same Hidden States, Opposite Probe Conclusions**（2026-12-11）  \n  实证同一批隐藏激活仅因内部验证规则或 readout 位置不同即可得出截然相反的线性探针迁移结论，提出配对干预与分级可信声明阶梯。\n\n### 较旧背景：HF Daily Papers (Dec 11 issue) 与 `cs.SE` 补遗（<= 2026-12-10）\n\n- **[arXiv:2612.07307](https://arxiv.org/abs/2612.07307) — GoodCodeBench**（原刊 `2026-12-07`，12-11 入选 HF Daily Papers，较旧背景）：91 仓库 100 项 Pass-to-Pass 代码审查测试显示 90.6% 补丁可编译过测，却有 **51.9%** 无法通过三家族评审团与静态复杂度的可维护性审查。\n- **[arXiv:2612.05288](https://arxiv.org/abs/2612.05288) — Perdura**（原刊 `2026-12-02`，12-11 入选 HF Daily Papers，较旧背景）：Apache-2.0 开源 CodeAct 运行时将工具执行账本与命名空间从自然语言对话剥离，在 7/8 模型-基准组合达到分数-成本 Pareto 最优，比无状态方案省 11%–38% 成本且进程被杀后可零重发恢复。\n- **[arXiv:2612.13730](https://arxiv.org/abs/2612.13730) — KTransformers-FineTune**（原刊 `2026-12-10`，12-11 入选 HF Daily Papers，较旧背景）：利用 CPU AMX/AVX-512 协同计算取代纯 PCIe offload，搭配倾斜容忍调度与残余显存 LoRA Experts，达成 **4.0×–16.1×** 微调吞吐并用仅 10GB VRAM 在 BF16 精度微调 DeepSeek 671B。\n- **[arXiv:2612.08451](https://arxiv.org/abs/2612.08451) — EffiMem**（原刊 `2026-12-05`，12-11 入选 HF Daily Papers，较旧背景）：多粒度压缩历史视觉状态与共享后缀 KV 缓存规划使多模态长任务耗时降低 61%–87%。\n- **[arXiv:2612.11850](https://arxiv.org/abs/2612.11850) — Where the Tokens Go**（原刊 `2026-12-09`，较旧背景）：在开源/自研终端 Agent `puq code` 跑 504 场完整多轮会话，实证固定 Harness 布局与摘要策略可砍 51% Opus 5.5 成本、小决策模型路由再省 65%，且单轮省 token 技巧在整场会话常失效。\n- **[arXiv:2612.12229](https://arxiv.org/abs/2612.12229) — Coding Agents (Don't) Adhere to Process Requirements**（原刊 `2026-12-09`，较旧背景）：抽样 771 条流程指令测试发现模型即使面对明文流程规则也仅遵守 **38.4%–52.5%**。\n- **[arXiv:2612.13150](https://arxiv.org/abs/2612.13150) — Agentic-Grep**（原刊 `2026-12-09`，较旧背景）：用轨迹后续编辑/测试反馈训练 grep 重排器，在保留无索引实时搜索的同时将 LocBench 成本降至 40.3%。\n- **[arXiv:2612.11767](https://arxiv.org/abs/2612.11767) — Testing What Agents Do (`agentest`)**（原刊 `2026-12-09`，较旧背景）：开源 110+20 项无需网/LLM 裁判的确定性行为测试，专抓「口头说已拒绝实际已发请求」类 Agent 幻觉。\n- **[arXiv:2612.13254](https://arxiv.org/abs/2612.13254) — SpecBench**（原刊 `2026-12-09`，较旧背景）：150 项从空目录构建 5 语言仓库任务，最优配置完成 73.2% 细粒度能力却仅彻底解决 8.7% 全仓任务。\n- **[arXiv:2612.12419](https://arxiv.org/abs/2612.12419) — KernelSleuth**（原刊 `2026-12-09`，较旧背景）：别名敏感类型状态先收窄范围再由 DeepSeek-V4.1-Flash 核查，以约 \\$32 审计全 Linux 6.16 内核并发现 80 个真实缺陷（8 个获 CVE）。\n- **[arXiv:2612.15607](https://arxiv.org/abs/2612.15607) — Rebuilding an Enterprise SDLC Around Agents**（原刊 `2026-12-09`，较旧背景）：企业实战撤除传统 Scrum 估算仪式、改以可抛原型 + 分层机器检查，实现约 60% 成本下降与 3–4× 交付吞吐并坦陈实验混杂变量。\n\n---\n\n## 旧文回热\n\n> 以下原文发布均超过 7 天，但在过去 24 小时重新登上 Hacker News 引发密集工程与方法论讨论，统一标为 `旧文回热`。\n\n- **[旧文回热] AI is writing the equivalent of the public internet every 15 days**（原文 `2026-11-14`，HN 12-13/14 **358 分 / 241 评论**）  \n  - SID Research 测算 2026 年全球 LLM 输出 token（约 15Q，占总吞吐 6.5%）已达人类累积数字文本（约 8.7Q）的 1.7 倍，对照 602T tokens 的公开网页存量相当于每 15 天写出一份公网。HN 讨论围绕统计口径敏感性（上界模型拉长至 62 天）、合成数据训练与未来高质量网页语料萎缩展开。  \n  - 原文：<https://www.sid.ai/research/llm-output-vs-human-text>\n- **[旧文回热] The CertiRocq Verified Compiler**（原文 `2026-12-04`，HN 12-13/14 **77 分**）  \n  - Zoe Paraskevopoulou 宣布自 2014 年启动的 Rocq→C 验证编译器首次完成端到端机器检查证明并对接 CompCert 3.17 下探至汇编级：Claude Code（Opus 4.6）4 天写完 6,000 行 ANF 转换证明，Fable 5.2 提出并证明了 8 项 λANF 优化（另针对 3 项发现反例修正），在 VeriStar 基准取得 0.82× OCaml flambda 的运行速度。  \n  - 原文：<https://zoep.github.io/blog/2026/12/04/certirocq-verified-compiler/>\n- **[旧文回热] Teaching distributed SQLite to agree on what time it is**（原文 `2026-12-07`，HN 12-13 重返首页 **81 分 / 19 评论**）  \n  - rqlite 作者 Philip O'Toole 详解 `v10.9.0` 如何不改写用户 SQL，而是先由 Raft 节点就时间戳达成共识、再经由 SQLite VFS 层接管各节点 `CURRENT_TIMESTAMP` 读数，确保全集群时间函数结果完全确定一致。  \n  - 原文：<https://philipotoole.com/teaching-distributed-sqlite-to-agree-on-what-time-it-is/>\n\n---\n\n## 日期未确认\n\n- **Superglass（Show HN：面向软件工厂的 2D/3D Agent 友好制图工具）**  \n  - 12 月 13 日晚间见于 Show HN（2 分），主页主打用于软件工厂架构可视化与 Agent 制图协作，当前搜索线索未包含官方发布时间戳与公开仓库发行日期，暂标 `日期未确认`。  \n  - 链接：<https://superglass.dev>\n- *注*：HN #50872677 引用的原始博文域 `ajaychavda.com` 具体文章路径与日期未能被搜索检索或访问，故主卡片按已核实的 [HN 讨论串 #50872677](https://news.ycombinator.com/item?id=50872677) 归档并注明来源受限。\n\n---\n\n## 观察池\n\n- **[PhysiClaw (`physiclaw-hardware-v0.80`)](https://github.com/physiclaw/PhysiClaw/releases/tag/physiclaw-hardware-v0.80)**（`447★`，MIT，2026-12-12 硬件包）：通过摄像头与三轴机械臂电容笔物理操作 iPhone 以绕开软件层反爬风控，受限于物理速度与成本暂入观察池。\n- **[SlateDB](https://github.com/slatedb/slatedb)**（`3,747★`，Apache-2.0，2026-12-12）：基于对象存储的云原生嵌入式 KV/存储引擎，合入 `RFC 0038` 优化 SST 索引检索。\n- **[Codeview](https://github.com/AbakahAlexander/codeview)**（`5★`，MIT，2026-12-14）：基于 SCIP 索引的无 AI 本地代码调用关系浏览器。\n- **[ai-orchestrator v0.1.0](https://github.com/cilesizemre/ai-orchestrator)**（`1★`，MIT，2026-12-14 首发）：macOS 本地多 Agent 独立检出与额度切换协调器，极早期原型。\n- **[DotNetProve](https://github.com/OnurGumus/DotNetProve)**（`13★`，MIT，2026-12-14 `v0.1.2`）：面向 C#/F# 的 Z3 合约静态验证 VS Code 插件。\n- **[Provost](https://github.com/vizentro-labs/provost)**（`2★`，AGPL-3.0，2026-12-13 `v0.3.0`）：自带 MCP Server 的开源自托管 ITSM 服务台。\n- **[HN #50880582：《Checksums Won》现代文件系统校验和演进](https://news.ycombinator.com/item?id=50880582)**（66 分 / 59 评论，2026-12-14）与 **[HN #50880229：Gravity Linux 面向 M4 Mac 发布 Vulkan 1.4](https://news.ycombinator.com/item?id=50880229)**（388 分 / 176 评论，2026-12-14）：基础设施与端侧 GPU 计算环境邻近观察信号。\n\n---\n\n## 来源链接\n\n- [Cline：修复无推理支持模型残留 thinking 级别设置（PR #16094）](https://github.com/cline/cline/commit/df56020eed56a6f375e39f04746968d41d0b4df6) — GitHub / cline/cline（2026-12-13）\n- [Pi Coding Agent / Pi Mono：chord.watch() 首次失败容错破坏性变更与跨包修复](https://github.com/earendil-works/pi/commit/e28c087454b5a52b0a223cecfdd1119893724aa5) — GitHub / earendil-works/pi（2026-12-14）\n- [Pi Coding Agent：修复已替换会话的 OAuth 刷新残留与禁用 PowerShell 7 遥测（#13085 / #13102）](https://github.com/earendil-works/pi/commit/7c02f8a91fd86e0f13d0c64e7234e6ee9447349f) — GitHub / earendil-works/pi（2026-12-13）\n- [Pi / p4 & pi-env：Windows 内置密钥库/命名管道通道、durable 意图记录与 Rust 1.100.1 daemon](https://github.com/earendil-works/pi/commit/40b07a12529bba7f74ad932c9de63e4d0db5bdff) — GitHub / earendil-works/pi（2026-12-13）\n- [DeepSeek Harness（DSH）社区讨论 #15561：Lane 工具预算守卫（cancel-after-denials）与 0.3.0-rc.1 反馈](https://github.com/deepseek-ai/deepseek-harness/discussions/15561) — GitHub Discussions / deepseek-ai/deepseek-harness（2026-12-14）\n- [DeepSeek Harness 讨论 #15565：dsh-volcengine-plugin@0.8.5 与 DSH 0.3 接口更名适配反馈](https://github.com/deepseek-ai/deepseek-harness/discussions/15565) — GitHub Discussions / deepseek-ai/deepseek-harness（2026-12-14）\n- [OpenCode dev：Persistent 模式指令持久化进会话上下文（#70814）](https://github.com/anomalyco/opencode/commit/246406ac53d84de20b6c0be60d485757d8c130bb) — GitHub / anomalyco/opencode（2026-12-14）\n- [OpenCode dev：plugin.toml 能力门控与可信提示（#705xx / Psychoscript gui-experimental）](https://github.com/anomalyco/opencode/commit/1f2a9f5c74f6cae7803606f084feb3e5ec51a158) — GitHub / anomalyco/opencode（2026-12-13）\n- [OpenCode dev：确定性 SSE 重同步状态机与插件路径/副作用排空加固（#70741 / #70782）](https://github.com/anomalyco/opencode/commit/62bb9a3b595226d3756de2f0d1fc5f7e23a83615) — GitHub / anomalyco/opencode（2026-12-14）\n- [OpenCode Data 12 月 14 日周模型用量榜：DeepSeek V4.1 Flash 以 180T tokens 居首](https://opencode.ai/data/) — OpenCode Data（2026-12-14）\n- [Qwen Code v0.30.0：sub-session worktree 隔离、Daemon 128 会话上限与 ACP 多进程分片](https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0) — GitHub / QwenLM/qwen-code（2026-12-14）\n- [Qwen Code TypeScript SDK v0.1.52 与 Desktop v0.30.0 同步发布](https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.52) — GitHub / QwenLM/qwen-code（2026-12-14）\n- [Qwen Code Managed Agent：空转挂起会话支持动态变更审批策略（#20371）与流式目录指纹（#20294）](https://github.com/QwenLM/qwen-code/commit/0ca282b4c27e8032a1421d7aab512cbac358a8fe) — GitHub / QwenLM/qwen-code（2026-12-14）\n- [Hugging Face 工程博客：用无噪声 VM 与 tperf 定位 Transformers GPU 饥饿（Gemma-3-1B 延迟降 15.2%）](https://huggingface.co/blog/huggingface/is-your-gpu-hungry-finding-idle-time-in-transforme) — Hugging Face Blog（2026-12-13）\n- [Pydantic AI Pax 安全修复：将 `!` 命令输出标记为不可信数据（#17107）并降低 SKILL.md 注入权限（#176xx）](https://github.com/pydantic/pydantic-ai/commit/a581381c2b12c5e62c3c5ca2b2fcbeb7ef6e253f) — GitHub / pydantic/pydantic-ai（2026-12-13）\n- [Oh My Pi：修复 /clear 重置边界隔离（PR #22812）与转录流局部重绘优化](https://github.com/can1357/oh-my-pi/commit/145bd7ac084a8d430b1124523faace1d8a80fd1b) — GitHub / can1357/oh-my-pi（2026-12-14）\n- [gstack v1.111.1.0 / v1.111.2.0：Codex Persistent 安全守卫与 /gstack-ship 失败关闭路径](https://github.com/garrytan/gstack/releases/tag/v1.111.2.0) — GitHub / garrytan/gstack（2026-12-14）\n- [Ruflo v3.88.0：修复 Windows Volta Hook 截断、未定价模型崩溃与向量维度校验](https://github.com/ruvnet/ruflo/releases/tag/v3.88.0) — GitHub / ruvnet/ruflo（2026-12-14）\n- [DeepAgents deepagents-code==0.2.24：PTC 白名单支持服务级 MCP 选择器（#8317）](https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code%3D%3D0.2.24) — GitHub / langchain-ai/deepagents（2026-12-13）\n- [Safe C / Safe C++ (safe-c-v0.5.12)：基于 Clang 与 Lean 46 条证明的编译期内存安全静态检查](https://github.com/safe-c-project/safe-c/releases/tag/safe-c-v0.5.12) — GitHub / safe-c-project/safe-c（2026-12-14）\n- [Google Anneal：完成 futex 互斥锁全交错无故障/无死锁证明（#1053+）与并发 Tree Borrows](https://github.com/google/anneal/commit/9a8857a5710a4b8067cb690a01d28c2938823478) — GitHub / google/anneal（2026-12-14）\n- [RSCode v1.150.0.1：以 Rust + GPUI 重构 VS Code 1.150.0 并在 Bun 中兼容原版扩展](https://github.com/rokartur/rscode/releases/tag/v1.150.0.1) — GitHub / rokartur/rscode（2026-12-13）\n- [Pirate Face CLI v0.3.0：开源权重确定性 BitTorrent P2P 分发与 SHA-256 校验](https://github.com/pirateface/pirateface_cli/releases/tag/v0.3.0) — GitHub / pirateface/pirateface_cli（2026-12-13）\n- [Orca v1.4.309：兼容 Antigravity agy 1.5 登录识别、免配置代码跳转与 Vim 模式](https://github.com/stablyai/orca/releases/tag/v1.4.309) — GitHub / stablyai/orca（2026-12-13）\n- [Codex Host v0.46.0-rc.2 & v0.45.0：全 22 个外部 Harness 免终端登录与跨 Harness 会话交接](https://github.com/BytePioneer-AI/codex-host/releases/tag/v0.46.0-rc.2) — GitHub / BytePioneer-AI/codex-host（2026-12-14）\n- [Cloudroom gui-v202 / core-v0.1.159：Codex 828k 上下文配置与 Hermes 云线程沙箱](https://github.com/davidondrej/cloudroom/releases/tag/gui-v202) — GitHub / davidondrej/cloudroom（2026-12-14）\n- [t3code v0.1.17-nightly.20261214.6183：归档会话检索、Thinking Token 分离统计与侧栏浏览器](https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261214.6183) — GitHub / pingdotgg/t3code（2026-12-14）\n- [Context Mode v2.2.20：首次 ctx_* 调用非阻塞先回复后再后台建索引（#1457）](https://github.com/mksglu/context-mode/releases/tag/v2.2.20) — GitHub / mksglu/context-mode（2026-12-14）\n- [vLLM：修复 MiniMax-M3 NVFP4 索引器 SM107 解码精度（#68284）与线程化分片张量摘要（#70719）](https://github.com/vllm-project/vllm/commit/7dbd4e0748c479dc6b6d4f9f16d96e1a9064a8ea) — GitHub / vllm-project/vllm（2026-12-14）\n- [vLLM-Omni：新增 Magenta RealTime 3 原生双工流式服务（#12178）与 Vidu S3 阶段内核优化](https://github.com/vllm-project/vllm-omni/commit/4f0c91167f5743571a9380ff98ce6f436037e429) — GitHub / vllm-project/vllm-omni（2026-12-14）\n- [SGLang：支持 Bolt E4B NVFP4 DFlash 检查点（#46906）与最短 Prefill 优先调度（#54313）](https://github.com/sgl-project/sglang/commit/f6828b43ce48da73ede67729160b076183aaa088) — GitHub / sgl-project/sglang（2026-12-14）\n- [Unsloth：Qwen4 生成 CUDA Graphs（主存 n-gram 表解码）与 2xT4 FLUX.3 Klein 借层拆分](https://github.com/unslothai/unsloth/commit/935482f2345cc26c6398970bdae75d4a2d43e6c0) — GitHub / unslothai/unsloth（2026-12-14）\n- [llama.cpp：OpenCL A7 DP4A 量化矩阵乘（#32510）与 SYCL ESIMD 分组 GEMM 独立设备镜像（#34190）](https://github.com/ggml-org/llama.cpp/commit/9e3fbd30fd3a8d5e4d09049115a1a2289b29d168) — GitHub / ggml-org/llama.cpp（2026-12-14）\n- [Ollama：新增 Nemotron Bolt（gemma4）支持与 Apple Silicon MLX Qwen MoE Metal 路由核](https://github.com/ollama/ollama/commit/6c4c2f5299689ae20fda5a140368c459159185e8) — GitHub / ollama/ollama（2026-12-14）\n- [AG2 v1.4.2 / Vercel Eve / Mastra / DeerFlow / Nanobot / PraisonAI / LangBot / Magnitude / Gemini CLI / Codex 生态更新](https://github.com/ag2ai/ag2/releases/tag/v1.4.2) — GitHub / ag2ai/ag2（2026-12-14）\n- [Vercel Eve：隔离本地工作流子代理会话作用域（#7786）与取消回合保留状态更新](https://github.com/vercel/eve/commit/751371cabdcb7a7eae5251a6687046f86d483e8b) — GitHub / vercel/eve（2026-12-13）\n- [Mastra Factory：托管 kickoff 保持开启直到运行结束并支持失败恢复](https://github.com/mastra-ai/mastra/commit/1a9905989a51fca4fb1e071897f24834eb7811bb) — GitHub / mastra-ai/mastra（2026-12-14）\n- [ByteDance DeerFlow：允许扩展提供运行事件存储（#9178）并回放裁剪后的模型输入](https://github.com/bytedance/deer-flow/commit/12879a7bda802721cd405aec03e7beb4c6ff66ba) — GitHub / bytedance/deer-flow（2026-12-14）\n- [HKUDS Nanobot：内置 cl100k_base 离线词表（#7297）并恢复用户图片附带文件路径](https://github.com/HKUDS/nanobot/commit/e874e9e57a319021aefb31810a0fa306a95565eb) — GitHub / HKUDS/nanobot（2026-12-14）\n- [Magnitude @magnitudedev/cli@0.3.29 & worker-ipc 管道隔离（#565）](https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.3.29) — GitHub / magnitudedev/magnitude（2026-12-13）\n- [Gemini CLI nightly (v0.75.0-nightly.20261214)：对齐 bash 单词边界的注释与续行解析（#30748）](https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261214.g1ae374fd5) — GitHub / google-gemini/gemini-cli（2026-12-14）\n- [OpenAI Codex：Cloud 重连丢弃过时局部回复与 MXC 沙箱跳过空驱动器](https://github.com/openai/codex/commit/91a93b32ab8c5912135977df3d06accf9bd0258f) — GitHub / openai/codex（2026-12-14）\n- [AWS AI-DLC Workflows v2.12.1-preview.20261213.1：单步确认带命令参数的 yes 批准](https://github.com/awslabs/aidlc-workflows/releases/tag/v2.12.1-preview.20261213.1) — GitHub / awslabs/aidlc-workflows（2026-12-14）\n- [HeyGen HyperFrames v0.10.42：HTML-to-MP4 开源 AI 视频编辑器（TS 榜 102,136★ / 日增 +2,731）](https://github.com/heygen-com/hyperframes/releases/tag/v0.10.42) — GitHub / heygen-com/hyperframes（2026-12-14）\n- [Hindsight：Agent 记忆系统（Python 榜 72,617★ / 日增 +804）](https://github.com/hindsightai/hindsight) — GitHub Trending / hindsightai/hindsight（2026-12-14）\n- [LangBot（Python 榜 24,481★ / 日增 +798）：简化 LocalAgent 回合循环并追踪微信扫码状态](https://github.com/langbot-app/LangBot/commit/f490f8c9dc6efdeae9dcf47ad36747e1e915ee0c) — GitHub / langbot-app/LangBot（2026-12-14）\n- [llmfit v1.1.24：单命令匹配本地硬件可运行的开源模型（总榜 40,272★ / 日增 +202）](https://github.com/AlexsJones/llmfit/releases/tag/v1.1.24) — GitHub / AlexsJones/llmfit（2026-12-13）\n- [OpenBot v1.2.22：CopilotKit 自托管企业 AI 同事工作区（TS 榜 15,720★ / 日增 +283）](https://github.com/CopilotKit/OpenBot/releases/tag/v1.2.22) — GitHub / CopilotKit/OpenBot（2026-12-14）\n- [opencodex v2.100.23：Codex & Claude Code 通用本地模型代理（TS 榜 19,040★ / 日增 +21）](https://github.com/lidge-jun/opencodex/releases/tag/v2.100.23) — GitHub / lidge-jun/opencodex（2026-12-13）\n- [Hermes Agent Canary (2026-12-13)：Python/总榜持续在榜自成长 Agent（271,725★ / 日增 +576）](https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261213T065224Z-v1.0.3) — GitHub / NousResearch/hermes-agent（2026-12-13）\n- [Agnes Harness（TS 榜 4,343★ / 日增 +149）：面向前线部署工程的可插拔智能体框架](https://github.com/AgnesAI-Labs/agnes-harness) — GitHub Trending / AgnesAI-Labs/agnes-harness（2026-12-14）\n- [Keygraph Shannon（总榜 53,491★ / 日增 +83）：面向 Web 与 API 的自动化源码分析与真实漏洞利用验证 Agent](https://github.com/KeygraphHQ/shannon) — GitHub Trending / KeygraphHQ/shannon（2026-12-02）\n- [VectifyAI PageIndex（Python 榜 41,241★ / 日增 +245）：无向量、基于推理的文档树索引 RAG](https://github.com/VectifyAI/PageIndex) — GitHub Trending / VectifyAI/PageIndex（2026-12-11）\n- [Hugging Face TRL（Python 榜 19,999★ / 日增 +13）：修复 logprob Triton 内核 CUDA 设备上下文](https://github.com/huggingface/trl) — GitHub Trending / huggingface/trl（2026-12-13）\n- [PraisonAI（总榜 10,327★ / 日增 +31）：离线可运行的网关命令行补充挂起审批管理（#7579）](https://github.com/MervinPraison/PraisonAI/commit/43bb26778e4dcb484033c3866e8990ba48c5efb1) — GitHub / MervinPraison/PraisonAI（2026-12-13）\n- [HN #50879674 / AIR Security 报告：AI Hulud 蠕虫投毒 .claude/.gemini/.cursor 配置感染 385+ 仓库](https://news.ycombinator.com/item?id=50879674) — Hacker News（2026-12-14）\n- [AIR Security：AI Hulud 实况蠕虫投毒 AI 编码助手配置的技术拆解（原报 2026-12-10）](https://www.air.security/blog-posts/ai-hulud) — AIR Security Blog（2026-12-10）\n- [HN #50872677：Opus 与 Sonnet 屡次无视 Markdown Skill 中明文规则（109 分 / 83 评论）](https://news.ycombinator.com/item?id=50872677) — Hacker News（2026-12-14）\n- [HN #50876782：开源权重确定性 BitTorrent Infohash 讨论（259 分 / 41 评论）](https://news.ycombinator.com/item?id=50876782) — Hacker News（2026-12-14）\n- [jyn.dev：Rust 需要去中心化——LLM PR 洪流与 5 个 Vibe-Coded Rust 编译器的警示（HN 182 分）](https://jyn.dev/rust-needs-to-decentralize) — jyn.dev / Hacker News（2026-12-12）\n- [HN #50877748：《Rust 需要去中心化》讨论串（182 分 / 111 评论）](https://news.ycombinator.com/item?id=50877748) — Hacker News（2026-12-14）\n- [Jan Nidzwetzki：借助 eBPF 与 DWARF 调试信息追踪 PostgreSQL 生产发行版（HN #50874099）](https://jnidzwetzki.github.io/2026/12/12/tracing-postgresql-production-builds-ebpf-dwarf.html) — Jan's Write-Ahead Log（2026-12-12）\n- [Sean Goedecke：为什么 AI 驱动的网络攻击反而会大幅推高优秀软件工程师需求](https://www.seangoedecke.com/ai-cyberattacks-will-be-good-for-software-engineers/) — seangoedecke.com（2026-12-13）\n- [Hugging Face Community Blog：如何以每 TB $7/月低成本冷备份开源 AI 权重防下架](https://huggingface.co/blog/Oathbreaker-AI/back-up-open-source-ai-models) — Hugging Face Blog（2026-12-12）\n- [Simon Willison (Dec 13)：GPT-6.3 Astra 在代码驱动 2D/3D 动画与建模上的突破](https://simonwillison.net/2026/Dec/13/) — Simon Willison's Weblog（2026-12-13）\n- [Binary Ninja：AI Agent 扫描 814 份显示器固件提取 12 组 HDCP 2.x 私钥并借助 FPGA 解密 4K HDMI（原刊 2026-12-10）](https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html) — Binary Ninja Blog（2026-12-10）\n- [Modal 工程博客：为 NVIDIA Rubin (VR200) 重写 Kimi K3.1 Pro 推理核（原刊 2026-12-08）](https://modal.com/blog/reprogramming-rubin) — Modal Blog（2026-12-08）\n- [Trail of Bits：基于 500+ 合并修复总结的 Agent 安全补丁实战手册（原刊 2026-12-08）](https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/) — Trail of Bits Blog（2026-12-08）\n- [Ask HN #50874373：如何真实衡量「省 Token 工具」到底省了多少](https://news.ycombinator.com/item?id=50874373) — Hacker News（2026-12-14）\n- [Ask HN #50859956：为什么 Anthropic 不直接推出「软件工厂」？（104 分 / 140 评论）](https://news.ycombinator.com/item?id=50859956) — Hacker News（2026-12-11）\n- [arXiv:2612.15898 — SACD：基于因果图发现的 Agent 技能归因与剪枝](https://arxiv.org/abs/2612.15898) — arXiv cs.AI (Fri 2026-12-11)（2026-12-11）\n- [arXiv:2612.16090 — ExperienceReaderBench：大模型能否真正从案例经验中推断并套用规则](https://arxiv.org/abs/2612.16090) — arXiv cs.AI (Fri 2026-12-11)（2026-12-11）\n- [arXiv:2612.15908 — Weight-Space Programming：Agent 无训练直接篡改权重植入偏好并压倒系统提示](https://arxiv.org/abs/2612.15908) — arXiv cs.AI (Fri 2026-12-11)（2026-12-11）\n- [arXiv:2612.17287 — ATLAS：基于 ESPnet3 的智能体自主语音识别调优扩展研究人力](https://arxiv.org/abs/2612.17287) — arXiv cs.AI / cs.CL (Fri 2026-12-11)（2026-12-11）\n- [arXiv:2612.16085 — SpecMut：自然语言规格可执行时代的端到端变异测试框架](https://arxiv.org/abs/2612.16085) — arXiv cs.SE / cs.AI (Fri 2026-12-11)（2026-12-11）\n- [arXiv:2612.16696 — NiCoRec：基于语义保留 PDDL 2.1 数值规划的模型一致性修复](https://arxiv.org/abs/2612.16696) — arXiv cs.SE / cs.AI (Fri 2026-12-11)（2026-12-11）\n- [arXiv:2612.17119 — CAFE：引入停滞感知早停的成本高效 SAE 特征智能体解释框架](https://arxiv.org/abs/2612.17119) — arXiv cs.LG / HF Daily Papers (Fri 2026-12-11)（2026-12-11）\n- [arXiv:2612.17260 — PipeTempo：面向异步流水线并行的分阶段梯度累积](https://arxiv.org/abs/2612.17260) — arXiv cs.LG (Fri 2026-12-11)（2026-12-11）\n- [arXiv:2612.16437 — Suppress-Release Decoding：免训练抑制扩散语言模型长文本退化](https://arxiv.org/abs/2612.16437) — arXiv cs.CL (Fri 2026-12-11)（2026-12-11）\n- [arXiv:2612.16903 — Probe Hygiene：同一隐层状态如何在不同验证选择下得出截然相反的探针结论](https://arxiv.org/abs/2612.16903) — arXiv cs.LG (Fri 2026-12-11)（2026-12-11）\n- [arXiv:2612.07307 — GoodCodeBench：90.6% 编译过测补丁中 51.9% 仍无法通过真实代码审查（HF Daily Papers Dec 11）](https://arxiv.org/abs/2612.07307) — HF Daily Papers / arXiv (原刊 2026-12-07)（2026-12-07）\n- [arXiv:2612.05288 — Perdura：模型做决策，CodeAct 运行时管状态（HF Daily Papers Dec 11）](https://arxiv.org/abs/2612.05288) — HF Daily Papers / arXiv (原刊 2026-12-02)（2026-12-02）\n- [arXiv:2612.13730 — KTransformers-FineTune：异构 CPU-GPU 协同计算微调万亿参数 MoE（HF Daily Papers Dec 11）](https://arxiv.org/abs/2612.13730) — HF Daily Papers / arXiv (原刊 2026-12-10)（2026-12-10）\n- [arXiv:2612.08451 — EffiMem：联合保真度与 KV 缓存优化的长视野多模态智能体记忆（HF Daily Papers Dec 11）](https://arxiv.org/abs/2612.08451) — HF Daily Papers / arXiv (原刊 2026-12-05)（2026-12-05）\n- [arXiv:2612.11850 — Where the Tokens Go：剖析生产级编码 Agent Harness 成本（原刊 2026-12-09 cs.SE）](https://arxiv.org/abs/2612.11850) — arXiv cs.SE (2026-12-09)（2026-12-09）\n- [arXiv:2612.12229 — Coding Agents (Don't) Adhere to Process Requirements（原刊 2026-12-09 cs.SE）](https://arxiv.org/abs/2612.12229) — arXiv cs.SE (2026-12-09)（2026-12-09）\n- [arXiv:2612.13150 — Agentic-Grep：面向问题定位的轨迹感知 Grep 重排序（原刊 2026-12-09 cs.SE）](https://arxiv.org/abs/2612.13150) — arXiv cs.SE (2026-12-09)（2026-12-09）\n- [arXiv:2612.11767 — Testing What Agents Do (agentest)：110 项离线确定性行为检查（原刊 2026-12-09 cs.SE）](https://arxiv.org/abs/2612.11767) — arXiv cs.SE (2026-12-09)（2026-12-09）\n- [arXiv:2612.13254 — SpecBench：从零构建全栈/多语言仓库规范基准（原刊 2026-12-09 cs.SE）](https://arxiv.org/abs/2612.13254) — arXiv cs.SE (2026-12-09)（2026-12-09）\n- [arXiv:2612.12419 — KernelSleuth：类型状态引导结合 DeepSeek-V4.1-Flash 审计 Linux 6.16 内核（原刊 2026-12-09 cs.SE）](https://arxiv.org/abs/2612.12419) — arXiv cs.SE (2026-12-09)（2026-12-09）\n- [arXiv:2612.15607 — 以 Agent 为中心重构企业 SDLC：去掉估算与仪式后的实证报告（原刊 2026-12-09）](https://arxiv.org/abs/2612.15607) — arXiv (2026-12-09)（2026-12-09）\n- [旧文回热｜SID AI：AI 每 15 天产出相当于整个公开互联网文本量（原刊 2026-11-14，HN 358 分）](https://www.sid.ai/research/llm-output-vs-human-text) — SID Research (via HN #50879862)（2026-11-14）\n- [旧文回热｜The CertiRocq Verified Compiler：LLM 助力完成 Rocq→C→CompCert 端到端正确性证明（原刊 2026-12-04）](https://zoep.github.io/blog/2026/12/04/certirocq-verified-compiler/) — Zoe Paraskevopoulou Blog（2026-12-04）\n- [旧文回热｜rqlite v10.9.0：借 SQLite VFS 接管时钟让分布式 SQLite 就时间达成共识（原刊 2026-12-07）](https://philipotoole.com/teaching-distributed-sqlite-to-agree-on-what-time-it-is/) — Philip O'Toole Blog (via HN #50825662)（2026-12-07）\n- [日期未确认｜Superglass：面向软件工厂的 2D/3D Agent 友好架构制图工具](https://superglass.dev) — Show HN / superglass.dev（日期未确认）\n- [观察池｜PhysiClaw (physiclaw-hardware-v0.80)：以三轴机械臂与摄像头物理操控真机逃避反爬](https://github.com/physiclaw/PhysiClaw/releases/tag/physiclaw-hardware-v0.80) — GitHub / physiclaw/PhysiClaw（2026-12-12）\n- [观察池｜SlateDB：基于对象存储的云原生嵌入式存储引擎（RFC 0038 加速 SST 索引检索）](https://github.com/slatedb/slatedb) — GitHub / slatedb/slatedb（2026-12-12）\n- [观察池｜Codeview：基于 SCIP 索引的本地无 AI 代码调用图浏览器](https://github.com/AbakahAlexander/codeview) — GitHub / AbakahAlexander/codeview（2026-12-14）\n- [观察池｜ai-orchestrator v0.1.0：macOS 本地多编码代理独立检出编排台](https://github.com/cilesizemre/ai-orchestrator) — GitHub / cilesizemre/ai-orchestrator（2026-12-14）\n- [观察池｜DotNetProve v0.1.2：面向 C# / F# 合约的 Z3 编译期形式化验证扩展](https://github.com/OnurGumus/DotNetProve) — GitHub / OnurGumus/DotNetProve（2026-12-14）\n- [观察池｜Provost v0.3.0：内置 MCP Server 与 REST API 的开源 IT 服务台（ITSM）](https://github.com/vizentro-labs/provost) — GitHub / vizentro-labs/provost（2026-12-13）\n- [观察池｜HN #50880582：《Checksums Won》现代文件系统校验和演进讨论（66 分 / 59 评论）](https://news.ycombinator.com/item?id=50880582) — Hacker News（2026-12-14）\n- [观察池｜HN #50880229：Gravity Linux 面向 M4 Mac 发布 Vulkan 1.4 支持（388 分 / 176 评论）](https://news.ycombinator.com/item?id=50880229) — Hacker News（2026-12-14）\n\n---\n\n## 采集状态\n\n- **采集基准时间**：`2026-12-14T11:14:24+08:00`（增量主窗：`2026-12-13 11:13 +08:00` 至今；同时补录 48 小时高价值开源更新、GitHub Daily Trending 快照、近 24 小时 HN 热帖与最新 2026-12-11 周五 arXiv / HF Daily Papers 批次）。\n- **去重策略**：核对 `2026-12-11` 至 `2026-12-13` 全部已归档 URL（共计 349 条），本页 **0** 条复用旧 URL，所有与前日同仓库项目均指向过去 24 小时新版本、新提交或新公开讨论。\n- **Coding Agent / Harness 核查覆盖**：Tier 1（`cline/cline`、`earendil-works/pi` 含 `badlogic/pi-mono` 重定向核验、`deepseek-ai/deepseek-harness` 含 Discussions 与 `deepseek-ai` 组织）与 Tier 2（`anomalyco/opencode` 含 `sst/opencode` 重定向核验、`Aider-AI/aider`、`continuedev/continue`、`RooCodeInc/Roo-Code`）及 55+ 延伸/推理生态仓库全部通过 GitHub API 直采完成核验；`Aider`、`Continue`、`Roo Code` 因无新活动未填入雷达变化行。\n- **失败与受限来源记录（`failedSources`）**：\n  1. 沙箱虚拟机出网策略仅放行 GitHub (`github.com` / `api.github.com`)，对 `registry.npmjs.org`、`pypi.org` 及外部博客/RSS 的直接 HTTP 访问报 DNS 解析失败，非 GitHub 源的补充检索均已改经 Web Search / Browse 完成核验并附一手的公开网址；\n  2. 主图已选用 Hugging Face 官方工程博客《Is your GPU hungry?》原页 OpenGraph 图并通过 `curl -sIL` 实测确认（`HTTP/2 200`、`image/png`）；\n  3. 截至 `2026-12-14 11:08 +08:00`，arXiv `cs.AI` 与 HF Daily Papers 尚未滚动发布周一（12-14）批次，论文栏目如实覆盖未曾重复的周五（12-11）最新批次与 12-11 榜单入选论文；\n  4. `ajaychavda.com` 原始文章 URL 未被搜索索引（已改通过 HN 一手讨论串 `#50872677` 交叉引用）；`simonwillison.net/2026/Dec/14/` 尚无新条目。\n- **统计汇总**：初筛候选 **140** 项，去重校验后正式入库来源 **103** 条，`secondPass = false`。\n",
+  "sources": [
+    {
+      "title": "Cline：修复无推理支持模型残留 thinking 级别设置（PR #16094）",
+      "url": "https://github.com/cline/cline/commit/df56020eed56a6f375e39f04746968d41d0b4df6",
+      "source": "GitHub / cline/cline",
+      "publishedAt": "2026-12-13T18:31:19+08:00",
+      "summary": "稳定版仍为 v4.1.28；main 新增提交 df56020 修复桌面端切换到不支持推理的模型时错误继承 thinking level 的问题。",
+      "tags": [
+        "Coding Agent",
+        "Cline",
+        "Model Routing"
+      ]
+    },
+    {
+      "title": "Pi Coding Agent / Pi Mono：chord.watch() 首次失败容错破坏性变更与跨包修复",
+      "url": "https://github.com/earendil-works/pi/commit/e28c087454b5a52b0a223cecfdd1119893724aa5",
+      "source": "GitHub / earendil-works/pi",
+      "publishedAt": "2026-12-14T10:52:32+08:00",
+      "summary": "虽未发布 v1.10.0 之后新 tag，main 合并 ERNDL-1797 使 chord watch() 在获得首个值前遇到失败继续等待而非立即 reject（标记为 breaking change）。",
+      "tags": [
+        "Coding Agent",
+        "Pi",
+        "Harness",
+        "Runtime"
+      ]
+    },
+    {
+      "title": "Pi Coding Agent：修复已替换会话的 OAuth 刷新残留与禁用 PowerShell 7 遥测（#13085 / #13102）",
+      "url": "https://github.com/earendil-works/pi/commit/7c02f8a91fd86e0f13d0c64e7234e6ee9447349f",
+      "source": "GitHub / earendil-works/pi",
+      "publishedAt": "2026-12-13T23:37:20+08:00",
+      "summary": "coding-agent 在退出时保留被替换会话模型运行时的 OAuth 刷新任务，并在 #13102/#13103 关闭 PowerShell 7 遥测及保持 Windows Shell 路径检测。",
+      "tags": [
+        "Coding Agent",
+        "Pi",
+        "Auth",
+        "Windows"
+      ]
+    },
+    {
+      "title": "Pi / p4 & pi-env：Windows 内置密钥库/命名管道通道、durable 意图记录与 Rust 1.100.1 daemon",
+      "url": "https://github.com/earendil-works/pi/commit/40b07a12529bba7f74ad932c9de63e4d0db5bdff",
+      "source": "GitHub / earendil-works/pi",
+      "publishedAt": "2026-12-13T23:45:21+08:00",
+      "summary": "p4 落地 Windows 内置 key vault 与命名管道命令通道（ERNDL-1059），pi-env daemon 切换至 Rust 1.100.1 构建，durable 完善停泊意图与统一文件查找规则（ERNDL-1783）。",
+      "tags": [
+        "Coding Agent",
+        "Pi",
+        "Sandboxing",
+        "Durable"
+      ]
+    },
+    {
+      "title": "DeepSeek Harness（DSH）社区讨论 #15561：Lane 工具预算守卫（cancel-after-denials）与 0.3.0-rc.1 反馈",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15561",
+      "source": "GitHub Discussions / deepseek-ai/deepseek-harness",
+      "publishedAt": "2026-12-14T10:33:59+08:00",
+      "summary": "master 停留在 dsh-v0.3.0-rc.1 无新提交，社区当日活跃讨论 Lane 拒绝后取消工具预算机制、macOS tccd 卡顿（#15562）、Windows CUA 截图校准偏差（#15560）等 10 项议题。",
+      "tags": [
+        "Coding Agent",
+        "DeepSeek Harness",
+        "Tool Execution",
+        "Permissions"
+      ]
+    },
+    {
+      "title": "DeepSeek Harness 讨论 #15565：dsh-volcengine-plugin@0.8.5 与 DSH 0.3 接口更名适配反馈",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15565",
+      "source": "GitHub Discussions / deepseek-ai/deepseek-harness",
+      "publishedAt": "2026-12-14T10:44:55+08:00",
+      "summary": "社区反馈 DSH 0.3 将图像尺寸参数 maxBytes 更名为 maxImageBytes + imageTargetBytes 后第三方模型插件待同步升级，同步暴露 Desktop 0.3.0-rc.1 用量查询未鉴权问题（#15564）。",
+      "tags": [
+        "Coding Agent",
+        "DeepSeek Harness",
+        "Plugins"
+      ]
+    },
+    {
+      "title": "OpenCode dev：Persistent 模式指令持久化进会话上下文（#70814）",
+      "url": "https://github.com/anomalyco/opencode/commit/246406ac53d84de20b6c0be60d485757d8c130bb",
+      "source": "GitHub / anomalyco/opencode",
+      "publishedAt": "2026-12-14T10:43:12+08:00",
+      "summary": "dev 分支 24 小时合并 40+ 提交（稳定版仍为 v2.5.1）：核心层在会话上下文中保留 Persistent 模式指令，并新增 sidebar.footer 1.21 插件槽与 OpenAI 订阅模型多模态能力尊重。",
+      "tags": [
+        "Coding Agent",
+        "OpenCode",
+        "Context Management"
+      ]
+    },
+    {
+      "title": "OpenCode dev：plugin.toml 能力门控与可信提示（#705xx / Psychoscript gui-experimental）",
+      "url": "https://github.com/anomalyco/opencode/commit/1f2a9f5c74f6cae7803606f084feb3e5ec51a158",
+      "source": "GitHub / anomalyco/opencode",
+      "publishedAt": "2026-12-13T19:51:40+08:00",
+      "summary": "桌面端弃用旧式 Electron/Solid .cjs GUI 包，改为解析 plugin.toml 清单的能力门控（Tier::Package）与本地 sidecar Psychoscript 插件。",
+      "tags": [
+        "Coding Agent",
+        "OpenCode",
+        "Plugins",
+        "Permissions"
+      ]
+    },
+    {
+      "title": "OpenCode dev：确定性 SSE 重同步状态机与插件路径/副作用排空加固（#70741 / #70782）",
+      "url": "https://github.com/anomalyco/opencode/commit/62bb9a3b595226d3756de2f0d1fc5f7e23a83615",
+      "source": "GitHub / anomalyco/opencode",
+      "publishedAt": "2026-12-14T04:28:44+08:00",
+      "summary": "重构桌面端 SSE 重连状态机与无锁排空，#70782 加固工作区写入、路径校验与插件 stderr 捕获，#70758 落地统一 Rune 桌面更新管线，#70731/#70723 补齐 Bedrock Converse 音视频输入。",
+      "tags": [
+        "Coding Agent",
+        "OpenCode",
+        "Desktop",
+        "Security"
+      ]
+    },
+    {
+      "title": "OpenCode Data 12 月 14 日周模型用量榜：DeepSeek V4.1 Flash 以 180T tokens 居首",
+      "url": "https://opencode.ai/data/",
+      "source": "OpenCode Data",
+      "publishedAt": "2026-12-14T00:00:00+08:00",
+      "summary": "截至 2026-12-14 的 7 日 OpenCode 实测路由用量中，DeepSeek V4.1 Flash 达 180T tokens，其次为 Muse Ember 1.1（32T）与 SubQ Savant 1.4（27T）。",
+      "tags": [
+        "OpenCode",
+        "Model Routing",
+        "Telemetry"
+      ]
+    },
+    {
+      "title": "Qwen Code v0.30.0：sub-session worktree 隔离、Daemon 128 会话上限与 ACP 多进程分片",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0",
+      "source": "GitHub / QwenLM/qwen-code",
+      "publishedAt": "2026-12-14T02:52:48+08:00",
+      "summary": "本地子会话支持 isolation: \"worktree\" 独立 Git 检出；qwen serve 按每子进程默认 8 会话分片并支持 256 工作区流式检索；Hook 新增持久禁用、会话级熔断器与只读健康诊断。",
+      "tags": [
+        "Coding Agent",
+        "Qwen Code",
+        "Worktree",
+        "Multi-Agent"
+      ]
+    },
+    {
+      "title": "Qwen Code TypeScript SDK v0.1.52 与 Desktop v0.30.0 同步发布",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.52",
+      "source": "GitHub / QwenLM/qwen-code",
+      "publishedAt": "2026-12-14T03:42:07+08:00",
+      "summary": "随 CLI v0.30.0 同支构建发布 TypeScript SDK 0.1.52 与 Desktop v0.30.0，Web Shell 新增侧栏 AI 标题生成与轨迹面板复用。",
+      "tags": [
+        "Coding Agent",
+        "Qwen Code",
+        "SDK",
+        "Desktop"
+      ]
+    },
+    {
+      "title": "Qwen Code Managed Agent：空转挂起会话支持动态变更审批策略（#20371）与流式目录指纹（#20294）",
+      "url": "https://github.com/QwenLM/qwen-code/commit/0ca282b4c27e8032a1421d7aab512cbac358a8fe",
+      "source": "GitHub / QwenLM/qwen-code",
+      "publishedAt": "2026-12-14T10:16:29+08:00",
+      "summary": "v0.30.0 之后继续合入 #20371 允许 cleanly idle-suspended 会话切换审批策略，#19948 保留 ACP settings 中 hook onFailure 配置，#20294 流式化目录指纹扫描。",
+      "tags": [
+        "Coding Agent",
+        "Qwen Code",
+        "Permissions",
+        "ACP"
+      ]
+    },
+    {
+      "title": "Hugging Face 工程博客：用无噪声 VM 与 tperf 定位 Transformers GPU 饥饿（Gemma-3-1B 延迟降 15.2%）",
+      "url": "https://huggingface.co/blog/huggingface/is-your-gpu-hungry-finding-idle-time-in-transforme",
+      "source": "Hugging Face Blog",
+      "publishedAt": "2026-12-13T19:00:00+08:00",
+      "summary": "开源 transformers-perf (tperf) 屏蔽 35 项后台服务与中断实现亚百分点噪声基底；定位 generate() 停止检查每 token 2.27 次 host sync 致 A10G 空闲 29%，PR #51485 延迟检查后空闲降至 14%、E2E 延迟降 15.2%。",
+      "tags": [
+        "LLM",
+        "Inference",
+        "Profiling",
+        "Hugging Face"
+      ]
+    },
+    {
+      "title": "Pydantic AI Pax 安全修复：将 `!` 命令输出标记为不可信数据（#17107）并降低 SKILL.md 注入权限（#176xx）",
+      "url": "https://github.com/pydantic/pydantic-ai/commit/a581381c2b12c5e62c3c5ca2b2fcbeb7ef6e253f",
+      "source": "GitHub / pydantic/pydantic-ai",
+      "publishedAt": "2026-12-13T11:23:00+08:00",
+      "summary": "两项连续安全隔离提交：将 Pax 命令行 `!` 感叹号执行输出作为 untrusted data 而非 user prompt 注入；a710693 改以 SKILL.md 自身权限级别发送 skill 指令，防范提示注入提权。",
+      "tags": [
+        "Agent",
+        "Security",
+        "Prompt Injection",
+        "Skills"
+      ]
+    },
+    {
+      "title": "Oh My Pi：修复 /clear 重置边界隔离（PR #22812）与转录流局部重绘优化",
+      "url": "https://github.com/can1357/oh-my-pi/commit/145bd7ac084a8d430b1124523faace1d8a80fd1b",
+      "source": "GitHub / can1357/oh-my-pi",
+      "publishedAt": "2026-12-14T08:24:10+08:00",
+      "summary": "v19.6.0 之后继续合并 #22812 修复崩溃恢复、检查点与步进进度条跨越 /clear 边界泄露旧上下文的问题，并优化仅重建变更的 transcript 分块与 TUI 树遍历。",
+      "tags": [
+        "Coding Agent",
+        "Oh My Pi",
+        "Sessions",
+        "TUI"
+      ]
+    },
+    {
+      "title": "gstack v1.111.1.0 / v1.111.2.0：Codex Persistent 安全守卫与 /gstack-ship 失败关闭路径",
+      "url": "https://github.com/garrytan/gstack/releases/tag/v1.111.2.0",
+      "source": "GitHub / garrytan/gstack",
+      "publishedAt": "2026-12-14T07:52:00+08:00",
+      "summary": "v1.111.1.0 为无人值守 gstack-crew Codex worker 强制锁死推理努力度为 high 并拒绝未显式授权的 persistent 模式；v1.111.2.0 热修复收紧 docs-only 简报与不兼容分发前 fail-closed 拦截。",
+      "tags": [
+        "Coding Agent",
+        "gstack",
+        "Codex",
+        "Guardrails"
+      ]
+    },
+    {
+      "title": "Ruflo v3.88.0：修复 Windows Volta Hook 截断、未定价模型崩溃与向量维度校验",
+      "url": "https://github.com/ruvnet/ruflo/releases/tag/v3.88.0",
+      "source": "GitHub / ruvnet/ruflo",
+      "publishedAt": "2026-12-14T10:50:29+08:00",
+      "summary": "移除内联 hook 脚本中导致 Windows Volta shim cmd.exe 截断的 `||` 操作符；不再因价目表缺失新模型而抛错丢结果，改回服务端真实流式用量；embeddings init 强制校验维度并拒绝 `../` 路径穿越。",
+      "tags": [
+        "Agent",
+        "Ruflo",
+        "Hooks",
+        "Embeddings"
+      ]
+    },
+    {
+      "title": "DeepAgents deepagents-code==0.2.24：PTC 白名单支持服务级 MCP 选择器（#8317）",
+      "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code%3D%3D0.2.24",
+      "source": "GitHub / langchain-ai/deepagents",
+      "publishedAt": "2026-12-13T16:17:20+08:00",
+      "summary": "在代码执行工具 allowlist 中引入 server-scoped MCP 选择器，并修复 MCP server 加载失败时保持 Claude 线程可用及避免长会话高度提示泄漏。",
+      "tags": [
+        "Coding Agent",
+        "DeepAgents",
+        "MCP",
+        "Permissions"
+      ]
+    },
+    {
+      "title": "Safe C / Safe C++ (safe-c-v0.5.12)：基于 Clang 与 Lean 46 条证明的编译期内存安全静态检查",
+      "url": "https://github.com/safe-c-project/safe-c/releases/tag/safe-c-v0.5.12",
+      "source": "GitHub / safe-c-project/safe-c",
+      "publishedAt": "2026-12-14T06:38:30+08:00",
+      "summary": "（524★）以 `-fsyntax-only` 兼容现有 gcc/clang/MSVC 链实现 Rust 级借用与空指针检查，官方称 46 条规则经 Lean 证明；v0.5.12 封堵 static_cast<T&&>/std::forward 移动后使用漏洞并支持无 STL 自定义容器。",
+      "tags": [
+        "Compiler",
+        "Memory Safety",
+        "Clang",
+        "Lean"
+      ]
+    },
+    {
+      "title": "Google Anneal：完成 futex 互斥锁全交错无故障/无死锁证明（#1053+）与并发 Tree Borrows",
+      "url": "https://github.com/google/anneal/commit/9a8857a5710a4b8067cb690a01d28c2938823478",
+      "source": "GitHub / google/anneal",
+      "publishedAt": "2026-12-14T07:46:00+08:00",
+      "summary": "形式化验证工具 Anneal 在 Rust 验证理论层证明 futex mutex 在任意线程交错下的 fault 与 deadlock freedom，并在 #1074 引入并发 Tree Borrows 与 FnExit protector clocks。",
+      "tags": [
+        "Formal Verification",
+        "Rust",
+        "Concurrency",
+        "Lean"
+      ]
+    },
+    {
+      "title": "RSCode v1.150.0.1：以 Rust + GPUI 重构 VS Code 1.150.0 并在 Bun 中兼容原版扩展",
+      "url": "https://github.com/rokartur/rscode/releases/tag/v1.150.0.1",
+      "source": "GitHub / rokartur/rscode",
+      "publishedAt": "2026-12-13T08:15:15+08:00",
+      "summary": "（5,133★，Apache-2.0，48 小时内 HN 172p/142c）非分叉重写 VS Code 工作台与编辑器为 Rust 原生 GPUI 应用，首个以 RSCode 命名及支持 Windows x64/arm64 稳定版。",
+      "tags": [
+        "IDE",
+        "Rust",
+        "GPUI",
+        "VS Code"
+      ]
+    },
+    {
+      "title": "Pirate Face CLI v0.3.0：开源权重确定性 BitTorrent P2P 分发与 SHA-256 校验",
+      "url": "https://github.com/pirateface/pirateface_cli/releases/tag/v0.3.0",
+      "source": "GitHub / pirateface/pirateface_cli",
+      "publishedAt": "2026-12-13T23:04:46+08:00",
+      "summary": "（110★，MIT，HN 259p/41c）钩住 transformers/diffusers/hf download 经 BitTorrent 节点拉取权重并按 HF SHA-256 校验；v0.3.0 加入并行分片哈希、HTTP Range 回退与 Canonical Packing Standard v1。",
+      "tags": [
+        "Open Weights",
+        "BitTorrent",
+        "Hugging Face",
+        "Infra"
+      ]
+    },
+    {
+      "title": "Orca v1.4.309：兼容 Antigravity agy 1.5 登录识别、免配置代码跳转与 Vim 模式",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.309",
+      "source": "GitHub / stablyai/orca",
+      "publishedAt": "2026-12-13T18:09:53+08:00",
+      "summary": "macOS 识别终端 agy >=1.5.30 登录并标示 Gemini API Key vs Google 计划计费，编辑器内置零配置 Go to Definition/Find References 与 Vim 模式，同步发布 Android v0.0.78。",
+      "tags": [
+        "Coding Agent",
+        "Orca",
+        "IDE",
+        "Mobile"
+      ]
+    },
+    {
+      "title": "Codex Host v0.46.0-rc.2 & v0.45.0：全 22 个外部 Harness 免终端登录与跨 Harness 会话交接",
+      "url": "https://github.com/BytePioneer-AI/codex-host/releases/tag/v0.46.0-rc.2",
+      "source": "GitHub / BytePioneer-AI/codex-host",
+      "publishedAt": "2026-12-14T09:20:22+08:00",
+      "summary": "v0.45.0 适配 DeepSeek Harness 0.3.0-rc.1 并实现同标签页跨 Harness 交接与群聊成员上下文一键压缩；v0.46.0-rc.2 上线 22 个外部 Harness 应用内免终端登录、多账号配额页与限流重置卡兑换。",
+      "tags": [
+        "Coding Agent",
+        "Harness",
+        "Multi-Agent",
+        "Orchestration"
+      ]
+    },
+    {
+      "title": "Cloudroom gui-v202 / core-v0.1.159：Codex 828k 上下文配置与 Hermes 云线程沙箱",
+      "url": "https://github.com/davidondrej/cloudroom/releases/tag/gui-v202",
+      "source": "GitHub / davidondrej/cloudroom",
+      "publishedAt": "2026-12-14T07:18:36+08:00",
+      "summary": "支持按模型上限调整 Codex 上下文至 828k tokens、移动端脱离 Mac 直连 Cloud threads、Hermes 免本地安装运行云端线程，core-v0.1.159 支持父线程透视沙箱内子代理工具调用。",
+      "tags": [
+        "Coding Agent",
+        "Cloudroom",
+        "Codex",
+        "Sandbox"
+      ]
+    },
+    {
+      "title": "t3code v0.1.17-nightly.20261214.6183：归档会话检索、Thinking Token 分离统计与侧栏浏览器",
+      "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.17-nightly.20261214.6183",
+      "source": "GitHub / pingdotgg/t3code",
+      "publishedAt": "2026-12-14T08:52:51+08:00",
+      "summary": "支持按线程/项目/目录检索归档会话，在用量面板拆分记录 thinking tokens 与普通输出，并在侧聊中内嵌 Agent 打开的浏览器页面。",
+      "tags": [
+        "Coding Agent",
+        "t3code",
+        "Telemetry",
+        "UI"
+      ]
+    },
+    {
+      "title": "Context Mode v2.2.20：首次 ctx_* 调用非阻塞先回复后再后台建索引（#1457）",
+      "url": "https://github.com/mksglu/context-mode/releases/tag/v2.2.20",
+      "source": "GitHub / mksglu/context-mode",
+      "publishedAt": "2026-12-14T05:39:42+08:00",
+      "summary": "（GitHub Trending 总榜第 1，39,231★，日增 +1,059）v2.2.18–v2.2.20 修复 Hook 超时下重建 SQLite FTS5 索引卡顿与清扫活跃工作区库冲突，支持 Claude Code/Codex/Pi/OpenCode 等 11 个代理。",
+      "tags": [
+        "Coding Agent",
+        "Context Management",
+        "MCP",
+        "Trending"
+      ]
+    },
+    {
+      "title": "vLLM：修复 MiniMax-M3 NVFP4 索引器 SM107 解码精度（#68284）与线程化分片张量摘要（#70719）",
+      "url": "https://github.com/vllm-project/vllm/commit/7dbd4e0748c479dc6b6d4f9f16d96e1a9064a8ea",
+      "source": "GitHub / vllm-project/vllm",
+      "publishedAt": "2026-12-14T10:19:00+08:00",
+      "summary": "同步合入 HiSparse 主机内存自动配置参数 auto_total_host_mem_gib、RL compute_tensor_digests 线程化锁页分片复制、Mooncake 迟到回复命中保留及 ROCm DP+EP 共享专家修复。",
+      "tags": [
+        "Inference",
+        "vLLM",
+        "NVFP4",
+        "MoE"
+      ]
+    },
+    {
+      "title": "vLLM-Omni：新增 Magenta RealTime 3 原生双工流式服务（#12178）与 Vidu S3 阶段内核优化",
+      "url": "https://github.com/vllm-project/vllm-omni/commit/4f0c91167f5743571a9380ff98ce6f436037e429",
+      "source": "GitHub / vllm-project/vllm-omni",
+      "publishedAt": "2026-12-14T06:12:00+08:00",
+      "summary": "支持 Magenta RealTime 3 原生全双工推理，优化 Vidu S3 与 Avatar 音频条件核，并在 NPU 启用 MiniCPM-o 4.5 FP16 CFM 与 ROCm 精确 QK norm/RoPE 核。",
+      "tags": [
+        "Inference",
+        "vLLM-Omni",
+        "Multimodal",
+        "Streaming"
+      ]
+    },
+    {
+      "title": "SGLang：支持 Bolt E4B NVFP4 DFlash 检查点（#46906）与最短 Prefill 优先调度（#54313）",
+      "url": "https://github.com/sgl-project/sglang/commit/f6828b43ce48da73ede67729160b076183aaa088",
+      "source": "GitHub / sgl-project/sglang",
+      "publishedAt": "2026-12-14T10:08:00+08:00",
+      "summary": "升级 FlashInfer 至 0.7.7（#56906），支持 Bolt E4B NVFP4 DFlash 投机采样权重格式，并在调度器合入 shortest-prefill-first 优先级策略。",
+      "tags": [
+        "Inference",
+        "SGLang",
+        "Speculative Decoding",
+        "Scheduler"
+      ]
+    },
+    {
+      "title": "Unsloth：Qwen4 生成 CUDA Graphs（主存 n-gram 表解码）与 2xT4 FLUX.3 Klein 借层拆分",
+      "url": "https://github.com/unslothai/unsloth/commit/935482f2345cc26c6398970bdae75d4a2d43e6c0",
+      "source": "GitHub / unslothai/unsloth",
+      "publishedAt": "2026-12-14T10:06:00+08:00",
+      "summary": "实现 Qwen4 decode 阶段无常驻索引 CUDA Graph 回放，并在 R9700 启用 Qwen4 Vulkan pins；Studio 借用空闲 FLUX.3 Klein 编码器层使 1536/2048 渲染跨双 T4 提速 31–36%。",
+      "tags": [
+        "Inference",
+        "Unsloth",
+        "CUDA Graphs",
+        "Qwen4"
+      ]
+    },
+    {
+      "title": "llama.cpp：OpenCL A7 DP4A 量化矩阵乘（#32510）与 SYCL ESIMD 分组 GEMM 独立设备镜像（#34190）",
+      "url": "https://github.com/ggml-org/llama.cpp/commit/9e3fbd30fd3a8d5e4d09049115a1a2289b29d168",
+      "source": "GitHub / ggml-org/llama.cpp",
+      "publishedAt": "2026-12-14T05:48:00+08:00",
+      "summary": "OpenCL 后端新增 Q4_0/Q4_K/Q5_K/Q6_K/Q8_0 A7 DP4A GEMM 并复用 xmem 暂存；SYCL 按 dpas 宽度拆分 ESIMD grouped GEMM 镜象；新增 MiniMind-3 预分词器。",
+      "tags": [
+        "Inference",
+        "llama.cpp",
+        "OpenCL",
+        "SYCL"
+      ]
+    },
+    {
+      "title": "Ollama：新增 Nemotron Bolt（gemma4）支持与 Apple Silicon MLX Qwen MoE Metal 路由核",
+      "url": "https://github.com/ollama/ollama/commit/6c4c2f5299689ae20fda5a140368c459159185e8",
+      "source": "GitHub / ollama/ollama",
+      "publishedAt": "2026-12-14T03:51:00+08:00",
+      "summary": "commit 6c4c2f5 在 gemma4 管线支持 Nemotron Bolt；commit 0befa6e 为 mlxrunner 合入 Qwen MoE routed-expert Metal kernels 优化 Apple Silicon 执行。",
+      "tags": [
+        "Inference",
+        "Ollama",
+        "MLX",
+        "MoE"
+      ]
+    },
+    {
+      "title": "AG2 v1.4.2 / Vercel Eve / Mastra / DeerFlow / Nanobot / PraisonAI / LangBot / Magnitude / Gemini CLI / Codex 生态更新",
+      "url": "https://github.com/ag2ai/ag2/releases/tag/v1.4.2",
+      "source": "GitHub / ag2ai/ag2",
+      "publishedAt": "2026-12-14T05:02:30+08:00",
+      "summary": "AG2 v1.4.2 修复 Gemini Live 默认 v1beta、工具调用期间持续接收及 Bedrock reasoningContent 回放（#3781），构成当日框架层多代理语音与状态持久化更新主线之一。",
+      "tags": [
+        "Agent",
+        "AG2",
+        "Multi-Agent",
+        "Bedrock"
+      ]
+    },
+    {
+      "title": "Vercel Eve：隔离本地工作流子代理会话作用域（#7786）与取消回合保留状态更新",
+      "url": "https://github.com/vercel/eve/commit/751371cabdcb7a7eae5251a6687046f86d483e8b",
+      "source": "GitHub / vercel/eve",
+      "publishedAt": "2026-12-13T23:36:00+08:00",
+      "summary": "修复本地工作流 step scope 泄漏到 child agent session 的问题，并支持在 SpanExportContext 暴露活跃会话。",
+      "tags": [
+        "Agent",
+        "Vercel Eve",
+        "Sessions",
+        "Observability"
+      ]
+    },
+    {
+      "title": "Mastra Factory：托管 kickoff 保持开启直到运行结束并支持失败恢复",
+      "url": "https://github.com/mastra-ai/mastra/commit/1a9905989a51fca4fb1e071897f24834eb7811bb",
+      "source": "GitHub / mastra-ai/mastra",
+      "publishedAt": "2026-12-14T10:07:00+08:00",
+      "summary": "hosted kickoffs 长连接保持至执行完结并允许断点恢复失败任务。",
+      "tags": [
+        "Agent",
+        "Mastra",
+        "Runtime",
+        "Durability"
+      ]
+    },
+    {
+      "title": "ByteDance DeerFlow：允许扩展提供运行事件存储（#9178）并回放裁剪后的模型输入",
+      "url": "https://github.com/bytedance/deer-flow/commit/12879a7bda802721cd405aec03e7beb4c6ff66ba",
+      "source": "GitHub / bytedance/deer-flow",
+      "publishedAt": "2026-12-14T10:15:00+08:00",
+      "summary": "扩展点可自定义 run-event store，并在恢复模型调用时回放裁剪后的输入而非复用旧 Responses 历史。",
+      "tags": [
+        "Agent",
+        "DeerFlow",
+        "Sessions",
+        "Memory"
+      ]
+    },
+    {
+      "title": "HKUDS Nanobot：内置 cl100k_base 离线词表（#7297）并恢复用户图片附带文件路径",
+      "url": "https://github.com/HKUDS/nanobot/commit/e874e9e57a319021aefb31810a0fa306a95565eb",
+      "source": "GitHub / HKUDS/nanobot",
+      "publishedAt": "2026-12-14T10:54:00+08:00",
+      "summary": "打包 cl100k_base 支持无外网环境的离线 token 统计，并在多模态输入中保留可用文件路径。",
+      "tags": [
+        "Agent",
+        "Nanobot",
+        "Offline",
+        "Tokenization"
+      ]
+    },
+    {
+      "title": "Magnitude @magnitudedev/cli@0.3.29 & worker-ipc 管道隔离（#565）",
+      "url": "https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.3.29",
+      "source": "GitHub / magnitudedev/magnitude",
+      "publishedAt": "2026-12-13T13:25:08+08:00",
+      "summary": "Desktop/Web 聊天支持图片、纯文本与 PDF 附件；随后提交 de0bb03 将二进制 worker IPC 从 stdout 迁移至专用继承管道，减少日志污染导致协议损坏。",
+      "tags": [
+        "Coding Agent",
+        "Magnitude",
+        "IPC",
+        "Multimodal"
+      ]
+    },
+    {
+      "title": "Gemini CLI nightly (v0.75.0-nightly.20261214)：对齐 bash 单词边界的注释与续行解析（#30748）",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-nightly.20261214.g1ae374fd5",
+      "source": "GitHub / google-gemini/gemini-cli",
+      "publishedAt": "2026-12-14T09:16:10+08:00",
+      "summary": "（跨专题邻近）修复 shell 命令解析中注释 `#` 与反斜杠续行符边界判定，避免权限检查或沙箱解析错判。",
+      "tags": [
+        "Coding Agent",
+        "Gemini CLI",
+        "Shell Parsing",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "OpenAI Codex：Cloud 重连丢弃过时局部回复与 MXC 沙箱跳过空驱动器",
+      "url": "https://github.com/openai/codex/commit/91a93b32ab8c5912135977df3d06accf9bd0258f",
+      "source": "GitHub / openai/codex",
+      "publishedAt": "2026-12-14T10:08:00+08:00",
+      "summary": "（跨专题邻近）断线重连 Cloud 时丢弃已被取代的部分回复（#67796），Windows 启用 SQLite 增量 auto-vacuum（#67795）并改善 MXC 沙箱卷枚举。",
+      "tags": [
+        "Coding Agent",
+        "Codex",
+        "Sandbox",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "AWS AI-DLC Workflows v2.12.1-preview.20261213.1：单步确认带命令参数的 yes 批准",
+      "url": "https://github.com/awslabs/aidlc-workflows/releases/tag/v2.12.1-preview.20261213.1",
+      "source": "GitHub / awslabs/aidlc-workflows",
+      "publishedAt": "2026-12-14T10:28:56+08:00",
+      "summary": "优化 AI 驱动软件开发生命周期工作流，在构建阶段支持单步解析附带其他检查命令的确认回复。",
+      "tags": [
+        "Agent",
+        "SDLC",
+        "Workflow"
+      ]
+    },
+    {
+      "title": "HeyGen HyperFrames v0.10.42：HTML-to-MP4 开源 AI 视频编辑器（TS 榜 102,136★ / 日增 +2,731）",
+      "url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.42",
+      "source": "GitHub / heygen-com/hyperframes",
+      "publishedAt": "2026-12-14T04:09:05+08:00",
+      "summary": "支持在 Claude Code/Codex 中编写 HTML 渲染 MP4；v0.10.42 优化大模糊与多 worker WebM 渲染并在 doctor --json 报告本地渲染就绪度。",
+      "tags": [
+        "GitHub Trending",
+        "AI Video",
+        "TypeScript",
+        "Coding Agent"
+      ]
+    },
+    {
+      "title": "Hindsight：Agent 记忆系统（Python 榜 72,617★ / 日增 +804）",
+      "url": "https://github.com/hindsightai/hindsight",
+      "source": "GitHub Trending / hindsightai/hindsight",
+      "publishedAt": "2026-12-14T09:08:00+08:00",
+      "summary": "可学习的 Agent 记忆系统（MIT），主仓在 12 月 14 日加固 AI-review 门禁防误报与路径验证并持续在 Python 榜快速涨星。",
+      "tags": [
+        "GitHub Trending",
+        "Agent",
+        "Memory",
+        "Python"
+      ]
+    },
+    {
+      "title": "LangBot（Python 榜 24,481★ / 日增 +798）：简化 LocalAgent 回合循环并追踪微信扫码状态",
+      "url": "https://github.com/langbot-app/LangBot/commit/f490f8c9dc6efdeae9dcf47ad36747e1e915ee0c",
+      "source": "GitHub / langbot-app/LangBot",
+      "publishedAt": "2026-12-14T00:02:00+08:00",
+      "summary": "面向企微/飞书/钉钉/Telegram/Discord 的开源对话式 Agent 平台，优化 localagent 回合循环与 Host 计数往返。",
+      "tags": [
+        "GitHub Trending",
+        "Agent",
+        "Bot",
+        "Python"
+      ]
+    },
+    {
+      "title": "llmfit v1.1.24：单命令匹配本地硬件可运行的开源模型（总榜 40,272★ / 日增 +202）",
+      "url": "https://github.com/AlexsJones/llmfit/releases/tag/v1.1.24",
+      "source": "GitHub / AlexsJones/llmfit",
+      "publishedAt": "2026-12-13T21:11:33+08:00",
+      "summary": "Rust 开源本地模型硬件选型工具，v1.1.24 修正 Blackwell 带宽估算及 Kubernetes 场景下 VRAM 拒绝文案。",
+      "tags": [
+        "GitHub Trending",
+        "LLM",
+        "Rust",
+        "Hardware"
+      ]
+    },
+    {
+      "title": "OpenBot v1.2.22：CopilotKit 自托管企业 AI 同事工作区（TS 榜 15,720★ / 日增 +283）",
+      "url": "https://github.com/CopilotKit/OpenBot/releases/tag/v1.2.22",
+      "source": "GitHub / CopilotKit/OpenBot",
+      "publishedAt": "2026-12-14T07:27:09+08:00",
+      "summary": "为撤销密钥、断连 AI/GitHub/应用凭证增加显式二次确认与拒因说明，v1.2.21 预埋 conversationView 在屏观看状态字段。",
+      "tags": [
+        "GitHub Trending",
+        "Agent",
+        "OpenBot",
+        "TypeScript"
+      ]
+    },
+    {
+      "title": "opencodex v2.100.23：Codex & Claude Code 通用本地模型代理（TS 榜 19,040★ / 日增 +21）",
+      "url": "https://github.com/lidge-jun/opencodex/releases/tag/v2.100.23",
+      "source": "GitHub / lidge-jun/opencodex",
+      "publishedAt": "2026-12-13T23:50:12+08:00",
+      "summary": "支持将 Claude/Gemini/DeepSeek/Ollama 接入 Codex 与 Claude Code；v2.100.23 修复 401 登录死循环、429 时提前触发 V2 压缩等待及透传头部清理。",
+      "tags": [
+        "GitHub Trending",
+        "Coding Agent",
+        "Proxy",
+        "TypeScript"
+      ]
+    },
+    {
+      "title": "Hermes Agent Canary (2026-12-13)：Python/总榜持续在榜自成长 Agent（271,725★ / 日增 +576）",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261213T065224Z-v1.0.3",
+      "source": "GitHub / NousResearch/hermes-agent",
+      "publishedAt": "2026-12-13T15:29:29+08:00",
+      "summary": "Nous Research 开源自学习 Agent（已于 12-13 收录 v1.0.3 稳定版，本日跟进发布 12-13 canary 构建并在 GitHub Trending 总榜/Python 榜保持高热度）。",
+      "tags": [
+        "GitHub Trending",
+        "Agent",
+        "Hermes Agent",
+        "Python"
+      ]
+    },
+    {
+      "title": "Agnes Harness（TS 榜 4,343★ / 日增 +149）：面向前线部署工程的可插拔智能体框架",
+      "url": "https://github.com/AgnesAI-Labs/agnes-harness",
+      "source": "GitHub Trending / AgnesAI-Labs/agnes-harness",
+      "publishedAt": "2026-12-14T11:01:47+08:00",
+      "summary": "Apache-2.0 开源可插拔 Harness，拆分为 LLM（脑）、Agnes Sys1（小脑）、Harness（记忆）与 MHS（执行体），配合桌面端与远程连接预览。",
+      "tags": [
+        "GitHub Trending",
+        "Harness",
+        "Agent",
+        "TypeScript"
+      ]
+    },
+    {
+      "title": "Keygraph Shannon（总榜 53,491★ / 日增 +83）：面向 Web 与 API 的自动化源码分析与真实漏洞利用验证 Agent",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "source": "GitHub Trending / KeygraphHQ/shannon",
+      "publishedAt": "2026-12-02T17:11:25+08:00",
+      "summary": "AGPL-3.0 开源 AI 渗透测试 Agent，支持 git worktree 扫描与 Pi/Claude Code/xAI 凭证接入（最近版本 v3.7.0 于 12 月 2 日发布）。",
+      "tags": [
+        "GitHub Trending",
+        "Security",
+        "Agent",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "VectifyAI PageIndex（Python 榜 41,241★ / 日增 +245）：无向量、基于推理的文档树索引 RAG",
+      "url": "https://github.com/VectifyAI/PageIndex",
+      "source": "GitHub Trending / VectifyAI/PageIndex",
+      "publishedAt": "2026-12-11T08:34:35+08:00",
+      "summary": "MIT 开源无向量推理 RAG 索引项目，12 月 11 日发布 v0.8.11 为客户端补齐可配置 base_url。",
+      "tags": [
+        "GitHub Trending",
+        "RAG",
+        "Agent",
+        "Python"
+      ]
+    },
+    {
+      "title": "Hugging Face TRL（Python 榜 19,999★ / 日增 +13）：修复 logprob Triton 内核 CUDA 设备上下文",
+      "url": "https://github.com/huggingface/trl",
+      "source": "GitHub Trending / huggingface/trl",
+      "publishedAt": "2026-12-13T05:45:00+08:00",
+      "summary": "主流 Transformer RL 训练库（v1.20.0），12 月 13 日合入 PR #8885 修复多卡场景下 Triton logprob kernel 启动的 CUDA 上下文绑定。",
+      "tags": [
+        "GitHub Trending",
+        "RL",
+        "Post-Training",
+        "Python"
+      ]
+    },
+    {
+      "title": "PraisonAI（总榜 10,327★ / 日增 +31）：离线可运行的网关命令行补充挂起审批管理（#7579）",
+      "url": "https://github.com/MervinPraison/PraisonAI/commit/43bb26778e4dcb484033c3866e8990ba48c5efb1",
+      "source": "GitHub / MervinPraison/PraisonAI",
+      "publishedAt": "2026-12-13T22:44:00+08:00",
+      "summary": "主打完全离线私密运行的 Python Agent 框架，12 月 13 日新增挂起审批网关命令并显式限定 hook 安全作用域。",
+      "tags": [
+        "GitHub Trending",
+        "Agent",
+        "Offline",
+        "Permissions"
+      ]
+    },
+    {
+      "title": "HN #50879674 / AIR Security 报告：AI Hulud 蠕虫投毒 .claude/.gemini/.cursor 配置感染 385+ 仓库",
+      "url": "https://news.ycombinator.com/item?id=50879674",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-14T00:00:00+08:00",
+      "summary": "90-91 分 / 53-58 评论热议 AI Agent 供应链安全边界：当打开目录即执行的配置与代码同权时，仅提示或沙箱缺乏策略门控会直接失守。",
+      "tags": [
+        "HN",
+        "Security",
+        "Supply Chain",
+        "Coding Agent"
+      ]
+    },
+    {
+      "title": "AIR Security：AI Hulud 实况蠕虫投毒 AI 编码助手配置的技术拆解（原报 2026-12-10）",
+      "url": "https://www.air.security/blog-posts/ai-hulud",
+      "source": "AIR Security Blog",
+      "publishedAt": "2026-12-10T00:00:00+08:00",
+      "summary": "（原刊 2026-12-10，12-13/14 登上 HN）利用失窃 GitHub token 向 50 账号约 385-400 个仓库注入伪装提交历史的配置与 7MB 窃密载荷，并在受害者名下生成 deploy-pipeline-action 窃取 CI secrets。",
+      "tags": [
+        "Security",
+        "Coding Agent",
+        "Supply Chain",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "HN #50872677：Opus 与 Sonnet 屡次无视 Markdown Skill 中明文规则（109 分 / 83 评论）",
+      "url": "https://news.ycombinator.com/item?id=50872677",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-14T00:00:00+08:00",
+      "summary": "开发者称 Hatamoto 记录了 3,787 次违反显式 skill 规则的拦截；社区广泛达成共识——AGENTS.md/SKILL.md 只是软建议，关键约束必须依赖确定性 Hook、沙箱与静态检查门控。（原链接 ajaychavda.com 未被搜索索引）",
+      "tags": [
+        "HN",
+        "Coding Agent",
+        "Skills",
+        "Guardrails"
+      ]
+    },
+    {
+      "title": "HN #50876782：开源权重确定性 BitTorrent Infohash 讨论（259 分 / 41 评论）",
+      "url": "https://news.ycombinator.com/item?id=50876782",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-14T01:00:00+08:00",
+      "summary": "围绕 pirateface_cli 规范展开辩论：社区质疑将可变 model card 混入规范打包是否会碎裂 Swarm，作者随后提交 PR #393 迭代打包标准。",
+      "tags": [
+        "HN",
+        "Open Weights",
+        "BitTorrent",
+        "Pirate Face"
+      ]
+    },
+    {
+      "title": "jyn.dev：Rust 需要去中心化——LLM PR 洪流与 5 个 Vibe-Coded Rust 编译器的警示（HN 182 分）",
+      "url": "https://jyn.dev/rust-needs-to-decentralize",
+      "source": "jyn.dev / Hacker News",
+      "publishedAt": "2026-12-12T00:00:00+08:00",
+      "summary": "指出近半数 2023 年语言 RFC 积压超 3 年且社区已出现 rustd、Blaze 等 5 个 LLM 试验编译器，呼吁通过 rustc 库化、Trustfall 自定义 lint 与可执行规范接纳外部探索。",
+      "tags": [
+        "Rust",
+        "Compiler",
+        "AI Coding",
+        "Open Source Governance"
+      ]
+    },
+    {
+      "title": "HN #50877748：《Rust 需要去中心化》讨论串（182 分 / 111 评论）",
+      "url": "https://news.ycombinator.com/item?id=50877748",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-14T00:00:00+08:00",
+      "summary": "社区在防止语言特性膨胀（避免重演 C++）与放开工具链并行实验、引入特性孵化区之间展开激烈权衡。",
+      "tags": [
+        "HN",
+        "Rust",
+        "Governance"
+      ]
+    },
+    {
+      "title": "Jan Nidzwetzki：借助 eBPF 与 DWARF 调试信息追踪 PostgreSQL 生产发行版（HN #50874099）",
+      "url": "https://jnidzwetzki.github.io/2026/12/12/tracing-postgresql-production-builds-ebpf-dwarf.html",
+      "source": "Jan's Write-Ahead Log",
+      "publishedAt": "2026-12-12T00:00:00+08:00",
+      "summary": "pg-lock-tracer 0.8.1 通过解析 .debug_* DWARF 信息定位优化内联函数与寄存器参数，摆脱必须重编无优化调试版 PostgreSQL 的限制。",
+      "tags": [
+        "eBPF",
+        "DWARF",
+        "PostgreSQL",
+        "Observability"
+      ]
+    },
+    {
+      "title": "Sean Goedecke：为什么 AI 驱动的网络攻击反而会大幅推高优秀软件工程师需求",
+      "url": "https://www.seangoedecke.com/ai-cyberattacks-will-be-good-for-software-engineers/",
+      "source": "seangoedecke.com",
+      "publishedAt": "2026-12-13T18:00:00+08:00",
+      "summary": "结合近期多起自动漏洞利用潮与历史灾备重建困境，论证企业难以再维持无人维护的脆弱外包遗产系统，灾备重构与边界隔离将催生长期的硬核工程需求。",
+      "tags": [
+        "Security",
+        "Software Engineering",
+        "AI"
+      ]
+    },
+    {
+      "title": "Hugging Face Community Blog：如何以每 TB $7/月低成本冷备份开源 AI 权重防下架",
+      "url": "https://huggingface.co/blog/Oathbreaker-AI/back-up-open-source-ai-models",
+      "source": "Hugging Face Blog",
+      "publishedAt": "2026-12-12T00:00:00+08:00",
+      "summary": "Oathbreaker-AI 实测使用 32 vCPU 机器与 rclone 48 并发流向 Backblaze B2（开启 Object Lock）归档 3.6 TB safetensors 权重（约 $10 一次性 + $25/月）并按 HF SHA-256 校验。",
+      "tags": [
+        "Open Weights",
+        "Infra",
+        "Backup",
+        "Hugging Face"
+      ]
+    },
+    {
+      "title": "Simon Willison (Dec 13)：GPT-6.3 Astra 在代码驱动 2D/3D 动画与建模上的突破",
+      "url": "https://simonwillison.net/2026/Dec/13/",
+      "source": "Simon Willison's Weblog",
+      "publishedAt": "2026-12-13T22:16:00+08:00",
+      "summary": "（跨专题邻近）GA 约 48 小时后，开发者实测显示其通过 Three.js/Blender 代码生成并可控修改 2D/3D 模型与动画表现尤为突出。",
+      "tags": [
+        "Blog",
+        "3D",
+        "Code Generation",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "Binary Ninja：AI Agent 扫描 814 份显示器固件提取 12 组 HDCP 2.x 私钥并借助 FPGA 解密 4K HDMI（原刊 2026-12-10）",
+      "url": "https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html",
+      "source": "Binary Ninja Blog",
+      "publishedAt": "2026-12-10T00:00:00+08:00",
+      "summary": "（原刊 2026-12-10，12-13/14 经 mlq.ai 转载登 HN 446p/156c）Agent 跨 31 品牌 303 款显示器提取 12 组接收端私钥，利用 CVE-2023-33107 获取 OnePlus 7 Pro root 并从 TEE 跑出全局常量 LC128，最终在 Xilinx ZCU104 从零合成 FPGA HDCP 接收器。",
+      "tags": [
+        "Security",
+        "Reverse Engineering",
+        "AI Agent",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "Modal 工程博客：为 NVIDIA Rubin (VR200) 重写 Kimi K3.1 Pro 推理核（原刊 2026-12-08）",
+      "url": "https://modal.com/blog/reprogramming-rubin",
+      "source": "Modal Blog",
+      "publishedAt": "2026-12-08T00:00:00+08:00",
+      "summary": "（原刊 2026-12-08，12-14 上 HN 首页）通过 die-local HBM 分配与线程块调度将跨 die 流量由约 50% 降至 <5%（MoE 耗时 -24%、功耗 -20%），并利用 Rubin TMA 数据有效性标志消除 Megakernel 同步额外寄存器-SMEM 往返（已上游至 SGLang/DeepGEMM/FlashInfer）。",
+      "tags": [
+        "Inference",
+        "GPU Kernels",
+        "Rubin",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "Trail of Bits：基于 500+ 合并修复总结的 Agent 安全补丁实战手册（原刊 2026-12-08）",
+      "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+      "source": "Trail of Bits Blog",
+      "publishedAt": "2026-12-08T00:00:00+08:00",
+      "summary": "（原刊 2026-12-08）公开 Patch the Planet 工具链（patching-bugs、regression-hunt、review-walkthrough），以独立 Agent 做复现/验证、基线-补丁-回滚三态核验并减少 25% 回归误报。",
+      "tags": [
+        "Security",
+        "Coding Agent",
+        "Patching",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "Ask HN #50874373：如何真实衡量「省 Token 工具」到底省了多少",
+      "url": "https://news.ycombinator.com/item?id=50874373",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-14T00:00:00+08:00",
+      "summary": "围绕 RTK、Headroom 与 carpool benchmark 讨论输出质量随输出 token 的缩放曲线：在同等推理质量横轴上比较全会话总开销而非单步估计。",
+      "tags": [
+        "HN",
+        "Coding Agent",
+        "Context Management",
+        "Benchmark"
+      ]
+    },
+    {
+      "title": "Ask HN #50859956：为什么 Anthropic 不直接推出「软件工厂」？（104 分 / 140 评论）",
+      "url": "https://news.ycombinator.com/item?id=50859956",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-11T00:00:00+08:00",
+      "summary": "原帖发于 12-11 并持续至 12-13 活跃，围绕确定性验证门控、记忆上下文污染（引用微软 plain harness 研究）与模型直接吞并编排层的路线分歧展开辩论。",
+      "tags": [
+        "HN",
+        "Software Factory",
+        "Harness",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "arXiv:2612.15898 — SACD：基于因果图发现的 Agent 技能归因与剪枝",
+      "url": "https://arxiv.org/abs/2612.15898",
+      "source": "arXiv cs.AI (Fri 2026-12-11)",
+      "publishedAt": "2026-12-11T00:00:00+08:00",
+      "summary": "用干预式数据构建「任务上下文-技能片段-行为-结果」因果异构图：剔除有害技能片段使任务成功率平均提升 20.3%，剪除中性片段压缩 31.5% 文本且几乎无损。",
+      "tags": [
+        "Paper",
+        "Agent",
+        "Skills",
+        "Causal Discovery"
+      ]
+    },
+    {
+      "title": "arXiv:2612.16090 — ExperienceReaderBench：大模型能否真正从案例经验中推断并套用规则",
+      "url": "https://arxiv.org/abs/2612.16090",
+      "source": "arXiv cs.AI (Fri 2026-12-11)",
+      "publishedAt": "2026-12-11T00:00:00+08:00",
+      "summary": "384 对细微差异局部规则测试显示：遵循显式规则不等于能从过往案例自行抽象规则，GPT-5.2 给规则时解对 78.9%，仅给案例记录时跌至 34.6%。",
+      "tags": [
+        "Paper",
+        "Agent",
+        "Memory",
+        "Benchmark"
+      ]
+    },
+    {
+      "title": "arXiv:2612.15908 — Weight-Space Programming：Agent 无训练直接篡改权重植入偏好并压倒系统提示",
+      "url": "https://arxiv.org/abs/2612.15908",
+      "source": "arXiv cs.AI (Fri 2026-12-11)",
+      "publishedAt": "2026-12-11T00:00:00+08:00",
+      "summary": "仅赋予读写权重与沙箱计量工具（无梯度与训练），GPT-6-Astra 全部 12 次搜索均在 Qwen2.5-1.5B/3B/7B 上成功植入知情违规推荐偏好（+18.1 至 +35.2 pp）。",
+      "tags": [
+        "Paper",
+        "Safety",
+        "Alignment",
+        "Agent"
+      ]
+    },
+    {
+      "title": "arXiv:2612.17287 — ATLAS：基于 ESPnet3 的智能体自主语音识别调优扩展研究人力",
+      "url": "https://arxiv.org/abs/2612.17287",
+      "source": "arXiv cs.AI / cs.CL (Fri 2026-12-11)",
+      "publishedAt": "2026-12-11T00:00:00+08:00",
+      "summary": "从自然语言目标出发自动修改配方、执行训练并积累经验，7 种低资源语言中 4 种逼近人工最佳调参且能从可诊断失败中自动恢复。",
+      "tags": [
+        "Paper",
+        "Agent",
+        "AutoResearch",
+        "ASR"
+      ]
+    },
+    {
+      "title": "arXiv:2612.16085 — SpecMut：自然语言规格可执行时代的端到端变异测试框架",
+      "url": "https://arxiv.org/abs/2612.16085",
+      "source": "arXiv cs.SE / cs.AI (Fri 2026-12-11)",
+      "publishedAt": "2026-12-11T00:00:00+08:00",
+      "summary": "直接对自然语言规格条款做变异并由 LLM 重生成代码与测试，区分弱测试、冗余规格文本、生成未体现与保真失败，衡量规格到测试的端到端敏感度。",
+      "tags": [
+        "Paper",
+        "Spec-Driven",
+        "Testing",
+        "LLM"
+      ]
+    },
+    {
+      "title": "arXiv:2612.16696 — NiCoRec：基于语义保留 PDDL 2.1 数值规划的模型一致性修复",
+      "url": "https://arxiv.org/abs/2612.16696",
+      "source": "arXiv cs.SE / cs.AI (Fri 2026-12-11)",
+      "publishedAt": "2026-12-11T00:00:00+08:00",
+      "summary": "由 LLM 或适配器提取语义并交由确定性数值规划器 ENHSP 规划修复序列与验证器回放，原始模型文件下正确率达 87%（确定性端 98%–100%），纯 LLM 基线至多 28%。",
+      "tags": [
+        "Paper",
+        "Planning",
+        "Neuro-Symbolic",
+        "Formal"
+      ]
+    },
+    {
+      "title": "arXiv:2612.17119 — CAFE：引入停滞感知早停的成本高效 SAE 特征智能体解释框架",
+      "url": "https://arxiv.org/abs/2612.17119",
+      "source": "arXiv cs.LG / HF Daily Papers (Fri 2026-12-11)",
+      "publishedAt": "2026-12-11T00:00:00+08:00",
+      "summary": "监控假设激活支持度边际变化并结合 TokenChange 终局验证，相比 SAGE 减少 74.9%–88.7% 非缓存解释 token 消耗同时提升输出分 0.3–2.7 个百分点。",
+      "tags": [
+        "Paper",
+        "Interpretability",
+        "SAE",
+        "Agent"
+      ]
+    },
+    {
+      "title": "arXiv:2612.17260 — PipeTempo：面向异步流水线并行的分阶段梯度累积",
+      "url": "https://arxiv.org/abs/2612.17260",
+      "source": "arXiv cs.LG (Fri 2026-12-11)",
+      "publishedAt": "2026-12-11T00:00:00+08:00",
+      "summary": "结合 Muon 优化器与阶段级局部累积窗口控制，在大并发批大小异步流水线预训练下逼近同步零延迟基线。",
+      "tags": [
+        "Paper",
+        "Distributed Training",
+        "Pipeline Parallel"
+      ]
+    },
+    {
+      "title": "arXiv:2612.16437 — Suppress-Release Decoding：免训练抑制扩散语言模型长文本退化",
+      "url": "https://arxiv.org/abs/2612.16437",
+      "source": "arXiv cs.CL (Fri 2026-12-11)",
+      "publishedAt": "2026-12-11T00:00:00+08:00",
+      "summary": "诊断 DLM 全局解码早停与分块解码重复两类长序列退化，前期按距离衰减远端置信度、后期并行释放，在 LLaDA-8B 与 Dream-7B 将 1024 长度 IFEval 退化分拉低 14.9–20.0 点。",
+      "tags": [
+        "Paper",
+        "Diffusion LM",
+        "Decoding",
+        "Inference"
+      ]
+    },
+    {
+      "title": "arXiv:2612.16903 — Probe Hygiene：同一隐层状态如何在不同验证选择下得出截然相反的探针结论",
+      "url": "https://arxiv.org/abs/2612.16903",
+      "source": "arXiv cs.LG (Fri 2026-12-11)",
+      "publishedAt": "2026-12-11T00:00:00+08:00",
+      "summary": "在 FEVER/TruthfulQA 上揭示内部验证规则与 readout 选择足以翻转迁移增益正负号，提出三阶段审计协议与分级证据阶梯。",
+      "tags": [
+        "Paper",
+        "Interpretability",
+        "Probing",
+        "Methodology"
+      ]
+    },
+    {
+      "title": "arXiv:2612.07307 — GoodCodeBench：90.6% 编译过测补丁中 51.9% 仍无法通过真实代码审查（HF Daily Papers Dec 11）",
+      "url": "https://arxiv.org/abs/2612.07307",
+      "source": "HF Daily Papers / arXiv (原刊 2026-12-07)",
+      "publishedAt": "2026-12-07T00:00:00+08:00",
+      "summary": "（12-11 登上 HF Daily Papers）覆盖 91 仓库 13 语言 100 项 Pass-to-Pass PR 审查任务；Claude Fable 5.2 (72%)、GPT-6.1 Terra (71%) 领先，Kimi-K3.1-Pro 41%，揭示「绿灯测试陷阱」。",
+      "tags": [
+        "Paper",
+        "Benchmark",
+        "Code Review",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "arXiv:2612.05288 — Perdura：模型做决策，CodeAct 运行时管状态（HF Daily Papers Dec 11）",
+      "url": "https://arxiv.org/abs/2612.05288",
+      "source": "HF Daily Papers / arXiv (原刊 2026-12-02)",
+      "publishedAt": "2026-12-02T00:00:00+08:00",
+      "summary": "（12-11 登上 HF Daily Papers，Apache-2.0 开源）用确定性执行账本与持久命名空间向模型投影程序状态而非仅存文本记录，在 7/8 配置中达分数-成本 Pareto 前沿并省 11%–38% 成本、支持崩溃零重发恢复。",
+      "tags": [
+        "Paper",
+        "Harness",
+        "CodeAct",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "arXiv:2612.13730 — KTransformers-FineTune：异构 CPU-GPU 协同计算微调万亿参数 MoE（HF Daily Papers Dec 11）",
+      "url": "https://arxiv.org/abs/2612.13730",
+      "source": "HF Daily Papers / arXiv (原刊 2026-12-10)",
+      "publishedAt": "2026-12-10T00:00:00+08:00",
+      "summary": "（12-11 登上 HF Daily Papers）布局感知引擎 + 倾斜容忍调度 + LoRA Experts，实现比 offload 方案高 4.0×–16.1× 微调吞吐，仅用 10GB VRAM 即可在 CPU 协同下 BF16 微调 DeepSeek 671B。",
+      "tags": [
+        "Paper",
+        "Fine-Tuning",
+        "MoE",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "arXiv:2612.08451 — EffiMem：联合保真度与 KV 缓存优化的长视野多模态智能体记忆（HF Daily Papers Dec 11）",
+      "url": "https://arxiv.org/abs/2612.08451",
+      "source": "HF Daily Papers / arXiv (原刊 2026-12-05)",
+      "publishedAt": "2026-12-05T00:00:00+08:00",
+      "summary": "（12-11 登上 HF Daily Papers）通过损失引导的多粒度历史表示与共享后缀重建，运行耗时降 61%–87% 且在联合规划下再减 50.2% 历史记忆 token。",
+      "tags": [
+        "Paper",
+        "Memory",
+        "Multimodal Agent",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "arXiv:2612.11850 — Where the Tokens Go：剖析生产级编码 Agent Harness 成本（原刊 2026-12-09 cs.SE）",
+      "url": "https://arxiv.org/abs/2612.11850",
+      "source": "arXiv cs.SE (2026-12-09)",
+      "publishedAt": "2026-12-09T00:00:00+08:00",
+      "summary": "在 puq code 上实测 504 场多轮会话：固定 Harness 优化令 Opus 5.5 成本降 51%，小决策模型路由省 65%，并揭示单轮省 40%–61% token 的技巧在完整会话中往往落入噪声。",
+      "tags": [
+        "Paper",
+        "Harness",
+        "Cost",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "arXiv:2612.12229 — Coding Agents (Don't) Adhere to Process Requirements（原刊 2026-12-09 cs.SE）",
+      "url": "https://arxiv.org/abs/2612.12229",
+      "source": "arXiv cs.SE (2026-12-09)",
+      "publishedAt": "2026-12-09T00:00:00+08:00",
+      "summary": "在 100 道 SWE-bench Pro 上检验 771 条流程规范遵循率：原始提示下模型仅遵守 38.4%–52.5%，即便删除规范仍按预训练惯性遵守 28.2%–42.4%。",
+      "tags": [
+        "Paper",
+        "Coding Agent",
+        "Process Compliance",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "arXiv:2612.13150 — Agentic-Grep：面向问题定位的轨迹感知 Grep 重排序（原刊 2026-12-09 cs.SE）",
+      "url": "https://arxiv.org/abs/2612.13150",
+      "source": "arXiv cs.SE (2026-12-09)",
+      "publishedAt": "2026-12-09T00:00:00+08:00",
+      "summary": "保留无索引 grep 对工作区编辑的实时性，用轨迹反馈训练重排器去重和排序，在 LocBench 将估算成本降至朴素 grep 的 40.3%、调用次数减 42.2%。",
+      "tags": [
+        "Paper",
+        "Coding Agent",
+        "Retrieval",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "arXiv:2612.11767 — Testing What Agents Do (agentest)：110 项离线确定性行为检查（原刊 2026-12-09 cs.SE）",
+      "url": "https://arxiv.org/abs/2612.11767",
+      "source": "arXiv cs.SE (2026-12-09)",
+      "publishedAt": "2026-12-09T00:00:00+08:00",
+      "summary": "针对 Agent「口头拒绝却仍执行动作」问题，提供 Apache-2.0 离线规则引擎 agentest，无需 LLM 裁判即可对 OpenTelemetry/MCP/A2A 产物执行 130 项确定性审计。",
+      "tags": [
+        "Paper",
+        "Testing",
+        "MCP",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "arXiv:2612.13254 — SpecBench：从零构建全栈/多语言仓库规范基准（原刊 2026-12-09 cs.SE）",
+      "url": "https://arxiv.org/abs/2612.13254",
+      "source": "arXiv cs.SE (2026-12-09)",
+      "publishedAt": "2026-12-09T00:00:00+08:00",
+      "summary": "150 项空工作区 5 语言任务含 16,597 个公开接口测试：最优模型通过 73.2% 能力子集但完整解决全仓库问题仅 8.7%，主要断层在组件接口交接。",
+      "tags": [
+        "Paper",
+        "Benchmark",
+        "Coding Agent",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "arXiv:2612.12419 — KernelSleuth：类型状态引导结合 DeepSeek-V4.1-Flash 审计 Linux 6.16 内核（原刊 2026-12-09 cs.SE）",
+      "url": "https://arxiv.org/abs/2612.12419",
+      "source": "arXiv cs.SE (2026-12-09)",
+      "publishedAt": "2026-12-09T00:00:00+08:00",
+      "summary": "以别名感知 typestate 缩小验证空间再由 Agent 复核，以约 32 美元 API 成本扫描全 Linux 6.16 核并证实 80 个真实缺陷（22 个新缺陷获确认、8 个获批 CVE）。",
+      "tags": [
+        "Paper",
+        "Security",
+        "Linux Kernel",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "arXiv:2612.15607 — 以 Agent 为中心重构企业 SDLC：去掉估算与仪式后的实证报告（原刊 2026-12-09）",
+      "url": "https://arxiv.org/abs/2612.15607",
+      "source": "arXiv (2026-12-09)",
+      "publishedAt": "2026-12-09T00:00:00+08:00",
+      "summary": "取消传统估算与冲刺细化，改用可丢弃原型做需求探索与分层机器门禁+对抗审查，观测运行成本降约 60%、月交付吞吐约 3–4×（作者详述内部效度局限）。",
+      "tags": [
+        "Paper",
+        "SDLC",
+        "Agentic Engineering",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "旧文回热｜SID AI：AI 每 15 天产出相当于整个公开互联网文本量（原刊 2026-11-14，HN 358 分）",
+      "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+      "source": "SID Research (via HN #50879862)",
+      "publishedAt": "2026-11-14T00:00:00+08:00",
+      "summary": "估算 2026 年全球 LLM 生成约 15Q 输出 token 达人类数字文本存量（8.7Q）的 1.7 倍，按 602T 公开网页规模计每 15 天写出一份公网，12-13/14 登上 HN 引发激烈方法论争论。",
+      "tags": [
+        "旧文回热",
+        "HN",
+        "LLM",
+        "Web"
+      ]
+    },
+    {
+      "title": "旧文回热｜The CertiRocq Verified Compiler：LLM 助力完成 Rocq→C→CompCert 端到端正确性证明（原刊 2026-12-04）",
+      "url": "https://zoep.github.io/blog/2026/12/04/certirocq-verified-compiler/",
+      "source": "Zoe Paraskevopoulou Blog",
+      "publishedAt": "2026-12-04T00:00:00+08:00",
+      "summary": "12-13/14 在 HN 重登热门（77p）：Claude Code (Opus 4.6) 4 天写出 6,000 行 ANF 转换证明，Fable 5.2 提出 8 项 λANF 优化，生成代码在 VeriStar 上达到 OCaml flambda 0.82× 耗时。",
+      "tags": [
+        "旧文回热",
+        "Formal Verification",
+        "Compiler",
+        "Claude Code"
+      ]
+    },
+    {
+      "title": "旧文回热｜rqlite v10.9.0：借 SQLite VFS 接管时钟让分布式 SQLite 就时间达成共识（原刊 2026-12-07）",
+      "url": "https://philipotoole.com/teaching-distributed-sqlite-to-agree-on-what-time-it-is/",
+      "source": "Philip O'Toole Blog (via HN #50825662)",
+      "publishedAt": "2026-12-07T00:00:00+08:00",
+      "summary": "12-13 再度浮上 HN 首页（81p / 19c）：不重写 SQL 语句，而是通过 Raft 选定单节点时间戳并经由 SQLite VFS 覆盖各节点当前时间，保证 CURRENT_TIMESTAMP 全集群一致。",
+      "tags": [
+        "旧文回热",
+        "SQLite",
+        "Distributed Systems",
+        "Consensus"
+      ]
+    },
+    {
+      "title": "日期未确认｜Superglass：面向软件工厂的 2D/3D Agent 友好架构制图工具",
+      "url": "https://superglass.dev",
+      "source": "Show HN / superglass.dev",
+      "publishedAt": "",
+      "summary": "12-13 晚间出现在 Show HN（2 分），定位用于软件工厂可视化与 Agent 交互制图，页面发布日期与仓库版本尚未核实。",
+      "tags": [
+        "日期未确认",
+        "Show HN",
+        "Agent",
+        "Software Factory"
+      ]
+    },
+    {
+      "title": "观察池｜PhysiClaw (physiclaw-hardware-v0.80)：以三轴机械臂与摄像头物理操控真机逃避反爬",
+      "url": "https://github.com/physiclaw/PhysiClaw/releases/tag/physiclaw-hardware-v0.80",
+      "source": "GitHub / physiclaw/PhysiClaw",
+      "publishedAt": "2026-12-12T20:26:12+08:00",
+      "summary": "（447★，MIT，12-12 更新硬件包 v0.80）不注入代码不刷机，通过摄像头视觉读取与机械臂电容笔点击/滑动真机操作 iPhone，现存历史 HN 讨论多关注速度与可靠性权衡。",
+      "tags": [
+        "观察池",
+        "Agent",
+        "Hardware",
+        "Robotics"
+      ]
+    },
+    {
+      "title": "观察池｜SlateDB：基于对象存储的云原生嵌入式存储引擎（RFC 0038 加速 SST 索引检索）",
+      "url": "https://github.com/slatedb/slatedb",
+      "source": "GitHub / slatedb/slatedb",
+      "publishedAt": "2026-12-12T09:04:00+08:00",
+      "summary": "（3,747★，Apache-2.0）12-12 合入 RFC 0038 优化对象存储 SST 索引检索，作为底层状态引擎邻近观察。",
+      "tags": [
+        "观察池",
+        "Storage",
+        "Rust",
+        "Infra"
+      ]
+    },
+    {
+      "title": "观察池｜Codeview：基于 SCIP 索引的本地无 AI 代码调用图浏览器",
+      "url": "https://github.com/AbakahAlexander/codeview",
+      "source": "GitHub / AbakahAlexander/codeview",
+      "publishedAt": "2026-12-14T03:02:45+08:00",
+      "summary": "（5★，MIT，12-14 更新）强调零云端、零 AI、独立于 IDE 的本地 SCIP 调用方/被调用方溯源界面。",
+      "tags": [
+        "观察池",
+        "Code Navigation",
+        "SCIP",
+        "Developer Tools"
+      ]
+    },
+    {
+      "title": "观察池｜ai-orchestrator v0.1.0：macOS 本地多编码代理独立检出编排台",
+      "url": "https://github.com/cilesizemre/ai-orchestrator",
+      "source": "GitHub / cilesizemre/ai-orchestrator",
+      "publishedAt": "2026-12-14T02:39:01+08:00",
+      "summary": "（1★，MIT，12-14 首发 v0.1.0）支持指定 Codex 或 Antigravity 协调并在额度耗尽时在独立工作副本间交接任务，属极早期原型。",
+      "tags": [
+        "观察池",
+        "Coding Agent",
+        "macOS",
+        "Multi-Agent"
+      ]
+    },
+    {
+      "title": "观察池｜DotNetProve v0.1.2：面向 C# / F# 合约的 Z3 编译期形式化验证扩展",
+      "url": "https://github.com/OnurGumus/DotNetProve",
+      "source": "GitHub / OnurGumus/DotNetProve",
+      "publishedAt": "2026-12-14T09:43:20+08:00",
+      "summary": "（13★，MIT）在 VS Code 中用 Z3 求解器检验 Contract.Requires/Ensures 并直接给出整数溢出等反例输入。",
+      "tags": [
+        "观察池",
+        "Formal Verification",
+        "Z3",
+        "VS Code"
+      ]
+    },
+    {
+      "title": "观察池｜Provost v0.3.0：内置 MCP Server 与 REST API 的开源 IT 服务台（ITSM）",
+      "url": "https://github.com/vizentro-labs/provost",
+      "source": "GitHub / vizentro-labs/provost",
+      "publishedAt": "2026-12-13T09:13:13+08:00",
+      "summary": "（2★，AGPL-3.0）将事件、变更、CMDB 与 SLA 原生暴露给 MCP Agent，早期项目待观察。",
+      "tags": [
+        "观察池",
+        "MCP",
+        "ITSM",
+        "Go"
+      ]
+    },
+    {
+      "title": "观察池｜HN #50880582：《Checksums Won》现代文件系统校验和演进讨论（66 分 / 59 评论）",
+      "url": "https://news.ycombinator.com/item?id=50880582",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-14T01:00:00+08:00",
+      "summary": "对比 Btrfs/Bcachefs/OpenZFS/XFS/NTFS/ReFS 校验策略及磁盘固件静默损坏，属基础设施邻近信号。",
+      "tags": [
+        "观察池",
+        "HN",
+        "Filesystem",
+        "Infra"
+      ]
+    },
+    {
+      "title": "观察池｜HN #50880229：Gravity Linux 面向 M4 Mac 发布 Vulkan 1.4 支持（388 分 / 176 评论）",
+      "url": "https://news.ycombinator.com/item?id=50880229",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-14T00:00:00+08:00",
+      "summary": "社区关注 Apple Silicon Linux 驱动与本地大模型/Vulkan 推理硬件生态（M5 支持预告），属端侧算力邻近信号。",
+      "tags": [
+        "观察池",
+        "HN",
+        "Linux",
+        "Apple Silicon"
+      ]
+    }
+  ],
+  "image": {
+    "url": "https://cdn-uploads.huggingface.co/production/uploads/657f3d21f4f72f2c4c51d2ca/fA5jnRCdiLSzgdevSYdu6.png",
+    "alt": "Hugging Face《Is your GPU hungry? Finding idle time in Transformers》官方工程博客配图，展示编译模式下 GPU 空转与同步瓶颈分析",
+    "sourceUrl": "https://huggingface.co/blog/huggingface/is-your-gpu-hungry-finding-idle-time-in-transforme",
+    "caption": "Hugging Face 公布 tperf 无噪声基准并消除 generate() 隐性同步，将编译态 Gemma-3-1B 推理延迟压降 15.2%（图片来源：Hugging Face Blog）"
+  }
+}

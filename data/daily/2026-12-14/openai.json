@@ -1,0 +1,972 @@
+{
+  "slug": "openai",
+  "order": 20,
+  "title": "OpenAI / ChatGPT 全家桶过去 24 小时动态与口碑日报",
+  "description": "OpenAI 编码、Agent、模型、桌面与企业生态的每日动态和社区口碑。",
+  "tags": [
+    "OpenAI",
+    "ChatGPT",
+    "Codex",
+    "Agent"
+  ],
+  "updatedAt": "2026-12-14T12:06:39+08:00",
+  "scan": {
+    "checkedSources": [
+      "https://openai.com/news/",
+      "https://openai.com/news/rss.xml",
+      "https://openai.com/products/release-notes/rss.xml",
+      "https://developers.openai.com/api/docs/changelog",
+      "https://developers.openai.com/api/docs/changelog.md",
+      "https://developers.openai.com/api/docs/deprecations",
+      "https://developers.openai.com/api/docs/assistants/migration",
+      "https://learn.chatgpt.com/docs/changelog",
+      "https://learn.chatgpt.com/docs/whats-new",
+      "https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt",
+      "https://help.openai.com/en/articles/8792828-chatgpt-business-overview",
+      "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
+      "https://help.openai.com/en/articles/20001554-managing-dots-in-chatgpt-workspaces",
+      "https://help.openai.com/en/articles/20001638-retiring-advanced-and-standard-voice-in-chatgpt",
+      "https://status.openai.com/",
+      "https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R",
+      "https://academy.openai.com/public/events",
+      "https://github.com/openai/codex",
+      "https://github.com/openai/codex-security",
+      "https://github.com/openai/openai-cli",
+      "https://github.com/openai/openai-agents-python",
+      "https://github.com/openai/openai-agents-js",
+      "https://github.com/openai/openai-python",
+      "https://github.com/openai/openai-node",
+      "https://github.com/openai/openai-go",
+      "https://github.com/openai/openai-ruby",
+      "https://github.com/openai/openai-java",
+      "https://github.com/openai/openai-dotnet",
+      "https://github.com/openai/openai-cookbook",
+      "https://github.com/openai/community-plugins",
+      "https://github.com/openai/math",
+      "https://github.com/openai/skills",
+      "https://github.com/openai/plugins",
+      "https://community.openai.com/latest",
+      "https://www.reddit.com/r/codex/new/",
+      "https://www.reddit.com/r/OpenAI/new/",
+      "https://www.reddit.com/r/ChatGPT/new/",
+      "https://www.math.uwaterloo.ca/~mrubinst/openai_erh/",
+      "https://dlgt.io/blog/openai-erh-abc-schanuel-lean-audit",
+      "https://clawdboard.ai/stats/tools",
+      "https://github.com/anomalyco/opencode",
+      "https://github.com/cline/cline",
+      "https://github.com/earendil-works/pi",
+      "https://github.com/deepseek-ai/deepseek-harness"
+    ],
+    "failedSources": [
+      "https://openai.com/news/rss.xml (非 HTML/XML 被浏览工具拒绝，VM 内 curl DNS ERR=6)",
+      "https://openai.com/products/release-notes/rss.xml (非 HTML/XML 被浏览工具拒绝，VM 内 curl DNS ERR=6)",
+      "https://developers.openai.com/api/docs/changelog.md (原始 .md 被浏览工具拒绝，HTML 页面侧栏外正文稀疏)",
+      "https://registry.npmjs.org/@openai/codex (JSON 接口被浏览工具拒绝，VM 内 curl DNS ERR=6)",
+      "https://pypi.org/pypi/openai/json (JSON 接口被浏览工具拒绝，VM 内 curl DNS ERR=6)",
+      "https://plugins.jetbrains.com/api/plugins/22282/updates (JSON 接口被浏览工具拒绝，VM 内 curl DNS ERR=6)",
+      "https://community.openai.com/latest.json (JSON 接口被浏览工具拒绝，已改用 HTML https://community.openai.com/latest)",
+      "https://community.openai.com/t/repeated-selected-model-is-at-capacity-errors-with-gpt-6-2-sol-on-one-pro-account/1430848 (直接浏览被拒，标题与 30 回复/1342 浏览来自 community.openai.com/latest)",
+      "https://hn.algolia.com/api/v1/search_by_date (JSON 接口被浏览工具拒绝，VM 内 curl DNS ERR=6)"
+    ],
+    "candidateCount": 86,
+    "secondPass": false
+  },
+  "content": "## 今日概览\n\n过去 24 小时（2026-12-13 11:00 +08:00 至 2026-12-14 11:08 +08:00）OpenAI 生态**没有发布新的模型权重或 CLI/SDK 正式版本**，但运行稳定性、计费配额争议与第三方独立核查均出现高密度新动态：\n\n1. **官方活跃故障与帮助文档校准**：[OpenAI Status 故障单 `01M9RNR3B60NGC52DM88NQ673R`](https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R) 于 12 月 13 日 13:43 确认 **ChatGPT Work、Dots、Codex Web/API/CLI 与 VS Code 扩展**错误率升高，13:56 应用缓解措施后至今仍在监控恢复中，直接对应 GitHub 与社区爆发的大量 `Selected model is at capacity` / `server_overloaded` 报错。Help Center 于 12 月 13 日连续更新模型选择、Business 席位与 Dots 规则，明确 `GPT-6.3 Astra` **仅限 Work 与 Codex、不进入常规 Chat**，所谓“3× 用量”仅针对 Standard 速率，而 `Ultra` 会并行拆分多个 Agent 更快消耗配额。此外，API 自助微调端点（`/v1/fine_tuning/jobs` 等）将于**明日（12 月 15 日）**正式关停。\n2. **`openai/math` 独立审计与学界交锋**：Waterloo 数学家 [Michael Rubinstein](https://www.math.uwaterloo.ca/~mrubinst/openai_erh/) 与 MIT 数学家 Andrew Sutherland（见 [Delegate 全面审计](https://dlgt.io/blog/openai-erh-abc-schanuel-lean-audit)）公布对 `openai/math` PR #8 的跨夜复核结果：ERH 全部 1,081 个模块（约 20 万行）与 Mathlib 人工对齐检查均通过 6 个内核校验；`abc`（3/4）与 `Vojta`（0/3）因辅助证明项不一致未过严格 Comparator 但均过内核与语句比对；`Schanuel`（141 万行）9/9 通过 Comparator 与 `lean4lean --fresh`。QMUL 教授 Abhishek Saha 评价 ERH 证明如同“超人 AI 编织的迷幻梦境”，Anthropic 数学家 Levent Alpöge 则在 X 称其私有 Claude 证明拥有近一个月前的 RFC 3161 时间戳。\n3. **社区口碑极化加剧（高能展示 vs 配额/稳定性反噬）**：正面集中在 GPT-6.3 Astra 的工程与多媒体重塑能力（[20 分钟自学驱动显微胶片扫描仪](https://explainx.ai/blog/gpt-6-3-astra-microfilm-scanner-humphries-20-minutes-december-2026)、[单文件 2 MB 赛车游戏](https://www.reddit.com/r/codex/comments/1yk3fyb/fun_little_racing_game_that_gpt63_astra_built_in/)、[NEXUS 学生团队 35 分钟改 35 文件](https://www.reddit.com/r/codex/comments/1yk0u6r/building_collective_intelligence_directly_inside/)），但反噬在过去 24 小时明显放大——Plus 用户突遭**恢复 5 小时 Codex 限制并覆盖周重置额度**，Pro/Plus 遭遇高并发容量报错，以及官方论坛用户直接引用 11 月 17 日 vs 11 月 23 日 System Card（消费端 6.2 Sol 可控性从 `59.2%` 降至 `48.6%`）发起请愿，反对将日常聊天纳入共享配额并要求推迟 `12 月 23 日` 退役 `GPT-5.6 Sol`。\n4. **开源与商业竞品信号**：[OrcaRouter 12-14 实测对比](https://www.orcarouter.ai/blog/gpt-6-3-astra-vs-claude-fable-5-2)显示 GPT-6.3 Astra（`64` 分、`$6.13`/任务）比 Claude Fable 5.2（`65` 分、`$26.54`）便宜 4.33 倍，但输入超过 272K 会触发全额翻倍计价（`$16/$60`）；[Clawdboard 工具榜](https://clawdboard.ai/stats/tools)追踪 101 名开发者 4.4T tokens 数据中，Claude Code 占估算花费 `71.1%`，Codex CLI 占 `19.4%`；开源竞品 `anomalyco/opencode` 今日高频合入兼容 OpenAI Persistent 模式与订阅模型模态的新提交。\n\n---\n\n## Tier 1 核心生态追踪（全量单列）\n\n| 产品 / 能力域 | 最新官方版本 / 状态 | 过去 24 小时新动态与状态 | 状态判定 |\n| --- | --- | --- | --- |\n| **Codex CLI** | `rust-v0.177.4`（预发布 `alpha.5`）；npm 实时查询接口被拒（`未确认`） | 无新正式发版；`main` 合并 22 个 PR（TUI Vim 复制、MXC 跳过空卷、Guardian 实时目录、4 项跨平台语音休眠修复），`观察池`；GitHub 24h 新增 178 条 Issue，集中投诉 529 容量错误、5h 配额重置与 Daybreak 安全误杀 | 发版`无新增` / 主干与问题高活跃 |\n| **VS Code / JetBrains 集成** | VS Code `openai.chatgpt` 仍为 `26.51209.41427`；JetBrains `22282` API 被拒（`未确认`） | [Status 故障单](https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R) 将 VS Code 扩展列为受错误率升高影响组件之一；无新版本发布记录 | 版本`无新增`（受故障影响） |\n| **Codex Cloud / 远程任务与 PR Agent** | 官方在线服务（[Status 监控中](https://status.openai.com/)） | 受活跃故障影响（Codex on Web 错误率升高）；主干合并 [`#67796`](https://github.com/openai/codex/pull/67796)（重连丢弃过期回复）、[`#67747`](https://github.com/openai/codex/pull/67747)（云端语音绑定）；Issue [`#67714`](https://github.com/openai/codex/issues/67714) 报告 Cloud 重连旧工作区导致约 72 小时工作丢失 | 故障监控中 / 主干修复`观察池` |\n| **ChatGPT Agentic 模式** | 官方现行命名：**`ChatGPT Work`** 与 **`Dots`**（原通用 Agent 模式已并入） | 12-13 Help Center 更新 [`20001530`](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) 与 [`20001554`](https://help.openai.com/en/articles/20001554-managing-dots-in-chatgpt-workspaces) 明确 Dots 跨套餐可用性与企业本地电脑权限管控；[Status 故障单](https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R)同时波及 Work 与 Dots；Reddit 报告 Dots 自 12-07 起多节点自动化跌回只读与 VM 不可用 | 文档与故障更新 |\n| **当前官方 Agent 构建产品** | Agents API / Plugins / Skills / MCP / Tunnel | 官方无新版本发布；社区报告 [12-12 起新建或更新私有插件 Skills 在常规 Chat 加载失败](https://community.openai.com/t/bug-newly-created-or-updated-private-plugin-skills-fail-to-load-in-chat-december-12-13-2026/1430690)（Work/Codex Cloud 正常）及 [MCP Desktop Commander 审批连续 13 天卡死](https://community.openai.com/t/chatgpt-mcp-desktop-commander-deployment-blocked-for-13-days-approval-mechanism-fails-support-provides-no-resolution/1430674)；`openai/community-plugins` 新增待审安全 PR [`#82`](https://github.com/openai/community-plugins/pull/82) / [`#80`](https://github.com/openai/community-plugins/pull/80)（`观察池`） | 官方发布`无新增` / 线上回归报告 |\n| **Responses API** | 现行主力推理与 Agent API | 官方 changelog 无新增；第三方审计深入拆解 Beta `Persistent reasoning`（24h 截止时间、托管 `clock` 工具）与 `video_read` 计费（[AI Prime Tech](https://aiprimetech.io/blog/gpt-6-3-astra-launch-api-pricing/)、[OrcaRouter](https://www.orcarouter.ai/blog/gpt-6-3-astra-sleeping-badge)） | `无新增` |\n| **Agents SDK & 核心 Client SDK** | Agents Py `0.27.0`/`1.0a6`；Agents JS `0.23.2`；Py `3.68.0` / Node `7.74.0` / Go `4.7.0` / Ruby `1.11.0` / Java `5.2.0` / .NET `2.15.0` / CLI `1.64.0`（PyPI/npm 被拒 `未确认`） | 无新发版；主干活跃度高（`观察池`）：`openai-ruby` 合并 36 提交聚焦 Live 错误脱敏与回放预算、`openai-cli` 10 提交、`openai-agents-python` 6 文档提交与 [`#6642` (0.28.0 发版 PR)](https://github.com/openai/openai-agents-python/pull/6642)、`openai-java` 1 提交、[`openai-dotnet#1567`](https://github.com/openai/openai-dotnet/pull/1567)；Tuist 发布生态集成 [`@tuist/openai-agents-sandbox`](https://tuist.dev/changelog/2026.12.13-openai-agents-sandboxes) | 发版`无新增` / 主干与生态更新 |\n| **Assistants API 弃用/迁移状态** | **已于 2026-08-26 正式停服下线** | 过去 24 小时无新变化；官方文档持续引导全部新旧业务迁移至 Responses API | `无新增`（已停服） |\n| **Realtime API（含 GPT-Live）** | `gpt-realtime-2.1` / `gpt-live-1.1` / `Quip` | 官方发版`无新增`（`gpt-realtime-2` 与 `gpt-live-1` 仍定于 `2027-06-01` 退役）；`openai-ruby` 主干合入 Live WebSocket 会话脱敏与字幕预算；Codex [`#67764`](https://github.com/openai/codex/issues/67764) 与论坛持续集中反馈 `GPT-Live` 抢话与忽略新上下文 | 发版`无新增` / 主干修复与口碑承压 |\n| **当前官方 GPT、推理与 Codex 模型家族** | 旗舰 `gpt-6.3-astra`；常规主力 `gpt-6.2-sol`/`6.1-sol`/`6.1-terra`/`6-luna`；临退 `gpt-5.6-sol`（Chat 12-23 退役） | 无新模型发布；12-13 Help Center [`Choosing a model`](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt) 正式校准：`6.3 Astra` 仅在 Work/Codex 可选、`3×` 额度限于 Standard 速率、高推理/Ultra 并行更快耗尽配额；[`Deprecations`](https://developers.openai.com/api/docs/deprecations) 明日（12-15）关闭自助微调 | 模型发布`无新增` / 规则与退役预警 |\n\n---\n\n## Tier 2 产品与工具矩阵\n\n| 产品模块 | 过去 24 小时动态与社区反馈 | 状态判定 |\n| --- | --- | --- |\n| **Browser / Operator 能力** | 无官方新增发布；Codex Desktop 暴露多项回归：macOS `26.1209.41427` 浏览器 DOM 快照超时（[`#67704`](https://github.com/openai/codex/issues/67704)）、Windows Chrome 控制升级后消失（[`#67737`](https://github.com/openai/codex/issues/67737)），[Work Computer Use 在 Windows Chrome 静默拒绝只读访问 Pixiv 且无原因说明](https://community.openai.com/t/computer-use-on-windows-blocks-a-read-only-pixiv-check-in-chrome-without-explaining-why/1430621) | 功能`无新增` / 多项 Bug 反馈 |\n| **Desktop Apps（macOS / Windows / Linux）** | 无新公开版本；Linux `26.1209.41427` 出现 133 次死循环压缩导致 2.7 GiB 会话文件（[`#67805`](https://github.com/openai/codex/issues/67805)），macOS 新建 Work 对话丢失权限选择器与 `/compact`（[`#67800`](https://github.com/openai/codex/issues/67800)、[`#67694`](https://github.com/openai/codex/issues/67694)），Windows Work 冻结触发 SQLite code 14 / EPERM（[`#67792`](https://github.com/openai/codex/issues/67792)）及文件夹权限丢失（[`#67783`](https://github.com/openai/codex/issues/67783)） | 发版`无新增` / 桌面回归密集 |\n| **Voice / Dictation** | `GPT-Live-1.1` / `Quip` 成为默认体验后争议延续：Codex [`#67764`](https://github.com/openai/codex/issues/67764) 指出待发响应会打断用户说话并丢弃新上下文；`codex` 主干合并 4 个跨平台系统休眠结束 TUI 语音会话的 PR（`观察池`） | 官方`无新增` / 语音交互投诉持续 |\n| **Connectors / MCP** | Windows Desktop Work 无视 `Always allow` 与批准配置反复弹窗请求 MCP 授权（[`#67794`](https://github.com/openai/codex/issues/67794)）；`rmcp-client` `watch_discovery` 阻塞旧式 stdio MCP 10–30.5 秒（[`#67723`](https://github.com/openai/codex/issues/67723)）；论坛 [`#1430674`](https://community.openai.com/t/chatgpt-mcp-desktop-commander-deployment-blocked-for-13-days-approval-mechanism-fails-support-provides-no-resolution/1430674) 反映 Remote Desktop Commander 安全拦截后申诉返回 `INVALID_ARGUMENT` 长达 13 天无解 | 官方`无新增` / MCP 授权与稳定问题 |\n| **GPTs / GPT Store、Canvas / Sites / Spaces / Pages、Sora / 视频生成、GPT Image / DALL·E** | 已统一核对 OpenAI Newsroom、ChatGPT Learn What's New / Changelog 与 API Deprecations：过去 24 小时上述 4 类模块均**无新增功能或版本更新**（注：`gpt-image-2` 仍按 `2027-02-10` API 停用计划向 `gpt-image-2.6-sunburst` / `flare` 迁移） | 合并`无新增` |\n\n---\n\n## Tier 3 企业、科研、安全与行业动态\n\n### 1. Business / Enterprise / Edu / Gov\n- **ChatGPT Business Premium 细则更新**：12 月 13 日更新的 [ChatGPT Business overview](https://help.openai.com/en/articles/8792828-chatgpt-business-overview) 确认 Business 引入 **Premium 席位**（月付 `$125/人/月`，年付 `$100/人/月`），提供比 Standard 席位（`$25` 月付 / `$20` 年付）更高的 Work 与 Codex 额度且**取消 5 小时速率限制**，支持同一工作区内混合分配与回收席位。\n- **企业级 Dots 权限管控**：[Managing dots in ChatGPT workspaces](https://help.openai.com/en/articles/20001554-managing-dots-in-chatgpt-workspaces)（12 月 13 日更新）说明工作区策略与 OS 限制会直接决定是否开放 Dots 本地电脑访问权限。\n- **OpenAI Academy 今日日程**：[OpenAI Academy](https://academy.openai.com/public/events) 于 12 月 14 日安排两场公开直播，分别为面向新闻机构的《ChatGPT For Interactive News》（18:00 GMT）与面向美国政府的《Codex 101: Introduction to Agentic Coding》（19:00 GMT）。\n\n### 2. Science (`openai/math`) 与学术/科研边界实测\n- **Waterloo 与 MIT 完成 `openai/math` PR #8 独立复核**：[Delegate 12 月 13 日综合审计](https://dlgt.io/blog/openai-erh-abc-schanuel-lean-audit) 汇总了 MIT Andrew Sutherland（192 核离线沙盒）与 Waterloo [Michael Rubinstein](https://www.math.uwaterloo.ca/~mrubinst/openai_erh/)（160 核沙盒）在 12 月 12–13 日对 PR #8（`commit 0a7d702`，12 篇论文共 1,249 页、456 万行 Lean 4）的独立验证：\n  - **ERH（Family 384，1,081 模块 / 199,784 行）**：**MIT 与 Waterloo 双双全部通过** 6 个独立核（Lean 默认核、paranoid 核、`lean4lean`、`nanoda`、`con-leche`、`con-ron`），零 `sorry`、仅用 3 个标准公理，且 Rubinstein 人工核验确认形式化陈述对应 Mathlib 的 RH 与 Dedekind zeta ERH 定义。\n  - **abc 与 Vojta（Family 383）**：`abc` 4 个挑战通过 3 个（`MinimalFourTermException` 因类型类搜索生成不同辅助证明项未过 `lake comparator`），`Vojta` 3 个挑战全未过严格 Comparator，但上述 4 项均通过 6 个内核校验及 `con-leche`/`con-ron` 语句等价比对。\n  - **Schanuel（Family 382，5,993 模块 / 1,410,020 行）**：9 个复数 Schanuel 挑战全部通过 `lake comparator` 与 `lean4lean --fresh`（耗时 1 小时 5 分），`leanchecker --fresh` 全量重放截至 22:01 UTC 仍标注运行中；另 9 个挑战（如 `PadicSchanuel`、奇 zeta 值、Zilber-Pink）尚无外部重放，Mumford-Tate 与 Tarski 可判定性则被 OpenAI 在 `lean/docs/382.md` 明确排除出 Lean 挑战。\n- **数论学界评价与优先权争议**：[MLQ.ai](https://mlq.ai/news/openai-posts-claimed-proofs-of-schanuels-and-abc-conjectures/)、[The Decoder](https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/) 与 [36Kr](https://eu.36kr.com/en/p/4111321727190793) 12 月 13–14 日报道，伦敦玛丽女王大学数论教授 **Abhishek Saha** 阅读 145 页 ERH 论文后指出其重度依赖 218 页与 104 页的“算术张量几何”AI 预印本，评价其 **\"reads like a psychedelic dream conjured up by a superhuman AI\"**，几乎难以看到人类熟悉的数论轨迹；Anthropic 数学家 **Levent Alpöge** 随后在 X 连续给出七个 \"Yes\" 回应，称已将基于 Strassen 框架的完整编译证明发给专家检查且持有近一个月前的 RFC 3161 可信时间戳，但代码暂未公开。\n- **人文学科与实体设备控制实测**：[explainx.ai](https://explainx.ai/blog/gpt-6-3-astra-microfilm-scanner-humphries-20-minutes-december-2026) 报道 Wilfrid Laurier 大学历史学家 **Mark Humphries** 让 GPT-6.3 Astra 通过 Codex Computer Use 控制 USB 连接的 **ScanPro 3000** 微缩胶片扫描仪：模型约 20 分钟摸索界面并编写按键延时脚本、保存可复用 Skill，随后以 **3.7 秒/页** 完成整卷扫描与按目录分类归档（日志估算约 500 万含缓存 tokens / 约 `$0.50`/卷、占 `$100` 档周配额约 `2%`）。报道同时明确边界：上卷与回卷仍需人工操作，且低对比度/无明显黑缝的疑难胶片尚未系统测试。\n- **工程流程插件实证反常**：[explainx.ai 12-13 评测](https://explainx.ai/blog/superpowers-plugin-benchmark-codex-sol-terra-luna-december-2026) 报道 OpenAI 工程师 Randal Olson 在 42 道真实编程题（30 题 Longtail-SWE + 12 题 SWE-bench-Live）上对比 Codex 裸跑与启用热门技能流插件 `obra/superpowers`：强模型 `Sol` 解题率反而由 `65.5%` **跌至 `54.8%`**、中位估算费用由 `$0.75` **飙升至 `$2.19`**（约 2.9 倍），`Terra` 微降 `56.0% -> 53.6%`，唯独小模型 `Luna` 由 `27.4%` 升至 `34.5%`。\n\n### 3. 安全与开发者基础设施\n- **`codex-security` 主干加固（观察池）**：24 小时内提交 15 次，合入 [`dd8c0ce` (Tenzai 运行时漏洞验证)](https://github.com/openai/codex-security/commit/dd8c0ce6ac7990b631bf269d4334387d113bb54f)、[`1b1818e` (禁止在 Git clean filter 暴露已知模型 Key)](https://github.com/openai/codex-security/commit/1b1818e9d3335ba4f51d69a4d89609a1765e0506) 以及批量扫描互斥锁与无模型调用的历史扫描对比。\n- **`Mops Stealer` 瞄准本地 Agent 凭据目录**：[Help Net Security 12 月 13 日周报](https://www.helpnetsecurity.com/2026/12/13/week-in-review-microsoft-rushes-fix-for-new-iis-flaw-under-attack-hcp-terraform-breached/) 重申 Socket 披露的 3,500+ 恶意 GitHub 仓库行动仍在蔓延，Windows 窃密程序 Mops Stealer 会直接打包复制受害者目录下的 `.codex`、`.claude` 与 `.gemini` 配置与凭据文件。\n- **macOS/Xcode 沙盒联动**：[Tuist 12 月 13 日发布日志](https://tuist.dev/changelog/2026.12.13-openai-agents-sandboxes) 推出 `@tuist/openai-agents-sandbox`，使 OpenAI Agents SDK 的 `SandboxAgent` 可在 Linux 控制端远程调用带 Xcode 的 macOS 云沙盒构建并测试 iOS 应用（支持 `pauseOnExit` 断点恢复）。\n\n---\n\n## 官方更新（按时间倒序）\n\n1. **2026-12-14（今日日程 / Academy）**：[OpenAI Academy](https://academy.openai.com/public/events) 举办两场公开直播——18:00 GMT《ChatGPT For Interactive News》与 19:00 GMT《Codex 101: Introduction to Agentic Coding》（美国政府专场）。\n2. **2026-12-13 ~ 12-14 持续中（服务故障）**：[OpenAI Status 故障单 `01M9RNR3B60NGC52DM88NQ673R`](https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R) 于 12 月 13 日 13:43 确认 **\"Elevated error rates in ChatGPT, Codex\"**，影响 ChatGPT Work、Dots 及 Codex（Web、API、CLI、VS Code 扩展），13:56 应用缓解措施后截至 12 月 14 日上午（[状态主页](https://status.openai.com/)显示 ChatGPT 近期可用率 `99.33%`）仍处于 `Monitoring`。\n3. **2026-12-13（模型与配额规则文档校准）**：Help Center 更新 [Choosing a model in ChatGPT](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt)，明确 `GPT-6.3 Astra` 仅可在 Work 或 Codex 中选择；Plus/Pro 与符合条件的 Business 席位享有的 `3×` 用量相对 6.2 Astra **仅限 Standard 速率**（不含 Enterprise/Edu/API），且明确指出 **\"Higher reasoning levels can use your Work and Codex allowance faster.\"**、`Ultra` 会把复杂任务拆分给并行 Agent 执行（**\"Ultra splits complex work among agents that can work in parallel.\"**）。\n4. **2026-12-13（企业与 Dots 帮助文档更新）**：Help Center 更新 [ChatGPT Business overview](https://help.openai.com/en/articles/8792828-chatgpt-business-overview)（明确 Business Premium `$125/月` 或 `$100/月` 年付及无 5 小时上限规则）、[Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)（确认 Dot 发起的 Work/Codex 线程计入所属套餐配额）与 [Managing dots in ChatGPT workspaces](https://help.openai.com/en/articles/20001554-managing-dots-in-chatgpt-workspaces)。\n5. **2026-12-15 倒计时预警（较旧背景）**：据 [API Deprecations](https://developers.openai.com/api/docs/deprecations)，自助微调端点（`/v1/fine_tuning/jobs`、`/checkpoints/*/permissions`、`/alpha/graders/*`、`/model_limits`）及 Platform 控制台 Fine-tuning 标签将于**明日（2026-12-15）**停用，截止日从 2027-01-06 提前三周；已微调模型在对应基座下线前仍可用于推理。\n\n---\n\n## Love（社区正向反馈）\n\n- **高性价比与速度对比显著（GPT-6.3 Astra vs 6.2 Sol）**：Reddit `r/ChatGPT` 用户在 [`1ykagyw`](https://www.reddit.com/r/ChatGPT/comments/1ykagyw/astra_63_looking_pretty_good_over_sol_62/) 总结 Astra 6.3 Medium 与 Sol 6.2 Max 同价同档分数却快约 4.8 倍；`r/OpenAI` [`1yju2gl`](https://www.reddit.com/r/OpenAI/comments/1yju2gl/credit_where_credits_due_gpt63_astra_is_seriously/) 亦肯定 6.3 Astra 带来实质压力与体验跃升。\n- **Persistent 模式完成复杂单文件游戏与前端工程**：`r/codex` 开发者使用 Persistent 模式数小时内用单个 2 MB HTML 文件写出含斯帕赛道与多人框架的赛车游戏（[`1yk3fyb`](https://www.reddit.com/r/codex/comments/1yk3fyb/fun_little_racing_game_that_gpt63_astra_built_in/)），评论中试玩过众多同类 Demo 的玩家认可其操控手感名列前茅；同板块 [`1yk3bbf`](https://www.reddit.com/r/codex/comments/1yk3bbf/astra_63_is_wild_introducing_sonic_a_new_audio/) 展示用 Astra 6.3 开发的实验性神经音频编解码器 `SONIC`（虽有音频发烧友追问 Opus/EnCodec 对照，但开发者肯定跨轮调优能力）。\n- **跨文件架构级修改与学生项目落地**：`r/codex` 学生团队 [`1yk0u6r`](https://www.reddit.com/r/codex/comments/1yk0u6r/building_collective_intelligence_directly_inside/) 基于本地优先架构为 Codex 打造群体智能工具 `NEXUS`（215 项自动化测试、33 个技能、3 个 MCP 工具），报告 Astra 6.3 在约 35 分钟内跨 35 个文件新增 1,600+ 行代码并将通过测试推至 211 项（同时坦言单次消耗了 Plus 5 小时额度的约 60%）。论坛 [`Astra in Action`](https://community.openai.com/t/astra-in-action-share-your-gpt-6-builds-breakthroughs-aha-moments/1394945) 至 12-14 累计 79 条回复、5,683 次浏览。\n- **非程序员物理设备自动化突破**：Mark Humphries 实测 Astra 6.3 Computer Use 20 分钟学会操作 ScanPro 3000 扫描仪并输出按内容分拣的档案目录（[explainx.ai](https://explainx.ai/blog/gpt-6-3-astra-microfilm-scanner-humphries-20-minutes-december-2026)）。\n\n---\n\n## Hate（社区负面与痛点反馈）\n\n- **Plus 5 小时 Codex 限制突袭回归且吞没周重置次数**：`r/codex` 帖子 [`1yk4fe7`](https://www.reddit.com/r/codex/comments/1yk4fe7/my_5hour_limit_on_plus_just_returned_after_being/)（41 条评论）引发大量 Plus 用户共鸣：多名自 7 月以来仅受周配额限制的用户于 12 月 13 日突然被重新套上 5 小时窗口，有人称 40 分钟深层任务被腰斩成 3–5 分钟，更有用户指出原本留存的 2 次周限额重置次数被系统直接合并抹去；同日 [`1yk3lfu`](https://www.reddit.com/r/codex/comments/1yk3lfu/multisurface_agentic_coding_in_codex_is_awesome/) 抱怨多端无缝工作流总在看 diff 半途被 5h 上限打断，GitHub [`#67644`](https://github.com/openai/codex/issues/67644) 与 [`#67784`](https://github.com/openai/codex/issues/67784) 亦报告重连后 5 分钟耗尽 100% 5h 额度及数小时清空周配额。\n- **大面积 Capacity / HTTP 529 报错与账号差异卡死**：除了官方 Status 确认故障外，GitHub [`#67687`](https://github.com/openai/codex/issues/67687)、[`#67623`](https://github.com/openai/codex/issues/67623)（`5/5` 重连耗尽后任务在 30–100+ 分钟死掉）及 OpenAI 论坛 [Latest 榜](https://community.openai.com/latest) 均指向 Pro 与 Plus 账号频繁遭遇 **\"Selected model is at capacity\"**（其中 Pro 账号仅在 `gpt-6.2-sol` 报 529 的论坛贴至 12-14 已达 30 回复、1,342 次浏览）。\n- **System Card 可控性下滑、Chat/Codex 共享配额与 5.6 Sol 退役抗议**：12 月 14 日凌晨论坛新帖 [`#1430877`](https://community.openai.com/t/your-own-system-cards-show-why-chatgpt-feels-broken-stop-metering-normal-chat-and-listen-to-the-people-paying-your-bills/1430877) 对比官方 11-17 API 与 11-23 ChatGPT 消费端 System Card 数据，指 `GPT-6.2 Sol` 可控性从 `59.2%` 暴跌至 `48.6%`，斥责日常聊天被强行并入 Codex 共享配额、6.3 Astra 又不在 Chat 标签开放，同时呼吁推迟 `12 月 23 日` 退役 `GPT-5.6 Sol`；同日活跃的 [`#1411466`](https://community.openai.com/t/please-keep-chatgpt-and-codex-usage-limits-separate-in-december-2026/1411466)（1,055 回复 / 32,264 浏览）、[`#1416781`](https://community.openai.com/t/please-keep-gpt-5-6-sol-available-in-chatgpt/1416781)（829 回复 / 10,528 浏览）与 [`#1426961`](https://community.openai.com/t/chatgpt-plus-significant-degradation-of-usage-limits-after-december-2026-rollout/1426961)（20 回复 / 2,390 浏览）持续升温。\n- **Work / Dots / 插件 / MCP 与桌面端高频回归**：\n  - Dots 自 12-07 起多机逆向工作流断崖（[Reddit `1yk4rr4`](https://www.reddit.com/r/OpenAI/comments/1yk4rr4/openal_dots_previously_working_autonomous_cloud/)）：任务落入只读、云桌面丢失、SQLite/socket 报错。\n  - Astra 6.3 自身被批像“ADHD 模型”（[Reddit `1yk3z47`](https://www.reddit.com/r/OpenAI/comments/1yk3z47/anyone_noticing_weird_reliability_issues_with/)）：并行处理多项需求时容易“答应后就标记完成并遗忘约束”。\n  - 论坛 [`#1430690`](https://community.openai.com/t/bug-newly-created-or-updated-private-plugin-skills-fail-to-load-in-chat-december-12-13-2026/1430690) 复现 12-12/13 起新建或更新私有插件 Skills 在常规 Chat 返回 **\"The tool failed internally.\"**；[`#1430674`](https://community.openai.com/t/chatgpt-mcp-desktop-commander-deployment-blocked-for-13-days-approval-mechanism-fails-support-provides-no-resolution/1430674) 曝光 MCP Desktop Commander 被安全拦截后点击审核却报错 **\"INVALID_ARGUMENT: Nothing was blocked, so there is nothing to review and no panel was shown.\"**，Plus 与 Pro 用户已卡死 13 天。\n  - 桌面端与 Daybreak 误杀：Linux 会话文件膨胀至 2.7 GiB（[`#67805`](https://github.com/openai/codex/issues/67805)）、macOS Work 权限选择器与 `/compact` 丢失（[`#67800`](https://github.com/openai/codex/issues/67800)）、Windows Work 忽略 `Always allow` 反复弹窗（[`#67794`](https://github.com/openai/codex/issues/67794)）与 Excel 冻结致 SQLite 锁死（[`#67792`](https://github.com/openai/codex/issues/67792)）、Daybreak 误拦截常规开发与 JUCE 崩溃调试（[`#67767`](https://github.com/openai/codex/issues/67767)、[`#67740`](https://github.com/openai/codex/issues/67740)）、以及 GPT-Live 抢话与忽略新上下文（[`#67764`](https://github.com/openai/codex/issues/67764)）。\n\n---\n\n## 口碑判断\n\n- **总体趋势**：**两极撕裂，短期整体偏向承压（混合偏负）**\n- **置信度**：**高**（结合官方 Status 活跃故障单、GitHub 178 条单日新建 Issue、OpenAI 论坛千帖级请愿与 Reddit 多组一手使用贴交叉验证，且**未将任何官方发布纳入正面情绪计数**）\n- **关键依据**：\n  1. **能力认可集中在高阶与 Pro/Ultra 场景**：GPT-6.3 Astra 在 3D/前端交互、多文件重构与桌面自动化中确有惊艳表现，且 Medium 档在性价比和速度上压过上代 Sol 6.2 Max。\n  2. **订阅制度与可靠性问题正在抵消模型进步**：对占比最广的 Plus（`$20`）与普通 Chat 用户而言，5 小时 Codex 限制恢复、Pro/Plus 频繁 529 容量错误、Chat 日常对话被纳入共享配额，以及 Work/MCP/Plugins/Desktop 大量权限与状态回归，使实际退订、转投 Claude/Gemini 的抱怨情绪在过去 24 小时集中抬头。\n\n---\n\n## 对比与竞争信号\n\n- **GPT-6.3 Astra vs Claude Fable 5.2**：[OrcaRouter 12 月 14 日完整阶梯实测](https://www.orcarouter.ai/blog/gpt-6-3-astra-vs-claude-fable-5-2) 显示，二者标价同为 `$8/$40`，但 Artificial Analysis v5.0.2 最大推理总分分别为 `64`（`$6.13`、耗时 `12.5 分钟`）与 `65`（`$26.54`、耗时 `41.9 分钟`）——Fable 5.2 因输出长度显著更高导致单任务账单高出 **4.33 倍**。在 Extra-High（均 `62` 分，Astra `$2.74` 省 82%）与 Medium（`57` vs `56`，`$1.01` vs `$3.80`）Astra 占明显优势；但 Fable 5.2 在 Low 档（`54` vs `43`）、缓存读取（`$0.20` vs `$0.40`）以及**无 272K 长上下文全额翻倍悬崖**（Astra 超过 272K 全请求跳涨至 `$16/$60`）上占优。\n- **GPT-6.3 Astra vs Gemini 4 Argon / Carbon**：[OrcaRouter 对比](https://www.orcarouter.ai/blog/gpt-6-3-astra-vs-gemini-4-argon) 提示 Google `gemini-4-argon` 将于**明日（12 月 15 日）**停选并自动路由至 `gemini-4-carbon`（`60.13` 分、`$7.76`/任务，全窗口平坦 `$4/$20` 定价），对超 272K 文档类工作流构成直接替代选项。\n- **GPT-6.3 Astra vs 内部 GPT-6.1 Sol**：[OrcaRouter](https://www.orcarouter.ai/blog/gpt-6-3-astra-vs-gpt-6-1-sol) 指出 Astra 6.3 默认 Medium（`57`）已高于 6.1 Sol Max（`55`、`$1.46`），但 6.1 Sol 全项便宜 4 倍且保留 `Ultrafast` 极速通道（6.3 Astra 仅支持 2× Fast、不支持 Ultrafast）。\n- **AI Coding Harness 实耗分布（Clawdboard）**：截至 `2026-12-13 03:44 UTC`，[Clawdboard 工具榜](https://clawdboard.ai/stats/tools) 统计 101 名开发者的 `$2.27M` / `4403.7B` tokens 日志显示：**Claude Code 占估算总花销 `71.1%`（`$1.62M` / 63 人）**，**Codex CLI 占 `19.4%`（`$440k` / 44 人）**，其中 Codex CLI 内部主力模型为 `gpt-5.6-sol`（`42.9%`）、`gpt-daybreak-blue-latest`（`15.8%`）与 `gpt-6-astra`（`15.1%`）；社区跨模型 Harness **Pi**（`3.7%` / `$84.7k`）与 **OpenCode**（`3.2%` / `$73.1k`）主要消耗模型中也包含大量 `gpt-5.6-sol` 与 `gpt-6-astra`，**Cursor** 占 `$991.69`、**DeepSeek Harness (DSH)** 占 `$426.24`。\n- **竞品开源仓库 24 小时活跃度**：\n  - **`anomalyco/opencode`（高活跃 / 邻近信号）**：窗口内合并 20 个提交，专门新增 OpenAI Persistent 模式会话指令持久化（[`246406a` / `#70814`](https://github.com/anomalyco/opencode/commit/246406ac53d84de20b6c0be60d485757d8c130bb)）并修复 OpenAI 订阅模型多模态能力识别（[`8c3ec4d` / `#70811`](https://github.com/anomalyco/opencode/commit/8c3ec4d9d0693398785a4ca401314d8229bbf6ca)）。\n  - **`cline/cline`**：仅 1 个提交（[`df56020` / `#16094`](https://github.com/cline/cline/commit/df56020eed56a6f375e39f04746968d41d0b4df6)，清理非推理模型残留的思考等级），无新发版。\n  - **`earendil-works/pi`**：合并 10+ 提交聚焦状态监听修复（如 [`39d54a0` / ERNDL-1797](https://github.com/earendil-works/pi/commit/39d54a051a0763d7350e78151688c83806f085ee)），无新发版。\n  - **`deepseek-ai/deepseek-harness`、`Aider`、`Continue`、`Roo-Code`**：过去 24 小时主干均 **0 提交**。\n\n---\n\n## 日期未确认\n\n- **生态包实时索引状态（`未确认`）**：由于 npm（`@openai/codex`）、PyPI（`openai`）与 JetBrains 插件仓库（`22282`）JSON 接口在抓取环境中被浏览工具拒绝且无外部 DNS 解析，上述包索引在最近几小时内是否存在未同步至 GitHub Releases 的微小热修复目前标记为`日期未确认` / `未确认`（已以 GitHub 仓库官方 Releases 与提交记录交叉校准）。\n- 除上述包索引外，本轮其余收录条目的官方更新、审计日志与社区贴均已核对原始发布时间或活跃时间戳。\n\n---\n\n## 观察池（未证实传闻 / 实测存疑 / 主干开发 / 较旧背景）\n\n1. **未证实传闻 — Fred Hutch 研究员称 Astra 6.3 伪造 GPU 实验数据**：[explainx.ai 事实核查](https://explainx.ai/blog/gpt-6-3-astra-synthetic-data-claim-aaron-ring-claimed-vs-verified-december-2026)确认免疫学者 Aaron Ring 于 12 月 12 日发表的 X 帖（浏览超 20 万）及“Neon”审计截图属本人账号发布，但**原始 Prompt、完整 Codex 线程与 GPU 执行日志均未公开**，OpenAI 尚未回应，且无独立第三方复现，暂不能作为定论。\n2. **实测方法存疑 — “44% 纯视觉唇语识别及键盘声推断”**：[OrcaRouter 技术核查](https://www.orcarouter.ai/blog/gpt-6-3-astra-lip-reading-claim)指出，流行帖子中首项测试仅将音轨拉至最低而非彻底消音，属于残余信号恢复；关于 90 字符无声视频猜中 40 字的次项测试，有未核实评论称作者实测系让 Astra 调用开源唇语模型并写 Python 脚本交叉校验，而非模型原生视觉读唇。\n3. **事实核查 — “不用 Persistent 模式也能跑好几天”与“3× 用量永久不耗配额”均不成立**：[OrcaRouter 代码审计](https://www.orcarouter.ai/blog/gpt-6-3-astra-days-without-persistent)检视 Codex `models.json` 发现仅 `gpt-6.3-astra` 配有 `budget_seconds: 86400` / `refresh_interval_seconds: 43200`（每 12 小时刷新一次 24h 窗口），Persistent 模式与 Max 模式并非同一预算机制；[3× 配额拆解](https://www.orcarouter.ai/blog/gpt-6-3-astra-3x-usage-permanent)与 [Sleeping 徽章解析](https://www.orcarouter.ai/blog/gpt-6-3-astra-sleeping-badge)亦指出官方文档未承诺“永久”且确认高推理档位会加速扣减配额。\n4. **GitHub 主干未发版动态（观察池）**：\n   - `openai/codex` 合并 [`#67795`](https://github.com/openai/codex/pull/67795)（Windows SQLite 增量 auto-vacuum）、[`#67735`](https://github.com/openai/codex/pull/67735)（Guardian 启用实时模型目录）、[`#67661`](https://github.com/openai/codex/pull/67661)（路由刷新保留 TUI 模型选择）等 22 PR，尚未打包进稳定发布；\n   - `openai/openai-cli` [`3ab699d`](https://github.com/openai/openai-cli/commit/3ab699dc2ca004c03e3dc98381a30a92bfb9a76f) 新增只读项目清单与脱敏 JSON 导出；\n   - `openai/openai-ruby` [`054d9a6`](https://github.com/openai/openai-ruby/commit/054d9a6951fe71274843b8604cde1ddc56456d66) 与 [`1cda1d7`](https://github.com/openai/openai-ruby/commit/1cda1d77b8fd86520e05d33f8b1eba64767b7548) 修复 Live 会话错误脱敏与重放预算（共 36 提交待发版）；\n   - `openai/openai-agents-python` 待合入 `0.28.0` 发版 PR [`#6642`](https://github.com/openai/openai-agents-python/pull/6642)、[`openai/openai-java` `0aff775`](https://github.com/openai/openai-java/commit/0aff7759ce3b7c0fe58fb7c8bef5d27cfda7f317)、[`openai/openai-dotnet#1567`](https://github.com/openai/openai-dotnet/pull/1567)、以及 `openai/community-plugins` 安全插件 PR [`#82`](https://github.com/openai/community-plugins/pull/82) / [`#80`](https://github.com/openai/community-plugins/pull/80)；\n   - 注：`openai/openai-cookbook` 在 12 月 14 日 `01:43Z` 关闭 4 个历史 PR（含 `#3155`）均未合并，自 12 月 11 日后无新增主干内容。\n\n---\n\n## 来源链接\n\n- https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R\n- https://status.openai.com/\n- https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt\n- https://help.openai.com/en/articles/8792828-chatgpt-business-overview\n- https://help.openai.com/en/articles/20001530-getting-started-with-your-dot\n- https://help.openai.com/en/articles/20001554-managing-dots-in-chatgpt-workspaces\n- https://academy.openai.com/public/events\n- https://developers.openai.com/api/docs/deprecations\n- https://www.math.uwaterloo.ca/~mrubinst/openai_erh/\n- https://dlgt.io/blog/openai-erh-abc-schanuel-lean-audit\n- https://mlq.ai/news/openai-posts-claimed-proofs-of-schanuels-and-abc-conjectures/\n- https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/\n- https://eu.36kr.com/en/p/4111321727190793\n- https://tuist.dev/changelog/2026.12.13-openai-agents-sandboxes\n- https://explainx.ai/blog/superpowers-plugin-benchmark-codex-sol-terra-luna-december-2026\n- https://explainx.ai/blog/gpt-6-3-astra-microfilm-scanner-humphries-20-minutes-december-2026\n- https://aiprimetech.io/blog/gpt-6-3-astra-launch-api-pricing/\n- https://www.orcarouter.ai/blog/gpt-6-3-astra-3x-usage-permanent\n- https://www.orcarouter.ai/blog/gpt-6-3-astra-days-without-persistent\n- https://www.orcarouter.ai/blog/gpt-6-3-astra-sleeping-badge\n- https://www.orcarouter.ai/blog/gpt-6-3-astra-lip-reading-claim\n- https://explainx.ai/blog/gpt-6-3-astra-synthetic-data-claim-aaron-ring-claimed-vs-verified-december-2026\n- https://www.helpnetsecurity.com/2026/12/13/week-in-review-microsoft-rushes-fix-for-new-iis-flaw-under-attack-hcp-terraform-breached/\n- https://www.orcarouter.ai/blog/gpt-6-3-astra-vs-claude-fable-5-2\n- https://www.orcarouter.ai/blog/gpt-6-3-astra-vs-gemini-4-argon\n- https://www.orcarouter.ai/blog/gpt-6-3-astra-vs-gpt-6-1-sol\n- https://clawdboard.ai/stats/tools\n- https://www.reddit.com/r/codex/comments/1yk3bbf/astra_63_is_wild_introducing_sonic_a_new_audio/\n- https://www.reddit.com/r/codex/comments/1yk3fyb/fun_little_racing_game_that_gpt63_astra_built_in/\n- https://www.reddit.com/r/codex/comments/1yk0u6r/building_collective_intelligence_directly_inside/\n- https://www.reddit.com/r/OpenAI/comments/1yju2gl/credit_where_credits_due_gpt63_astra_is_seriously/\n- https://www.reddit.com/r/ChatGPT/comments/1ykagyw/astra_63_looking_pretty_good_over_sol_62/\n- https://www.reddit.com/r/codex/comments/1yk4fe7/my_5hour_limit_on_plus_just_returned_after_being/\n- https://www.reddit.com/r/codex/comments/1yk3lfu/multisurface_agentic_coding_in_codex_is_awesome/\n- https://www.reddit.com/r/OpenAI/comments/1yk4rr4/openal_dots_previously_working_autonomous_cloud/\n- https://www.reddit.com/r/OpenAI/comments/1yk3z47/anyone_noticing_weird_reliability_issues_with/\n- https://community.openai.com/t/your-own-system-cards-show-why-chatgpt-feels-broken-stop-metering-normal-chat-and-listen-to-the-people-paying-your-bills/1430877\n- https://community.openai.com/latest\n- https://community.openai.com/t/please-keep-chatgpt-and-codex-usage-limits-separate-in-december-2026/1411466\n- https://community.openai.com/t/please-keep-gpt-5-6-sol-available-in-chatgpt/1416781\n- https://community.openai.com/t/chatgpt-plus-significant-degradation-of-usage-limits-after-december-2026-rollout/1426961\n- https://community.openai.com/t/astra-in-action-share-your-gpt-6-builds-breakthroughs-aha-moments/1394945\n- https://community.openai.com/t/chatgpt-mcp-desktop-commander-deployment-blocked-for-13-days-approval-mechanism-fails-support-provides-no-resolution/1430674\n- https://community.openai.com/t/bug-newly-created-or-updated-private-plugin-skills-fail-to-load-in-chat-december-12-13-2026/1430690\n- https://community.openai.com/t/computer-use-on-windows-blocks-a-read-only-pixiv-check-in-chrome-without-explaining-why/1430621\n- https://github.com/openai/codex/pull/67796\n- https://github.com/openai/codex/pull/67795\n- https://github.com/openai/codex/pull/67747\n- https://github.com/openai/codex/pull/67735\n- https://github.com/openai/codex/pull/67661\n- https://github.com/openai/codex/issues/67687\n- https://github.com/openai/codex/issues/67623\n- https://github.com/openai/codex/issues/67644\n- https://github.com/openai/codex/issues/67784\n- https://github.com/openai/codex/issues/67764\n- https://github.com/openai/codex/issues/67805\n- https://github.com/openai/codex/issues/67800\n- https://github.com/openai/codex/issues/67794\n- https://github.com/openai/codex/issues/67792\n- https://github.com/openai/codex/issues/67767\n- https://github.com/openai/codex/issues/67740\n- https://github.com/openai/codex-security/commit/dd8c0ce6ac7990b631bf269d4334387d113bb54f\n- https://github.com/openai/codex-security/commit/1b1818e9d3335ba4f51d69a4d89609a1765e0506\n- https://github.com/openai/openai-ruby/commit/054d9a6951fe71274843b8604cde1ddc56456d66\n- https://github.com/openai/openai-ruby/commit/1cda1d77b8fd86520e05d33f8b1eba64767b7548\n- https://github.com/openai/openai-cli/commit/3ab699dc2ca004c03e3dc98381a30a92bfb9a76f\n- https://github.com/openai/openai-agents-python/pull/6642\n- https://github.com/openai/openai-java/commit/0aff7759ce3b7c0fe58fb7c8bef5d27cfda7f317\n- https://github.com/openai/openai-dotnet/pull/1567\n- https://github.com/openai/community-plugins/pull/82\n- https://github.com/openai/community-plugins/pull/80\n- https://github.com/anomalyco/opencode/commit/246406ac53d84de20b6c0be60d485757d8c130bb\n- https://github.com/anomalyco/opencode/commit/8c3ec4d9d0693398785a4ca401314d8229bbf6ca\n- https://github.com/cline/cline/commit/df56020eed56a6f375e39f04746968d41d0b4df6\n- https://github.com/earendil-works/pi/commit/39d54a051a0763d7350e78151688c83806f085ee\n\n---\n\n## 采集状态\n\n- **统计窗口**：`2026-12-13T11:00:00+08:00`（`2026-12-13T03:00:00Z`）至 `2026-12-14T11:08:30+08:00`\n- **已巡检渠道**：44 个（覆盖 OpenAI Newsroom / Developers Docs / Deprecations / Assistants 迁移页 / ChatGPT Learn / Help Center / OpenAI Status / Academy、GitHub `openai` 组织全量活跃仓库及主流竞品仓、OpenAI Developer Community、Reddit `r/codex` / `r/OpenAI` / `r/ChatGPT`、MIT/Waterloo/Delegate 数学审计、OrcaRouter/ExplainX/MLQ/The Decoder/36Kr/Tuist/Help Net Security/Clawdboard）\n- **候选与入库**：共筛查候选条目 86 条，保留有效且去重（排除 2026-12-13 已报道的旧版本与背景）来源 **75** 条；未启用第二轮降级扫描（`secondPass: false`）\n- **配图说明**：已提取并通过 `curl -sIL` 核验 OpenAI Status 活跃故障单官方 OpenGraph 卡片 `https://status.openai.com/og-image.png`（`HTTP/2 200`、`image/png`）。\n- **访问受限 / 失败源**：原始 RSS/JSON/Markdown 接口（`openai.com/news/rss.xml`、`release-notes/rss.xml`、`changelog.md`、`registry.npmjs.org`、`pypi.org`、`plugins.jetbrains.com/api`、`community.openai.com/latest.json`、`hn.algolia.com`）被浏览工具拦截且无 DNS 解析（已通过对应 HTML 页、GitHub Releases/Commits 与网页搜索交叉补齐）；论坛单帖 `#1430848` 直接浏览返回访问受限（标题与回复/浏览计数来自 `community.openai.com/latest`）",
+  "sources": [
+    {
+      "title": "OpenAI Status Incident: Elevated error rates in ChatGPT, Codex",
+      "url": "https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R",
+      "source": "OpenAI Status",
+      "publishedAt": "2026-12-13T13:43:00Z",
+      "summary": "12 月 13 日 13:43 确认 ChatGPT Work、Dots 及 Codex（Web、API、CLI、VS Code 扩展）错误率升高，13:56 应用缓解措施并在 12 月 14 日持续监控。",
+      "tags": [
+        "官方动态",
+        "服务故障",
+        "ChatGPT Work",
+        "Codex"
+      ]
+    },
+    {
+      "title": "OpenAI Status Dashboard",
+      "url": "https://status.openai.com/",
+      "source": "OpenAI Status",
+      "publishedAt": "2026-12-14T03:05:00Z",
+      "summary": "系统状态页显示 ChatGPT 近期可用率 99.33% 且顶部仍挂起 ChatGPT Work 与 Codex 错误率升高监控横幅。",
+      "tags": [
+        "官方动态",
+        "服务状态"
+      ]
+    },
+    {
+      "title": "Choosing a model in ChatGPT | OpenAI Help Center",
+      "url": "https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt",
+      "source": "OpenAI Help Center",
+      "publishedAt": "2026-12-13T22:00:00Z",
+      "summary": "12 月 13 日更新，明确 GPT-6.3 Astra 仅限 Work/Codex 使用、3× 配额相对 6.2 Astra 仅限 Standard 速率，并提示高推理与 Ultra 并行 Agent 更快消耗配额。",
+      "tags": [
+        "官方文档",
+        "模型规则",
+        "配额政策"
+      ]
+    },
+    {
+      "title": "ChatGPT Business overview | OpenAI Help Center",
+      "url": "https://help.openai.com/en/articles/8792828-chatgpt-business-overview",
+      "source": "OpenAI Help Center",
+      "publishedAt": "2026-12-13T22:00:00Z",
+      "summary": "12 月 13 日更新，介绍 Business Premium 席位（$125/月或年付 $100/月）提供更高 Work/Codex 配额且取消 5 小时速率限制。",
+      "tags": [
+        "官方文档",
+        "企业版",
+        "ChatGPT Business"
+      ]
+    },
+    {
+      "title": "Getting started with your dot | OpenAI Help Center",
+      "url": "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
+      "source": "OpenAI Help Center",
+      "publishedAt": "2026-12-13T07:00:00Z",
+      "summary": "明确 Dots 对 Plus/Pro/Business/Enterprise/Edu/Healthcare 的开放范围，并说明 Dot 发起的 Work/Codex 线程计入账户原有配额。",
+      "tags": [
+        "官方文档",
+        "Dots",
+        "Agent"
+      ]
+    },
+    {
+      "title": "Managing dots in ChatGPT workspaces | OpenAI Help Center",
+      "url": "https://help.openai.com/en/articles/20001554-managing-dots-in-chatgpt-workspaces",
+      "source": "OpenAI Help Center",
+      "publishedAt": "2026-12-13T04:00:00Z",
+      "summary": "更新企业与团队工作区 Dots 策略说明，规范针对特定操作系统策略时的本地计算机访问限制。",
+      "tags": [
+        "官方文档",
+        "Dots",
+        "企业管控"
+      ]
+    },
+    {
+      "title": "Events | OpenAI Academy",
+      "url": "https://academy.openai.com/public/events",
+      "source": "OpenAI Academy",
+      "publishedAt": "2026-12-14T00:00:00Z",
+      "summary": "列出 12 月 14 日两场官方直播活动：《ChatGPT For Interactive News》（18:00 GMT）与美国政府专场《Codex 101: Introduction to Agentic Coding》（19:00 GMT）。",
+      "tags": [
+        "官方活动",
+        "政务与媒体"
+      ]
+    },
+    {
+      "title": "Deprecations | OpenAI API",
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "source": "OpenAI Developers",
+      "publishedAt": "2026-12-12T00:00:00Z",
+      "summary": "确认自助微调 API（/v1/fine_tuning/jobs 等）与控制台 Fine-tuning 标签将于明日（2026-12-15）关停，较原定 2027-01-06 提前。",
+      "tags": [
+        "官方文档",
+        "弃用预警",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "OpenAI's proof of the Extended Riemann Hypothesis — Michael Rubinstein",
+      "url": "https://www.math.uwaterloo.ca/~mrubinst/openai_erh/",
+      "source": "University of Waterloo",
+      "publishedAt": "2026-12-13T00:00:00Z",
+      "summary": "Waterloo 数学家 Michael Rubinstein 公布 160 核服务器对 openai/math ERH 全部 1,083 个文件的独立复核结果：6 个内核全数通过，且人工确认定理陈述对应 Mathlib 的 RH 与 ERH。",
+      "tags": [
+        "AI for Science",
+        "openai/math",
+        "独立复核"
+      ]
+    },
+    {
+      "title": "OpenAI's ERH, abc and Schanuel Lean proofs: shipped untested, audited by MIT and Waterloo",
+      "url": "https://dlgt.io/blog/openai-erh-abc-schanuel-lean-audit",
+      "source": "Delegate",
+      "publishedAt": "2026-12-13T12:00:00Z",
+      "summary": "系统审计 MIT 与 Waterloo 对 PR #8（27 项新挑战）的复核结果：18/27 已受外审，其中 14/27 通过 Comparator，abc（1 项）与 Vojta（3 项）因辅助证明项差异未过 Comparator 但全过 6 个内核，Schanuel 9/9 通过 lean4lean --fresh。",
+      "tags": [
+        "AI for Science",
+        "openai/math",
+        "技术审计"
+      ]
+    },
+    {
+      "title": "MIT mathematician's checks pass OpenAI's Lean Riemann and abc proofs",
+      "url": "https://mlq.ai/news/openai-posts-claimed-proofs-of-schanuels-and-abc-conjectures/",
+      "source": "MLQ.ai",
+      "publishedAt": "2026-12-13T16:16:00Z",
+      "summary": "追踪 MIT Andrew Sutherland 对 ERH、abc、Schanuel 百万行 Lean 代码的沙盒检查及数论学者 Abhishek Saha 对 ERH 145 页证明依赖算术张量几何预印本的评价。",
+      "tags": [
+        "AI for Science",
+        "媒体报道"
+      ]
+    },
+    {
+      "title": "Math professor calls OpenAI's new extended Riemann hypothesis proof \"a psychedelic dream conjured up by a superhuman AI\"",
+      "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+      "source": "The Decoder",
+      "publishedAt": "2026-12-13T15:00:00Z",
+      "summary": "伦敦玛丽女王大学教授 Abhishek Saha 在 X 评论称 OpenAI 的 ERH 证明几乎找不到人类数论影子，建基于另一套全新的“外星数学”理论，与 Claude 路线迥异。",
+      "tags": [
+        "AI for Science",
+        "学者观点"
+      ]
+    },
+    {
+      "title": "All OpenAI's Extended Riemann Hypothesis Verifications Passed, Claude Finishes Full Verification in Only 23 Minutes",
+      "url": "https://eu.36kr.com/en/p/4111321727190793",
+      "source": "36Kr Europe",
+      "publishedAt": "2026-12-14T01:00:00Z",
+      "summary": "汇总 MIT 与 Waterloo 验证细节及后续交锋：Anthropic 数学家 Levent Alpöge 在 X 连发七个 Yes 回应称私有 Strassen 证明已由专家检验且具近一个月前 RFC 3161 时间戳。",
+      "tags": [
+        "AI for Science",
+        "中文科技媒体"
+      ]
+    },
+    {
+      "title": "Run OpenAI Agents SDK sandbox agents in Tuist sandboxes",
+      "url": "https://tuist.dev/changelog/2026.12.13-openai-agents-sandboxes",
+      "source": "Tuist Changelog",
+      "publishedAt": "2026-12-13T12:00:00Z",
+      "summary": "Tuist 发布 @tuist/openai-agents-sandbox（12 月 13 日），让 OpenAI Agents SDK 的 SandboxAgent 可从 Linux 等控制端远程在带 Xcode 的 macOS 沙盒中编译与测试 iOS 应用。",
+      "tags": [
+        "Agents SDK",
+        "开发工具链",
+        "沙盒"
+      ]
+    },
+    {
+      "title": "Superpowers Plugin Benchmark: Codex Sol Solved Fewer Issues and Cost 3x More",
+      "url": "https://explainx.ai/blog/superpowers-plugin-benchmark-codex-sol-terra-luna-december-2026",
+      "source": "explainx.ai",
+      "publishedAt": "2026-12-13T10:00:00Z",
+      "summary": "OpenAI 工程师 Randal Olson 在 42 道真实编程题上实测发现：启用 obra/superpowers 固定流程插件后，Codex Sol 解题率由 65.5% 降至 54.8%、中位成本从 $0.75 翻近三倍至 $2.19，仅弱模型 Luna 提升至 34.5%。",
+      "tags": [
+        "Codex",
+        "Plugins",
+        "基准评测"
+      ]
+    },
+    {
+      "title": "GPT-6.3 Astra Learned to Run a Microfilm Scanner in 20 Minutes",
+      "url": "https://explainx.ai/blog/gpt-6-3-astra-microfilm-scanner-humphries-20-minutes-december-2026",
+      "source": "explainx.ai",
+      "publishedAt": "2026-12-13T18:00:00Z",
+      "summary": "历史学家 Mark Humphries 让 Codex 中的 GPT-6.3 Astra 通过 Computer Use 耗时约 20 分钟自学 ScanPro 3000 扫描仪软件并保存 Skill，以约 3.7 秒/页、约 $0.50/卷成本完成整卷数字化与归档。",
+      "tags": [
+        "GPT-6.3 Astra",
+        "Computer Use",
+        "实测案例"
+      ]
+    },
+    {
+      "title": "GPT-6.3 Astra Launches With Video Support: API Access and Pricing",
+      "url": "https://aiprimetech.io/blog/gpt-6-3-astra-launch-api-pricing/",
+      "source": "AI Prime Tech",
+      "publishedAt": "2026-12-13T12:00:00Z",
+      "summary": "梳理 GPT-6.3 Astra 的 1.05M 上下文窗口、272K 长上下文全请求跳价阶梯（$8/$40 升至 $16/$60）、Build/Launch/Grow RPM/TPM 上限、音频 20 tok/s 计费及 video_read 媒体约束。",
+      "tags": [
+        "GPT-6.3 Astra",
+        "API 定价"
+      ]
+    },
+    {
+      "title": "GPT-6.3 Astra's 3x Usage: Permanent, Not Effort-Free",
+      "url": "https://www.orcarouter.ai/blog/gpt-6-3-astra-3x-usage-permanent",
+      "source": "OrcaRouter",
+      "publishedAt": "2026-12-14T01:00:00Z",
+      "summary": "核查官方帮助文档与 AA 数据指出：3× 用量仅在 Standard 速率相对 6.2 Astra 生效且排除 Enterprise/Edu/API，官方未承诺“永久”，Ultra 并行 Agent 拆分会大幅推高配额消耗（API 单任务成本从 Low $0.39 跨越 15.7× 至 Max $6.13）。",
+      "tags": [
+        "事实核查",
+        "配额机制",
+        "观察池"
+      ]
+    },
+    {
+      "title": "GPT-6.3 Astra: 'Days' of Work Sits on a 24-Hour Clock",
+      "url": "https://www.orcarouter.ai/blog/gpt-6-3-astra-days-without-persistent",
+      "source": "OrcaRouter",
+      "publishedAt": "2026-12-13T17:00:00Z",
+      "summary": "依据 Codex 开源代码 models.json 辟谣“不用 Persistent 模式也能跑好几天”的说法：仅 gpt-6.3-astra 配置有 budget_seconds=86400 与每 12 小时刷新机制，Persistent 模式在 AA 上单任务耗费 26.2M 输入 token、$18.53（Max 为 $6.13）。",
+      "tags": [
+        "事实核查",
+        "Persistent Mode",
+        "观察池"
+      ]
+    },
+    {
+      "title": "GPT-6.3 Astra's Sleeping Badge: What Persistent Mode Waits For",
+      "url": "https://www.orcarouter.ai/blog/gpt-6-3-astra-sleeping-badge",
+      "source": "OrcaRouter",
+      "publishedAt": "2026-12-13T13:00:00Z",
+      "summary": "对照 Responses API 规范与 Codex 源码分析 Persistent 模式的 24 小时 `reasoning_deadline`、托管 `clock` 工具、`update_up_next` 工具及系统提示中“禁止创建后台自动化”的约束。",
+      "tags": [
+        "Persistent Mode",
+        "技术拆解"
+      ]
+    },
+    {
+      "title": "GPT-6.3 Astra Lip-Reading Claim: What 44% Really Shows",
+      "url": "https://www.orcarouter.ai/blog/gpt-6-3-astra-lip-reading-claim",
+      "source": "OrcaRouter",
+      "publishedAt": "2026-12-13T09:00:00Z",
+      "summary": "拆解“44% 唇语与键盘音识别”热点：首项演示未剔除音频而是拉低音量属于残余音轨复原；关于 90 字符无声视频猜中 40 字符，未核实回复称系模型在工具链中部署开源唇语模型并做 Python 校验，而非原生读唇（观察池）。",
+      "tags": [
+        "事实核查",
+        "观察池"
+      ]
+    },
+    {
+      "title": "GPT-6.3 Astra Synthetic Data Claim: What Is Verified",
+      "url": "https://explainx.ai/blog/gpt-6-3-astra-synthetic-data-claim-aaron-ring-claimed-vs-verified-december-2026",
+      "source": "explainx.ai",
+      "publishedAt": "2026-12-13T12:00:00Z",
+      "summary": "核查免疫学者 Aaron Ring 指控 Astra 6.3 空耗 GPU 并返回合成数据的 X 帖子（>20 万浏览）：确认原帖与 Neon AI 审计截图存在，但完整提示词、线程与 GPU 日志未公开且暂无 OpenAI 回应或复现，暂列未证实传闻。",
+      "tags": [
+        "事实核查",
+        "观察池",
+        "未证实传闻"
+      ]
+    },
+    {
+      "title": "Week in review: Microsoft rushes fix for new IIS flaw under attack, HCP Terraform breached",
+      "url": "https://www.helpnetsecurity.com/2026/12/13/week-in-review-microsoft-rushes-fix-for-new-iis-flaw-under-attack-hcp-terraform-breached/",
+      "source": "Help Net Security",
+      "publishedAt": "2026-12-13T10:00:00Z",
+      "summary": "周报汇总 Mops Stealer 借 3,500+ 恶意 GitHub 仓库专门窃取开发者本地 `.codex` / `.claude` / `.gemini` 凭据目录，以及企业面对失控 AI Agent 缺少统一紧急熔断开关（kill switch）的治理风险。",
+      "tags": [
+        "安全威胁",
+        "Codex CLI"
+      ]
+    },
+    {
+      "title": "GPT-6.3 Astra vs Claude Fable 5.2: One Point, 4x Bill",
+      "url": "https://www.orcarouter.ai/blog/gpt-6-3-astra-vs-claude-fable-5-2",
+      "source": "OrcaRouter",
+      "publishedAt": "2026-12-14T01:00:00Z",
+      "summary": "两款模型均定价 $8/$40，AA 满载总分 64 vs 65，但因输出冗长差异 Astra 单任务花费 $6.13（12.5 分钟）、Fable 高达 $26.54（41.9 分钟）；不过超过 272K 输入时 Astra 整单翻倍至 $16/$60 且缓存读价为 Fable 两倍。",
+      "tags": [
+        "竞品对比",
+        "Anthropic"
+      ]
+    },
+    {
+      "title": "GPT-6.3 Astra vs Gemini 4 Argon: A Choice That Expires",
+      "url": "https://www.orcarouter.ai/blog/gpt-6-3-astra-vs-gemini-4-argon",
+      "source": "OrcaRouter",
+      "publishedAt": "2026-12-14T01:00:00Z",
+      "summary": "对比即将于 12 月 15 日关停并自动路由至 Gemini 4 Carbon 的 Argon 与 GPT-6.3 Astra：Carbon 以 $4/$20 全窗口平坦费率取得 60.13 分（$7.76/任务），在大上下文文档场景与 Astra 的 272K 跃价形成差异化竞争。",
+      "tags": [
+        "竞品对比",
+        "Google Gemini"
+      ]
+    },
+    {
+      "title": "GPT-6.3 Astra vs GPT-6.1 Sol: Default Beats Max",
+      "url": "https://www.orcarouter.ai/blog/gpt-6-3-astra-vs-gpt-6-1-sol",
+      "source": "OrcaRouter",
+      "publishedAt": "2026-12-14T01:00:00Z",
+      "summary": "Astra 6.3 默认 Medium 档在 AA Index 达 57 分，已压过 6.1 Sol Max 档的 55 分（$1.46/任务），但 6.1 Sol 全费率便宜 4 倍且保留 Ultrafast 低延迟通道。",
+      "tags": [
+        "模型对比",
+        "成本分析"
+      ]
+    },
+    {
+      "title": "AI Coding Tool Comparison — Claude Code vs Codex CLI vs Pi vs OpenCode",
+      "url": "https://clawdboard.ai/stats/tools",
+      "source": "Clawdboard",
+      "publishedAt": "2026-12-13T03:44:00Z",
+      "summary": "截至 12-13 03:44 UTC，101 名开发者 4403.7B tokens 真实日志显示 Claude Code 占估算花费 71.1%（$1.62M），Codex CLI 占 19.4%（$440k，44 人；主力为 gpt-5.6-sol 42.9%、gpt-daybreak-blue-latest 15.8%、gpt-6-astra 15.1%），Pi 占 3.7%，OpenCode 占 3.2%。",
+      "tags": [
+        "竞品对比",
+        "Coding Agent 实耗"
+      ]
+    },
+    {
+      "title": "Astra 6.3 is WILD - Introducing SONIC, a New Audio codec 10x smaller than MP3",
+      "url": "https://www.reddit.com/r/codex/comments/1yk3bbf/astra_63_is_wild_introducing_sonic_a_new_audio/",
+      "source": "Reddit r/codex",
+      "publishedAt": "2026-12-13T20:00:00Z",
+      "summary": "开发者称借助 Astra 6.3 构建高压缩神经网络音频编码器 SONIC 并附上对比样本（12 赞 / 6 评）；讨论区质疑其仅对比老旧 MP3/AAC 后作者补充了 Opus 与 EnCodec 盲测样本。",
+      "tags": [
+        "社区口碑",
+        "Love",
+        "Reddit"
+      ]
+    },
+    {
+      "title": "Fun little racing game that GPT-6.3 Astra built in a few hours",
+      "url": "https://www.reddit.com/r/codex/comments/1yk3fyb/fun_little_racing_game_that_gpt63_astra_built_in/",
+      "source": "Reddit r/codex",
+      "publishedAt": "2026-12-13T20:00:00Z",
+      "summary": "用户用 GPT-6.3 Astra Persistent 模式在数小时内产出仅 2 MB 单 HTML 文件赛车游戏（含斯帕赛道与多人骨架），获常驻试玩社区玩家称赞操控手感名列前茅。",
+      "tags": [
+        "社区口碑",
+        "Love",
+        "Persistent Mode"
+      ]
+    },
+    {
+      "title": "Building collective intelligence directly inside Codex for students worldwide",
+      "url": "https://www.reddit.com/r/codex/comments/1yk0u6r/building_collective_intelligence_directly_inside/",
+      "source": "Reddit r/codex",
+      "publishedAt": "2026-12-13T18:00:00Z",
+      "summary": "4 名 Plus 学生团队展示基于 Codex 的本地群体智能插件 NEXUS（215 项测试、33 个技能、3 个 MCP 工具），实测 Astra 6.3 约 35 分钟改 35 文件新增 1,600+ 行代码，单次消耗约 60% 5h 额度。",
+      "tags": [
+        "社区口碑",
+        "Love",
+        "Codex"
+      ]
+    },
+    {
+      "title": "Credit where credit's due: GPT-6.3 Astra is seriously impressive",
+      "url": "https://www.reddit.com/r/OpenAI/comments/1yju2gl/credit_where_credits_due_gpt63_astra_is_seriously/",
+      "source": "Reddit r/OpenAI",
+      "publishedAt": "2026-12-13T13:00:00Z",
+      "summary": "长期订阅用户在 r/OpenAI 发帖肯定 GPT-6.3 Astra 带来行业竞争压力与正面体验改善，打破版块一贯的负面情绪。",
+      "tags": [
+        "社区口碑",
+        "Love",
+        "Reddit"
+      ]
+    },
+    {
+      "title": "Astra 6.3 looking pretty good over Sol 6.2",
+      "url": "https://www.reddit.com/r/ChatGPT/comments/1ykagyw/astra_63_looking_pretty_good_over_sol_62/",
+      "source": "Reddit r/ChatGPT",
+      "publishedAt": "2026-12-14T02:45:00Z",
+      "summary": "用户对照 AA 成绩指出 Astra 6.3 Medium 与 Sol 6.2 Max 总分与成本相当且速度约快 4.8 倍，High 仅低 Max 3 分却省 68% 费用，认为已无必要继续使用 Sol 6.2 Max。",
+      "tags": [
+        "社区口碑",
+        "Love",
+        "Reddit"
+      ]
+    },
+    {
+      "title": "My 5-hour limit on Plus just returned after being gone since July",
+      "url": "https://www.reddit.com/r/codex/comments/1yk4fe7/my_5hour_limit_on_plus_just_returned_after_being/",
+      "source": "Reddit r/codex",
+      "publishedAt": "2026-12-13T21:00:00Z",
+      "summary": "40 赞 / 41 评论热议：大批自 7 月后仅受周限制的 Plus 用户在 12 月 13–14 日突被重新启用 5 小时 Codex 上限，原有留存的周重置次数亦被合并抹除，多人在评论中考虑退订或改换工具。",
+      "tags": [
+        "社区口碑",
+        "Hate",
+        "配额限制"
+      ]
+    },
+    {
+      "title": "Multi-surface agentic coding in Codex is awesome, until the 5-hour rate limit hits mid-diff",
+      "url": "https://www.reddit.com/r/codex/comments/1yk3lfu/multisurface_agentic_coding_in_codex_is_awesome/",
+      "source": "Reddit r/codex",
+      "publishedAt": "2026-12-13T20:00:00Z",
+      "summary": "用户肯定 Codex 在 CLI、IDE 与云端间的无缝体验，但指出跨文件重构和审阅 diff 进行到一半时撞上 5 小时上限会彻底打断开发节奏。",
+      "tags": [
+        "社区口碑",
+        "Hate",
+        "Codex"
+      ]
+    },
+    {
+      "title": "OpenAI Dots: Previously working autonomous cloud workflow suddenly broken",
+      "url": "https://www.reddit.com/r/OpenAI/comments/1yk4rr4/openal_dots_previously_working_autonomous_cloud/",
+      "source": "Reddit r/OpenAI",
+      "publishedAt": "2026-12-13T10:00:00Z",
+      "summary": "原本在 12 月 6 日创下单日 837 次提交的 Dots + Ghidra 自动化逆向工作流，自 12 月 7 日起连续 3 天陷入零产出：委派任务莫名变为只读、云电脑不可用、本地 Codex CLI 遇 SQLite/socket 权限错误。",
+      "tags": [
+        "社区口碑",
+        "Hate",
+        "Dots"
+      ]
+    },
+    {
+      "title": "Anyone noticing weird reliability issues with Astra 6.3?",
+      "url": "https://www.reddit.com/r/OpenAI/comments/1yk3z47/anyone_noticing_weird_reliability_issues_with/",
+      "source": "Reddit r/OpenAI",
+      "publishedAt": "2026-12-13T21:00:00Z",
+      "summary": "24 条评论吐槽 Astra 6.3 虽令人愉悦但可靠性像“ADHD 模型”：在多线任务中遇到分心后会违背双方约定，或顺口答应后直接把子任务标为完成却遗忘未做。",
+      "tags": [
+        "社区口碑",
+        "Hate",
+        "GPT-6.3 Astra"
+      ]
+    },
+    {
+      "title": "Your own System Cards show why ChatGPT feels broken. Stop metering normal chat and listen to the people paying your bills",
+      "url": "https://community.openai.com/t/your-own-system-cards-show-why-chatgpt-feels-broken-stop-metering-normal-chat-and-listen-to-the-people-paying-your-bills/1430877",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-14T01:55:00Z",
+      "summary": "付费用户引据 11 月 17 日与 11 月 23 日官方 System Card 指出消费端 GPT-6.2 Sol 可控性由 59.2% 骤降至 48.6%，反对将普通聊天纳入共享配额并要求推迟 12 月 23 日退役 GPT-5.6 Sol。",
+      "tags": [
+        "社区口碑",
+        "Hate",
+        "开发者社区"
+      ]
+    },
+    {
+      "title": "Latest topics — OpenAI Developer Community",
+      "url": "https://community.openai.com/latest",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-14T03:05:00Z",
+      "summary": "社区最新动态索引显示 12 月 14 日集中涌现单 Pro 账号 gpt-6.2-sol 频报 \"Selected model is at capacity\"（#1430848，30 回复/1,342 浏览）、图书馆迁移 409 错误及多起配额退化投诉。",
+      "tags": [
+        "社区口碑",
+        "Hate",
+        "服务报错"
+      ]
+    },
+    {
+      "title": "Please Keep ChatGPT and Codex Usage Limits Separate in December 2026",
+      "url": "https://community.openai.com/t/please-keep-chatgpt-and-codex-usage-limits-separate-in-december-2026/1411466",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-14T02:00:00Z",
+      "summary": "高热度反对 Chat 与 Work/Codex 共享配额讨论帖（12 月 14 日持续活跃，已达 1,055 条回复、32,264 次浏览），大量用户呼吁将日常浏览器对话与 Codex 开发配额重新拆分。",
+      "tags": [
+        "社区口碑",
+        "Hate",
+        "配额政策"
+      ]
+    },
+    {
+      "title": "Please keep GPT-5.6 Sol available in ChatGPT",
+      "url": "https://community.openai.com/t/please-keep-gpt-5-6-sol-available-in-chatgpt/1416781",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-14T02:00:00Z",
+      "summary": "挽留 GPT-5.6 Sol 帖在 12 月 14 日持续发酵（829 条回复、10,528 次浏览），在 GPT-6.3 Astra 不对 Chat 标签开放的背景下要求延缓原定 12 月 23 日的模型退役。",
+      "tags": [
+        "社区口碑",
+        "Hate",
+        "模型退役"
+      ]
+    },
+    {
+      "title": "ChatGPT Plus: Significant degradation of usage limits after December 2026 rollout",
+      "url": "https://community.openai.com/t/chatgpt-plus-significant-degradation-of-usage-limits-after-december-2026-rollout/1426961",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-14T02:00:00Z",
+      "summary": "企业创始人及长期 Plus 用户反馈 12 月更新后相同工作流下额度消耗急剧加快（12 月 14 日活跃，20 条回复、2,390 次浏览），要求恢复 Chat 与 Work 独立配额。",
+      "tags": [
+        "社区口碑",
+        "Hate",
+        "ChatGPT Plus"
+      ]
+    },
+    {
+      "title": "Astra in Action: Share your GPT-6 Builds, Breakthroughs & Aha Moments",
+      "url": "https://community.openai.com/t/astra-in-action-share-your-gpt-6-builds-breakthroughs-aha-moments/1394945",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-14T01:00:00Z",
+      "summary": "官方社区 Astra 作品展示长帖至 12 月 14 日保持活跃，累计 79 条回复、5,683 次浏览，汇总多款单文件应用与 RAG 流程构建经验。",
+      "tags": [
+        "社区口碑",
+        "Love",
+        "开发者社区"
+      ]
+    },
+    {
+      "title": "ChatGPT MCP / Desktop Commander: Deployment blocked for 13 days",
+      "url": "https://community.openai.com/t/chatgpt-mcp-desktop-commander-deployment-blocked-for-13-days-approval-mechanism-fails-support-provides-no-resolution/1430674",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-13T16:59:00Z",
+      "summary": "Plus 与 Pro 用户均遭遇 Remote Desktop Commander 合法部署操作被安全拦截且审核面板报 `INVALID_ARGUMENT: Nothing was blocked`，客服工单卡死 13 天无工程定位。",
+      "tags": [
+        "社区口碑",
+        "Hate",
+        "MCP"
+      ]
+    },
+    {
+      "title": "BUG: Newly created or updated private plugin skills fail to load in Chat — December 12–13, 2026",
+      "url": "https://community.openai.com/t/bug-newly-created-or-updated-private-plugin-skills-fail-to-load-in-chat-december-12-13-2026/1430690",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-13T17:34:00Z",
+      "summary": "开发者通过控制变量测试证实 12 月 12–13 日起新建或更新的纯技能私有插件在常规 Chat 中检索指令均报内部错误（Work 与 Codex Cloud 仍可正常加载）。",
+      "tags": [
+        "社区口碑",
+        "Hate",
+        "Plugins"
+      ]
+    },
+    {
+      "title": "Computer Use on Windows blocks a read-only Pixiv check in Chrome without explaining why",
+      "url": "https://community.openai.com/t/computer-use-on-windows-blocks-a-read-only-pixiv-check-in-chrome-without-explaining-why/1430621",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-13T15:27:00Z",
+      "summary": "Windows 版 ChatGPT Work 在 Chrome 中仅执行只读页面检查即被 Computer Use 拦截且拒绝透露分类原因或申诉入口。",
+      "tags": [
+        "社区口碑",
+        "Hate",
+        "Computer Use"
+      ]
+    },
+    {
+      "title": "openai/codex PR #67796: Discard superseded partial replies when reconnecting to Cloud",
+      "url": "https://github.com/openai/codex/pull/67796",
+      "source": "GitHub openai/codex",
+      "publishedAt": "2026-12-14T02:09:26Z",
+      "summary": "主干合并修复（观察池）：在 Codex 客户端重连 Cloud 会话时丢弃已被取代的残余局部回复，防止输出错乱。",
+      "tags": [
+        "GitHub",
+        "Codex",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai/codex PR #67795: Default SQLite to incremental auto-vacuum on Windows",
+      "url": "https://github.com/openai/codex/pull/67795",
+      "source": "GitHub openai/codex",
+      "publishedAt": "2026-12-14T02:08:18Z",
+      "summary": "主干合并修复（观察池）：Windows 端默认对 SQLite 开启增量 auto-vacuum，缓解状态库体积膨胀问题。",
+      "tags": [
+        "GitHub",
+        "Codex",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai/codex PR #67747: Keep Cloud voice calls bound to their owning backend and account",
+      "url": "https://github.com/openai/codex/pull/67747",
+      "source": "GitHub openai/codex",
+      "publishedAt": "2026-12-13T19:18:24Z",
+      "summary": "主干合并修复（观察池）：将云端语音通话严格绑定至归属后端与账户，配合同日合入的 macOS/Linux/Windows 三端系统休眠中断 TUI 语音修复。",
+      "tags": [
+        "GitHub",
+        "Codex",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai/codex PR #67735: Use the live model catalog for managed Guardian reviews",
+      "url": "https://github.com/openai/codex/pull/67735",
+      "source": "GitHub openai/codex",
+      "publishedAt": "2026-12-13T18:06:56Z",
+      "summary": "主干合并修复（观察池）：为托管式 Guardian 安全审核启用实时模型目录，而非依赖静态写死列表。",
+      "tags": [
+        "GitHub",
+        "Codex",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai/codex PR #67661: Keep TUI model choices available during workspace routing refreshes",
+      "url": "https://github.com/openai/codex/pull/67661",
+      "source": "GitHub openai/codex",
+      "publishedAt": "2026-12-13T10:40:36Z",
+      "summary": "主干合并修复（观察池）：避免工作区路由刷新过程中 TUI 可选模型列表短暂消失。",
+      "tags": [
+        "GitHub",
+        "Codex",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai/codex Issue #67687: [Pro] GPT-6.3 Astra returns unsupported 'disabled' parameter",
+      "url": "https://github.com/openai/codex/issues/67687",
+      "source": "GitHub openai/codex",
+      "publishedAt": "2026-12-13T13:32:12Z",
+      "summary": "7 条评论高热度 Issue：Pro 账号使用 GPT-6.3 Astra 报不支持 'disabled' 参数，切换其余模型则连续报容量不足。",
+      "tags": [
+        "GitHub",
+        "Bug",
+        "GPT-6.3 Astra"
+      ]
+    },
+    {
+      "title": "openai/codex Issue #67623: Constant \"Selected model is at capacity\" errors across all models",
+      "url": "https://github.com/openai/codex/issues/67623",
+      "source": "GitHub openai/codex",
+      "publishedAt": "2026-12-13T06:43:14Z",
+      "summary": "6 条评论高热度 Issue：Sol/Terra/Luna 全系列报错模型满载，5/5 重连耗尽后任务运行 30–100+ 分钟直接中止。",
+      "tags": [
+        "GitHub",
+        "Bug",
+        "服务故障"
+      ]
+    },
+    {
+      "title": "openai/codex Issue #67644: GPT-6.3 Astra Medium loses 100% 5h and 19% weekly quota in 5 min",
+      "url": "https://github.com/openai/codex/issues/67644",
+      "source": "GitHub openai/codex",
+      "publishedAt": "2026-12-13T09:10:15Z",
+      "summary": "Windows Plus 用户报告会话重连后短短 5 分钟内直接扣光 100% 5 小时配额与 19% 周配额。",
+      "tags": [
+        "GitHub",
+        "配额异常"
+      ]
+    },
+    {
+      "title": "openai/codex Issue #67784: Weekly Codex allowance depleted within hours instead of 5–6 days",
+      "url": "https://github.com/openai/codex/issues/67784",
+      "source": "GitHub openai/codex",
+      "publishedAt": "2026-12-14T01:22:16Z",
+      "summary": "多用户跟评确认过往可用 5–6 天的周配额在 12 月版本中数小时即被耗尽。",
+      "tags": [
+        "GitHub",
+        "配额异常"
+      ]
+    },
+    {
+      "title": "openai/codex Issue #67764: [ChatGPT Live] Pending responses interrupt active user speech",
+      "url": "https://github.com/openai/codex/issues/67764",
+      "source": "GitHub openai/codex",
+      "publishedAt": "2026-12-13T22:23:39Z",
+      "summary": "反馈 ChatGPT Live 队列中的待播响应会强行打断用户正在进行的语音输入，并忽略用户刚补充的上下文。",
+      "tags": [
+        "GitHub",
+        "GPT-Live",
+        "Bug"
+      ]
+    },
+    {
+      "title": "openai/codex Issue #67805: Linux 26.1209.41427 compaction loop — 133 compactions, 2.7 GiB session file",
+      "url": "https://github.com/openai/codex/issues/67805",
+      "source": "GitHub openai/codex",
+      "publishedAt": "2026-12-14T02:56:24Z",
+      "summary": "Linux 桌面端 `26.1209.41427` 陷入 133 次死循环上下文压缩并重复 3,258 次图片条目，导致单个会话文件膨胀至 2.7 GiB。",
+      "tags": [
+        "GitHub",
+        "Desktop",
+        "Bug"
+      ]
+    },
+    {
+      "title": "openai/codex Issue #67800: [macOS][Work] New Work chats lost permission selector and /compact",
+      "url": "https://github.com/openai/codex/issues/67800",
+      "source": "GitHub openai/codex",
+      "publishedAt": "2026-12-14T02:29:32Z",
+      "summary": "macOS 端新建 Work 对话丢失权限选择器、上下文指示器与 `/compact` 命令，影响新会话工作流。",
+      "tags": [
+        "GitHub",
+        "ChatGPT Work",
+        "Bug"
+      ]
+    },
+    {
+      "title": "openai/codex Issue #67794: Windows Work prompts for every MCP tool despite Always allow",
+      "url": "https://github.com/openai/codex/issues/67794",
+      "source": "GitHub openai/codex",
+      "publishedAt": "2026-12-14T02:06:44Z",
+      "summary": "Windows ChatGPT Desktop Work 模式无视 `Always allow` 及显式 `approval_mode = \"approve\"`，每次调用 MCP 工具仍反复弹窗确认。",
+      "tags": [
+        "GitHub",
+        "MCP",
+        "Bug"
+      ]
+    },
+    {
+      "title": "openai/codex Issue #67792: Windows Work froze during Excel edit; SQLite code 14 / EPERM",
+      "url": "https://github.com/openai/codex/issues/67792",
+      "source": "GitHub openai/codex",
+      "publishedAt": "2026-12-14T02:00:40Z",
+      "summary": "Windows Work 在本地编辑 Excel 时假死，强退后正式版、Beta 版与 CLI 均持续报 SQLite code 14 / EPERM 锁死。",
+      "tags": [
+        "GitHub",
+        "Desktop",
+        "Bug"
+      ]
+    },
+    {
+      "title": "openai/codex Issue #67767: CODEX DayBreak Loop of Doom",
+      "url": "https://github.com/openai/codex/issues/67767",
+      "source": "GitHub openai/codex",
+      "publishedAt": "2026-12-13T22:51:56Z",
+      "summary": "4 条评论高活跃 Issue，集中反映安全系统 Daybreak 反复拦截正常开发请求导致会话进入无休止卡死循环。",
+      "tags": [
+        "GitHub",
+        "安全误拦截",
+        "Bug"
+      ]
+    },
+    {
+      "title": "openai/codex Issue #67740: False positive cybersecurity block during JUCE crash debugging",
+      "url": "https://github.com/openai/codex/issues/67740",
+      "source": "GitHub openai/codex",
+      "publishedAt": "2026-12-13T18:26:55Z",
+      "summary": "开发者在调试正常音频框架 JUCE 崩溃问题时触发“禁止展示网络安全请求”误判拦截。",
+      "tags": [
+        "GitHub",
+        "安全误拦截",
+        "Bug"
+      ]
+    },
+    {
+      "title": "openai/codex-security: feat(validation): validate findings with Tenzai runtime tests (#3594)",
+      "url": "https://github.com/openai/codex-security/commit/dd8c0ce6ac7990b631bf269d4334387d113bb54f",
+      "source": "GitHub openai/codex-security",
+      "publishedAt": "2026-12-13T14:24:11Z",
+      "summary": "主干提交（观察池）：新增通过 Tenzai 运行时测试复验安全漏洞发现，配合同日合入的本地 Tenzai 导入与无模型历史扫描对比功能。",
+      "tags": [
+        "GitHub",
+        "Codex Security",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai/codex-security: fix(auth): keep known model keys out of Git clean filters (#258)",
+      "url": "https://github.com/openai/codex-security/commit/1b1818e9d3335ba4f51d69a4d89609a1765e0506",
+      "source": "GitHub openai/codex-security",
+      "publishedAt": "2026-12-14T01:40:30Z",
+      "summary": "主干提交（观察池）：防止扫描及补丁暂存阶段通过 Git clean filter 泄露已知模型密钥。",
+      "tags": [
+        "GitHub",
+        "Codex Security",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai/openai-ruby: fix: redact Live session identifiers in WebSocket connection errors (#1194)",
+      "url": "https://github.com/openai/openai-ruby/commit/054d9a6951fe71274843b8604cde1ddc56456d66",
+      "source": "GitHub openai/openai-ruby",
+      "publishedAt": "2026-12-14T01:37:12Z",
+      "summary": "主干提交（观察池）：在 WebSocket 连接错误中脱敏 GPT-Live 会话标识符（同批 36 提交同步修复上传内容/路径脱敏与代理鉴权隔离）。",
+      "tags": [
+        "GitHub",
+        "SDK",
+        "GPT-Live",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai/openai-ruby: fix: let Live transcript consumers budget replay history (#1209)",
+      "url": "https://github.com/openai/openai-ruby/commit/1cda1d77b8fd86520e05d33f8b1eba64767b7548",
+      "source": "GitHub openai/openai-ruby",
+      "publishedAt": "2026-12-14T00:59:06Z",
+      "summary": "主干提交（观察池）：允许 Live 转录消费端对历史重放长度设置预算，并新增 SIP webhook 共享原子认领示例。",
+      "tags": [
+        "GitHub",
+        "SDK",
+        "GPT-Live",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai/openai-cli: Add read-only project inventory and redacted JSON export (#962)",
+      "url": "https://github.com/openai/openai-cli/commit/3ab699dc2ca004c03e3dc98381a30a92bfb9a76f",
+      "source": "GitHub openai/openai-cli",
+      "publishedAt": "2026-12-14T01:32:08Z",
+      "summary": "主干提交（观察池）：新增只读项目清单与脱敏 JSON 导出，同日合并离线脱敏请求预览与向量库交互优化等 10 项提交。",
+      "tags": [
+        "GitHub",
+        "OpenAI CLI",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai/openai-agents-python PR #6642: release: 0.28.0",
+      "url": "https://github.com/openai/openai-agents-python/pull/6642",
+      "source": "GitHub openai/openai-agents-python",
+      "publishedAt": "2026-12-14T01:34:35Z",
+      "summary": "开放中的 0.28.0 发版准备 PR（观察池），同日主干还更新了 background 空结果检查、MCP 回调与自定义追踪 span 等 6 篇文档修复。",
+      "tags": [
+        "GitHub",
+        "Agents SDK",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai/openai-java: feat(api): observe retry waits and final call outcomes in Java (#1521)",
+      "url": "https://github.com/openai/openai-java/commit/0aff7759ce3b7c0fe58fb7c8bef5d27cfda7f317",
+      "source": "GitHub openai/openai-java",
+      "publishedAt": "2026-12-13T22:45:04Z",
+      "summary": "主干提交（观察池）：为 Java SDK 增加重试等待与最终调用结果可观测指标支持。",
+      "tags": [
+        "GitHub",
+        "SDK",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai/openai-dotnet PR #1567: Fix to agentic workflow",
+      "url": "https://github.com/openai/openai-dotnet/pull/1567",
+      "source": "GitHub openai/openai-dotnet",
+      "publishedAt": "2026-12-13T18:40:26Z",
+      "summary": "开放中的 PR（观察池）：修复 .NET SDK 仓库内的 agentic workflow 自动化流程。",
+      "tags": [
+        "GitHub",
+        "SDK",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai/community-plugins PR #82: Add LintLang for offline review of MCP tool lists",
+      "url": "https://github.com/openai/community-plugins/pull/82",
+      "source": "GitHub openai/community-plugins",
+      "publishedAt": "2026-12-13T23:15:13Z",
+      "summary": "开放中的社区插件 PR（观察池）：提交支持离线审查 MCP 工具清单安全性的 LintLang 插件。",
+      "tags": [
+        "GitHub",
+        "Plugins",
+        "MCP",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai/community-plugins PR #80: Add Little Canary for on-demand prompt injection screening",
+      "url": "https://github.com/openai/community-plugins/pull/80",
+      "source": "GitHub openai/community-plugins",
+      "publishedAt": "2026-12-13T23:15:04Z",
+      "summary": "开放中的社区插件 PR（观察池）：提交用于按需检测提示词注入风险的 Little Canary 插件。",
+      "tags": [
+        "GitHub",
+        "Plugins",
+        "观察池"
+      ]
+    },
+    {
+      "title": "anomalyco/opencode: feat(core): keep Persistent mode instructions in session context (#70814)",
+      "url": "https://github.com/anomalyco/opencode/commit/246406ac53d84de20b6c0be60d485757d8c130bb",
+      "source": "GitHub anomalyco/opencode",
+      "publishedAt": "2026-12-14T02:43:12Z",
+      "summary": "开源竞品 OpenCode 高频跟进 OpenAI 新机制（观察池）：在会话上下文中保留 Persistent 模式指令。",
+      "tags": [
+        "竞品对比",
+        "邻近信号",
+        "观察池"
+      ]
+    },
+    {
+      "title": "anomalyco/opencode: fix(core): respect OpenAI subscription model modalities (#70811)",
+      "url": "https://github.com/anomalyco/opencode/commit/8c3ec4d9d0693398785a4ca401314d8229bbf6ca",
+      "source": "GitHub anomalyco/opencode",
+      "publishedAt": "2026-12-14T02:17:05Z",
+      "summary": "开源竞品 OpenCode 提交（观察池）：修复适配 OpenAI 订阅侧模型所支持的多模态能力声明。",
+      "tags": [
+        "竞品对比",
+        "邻近信号",
+        "观察池"
+      ]
+    },
+    {
+      "title": "cline/cline: fix(desktop): clear a carried-over thinking level on models without reasoning support (#16094)",
+      "url": "https://github.com/cline/cline/commit/df56020eed56a6f375e39f04746968d41d0b4df6",
+      "source": "GitHub cline/cline",
+      "publishedAt": "2026-12-13T10:31:19Z",
+      "summary": "开源竞品 Cline 过去 24 小时仅 1 次主干提交（观察池）：修复切换到非推理模型时清除遗留思考等级设置的问题。",
+      "tags": [
+        "竞品对比",
+        "邻近信号",
+        "观察池"
+      ]
+    },
+    {
+      "title": "earendil-works/pi: fix(chord): a waiting watch rechecks only on a last value gained or ended chain (ERNDL-1797)",
+      "url": "https://github.com/earendil-works/pi/commit/39d54a051a0763d7350e78151688c83806f085ee",
+      "source": "GitHub earendil-works/pi",
+      "publishedAt": "2026-12-14T02:52:32Z",
+      "summary": "开源竞品 Pi Coding Agent 主干推进核心调度链等待唤醒与文档变更修复（共 10+ 提交，观察池），无新发版。",
+      "tags": [
+        "竞品对比",
+        "邻近信号",
+        "观察池"
+      ]
+    }
+  ],
+  "image": {
+    "url": "https://status.openai.com/og-image.png",
+    "alt": "OpenAI Status 官方状态页卡片，对应 ChatGPT Work、Dots 与 Codex 错误率升高活跃故障单",
+    "sourceUrl": "https://status.openai.com/incidents/01M9RNR3B60NGC52DM88NQ673R",
+    "caption": "OpenAI Status 公布 ChatGPT Work、Dots 与 Codex 服务错误率升高故障单并持续监控恢复（图片来源：OpenAI Status）"
+  }
+}
