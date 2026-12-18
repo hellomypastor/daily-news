@@ -1,0 +1,1414 @@
+{
+  "slug": "aaas",
+  "order": 50,
+  "title": "AaaS（Agent-as-a-Service）行业动态日报",
+  "description": "托管 Agent、远程异步执行平台及其商业化与生态动态。",
+  "tags": [
+    "AaaS",
+    "Agent",
+    "Cloud Agent",
+    "Managed Agent"
+  ],
+  "updatedAt": "2026-12-18T11:12:00+08:00",
+  "image": {
+    "url": "https://blog.github.com/media/blog/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/header.png",
+    "alt": "GitHub Copilot Day 2026 官方专题配图：Copilot Fusion 智能模型路由、云端沙盒与企业自动化工作流",
+    "sourceUrl": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+    "caption": "GitHub 官方发布 Copilot Day 核心问答：详解多模型路由 Copilot Fusion、Tailscale 云端沙盒私网接入与组织级 GitHub App 计费控制面（2026-12-17）"
+  },
+  "scan": {
+    "checkedSources": [
+      "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
+      "https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index",
+      "https://github.com/perplexityai/SPACE",
+      "https://cohere.com/blog/introducing-north-code",
+      "https://replit.com/blog/openai-daybreak-early-access",
+      "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/",
+      "https://workspaceupdates.googleblog.com/2026/12/stream-google-workspace-audit-log-events-directly-to-Google-Cloud-Logging.html?m=1",
+      "https://aistudio.google.com/learn/garry-tan-autonomous-software-factory-gemini-4?e=0",
+      "https://discuss.ai.google.dev/c/antigravity/64?page=1",
+      "https://github.com/google/adk-python",
+      "https://github.com/google/adk-js",
+      "https://github.com/google/adk-java",
+      "https://github.com/google/ax",
+      "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+      "https://blog.github.com/changelog/",
+      "https://github.com/github/github-mcp-server",
+      "https://github.com/github/gh-aw",
+      "https://github.com/github/gh-aw-firewall",
+      "https://github.com/github/copilot-cli",
+      "https://cognition.com/blog",
+      "https://devin.ai/blog",
+      "https://docs.devin.ai/release-notes/overview",
+      "https://docs.devin.ai/cli/changelog/stable",
+      "https://devin.ai/pricing",
+      "https://devin.ai/security/threats/gthreat-c76131c8525842ff86063b31257a8362",
+      "https://grok.com/news",
+      "https://grok.com/product/changelog",
+      "https://grok.com/product/bot/changelog",
+      "https://grok.com/product/build/changelog",
+      "https://grok.com/product/api/changelog",
+      "https://docs.grok.com/developers/release-notes",
+      "https://cursor.com/changelog",
+      "https://status.cursor.com",
+      "https://status.x.ai",
+      "https://forum.cursor.com/t/local-agent-loop-rejected-inferenceservice-runinference-is-not-enabled-for-this-account/180966",
+      "https://github.com/cursor/sdk-bridge",
+      "https://github.com/cursor/plugins",
+      "https://github.com/xai-org/plugin-marketplace",
+      "https://github.com/xai-org/xai-sdk-ts",
+      "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-visibility-ai-agents-self-service-chat-traces-flow-logs/",
+      "https://www.cio.com/article/4262827/scaling-ai-agents-for-the-enterprise.html",
+      "https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview",
+      "https://github.com/microsoft/waza",
+      "https://github.com/microsoft/litebox",
+      "https://github.com/microsoft/apm",
+      "https://developers.cloudflare.com/changelog/",
+      "https://github.com/cloudflare/agents",
+      "https://github.com/cloudflare/cloudflare-os",
+      "https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway",
+      "https://github.com/vercel/eve",
+      "https://github.com/OpenHands/OpenHands-Cloud",
+      "https://github.com/OpenHands/enterprise",
+      "https://github.com/OpenHands/automation",
+      "https://github.com/OpenHands/software-agent-sdk",
+      "https://github.com/OpenHands/OpenHands",
+      "https://github.com/mastra-ai/mastra",
+      "https://github.com/davidondrej/cloudroom",
+      "https://github.com/browserbase/stagehand",
+      "https://github.com/e2b-dev/code-interpreter",
+      "https://github.com/langchain-ai/langsmith-claude-code-plugins",
+      "https://github.com/langchain-ai/deepagents",
+      "https://github.com/crewAIInc/crewAI",
+      "https://crewai.com/blog",
+      "https://lindy.ai/changelog",
+      "https://factory.com/news",
+      "https://ampcode.com/chronicle",
+      "https://manus.im/blog",
+      "https://www.ithome.com/1/043/542.htm",
+      "https://www.dahecube.com/article/296198.html",
+      "https://www.stdaily.com/web/gdxw/2026-12/17/content_631735.html",
+      "https://huacheng.gz-cmc.com/pages/2026/12/17/388ebb62bd634151938b86d2d69592e7.html",
+      "http://finance.people.com.cn/n1/2026/1218/c1004-40853895.html",
+      "https://github.com/bytedance/deer-flow",
+      "https://github.com/volcengine/OpenViking",
+      "https://github.com/volcengine/volcengine-specs",
+      "https://github.com/bytedance/OpsHarness",
+      "https://github.com/coze-dev",
+      "https://www.ifnews.com/article/2026/12/17/895148.html",
+      "https://www.hzzx.gov.cn/content/2026-12/18/content_9439054.htm",
+      "https://changelog.qoder.com",
+      "https://github.com/QwenLM/qwen-code",
+      "https://github.com/QwenLM/open-computer-use",
+      "https://github.com/alibaba/loongsuite-pilot",
+      "https://github.com/alibaba/open-guardrail",
+      "https://github.com/alibaba/spring-ai-alibaba",
+      "https://github.com/alibaba/skill-up",
+      "https://www.nbd.com.cn/articles/2026-12-17/4681282.html",
+      "https://github.com/Tencent/teamai-cli",
+      "https://github.com/Tencent/tencentcloud-agentobs-skill",
+      "https://github.com/MiniMax-AI/OpenAgentCore",
+      "https://github.com/MoonshotAI/kimi-code",
+      "https://comate.baidu.com/zh/news",
+      "https://zcode.z.ai/cn/changelog",
+      "https://opencode.ai/changelog/v2.6.0",
+      "https://github.com/deepseek-ai/deepseek-harness",
+      "https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har",
+      "https://github.com/harbor-framework/harbor",
+      "https://github.com/cline/cline",
+      "https://github.com/Aider-AI/aider",
+      "https://github.com/continuedev/continue",
+      "https://github.com/RooCodeInc/Roo-Code",
+      "https://aurascape.ai/answers/risks-of-giving-devin-repository-terminal-mcp-access/",
+      "https://www.domesystems.ai/blog/mcp-security-for-ai-agents"
+    ],
+    "failedSources": [
+      "https://status.devin.ai/ (访问受 CloudFront / 安全网关阻断，未能读取页面正文)"
+    ],
+    "candidateCount": 117,
+    "secondPass": true
+  },
+  "content": "## 重点动态\n\n过去 24 小时（`2026-12-17 11:00` 至 `2026-12-18 11:00 +08:00`），全球 AaaS（Agent-as-a-Service）竞争重心正从“单机/单模型云执行”全面跃迁至**“模型无关（Model-Agnostic）控制面 + 混合/多沙盒调度 + 组织级可观测与合规闭环”**：\n\n- **Perplexity 正式进军工程级混合执行 AaaS**：[Perplexity 官方发布 Perplexity for Engineering](https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering)，将 `Code Mode` harness 内的任务上下文与底层模型解耦，允许单任务中途无缝切换 Claude、GPT 与 Gemini 或配置“编码+审校”双模型；依托 `Connected Devices`（复用现有 SSH 接入本地主机、远程 Linux 或 NVIDIA DGX）和合上笔记本后仍持续执行的云端持久 `Teammates`，在 [Artificial Analysis Coding Agent Index v2.1](https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index) 上以 **60.2 分**与 **GitHub Copilot Fusion（60.1 分）**并列第一。\n- **Cohere 推出主权级企业 AI 编码平台 North Code**：[Cohere 发布 North Code](https://cohere.com/blog/introducing-north-code)，基于开源 OpenCode、T3 Code 与此前收购的 cubic 构建，即日起以单租户专属云形态开放部署。其核心卖点是“统一治理控制面”——集成自有漏洞识别模型驱动的 PR 安全审校、基于构建失败或 Jira 新工单触发的后台 `Automations`、分层指令权限锁、个人/团队预算封顶与可导出全量审计日志。\n- **GitHub Copilot 系统级公布多模型路由与组织级 AaaS 计费机制**：[GitHub Blog 发布 GitHub Copilot Day 核心问答](https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/)，首次拆解 Copilot Fusion 的 `Single` / `Cascade` / `Critique` 三档动态路由策略（配合微软 AI for Good Lab 数据称较 Opus 5.5 Max 方案降本 58%、节能 41%，12 月底前享 7 折），并重点梳理云沙盒通过 `Tailscale` 访问私网资源、GitHub App 服务器到服务器组织归因计费以及同日上线的 [dotfiles 云端配置同步](https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/)。\n- **OpenAI 与 Anthropic 加速夯实托管底座规范（跨专题联动）**：Anthropic 面向 Blitzy、Grok Build 等下游应用伙伴开放 [Enterprise Frontier Safeguards 零数据保留（EFS ZDR）公测](https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards)（详见 Claude 专题页），帮助托管 AaaS 厂商为终端大客户自证合规；OpenAI 则在 [openai-openapi 中正式引入可配置 Agent 执行环境规范](https://github.com/openai/openai-openapi/commit/9b3364b1cf103cb8192d521687d666a4b1cee4bf)并联动 [10+ 主流云沙盒伙伴完成回合完成协议验证](https://github.com/openai/openai-cookbook/commit/a922c0f59acb36357e4007bd21e25c7b950f8244)（详见 OpenAI 专题页）。\n- **火山引擎发布知识引擎 `veKnow` 并公布 Managed Agents 商用账本**：在 FORCE 2026 Agent 主论坛上，火山引擎宣布 [知识引擎 veKnow 正式上线](https://www.ithome.com/1/043/542.htm)并披露 [Managed Agents（MA）自 9 月公测以来付费用户突破 1 万、有客户单日调用破 200 万次](https://www.dahecube.com/article/296198.html)；其中 Higgsfield 依托上下文优化将单任务消耗从 50 万降至 **3.1 万 Tokens**，四川航空日均客服接通量提升 **2.5 倍**，同时飞书与豆包工作的企业 ARR 已达 **65 亿元**。\n- **MiniMax OpenAgentCore 24 小时连跨 5 个版本打通 E2B 与双引擎沙盒**：[OpenAgentCore v0.18.0](https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.18.0) 实现自托管 E2B 沙盒接入及 Vault 密钥“出口代理隔离”，紧接着 [v0.19.0](https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.19.0) 引入通过会话沙盒通道运行的第二引擎 `mcode`，标志着国产自托管/企业私有化 AaaS 基建向多引擎安全隔离快速演进。\n\n## 远程/云端 Agent 执行\n\n### Cognition Devin 专项追踪\n- **24h 活跃点与静默频道**：经逐一核验，`cognition.com/blog`、`devin.ai/blog`、`docs.devin.ai/cli/changelog/stable`（仍停留在 `v3000.17.16`）与 `devin.ai/pricing`（Free $0 / Pro $20 / Max $200 / Teams $80 / Enterprise 定制）在过去 24 小时内**均无新增**；`status.devin.ai/` 遭遇防自动化抓取拦截已计入失败清单。不过 Devin Security 威胁目录仍在自动滚动推送最新漏洞条目，例如 12 月 17 日更新的 [CVE-2026-131524 威胁记录](https://devin.ai/security/threats/gthreat-c76131c8525842ff86063b31257a8362) 直接对接其 Red Teaming 与自动修复任务触发器。\n- **发布说明时间差补录**：此前 12-17 日报中 Devin 发行说明仅收录至 12-14，今天复查发现官方已补充 12-15 与 12-16 多项重磅更新（见下方 `## 观察池`）。\n\n### xAI / Grok / Cursor 专项追踪\n- **移动端云执行接管与生态连接暴增**：12 月 17 日 `@build` 宣布上线原生 Android 应用，允许开发者在脱离电脑后直接通过手机启动或跟进云端 Coding Agents 进度并审阅 PR（[TeslaNorth 报道](https://teslanorth.com/2026/12/17/grok-build-android-app-cloud-agents/)）；同日 `@bot` 宣布本月已累计新增 150 余个工作连接器，并支持一键授权接入整个 Google Workspace 或 Microsoft 365 账户（[TeslaNorth 连接器报道](https://teslanorth.com/2026/12/17/grok-bot-150-connectors-google-workspace-microsoft-365/)）。\n- **Windows Cloud Agents Beta 工程边界浮现**：针对 12-16 开放测试的 Windows 云代理，[WindowsForum 实测配置拆解](https://windowsforum.com/news/how-to-set-up-grok-windows-cloud-agents-build-requirements-and-beta-limits.457477/post-1022384)指出：每个任务分配一台独立 Windows Server 2022 Datacenter 虚机，屏蔽 Free/Plus 订阅，且必须先在 PowerShell 5.1 环境下跑通首轮 `Build` 才解锁桌面 GUI 控制；目前尚**不支持原生 Docker、自定义镜像、AWS IAM 角色以及新推出的 HTTP Secrets**。\n- **混合执行鉴权故障与 SDK 同步**：[Grok 社区论坛 #180966](https://forum.cursor.com/t/local-agent-loop-rejected-inferenceservice-runinference-is-not-enabled-for-this-account/180966) 曝光了混合运行时边界缺陷——Linux 版 `Grok Build 3.35.4` 守护进程在部分时段失去桌面端身份标识后，被后端 `InferenceService.RunInference` 拒绝并自动降级到服务端云循环（`connect`），导致仅绑定在本地的 Jira MCP 服务从工具列表中静默消失（官方工作人员已确认排障中）。GitHub 侧，[cursor/sdk-bridge v1.6.1](https://github.com/cursor/sdk-bridge/releases/tag/v1.6.1) 同步了 `sdk.v1` 协议二进制，`cursor/plugins` 与 `xai-org/plugin-marketplace` 维持例行第三方插件增补；`grok.com/product/changelog`、`grok.com/product/api/changelog`、`docs.grok.com/developers/release-notes`、`cursor.com/changelog` 无新增，`status.cursor.com` 与 `status.x.ai` 均显示无活跃故障。\n\n### 跨厂商云沙盒与远程环境演进\n- **Replit 自适应安全扫描（/scan）上线**：[Replit 宣布接入 OpenAI Daybreak Trusted Access](https://replit.com/blog/openai-daybreak-early-access) 并开放抢先体验。扫描通过 Git 属主校验后，在断网隔离的 Replit Agent Habitat 沙盒内由“协调器 + 专业探测 worker”自适应并行猎杀漏洞，随后在受控网络沙盒中启动真实应用进程（如现场拉起 PHP 或 Mercury 服务）生成可复现 PoC 再一键拆分生成 PR；在 18 个开源项目（65 个高危/严重 CVE）测试中达 **72.3%（47/65）召回率**，大幅超越静态基线（23.1%），且对 BYOC 企业客户免单独 OpenAI 商务采购。\n- **OpenAI 执行环境 API 与多沙盒认证矩阵**：[openai/openai-openapi 提交 `9b3364b`](https://github.com/openai/openai-openapi/commit/9b3364b1cf103cb8192d521687d666a4b1cee4bf) 与 [openai-node PR #3332](https://github.com/openai/openai-node/pull/3332) 正式定义可配置 Agent 执行环境（详见 OpenAI 专题页），[openai/codex rust-v0.179.0](https://github.com/openai/codex/releases/tag/rust-v0.179.0) 伴随 [PR #69032（`harness_v1` 托管历史）](https://github.com/openai/codex/pull/69032) 与 `PR #69026`（刷新过期执行器 rendezvous 地址）加固长程断线重连（详见 OpenAI 专题页）；[openai/openai-cookbook `a922c0f`](https://github.com/openai/openai-cookbook/commit/a922c0f59acb36357e4007bd21e25c7b950f8244) 完成横跨 Daytona、Modal、E2B、Vercel、Cloudflare 等十余家沙盒伙伴的回合完成协议兼容验证（详见 OpenAI 专题页）。\n- **OpenHands、E2B 与 GitHub 安全飞地**：[OpenHands-Cloud 0.140.0 与 PR #1746](https://github.com/OpenHands/OpenHands-Cloud/pull/1746) 为 Azure Kubernetes Service（AKS）新增可选 **Sysbox** 支持以攻克容器嵌套运行 Docker/Compose 难题，并由 [OpenHands/enterprise PR #1829](https://github.com/OpenHands/enterprise/pull/1829) 补齐超级管理员操作审计日志；[github/gh-aw-firewall PR #13447](https://github.com/github/gh-aw-firewall/pull/13447) 为自动化工作流加入基于 Cloud Hypervisor 的浏览器安全飞地与强制签名回执代理；[e2b-dev/code-interpreter PR #374](https://github.com/e2b-dev/code-interpreter/pull/374) 为代码沙盒模板补充 AWS 构建目标；[browserbase/stagehand PR #3716](https://github.com/browserbase/stagehand/pull/3716) 优化远程云浏览器连接引导体验。\n\n## 海外厂商动态\n\n- **Perplexity for Engineering 打破单云单模型锁定**：除前述跨模型切换与 DGX 远程算力接入外，Perplexity 披露团队内部超 80%（原文“vast majority”）PR 已通过 Perplexity Computer 端到端生成、审校与合并，2 名工程师配合数百个并行 Agent 在两个月内将核心检索存储 `CobbleDB` 批量读取中位耗时从 31.4 ms 降至 5.6 ms；基础设施仓库 [perplexityai/SPACE PR #3402](https://github.com/perplexityai/SPACE/pull/3402) 同步强化 Kubernetes Kueue 准入队列在真实时钟下的超时控制。\n- **Cohere North Code 切入高度受监管企业赛道**：[Cohere North Code](https://cohere.com/blog/introducing-north-code) 明确指向不允许源码流出专有边界的金融与政企客户——先以 Cohere 专属单租户集群交付，客户云与本地部署规划至 2027 年；后端可混搭 Model Vault 私有推理、Bedrock、Azure、Vertex AI 或自建开源模型，通过中心治理网关统一拦截未经授权的 Shell 命令与 MCP 服务器。\n- **Google 全栈推进托管 A2A 与可观测，但 Antigravity 额度体验承压**：\n  - [Google Developers Blog 发布 Gemini Enterprise 托管 A2A 0.3.0 代理指南](https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/)：所有注册入驻的 ADK、Dialogflow 与 Workflow Builder Agent 自动获得 `/v1/message:send`、`:stream` 与 `/v1/card` 端点，彻底解决无头系统（如 ServiceNow P1 告警或 Slack Bot）调用 `v1 streamAssist` 时在人机确认步被阻断的问题，并严格执行每 Agent 分享范围控制。\n  - [Google Workspace 上线审计日志直连 Cloud Logging](https://workspaceupdates.googleblog.com/2026/12/stream-google-workspace-audit-log-events-directly-to-Google-Cloud-Logging.html?m=1)，方便企业将 Gemini App 与 Workspace Studio 行为并入 SIEM 调查；开源 SDK/运行时方面，[google/adk-python v1.40.0](https://github.com/google/adk-python/releases/tag/v1.40.0) 与 [v2.17.1](https://github.com/google/adk-python/releases/tag/v2.17.1) 同步修复多项 Tier-0 隐患并回移 LiteLLM 会话追踪，[google/adk-js PR #1671](https://github.com/google/adk-js/pull/1671) 增强动态路由，[google/adk-java PR #1793](https://github.com/google/adk-java/pull/1793) 引入 JDBC 关系库持久化，[google/ax PR #883](https://github.com/google/ax/pull/883) 持续完善 K8s 运行时 Postgres 回滚 CI。\n  - 反面摩擦方面，社区在 12-18 密集曝光 Antigravity 计费与准入缺陷：如 [论坛 #215417](https://discuss.ai.google.dev/t/gemini-5-hour-weekly-quota-dropping-while-antigravity-is-closed-idle/215417) 反映客户端完全关闭状态下 5 小时及周额度仍异常流失，[论坛 #215425](https://discuss.ai.google.dev/t/bug-paid-google-ai-pro-account-stuck-in-account-verification-is-required-loop-on-antigravity-desktop-after-successful-verification/215425) 显示已验证的付费 Google AI Pro 账号仍陷入桌面端验证死循环。\n- **GitHub Copilot 治理、度量与 MCP 工具链全面补全**：除 [Copilot Day 核心问答](https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/) 与 [dotfiles 云同步](https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/)外，GitHub 同日将 [Copilot App 版本追踪纳入 Usage Metrics API GA](https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/)、发布 [VS Code Agent 指标双倍统计修正公告](https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/)（按 Copilot SDK 单源计量）、上线 [GitHub MCP Server 代码质量检索工具（v2.4.1）](https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/)（同步在 [v2.4.1 Release](https://github.com/github/github-mcp-server/releases/tag/v2.4.1) 强化仓库校验），并更新 [github/gh-aw v1.4.15](https://github.com/github/gh-aw/releases/tag/v1.4.15) 与 [copilot-cli v1.0.129-5](https://github.com/github/copilot-cli/releases/tag/v1.0.129-5)。\n- **Anthropic 与 OpenAI/微软生态协作（跨专题引用）**：Anthropic 发布 [Smart Reports MCP Beta](https://claude.com/changelog/smart-reports-mcp)、深化与 [Box 的企业内容 Agent 整合](https://www.businesswire.com/news/home/20261217435761/en/Box-and-Anthropic-Expand-Partnership-to-Power-Secure-Agentic-Work-Across-Enterprise-Content)并推进 [Claude Code v2.1.352](https://github.com/anthropics/claude-code/releases/tag/v2.1.352) 与 [Agent SDK TS v0.3.352](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.352)（均详见 Claude 专题页）；OpenAI 推出 [Business Space 共享套件 ChatGPT Sheets](https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes)，微软则将 **GPT-6.3 Astra** [正式部署至 Microsoft Copilot Cowork 与 Office 套件](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-openais-gpt-6-3-astra-in-microsoft-copilot/4583376)（均详见 OpenAI 专题页）。\n- **AWS、Salesforce、Cloudflare、Vercel、Mastra 与框架阵营**：\n  - **AWS**：[Amazon Connect Customer 面向自助聊天 AI Agent 正式开放逐步推理轨迹与流日志](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-visibility-ai-agents-self-service-chat-traces-flow-logs/)，覆盖全区域排查超时与参数异常。\n  - **Salesforce**：一方面借助 [CIO FinOps 专文](https://www.cio.com/article/4262827/scaling-ai-agents-for-the-enterprise.html)披露用于统管 Claude/Cursor/OpenCode/Codex 费用的内部工具 `DevBar` 与在建跨平台 **Enterprise AI Harness**；另一方面路由专用模型 `Koa Decisions (Preview)` 在 [Artificial Analysis Decision Index v2.1](https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview) 夺得榜首（81 分），但实测 251ms 端到端延时提示企业须按真实文档长度实测吞吐。\n  - **Cloudflare**：连续发布基于 OpenTelemetry GenAI 标准的 [Agent Tracing（可借 `cf sql query` 让 Agent 自诊追踪）](https://developers.cloudflare.com/changelog/post/2026-12-17-agent-tracing/) 与 [@cloudflare/artifacts 沙盒 Diff SDK](https://developers.cloudflare.com/changelog/post/2026-12-17-artifacts-sdk/)，配合 [agents@0.37.1](https://github.com/cloudflare/agents/releases/tag/agents%400.37.1) 与 [cloudflare-os PR #1483](https://github.com/cloudflare/cloudflare-os/pull/1483) 强化边缘托管竞争力。\n  - **Vercel、Mastra、Cloudroom 与 LangChain/CrewAI**：[vercel/eve@1.19.0](https://github.com/vercel/eve/releases/tag/eve%401.19.0) 整合 `@eve/self-improvement@0.7.0` 与 `@eve/board@0.6.0` 实现多 Agent 任务显式转交、故障退回认领及适配 Hosted Board 300 秒租约；[mastra-ai/mastra `@mastra/core@1.90.0`](https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.90.0) 通过 [PR #33824](https://github.com/mastra-ai/mastra/pull/33824) 与 [PR #33821](https://github.com/mastra-ai/mastra/pull/33821) 收紧 Vault 凭据宿主隔离与单代理委托范围；[microsoft/waza v0.42.6](https://github.com/microsoft/waza/releases/tag/v0.42.6) 与 [microsoft/litebox PR #2163](https://github.com/microsoft/litebox/pull/2163) 持续补齐微软侧评测与安全微内核；[Cloudroom gui-v208](https://github.com/davidondrej/cloudroom/releases/tag/gui-v208) 双端例行发版；[langsmith-claude-code-plugins PR #289](https://github.com/langchain-ai/langsmith-claude-code-plugins/pull/289) 修复关闭追踪后误上传隐患；[crewAI PR #10847](https://github.com/crewAIInc/crewAI/pull/10847) 优化规划器工具范围。\n  - **核查无新增**：Lindy（`lindy.ai/changelog`）、Factory（`factory.com/news`）、Sourcegraph/Amp（`ampcode.com/chronicle`）、Manus（`manus.im/blog`）在 24 小时核心窗口内均未见新增 AaaS 公告。\n\n## 中国厂商动态\n\n### 字节跳动（重点聚焦）：从通用 API 走向“知识编译 + 全托管 MA + FDE 经营账本”\n- **知识底座 `veKnow` 正式上线**：在 12 月 17 日 FORCE 原动力大会 Agent 主论坛上，火山引擎推出 [知识引擎 veKnow](https://www.ithome.com/1/043/542.htm)，针对“大模型懂通用常识却不懂企业内部规则”的痛点，将零散文档、会议纪要与群聊邮件清洗编译为 `LLM Wiki`、知识图谱与本体模型，支持个人/团队/企业三层授权上下文穿透，开放 OpenAPI、MCP、Skill 与 CLI 等 10 种协议接入，并建立基于执行 Trace 的“观测→归因→治理→再编译→复测”自进化闭环。\n- **Managed Agents（MA）与组织提效五步路径商业数据揭晓**：火山引擎总裁谭待在[科技日报采访](https://www.stdaily.com/web/gdxw/2026-12/17/content_631735.html)与[大河财立方专访](https://www.dahecube.com/article/296198.html)中全面复盘字节跳动 B 端战略：\n  - **全托管平台实绩**：9 月公测的 **Managed Agents（MA）** 付费用户已破 1 万，部分企业单日 Agent 调用超 200 万次；视频生成平台 Higgsfield 接入 MA 后，通过上下文内存优化将单任务成本从 **50 万降至 3.1 万 Tokens（降幅 93.8%）**。\n  - **行业可审计产出**：四川航空梳理 99 个场景与 15 万条高频问法后，客服日均接通量增 **2.5 倍**、自助办结增近 **4 倍**；大北农让基层饲料销售借助企业知识库转型经营顾问并实现单人百万营收；携程商旅由豆包工作 AI 同事接管会议与进度协同；国金证券引入火山引擎 FDE（前沿部署工程师）驻场打通多系统 App 研发与需求澄清闭环。同步举办的 [豆包工作 × 飞书第二届 AI 先锋大赛总决赛](https://huacheng.gz-cmc.com/pages/2026/12/17/388ebb62bd634151938b86d2d69592e7.html) 披露双方累计已在 **850+ 企业举办逾 1,000 场企业实战赛**、培养近 10 万名 AI 先锋，中国国航基于平台在 **3 分钟内测算 18 条航线 22 份航班调配方案**，歌力思将紧急翻单交付周期从 17 天压缩至 7 天。\n  - **商业现实坦白**：截至 11 月底，飞书与豆包工作企业客户 ARR 合计 **65 亿元**，但谭待直言由于农业、航空与金融差异巨大，当前“按经营结果付费”模式仍高度依赖 FDE 长期驻场共创，服务化交付重量仍是规模化复制的最大挑战。\n- **开源执行沙盒与控制台进展**：[bytedance/deer-flow PR #9414](https://github.com/bytedance/deer-flow/pull/9414) 将后端沙盒依赖升至 `opensandbox 1.3.1` 并通过 `PR #9364` 确保关闭记忆前排空在途任务；[volcengine/OpenViking PR #9541](https://github.com/volcengine/OpenViking/pull/9541) 针对内嵌企业工作台持续优化 SuperAgent 控制台响应式布局及飞书应用配置引导；`coze-dev` 开源组与 `bytedance/OpsHarness` 24 小时内无新增提交。\n\n### 阿里、腾讯、MiniMax、Moonshot 与国内友商\n- **阿里 Qoder 获 Forrester 最高象限认可，观测栈打通千问办公**：[《国际金融报》报道](https://www.ifnews.com/article/2026/12/17/895148.html)阿里 **Qoder** 入选 *The Forrester Wave™: Agentic Development Platforms, Q4 2026* 全球四大领导者（唯一上榜中国厂商），依托统一 `Qoder Harness + Agent SDK` 在 23 项维度获 11 项最高分，全球用户超 800 万；在杭州未来科技城召开的 [智能体应用生态大会](https://www.hzzx.gov.cn/content/2026-12/18/content_9439054.htm) 进一步聚焦千问办公大赛成果向企业运营流转化。可观测层 [alibaba/loongsuite-pilot v1.24.0](https://github.com/alibaba/loongsuite-pilot/releases/tag/v1.24.0) 正式支持工具返回内容自动脱敏，并打通新版 Qoder 桌面库/CLI 与千问办公会话追踪；[QwenLM/qwen-code PR #21141](https://github.com/QwenLM/qwen-code/pull/21141) 继续打磨服务端 Worker 路由（详见开源专题页）。\n- **腾讯 WorkBuddy 以“办公入口+联合算力补贴”吸纳垂直创作平台**：[《每日经济新闻》报道](https://www.nbd.com.cn/articles/2026-12-17/4681282.html)腾讯 **WorkBuddy** 开放平台自 9 月上线以来已接入近 50 家 AI 视频创作平台，依托办公场景强任务动机带来高付费转化（单用户愿付费数千至上万元），其中 Flova 新增用户超 10 万、调用超 280 万次，oiioii 累计 70 万次；目前平台暂未抽成，而是采取与生态伙伴联合出资提供算力补贴。研发工具链侧，[Tencent/teamai-cli v0.33.0-beta.0](https://github.com/Tencent/teamai-cli/releases/tag/v0.33.0-beta.0) 通过合入的 `PR #2582` 将本地与云端 Agent 生命周期同步写入腾讯云日志服务 CLS，配合 [tencentcloud-agentobs-skill](https://github.com/Tencent/tencentcloud-agentobs-skill/commit/baefca18a2a57842246b651a5551d555e16f7f2a) 升级指标查询，强化全链路企业可观测性。\n- **MiniMax OpenAgentCore 高强度五连发重构私有化 AaaS 控制面**：在昨日模板化升级基础上，过去 24 小时连续推出 `v0.15.0` 至 `v0.19.0`：[v0.16.0](https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.16.0) 建立经哈希验签的密封 Engine Manifest 与会话全周期绑定；[v0.18.0](https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.18.0) 原生对接自托管 E2B 沙盒、将 Vault 秘钥严格限制在沙盒外出口代理内、支持飞书机器人调用 Feishu CLI 与校验级 `oac migrate`；[v0.19.0](https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.19.0) 正式引入基于沙盒操作通道运行的第二引擎 `mcode`（MiniMax Code 内核），使其从单一框架演进为兼容 E2B 与多内核的企业级私有部署 AaaS 基座。\n- **Moonshot / 百度 / 智谱**：[MoonshotAI/kimi-code PR #6540](https://github.com/MoonshotAI/kimi-code/pull/6540) 强化 ACP 会话归属权校验并保持桌面 Canary 高频构建，尚未宣布托管云执行服务；百度 Comate（`comate.baidu.com/zh/news`）与智谱 ZCode（`zcode.z.ai/cn/changelog`）在 24 小时核心窗口内均无新增发布。\n\n## Coding Agent / Harness 的 AaaS 边界\n\n随着客户端与开放框架快速演进，**“开源客户端/本地 Harness（归开源专题）”与“托管企业 AaaS 服务”之间的分层边界今日尤为清晰**：\n\n- **OpenCode（开源演进 vs 商业主权化）**：[OpenCode v2.6.0 / v2.6.3](https://opencode.ai/changelog/v2.6.0) 彻底放弃 Electron 并基于 Rust Rune 引擎重写桌面/Web 端（属本地开源工具，详见开源专题页）；而今日 **Cohere North Code** 直接以 OpenCode 与 T3 Code 为基础封装企业鉴权、Model Vault 路由、事件触发 Automations 与集中审计日志，证明**开源 Harness 正成为商业 AaaS 平台的标准化内核，但安全合规与多租户控制面仍是高毛利付费壁垒**。\n- **Pi Coding Agent（轻量插件 vs 云监控接入）**：Hugging Face 开源 400 行极简插件 [Oppi](https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har)（属开源基准与本地扩展，详见开源专题页）；同时 Cloudflare 在 `Agent Tracing` 更新中首次将 `Pi` 与 `Flue v3` 列为一等原生受支持的持久化云追踪运行时，表明轻量内核一旦接入边缘耐久状态与可观测网管，即具备 AaaS 商用可管理性。\n- **DeepSeek Harness（开源测试中 vs 云侧未托管）**：[deepseek-ai/deepseek-harness dsh-v0.3.0-rc.4](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4) 仍属于本地/自托管实验性开源框架及配套插件（详见开源专题页），DeepSeek 尚未推出自营云沙盒或企业 SLA 托管版；但该 Harness 已被 Harbor 评测标准与火山引擎 Managed Agents 列为支持对象，正在“被他人云平台托管化”。\n- **OpenHands（开源自部署 vs 云沙盒控制面）**：[OpenHands v1.55.0](https://github.com/OpenHands/OpenHands/releases/tag/v1.55.0) 负责开源端功能同步与外部云主机配对（详见开源专题页），而 AKS Sysbox 嵌套沙盒及超管审计日志则专属于 `OpenHands-Cloud 0.140.0` 与 `enterprise 1.115.0`。\n- **Harbor 评测与无新增对象**：[harbor-framework/harbor v0.29.0](https://github.com/harbor-framework/harbor/releases/tag/v0.29.0) 发布统一轨迹格式 ATIF 以推进沙盒基准标准化（详见开源专题页）；`cline/cline`、`Aider-AI/aider`、`continuedev/continue` 与已归档的 `RooCodeInc/Roo-Code` 经核查均无新增。\n\n## AaaS 与 MaaS/PaaS 边界说明\n\n- **为什么 Perplexity for Engineering、Cohere North Code、OpenAgentCore v0.18+/v0.19.0 归 AaaS**：它们不仅提供模型输出，还接管了**生命周期、远程异构主机/E2B/AKS 容器沙盒调度、休眠/离线继续执行的异步态、跨设备工具授权及组织审计与配额控制面**。\n- **为什么 Vercel AI Gateway Audited ZDR、Garry Tan 工厂、东风奕派豆包座舱及 OpenCode/DSH 归邻近或他主题**：如 Vercel AI Gateway 的 ZDR 审计发生在无状态推理路由网关（MaaS 层）；Garry Tan 软件工厂依赖的是 Gemini 4 Neon/Carbon 的 API 推理与自建编排脚本（MaaS/开源方法论）；东风奕派合作偏向汽车垂直端侧模型集成；而 OpenCode 与 DeepSeek Harness 本身缺乏官方托管多租户服务与 SLA，归入开源专题并作边界对照。\n\n## 观察池\n\n- **[24–72h 补录] Cognition Devin 12-15/16 发布说明补全**：[Devin Release Notes](https://docs.devin.ai/release-notes/overview) 补齐了此前未覆盖的 12-15 与 12-16 更新，涵盖会话侧边栏 `Finished` 明确态、向停机对话发消息自动重开、Computer 标签截图胶片轨、Red Teaming 纳管 LLM Agent 与 Webhook 攻击面、移除安全扫描交互中断、企业 IP 白名单变更审计以及 `Enforce for all organizations` 全组织会话可见性锁，展示其深度企业控权打磨。\n- **[24–72h 补录] Grok Bot 1.12.1 与 Grok Build Desktop 3.35（12-16 更新）**：[Grok Bot Changelog](https://grok.com/product/bot/changelog) 显示 `1.12.1` 新增 Teams 管理员电话总开关、在无仓库空白 Ubuntu 上拉起云代理及企业级本地连接器/localhost 白名单锁定；[Grok Build Changelog](https://grok.com/product/build/changelog) 标注 12-16 更新的 `Desktop 3.35` 支持 Bitbucket Cloud PR 唤醒云代理、在 `My Machines` 运行项目代理与月度超额上限，进一步印证 xAI 正将本地连接控制权上收至企业管理后台。\n- **[开放 PR 观察] OpenAI Cookbook 对标迁徙指南**：开放中的 [openai/openai-cookbook PR #3513（`Migrate from Claude Managed Agents`）](https://github.com/openai/openai-cookbook/pull/3513) 尚待合并（详见 OpenAI 专题页），一旦合入将成为 OpenAI 配合执行环境 API 公开争夺 Anthropic 托管代理客户的最直接商业信号。\n- **[72h 治理动态] Dome Systems MCP 安全与隔离矩阵**：12 月 15 日发布的 [Dome Systems MCP 安全指南](https://www.domesystems.ai/blog/mcp-security-for-ai-agents) 针对参数注入与失控循环提出在工具网关和受控沙盒内强制校验，体现专门化 AaaS 安全中间件兴起。\n\n## 日期未确认\n\n- **[无日期文档] Aurascape 剖析 Devin 权限与 MCP 风险**：[Aurascape 分析指南](https://aurascape.ai/answers/risks-of-giving-devin-repository-terminal-mcp-access/) 页面未标明发布日期，其引用 Censys 2026 数据指公网暴露逾 12,520 个无认证 MCP 服务，论证仅依赖 Okta/Entra 静态身份签发无法阻止跨会话指令污染与代码泄露，必须建设运行时出口与工具级审计网关。\n- **目标上市日期未确认的平台路线图追踪**：已于 12-17 官宣存在但未确认具体商用日期的产品包括：Salesforce 正在内部研发的跨平台治理控制层 **Enterprise AI Harness**（`cio.com`）、Cohere North Code 规划 2027 年落地的**客户专有云与本地部署形态**，以及 Grok Build 预告即将支持但无日历的 **macOS 云端虚机**（`windowsforum.com`）。\n\n## 未证实传闻\n\n- **[单信源未证实排期] 马斯克口头预告 Grok 4.8 与 Grok 4.9 上线窗口**：据 [TeslaNorth 报道](https://teslanorth.com/2026/12/17/musk-grok-4-8-grok-4-9-release-timeline/)（**信源数：1 个创始人口头预告转录**），马斯克在 X 平台称 1.7T 模型将于下周以 `Grok 4.8` 发布、1.8T 循环架构模型将于 3–4 周后以 `Grok 4.9` 发布，并计划圣诞夜启动 3.6T 模型训练；但目前**无任何官方模型卡、独立评测报告或 Grok Build/Grok Bot 云端托管可用排期**，属单信源未证实前瞻（偏 MaaS 模型层），不得计入已发布能力。\n- **社区越界能力传闻警示**：同期社区围绕 `GPT-6.3 Astra` 流出多条未验证极端复杂任务自测帖（详见 OpenAI 专题页），均缺乏企业托管沙盒与稳定复现基线，不采信为生产可用能力。\n\n## 邻近信号观察池\n\n- **[MaaS 路由隐私网关]** [Vercel AI Gateway 正式推出 Audited ZDR 模式](https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway)（含 Standard 与 Strict 两级，首批由 Baseten 与 Modal 通过季度独立审计并辅以 Canary 监控），虽属底层模型推理路由网关，却为上层托管 Agent 服务消除合规“暗桩”。\n- **[MaaS 高阶编排参考]** [Google AI Studio 发布 Garry Tan 软件工厂案例](https://aistudio.google.com/learn/garry-tan-autonomous-software-factory-gemini-4?e=0)，其 13 个编排器周均合并 800–1,000 PR 的体系通过 `Gemini 4 Neon` 写码 + `Carbon` 联合异构模型盲审，印证高可靠编码流水线对跨模型交叉验证的强需求。\n- **[垂直产业 MaaS 合作]** [东风奕派与火山引擎共建“AI+新造车”及豆包智能座舱合作](http://finance.people.com.cn/n1/2026/1218/c1004-40853895.html)聚焦车端与垂直场景模型融合，属端云一体 MaaS 产业渗透信号。\n- **[底层开源组件与 MaaS SDK]** [QwenLM/open-computer-use `cua-driver-rs-v0.33.1`](https://github.com/QwenLM/open-computer-use/releases/tag/cua-driver-rs-v0.33.1) 迭代桌面驱动组件；[alibaba/open-guardrail 提交](https://github.com/alibaba/open-guardrail/commit/cdb2ef742ea81dfdf366fa711b7661bdce6cf7dc) 明确 Run 截止与决策时效规范；[xai-org/xai-sdk-ts v0.2.16](https://github.com/xai-org/xai-sdk-ts/releases/tag/v0.2.16) 增加 Realtime SIP 语音与上下文压缩结构支持，皆属非直接托管服务但紧贴运行层的支撑要素。\n\n## 趋势研判\n\n1. **“模型解耦 + 跨模型交叉审校”成为高阶编码 AaaS 胜负手**：不论是今日并列登顶 Coding Agent Index 的 **Perplexity for Engineering**（Gemini 4 Carbon + Opus 5.5 审校）与 **GitHub Copilot Fusion**（Cascade/Critique 路由），还是 Garry Tan 的软件工厂与 **Cohere North Code**，行业共识已经逆转——单一模型厂商专属外壳护城河正在瓦解，客户只愿为能无缝调度多模型、低成本自动降级并由另一家族模型独立兜底审查的 **Harness 控制面**买单。\n2. **数据主权与“零留存自证”倒逼控制面重构**：Anthropic 通过 **EFS ZDR** 向第三方 AaaS 应用外延零数据保留信任，Cohere 用单租户专有云打通银行政企采购，MiniMax `OpenAgentCore` 直接将 Vault 凭证阻隔在沙盒外出口代理之上，而 GitHub 则把 Tailscale 私网与组织级 App 计费塞进云沙盒——“不让凭据和明文代码失控流出企业边界”已与智商并列为采购准入门槛。\n3. **混合执行一致性与计量透明度仍是商业化暗礁**：今日从 Antigravity 闲置扣费与验证死循环抗议，到 Grok Build 本地代理身份掉线后静默回退云端致使本地 Jira MCP 悄然失效，再到火山引擎坦承“按结果付费目前仍需重 FDE 驻场”，反映出 AaaS 正处于**能力爆发与可信度/交付轻量化追赶的摩擦期**——谁能率先把追踪可观测、计量透明和跨环境权限一致做扎实，谁就能吃下企业的年度常驻 IT 预算。\n\n## 来源链接\n\n1. [Perplexity 官方博客：发布 Perplexity for Engineering](https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering)\n2. [Artificial Analysis：Coding Agent Index v2.1 评测](https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index)\n3. [perplexityai/SPACE PR #3402](https://github.com/perplexityai/SPACE/pull/3402)\n4. [Cohere 官方博客：Introducing North Code](https://cohere.com/blog/introducing-north-code)\n5. [Replit 官方博客：OpenAI Daybreak Trusted Access on Replit](https://replit.com/blog/openai-daybreak-early-access)\n6. [Google Developers Blog：Calling Gemini Enterprise Agents with A2A](https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/)\n7. [Google Workspace Updates：审计日志流式导出至 Cloud Logging](https://workspaceupdates.googleblog.com/2026/12/stream-google-workspace-audit-log-events-directly-to-Google-Cloud-Logging.html?m=1)\n8. [google/adk-python v1.40.0 Release](https://github.com/google/adk-python/releases/tag/v1.40.0)\n9. [google/adk-python v2.17.1 Release](https://github.com/google/adk-python/releases/tag/v2.17.1)\n10. [google/adk-js PR #1671](https://github.com/google/adk-js/pull/1671)\n11. [google/adk-java PR #1793](https://github.com/google/adk-java/pull/1793)\n12. [google/ax PR #883](https://github.com/google/ax/pull/883)\n13. [Google AI 论坛 #215417：Antigravity 闲置额度流失反馈](https://discuss.ai.google.dev/t/gemini-5-hour-weekly-quota-dropping-while-antigravity-is-closed-idle/215417)\n14. [Google AI 论坛 #215425：Antigravity 验证循环反馈](https://discuss.ai.google.dev/t/bug-paid-google-ai-pro-account-stuck-in-account-verification-is-required-loop-on-antigravity-desktop-after-successful-verification/215425)\n15. [GitHub Blog：GitHub Copilot Day 核心问答与 Copilot Fusion](https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/)\n16. [GitHub Changelog：Dotfiles 同步 Copilot 云端配置](https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/)\n17. [GitHub Changelog：Copilot App 版本指标 API GA](https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/)\n18. [GitHub Changelog：修正 VS Code Agent 指标双倍统计](https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/)\n19. [GitHub Changelog：GitHub MCP Server 新增代码质量检索工具](https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/)\n20. [github/github-mcp-server v2.4.1 Release](https://github.com/github/github-mcp-server/releases/tag/v2.4.1)\n21. [github/gh-aw v1.4.15 Release](https://github.com/github/gh-aw/releases/tag/v1.4.15)\n22. [github/gh-aw-firewall PR #13447](https://github.com/github/gh-aw-firewall/pull/13447)\n23. [github/copilot-cli v1.0.129-5 Release](https://github.com/github/copilot-cli/releases/tag/v1.0.129-5)\n24. [Anthropic：Enterprise Frontier Safeguards ZDR（详见 Claude 专题页）](https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards)\n25. [Anthropic Changelog：Smart Reports MCP Beta（详见 Claude 专题页）](https://claude.com/changelog/smart-reports-mcp)\n26. [BusinessWire：Box 与 Anthropic 扩大合作（详见 Claude 专题页）](https://www.businesswire.com/news/home/20261217435761/en/Box-and-Anthropic-Expand-Partnership-to-Power-Secure-Agentic-Work-Across-Enterprise-Content)\n27. [anthropics/claude-code v2.1.352（详见 Claude 专题页）](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)\n28. [anthropics/claude-agent-sdk-typescript v0.3.352（详见 Claude 专题页）](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.352)\n29. [openai/openai-openapi：可配置执行环境规范（详见 OpenAI 专题页）](https://github.com/openai/openai-openapi/commit/9b3364b1cf103cb8192d521687d666a4b1cee4bf)\n30. [openai/openai-node PR #3332（详见 OpenAI 专题页）](https://github.com/openai/openai-node/pull/3332)\n31. [openai/codex rust-v0.179.0（详见 OpenAI 专题页）](https://github.com/openai/codex/releases/tag/rust-v0.179.0)\n32. [openai/codex PR #69032：harness_v1 托管历史（详见 OpenAI 专题页）](https://github.com/openai/codex/pull/69032)\n33. [openai/codex PR #69026：执行器地址重连刷新（详见 OpenAI 专题页）](https://github.com/openai/codex/pull/69026)\n34. [openai/openai-cookbook：10+ 沙盒验证矩阵（详见 OpenAI 专题页）](https://github.com/openai/openai-cookbook/commit/a922c0f59acb36357e4007bd21e25c7b950f8244)\n35. [OpenAI Help：ChatGPT Sheets in Business Space（详见 OpenAI 专题页）](https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes)\n36. [Microsoft Copilot Blog：GPT-6.3 Astra 上线（详见 OpenAI 专题页）](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-openais-gpt-6-3-astra-in-microsoft-copilot/4583376)\n37. [TeslaNorth：Grok Build Android 应用上线](https://teslanorth.com/2026/12/17/grok-build-android-app-cloud-agents/)\n38. [TeslaNorth：Grok Bot 150+ 连接器与 M365/Workspace 一键接入](https://teslanorth.com/2026/12/17/grok-bot-150-connectors-google-workspace-microsoft-365/)\n39. [WindowsForum：Grok Windows Cloud Agents Beta 制限拆解](https://windowsforum.com/news/how-to-set-up-grok-windows-cloud-agents-build-requirements-and-beta-limits.457477/post-1022384)\n40. [Grok 社区论坛 #180966：本地循环回退丢失本地 MCP](https://forum.cursor.com/t/local-agent-loop-rejected-inferenceservice-runinference-is-not-enabled-for-this-account/180966)\n41. [cursor/sdk-bridge v1.6.1](https://github.com/cursor/sdk-bridge/releases/tag/v1.6.1)\n42. [cursor/plugins PR #1576](https://github.com/cursor/plugins/pull/1576)\n43. [xai-org/plugin-marketplace PR #2797](https://github.com/xai-org/plugin-marketplace/pull/2797)\n44. [Devin Threat Catalog：CVE-2026-131524 实时漏洞条目](https://devin.ai/security/threats/gthreat-c76131c8525842ff86063b31257a8362)\n45. [AWS What's New：Amazon Connect 自助聊天 Agent 轨迹与日志](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-visibility-ai-agents-self-service-chat-traces-flow-logs/)\n46. [CIO / Salesforce：DevBar 与 Enterprise AI Harness](https://www.cio.com/article/4262827/scaling-ai-agents-for-the-enterprise.html)\n47. [Artificial Analysis：Salesforce Koa Decisions (Preview)](https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview)\n48. [microsoft/waza v0.42.6](https://github.com/microsoft/waza/releases/tag/v0.42.6)\n49. [microsoft/litebox PR #2163](https://github.com/microsoft/litebox/pull/2163)\n50. [Cloudflare Changelog：Agent Tracing](https://developers.cloudflare.com/changelog/post/2026-12-17-agent-tracing/)\n51. [Cloudflare Changelog：Artifacts SDK](https://developers.cloudflare.com/changelog/post/2026-12-17-artifacts-sdk/)\n52. [cloudflare/agents agents@0.37.1](https://github.com/cloudflare/agents/releases/tag/agents%400.37.1)\n53. [cloudflare/cloudflare-os PR #1483](https://github.com/cloudflare/cloudflare-os/pull/1483)\n54. [vercel/eve eve@1.19.0（整合 self-improvement 0.7.0 与 board 0.6.0）](https://github.com/vercel/eve/releases/tag/eve%401.19.0)\n55. [OpenHands-Cloud PR #1746：AKS Sysbox 沙盒支持](https://github.com/OpenHands/OpenHands-Cloud/pull/1746)\n56. [OpenHands/enterprise PR #1829：实例超管审计日志](https://github.com/OpenHands/enterprise/pull/1829)\n57. [mastra-ai/mastra @mastra/core@1.90.0](https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.90.0)\n58. [mastra-ai/mastra PR #33824：Vault 凭据宿主隔离](https://github.com/mastra-ai/mastra/pull/33824)\n59. [mastra-ai/mastra PR #33821：单代理委托范围控制](https://github.com/mastra-ai/mastra/pull/33821)\n60. [davidondrej/cloudroom gui-v208](https://github.com/davidondrej/cloudroom/releases/tag/gui-v208)\n61. [browserbase/stagehand PR #3716](https://github.com/browserbase/stagehand/pull/3716)\n62. [e2b-dev/code-interpreter PR #374](https://github.com/e2b-dev/code-interpreter/pull/374)\n63. [langchain-ai/langsmith-claude-code-plugins PR #289](https://github.com/langchain-ai/langsmith-claude-code-plugins/pull/289)\n64. [crewAIInc/crewAI PR #10847](https://github.com/crewAIInc/crewAI/pull/10847)\n65. [IT之家：火山引擎发布知识引擎 veKnow](https://www.ithome.com/1/043/542.htm)\n66. [大河财立方：Managed Agents 商业化数据与企业效率案例](https://www.dahecube.com/article/296198.html)\n67. [科技日报：火山引擎组织提效五步路径与 FDE 落地](https://www.stdaily.com/web/gdxw/2026-12/17/content_631735.html)\n68. [广州日报：豆包工作 × 飞书第二届 AI 先锋大赛总决赛](https://huacheng.gz-cmc.com/pages/2026/12/17/388ebb62bd634151938b86d2d69592e7.html)\n69. [bytedance/deer-flow PR #9414](https://github.com/bytedance/deer-flow/pull/9414)\n70. [volcengine/OpenViking PR #9541](https://github.com/volcengine/OpenViking/pull/9541)\n71. [国际金融报：阿里 Qoder 入选 Forrester Wave 全球领导者](https://www.ifnews.com/article/2026/12/17/895148.html)\n72. [杭州政协网：未来科技城智能体生态大会与千问办公大赛](https://www.hzzx.gov.cn/content/2026-12/18/content_9439054.htm)\n73. [alibaba/loongsuite-pilot v1.24.0](https://github.com/alibaba/loongsuite-pilot/releases/tag/v1.24.0)\n74. [QwenLM/qwen-code PR #21141（详见开源专题页）](https://github.com/QwenLM/qwen-code/pull/21141)\n75. [每日经济新闻：腾讯 WorkBuddy 开放平台 AI 视频生态与算力补贴](https://www.nbd.com.cn/articles/2026-12-17/4681282.html)\n76. [Tencent/teamai-cli v0.33.0-beta.0](https://github.com/Tencent/teamai-cli/releases/tag/v0.33.0-beta.0)\n77. [Tencent/tencentcloud-agentobs-skill：AgentObs 查询层合并](https://github.com/Tencent/tencentcloud-agentobs-skill/commit/baefca18a2a57842246b651a5551d555e16f7f2a)\n78. [MiniMax OpenAgentCore v0.19.0：mcode 第二引擎上线](https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.19.0)\n79. [MiniMax OpenAgentCore v0.18.0：自托管 E2B 与出口代理 Vault](https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.18.0)\n80. [MiniMax OpenAgentCore v0.16.0：密封 Engine Manifest](https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.16.0)\n81. [MoonshotAI/kimi-code PR #6540](https://github.com/MoonshotAI/kimi-code/pull/6540)\n82. [OpenCode v2.6.0（详见开源专题页）](https://opencode.ai/changelog/v2.6.0)\n83. [deepseek-harness dsh-v0.3.0-rc.4（详见开源专题页）](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4)\n84. [Hugging Face Introducing Oppi（详见开源专题页）](https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har)\n85. [OpenHands v1.55.0（详见开源专题页）](https://github.com/OpenHands/OpenHands/releases/tag/v1.55.0)\n86. [harbor-framework/harbor v0.29.0（详见开源专题页）](https://github.com/harbor-framework/harbor/releases/tag/v0.29.0)\n87. [Devin Docs Release Notes（观察池 12-15/16 补录）](https://docs.devin.ai/release-notes/overview)\n88. [Grok Bot 1.12.1 Changelog（观察池 12-16 补录）](https://grok.com/product/bot/changelog)\n89. [Grok Build Desktop 3.35 Changelog（观察池 12-16 补录）](https://grok.com/product/build/changelog)\n90. [openai/openai-cookbook PR #3513（观察池开放 PR，详见 OpenAI 专题页）](https://github.com/openai/openai-cookbook/pull/3513)\n91. [Dome Systems：MCP Security for AI Agents（观察池）](https://www.domesystems.ai/blog/mcp-security-for-ai-agents)\n92. [Aurascape：Devin 权限与 MCP 风险分析（日期未确认）](https://aurascape.ai/answers/risks-of-giving-devin-repository-terminal-mcp-access/)\n93. [TeslaNorth：马斯克 X 口头预告 Grok 4.8/4.9（未证实传闻）](https://teslanorth.com/2026/12/17/musk-grok-4-8-grok-4-9-release-timeline/)\n94. [Vercel Changelog：AI Gateway Audited ZDR（邻近信号）](https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway)\n95. [Google AI Studio：Garry Tan Gemini 4 软件工厂案例（邻近信号）](https://aistudio.google.com/learn/garry-tan-autonomous-software-factory-gemini-4?e=0)\n96. [人民网：东风奕派携手火山引擎“AI+新造车”（邻近信号）](http://finance.people.com.cn/n1/2026/1218/c1004-40853895.html)\n97. [QwenLM/open-computer-use cua-driver-rs-v0.33.1（邻近信号）](https://github.com/QwenLM/open-computer-use/releases/tag/cua-driver-rs-v0.33.1)\n98. [alibaba/open-guardrail 提交（邻近信号）](https://github.com/alibaba/open-guardrail/commit/cdb2ef742ea81dfdf366fa711b7661bdce6cf7dc)\n99. [xai-org/xai-sdk-ts v0.2.16（邻近信号）](https://github.com/xai-org/xai-sdk-ts/releases/tag/v0.2.16)\n\n## 采集状态\n\n- **时间窗口**：`2026-12-17 11:00 +08:00` 至 `2026-12-18 11:00 +08:00`（亚洲/上海时区），严格核查 24h 核心更新并将 24–72h 遗漏项与开放 PR 划入观察池，未重复 2026-12-17 已收录旧基线链接。\n- **专项复核清单**：\n  - Cognition Devin：核查官网博客、CLI Changelog、定价页无新增，`devin.ai/security/threats/` 于 12-17 持续新增 CVE 预警；`docs.devin.ai/release-notes/overview` 补录 12-15/16 更新入观察池；`status.devin.ai/` 遭遇访问阻断已计入 `failedSources`。\n  - xAI / Grok / Cursor：核查 `grok.com/product/changelog`、`grok.com/product/api/changelog`、`docs.grok.com/developers/release-notes`、`cursor.com/changelog` 无新增，`status.cursor.com` 与 `status.x.ai` 均正常无故障；捕获 12-17 Grok Build Android App、Grok Bot 150+ 连接器、Windows Cloud Agents 实测局限与论坛 `#180966`，并补录 12-16 更新至观察池。\n  - 静默验证站点：Lindy、Factory、Sourcegraph/Amp、Manus、百度 Comate、智谱 ZCode、阿里 Qoder Changelog、`coze-dev`、`cline/cline`、`Aider-AI/aider`、`continuedev/continue` 与 `RooCodeInc/Roo-Code` 均已逐一复核且确认过去 24 小时无新增。\n  - 跨专题互引：已对齐 Anthropic（`01-claude.json`）、OpenAI（`02-openai.json`）与开源专题（`03-open-source.json`）中的托管执行、沙盒与 Harness 边界线索，并在对应条目注明来源专题。\n\n今日扫描完成，共 99 条动态，重点：Perplexity 发布跨机与持久 Teammates 工程编码代理、Cohere 推出主权平台 North Code、GitHub Copilot Day 拆解 Fusion 路由与云沙盒治理、Replit Cloud Agents 集成 OpenAI Daybreak 安全扫描、Google Gemini Enterprise 开放托管 A2A 0.3.0 代理、火山引擎发布知识引擎 veKnow 并披露 MA 破万付费用户与 Higgsfield 降耗 93.8% 实绩，以及 MiniMax OpenAgentCore 连跨 v0.18.0/v0.19.0 兼容自托管 E2B 与上线 mcode 双引擎。",
+  "sources": [
+    {
+      "title": "Perplexity 官方博客：发布 Perplexity for Engineering，打通本地、Connected Devices 远程主机与云端持久 Teammates",
+      "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
+      "source": "Perplexity",
+      "publishedAt": "2026-12-17",
+      "summary": "发布跨 Mac App 与 CLI 的编码 Agent 服务，支持在 Code Mode harness 内无损切换模型，通过 Connected Devices 调度本地/SSH/NVIDIA DGX 算力，并提供合上笔记本后仍持续运行的云端持久 Teammates 与企业权限/预算控制。",
+      "tags": [
+        "Perplexity",
+        "AaaS",
+        "Cloud Agent",
+        "Connected Devices",
+        "Teammates"
+      ]
+    },
+    {
+      "title": "Artificial Analysis：Perplexity CLI 以 60.2 分并列 GitHub Copilot Fusion（60.1）登顶 Coding Agent Index v2.1",
+      "url": "https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index",
+      "source": "Artificial Analysis",
+      "publishedAt": "2026-12-17",
+      "summary": "独立评测显示 Perplexity CLI 采用 Gemini 4 Carbon + Opus 5.5 审校组合达 60.2 分，与多模型路由 Copilot Fusion（60.1 分、平均每任务 $4.13）并列榜首，印证多模型异构编排已成高阶编码 Agent 常态。",
+      "tags": [
+        "Perplexity",
+        "GitHub Copilot",
+        "Benchmark",
+        "Multi-Model Routing"
+      ]
+    },
+    {
+      "title": "perplexityai/SPACE PR #3402：改进 Kubernetes Kueue 准入与控制面超时稳健性",
+      "url": "https://github.com/perplexityai/SPACE/pull/3402",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T01:45:39Z",
+      "summary": "Perplexity 基础设施仓库持续加固基于 Kubernetes 与 Kueue 的任务排队与超时锁定控制面，支撑多设备异步任务调度。",
+      "tags": [
+        "Perplexity",
+        "GitHub",
+        "Control Plane",
+        "Kubernetes"
+      ]
+    },
+    {
+      "title": "Cohere 官方博客：推出主权级企业 AI 编码与治理平台 North Code",
+      "url": "https://cohere.com/blog/introducing-north-code",
+      "source": "Cohere",
+      "publishedAt": "2026-12-17",
+      "summary": "基于 OpenCode、T3 Code 与 cubic 打造并上线单租户专属云部署，内置编码 Agent、PR 自动审查、自有网络漏洞模型检测、事件/定时后台 Automations、分层安全策略、个人/团队预算封顶与可导出全量审计日志。",
+      "tags": [
+        "Cohere",
+        "North Code",
+        "AaaS",
+        "Enterprise Governance",
+        "Sovereign AI"
+      ]
+    },
+    {
+      "title": "Replit 官方博客：Replit Cloud Agents 集成 OpenAI Daybreak Trusted Access 开放自适应安全扫描 /scan 抢先体验",
+      "url": "https://replit.com/blog/openai-daybreak-early-access",
+      "source": "Replit",
+      "publishedAt": "2026-12-17",
+      "summary": "在 Agent Habitat 隔离沙盒内编排 Map-Hunt-Triage-Prove-Fix 自适应安全蜂群并由可运行 PoC 实证，18 个开源库 65 个高危 CVE 召回率达 72.3%（47/65），支持 BYOC 免单独 OpenAI 合同接入。",
+      "tags": [
+        "Replit",
+        "Cloud Agents",
+        "OpenAI Daybreak",
+        "Sandbox",
+        "Security"
+      ]
+    },
+    {
+      "title": "Google Developers Blog：Gemini Enterprise 上线内置托管 A2A 0.3.0 代理端点，打通无头系统与跨 Agent 调用",
+      "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/",
+      "source": "Google Developers Blog",
+      "publishedAt": "2026-12-17",
+      "summary": "为已注册的自定义 ADK、远程 A2A、Dialogflow 与 Workflow Builder Agent 自动暴露 /v1/message:send、:stream 与 /v1/card，绕开 v1 streamAssist 的交互确认暂停门并保留每 Agent 共享与最小权限 IAM。",
+      "tags": [
+        "Google",
+        "Gemini Enterprise",
+        "A2A",
+        "Managed Proxy",
+        "IAM"
+      ]
+    },
+    {
+      "title": "Google Workspace Updates：支持将 Workspace 审计日志实时流式导出至 Google Cloud Logging",
+      "url": "https://workspaceupdates.googleblog.com/2026/12/stream-google-workspace-audit-log-events-directly-to-Google-Cloud-Logging.html?m=1",
+      "source": "Google Workspace Updates",
+      "publishedAt": "2026-12-17",
+      "summary": "超管可将 Gemini App、Workspace Studio 与协作日志通过 Cloud Logging export 实时汇入云日志与第三方 SIEM，完善企业 Agent 统一审计可观测性底座。",
+      "tags": [
+        "Google Workspace",
+        "Observability",
+        "Audit Logs"
+      ]
+    },
+    {
+      "title": "google/adk-python v1.40.0 与 v2.17.1：补充 LiteLLM 会话 ID 透传及多项安全修复",
+      "url": "https://github.com/google/adk-python/releases/tag/v1.40.0",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T01:52:40Z",
+      "summary": "在 1.x 与 2.x 双线同步发版，v1.40.0 回移 LiteLLM 会话标识透传并包含多项 Tier-0 安全加固。",
+      "tags": [
+        "Google",
+        "ADK",
+        "GitHub Release",
+        "Security"
+      ]
+    },
+    {
+      "title": "google/adk-python v2.17.1 Release：巩固 2.x 生产运行时与工具兼容修复",
+      "url": "https://github.com/google/adk-python/releases/tag/v2.17.1",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T23:22:02Z",
+      "summary": "Google ADK Python 2.x 主分支发布维护版 v2.17.1，紧随 v2.17.0 的 Vertex Decisions 与 MCP 导出功能继续完善稳定性。",
+      "tags": [
+        "Google",
+        "ADK",
+        "GitHub Release"
+      ]
+    },
+    {
+      "title": "google/adk-js PR #1671：ClassifierNode 新增多问题与动态路由能力",
+      "url": "https://github.com/google/adk-js/pull/1671",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T02:20:46Z",
+      "summary": "增强 TypeScript/JS 端 ADK 的多路意图分类与动态路由编排节点。",
+      "tags": [
+        "Google",
+        "ADK",
+        "GitHub",
+        "Routing"
+      ]
+    },
+    {
+      "title": "google/adk-java PR #1793：新增支持 Postgres/MySQL/MariaDB/SQLite 的 JDBC 会话持久化服务",
+      "url": "https://github.com/google/adk-java/pull/1793",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T07:27:22Z",
+      "summary": "为企业 Java Agent 服务提供开箱即用的关系型数据库状态持久化层 DatabaseSessionService。",
+      "tags": [
+        "Google",
+        "ADK",
+        "Java",
+        "Session Persistence"
+      ]
+    },
+    {
+      "title": "google/ax PR #883：推进 Kubernetes Agent 运行时 PostgreSQL 状态回滚 CI 验证",
+      "url": "https://github.com/google/ax/pull/883",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T21:41:43Z",
+      "summary": "继续为 Google 开源 Kubernetes 多集群 Agent 运行时 AX 强化数据库迁移与状态持久化保障。",
+      "tags": [
+        "Google",
+        "AX",
+        "Kubernetes",
+        "Agent Runtime"
+      ]
+    },
+    {
+      "title": "Google AI 开发者论坛 #215417：用户反馈 Antigravity 完全关闭闲置下仍出现 5 小时与周额度异常消耗",
+      "url": "https://discuss.ai.google.dev/t/gemini-5-hour-weekly-quota-dropping-while-antigravity-is-closed-idle/215417",
+      "source": "Google AI Developers Forum",
+      "publishedAt": "2026-12-18",
+      "summary": "反映云端托管额度计量同步争议：桌面端关闭后仍发生后台额度扣减，折射托管多 Agent 算力计费透明度痛点。",
+      "tags": [
+        "Google Antigravity",
+        "Quota",
+        "Billing Friction",
+        "Community"
+      ]
+    },
+    {
+      "title": "Google AI 开发者论坛 #215425：付费 Google AI Pro 账号完成验证后仍在 Antigravity 桌面端陷入验证循环",
+      "url": "https://discuss.ai.google.dev/t/bug-paid-google-ai-pro-account-stuck-in-account-verification-is-required-loop-on-antigravity-desktop-after-successful-verification/215425",
+      "source": "Google AI Developers Forum",
+      "publishedAt": "2026-12-18",
+      "summary": "多例付费订阅用户报告身份/权益同步脱节，显示个人与云端托管准入风控链路仍不稳定。",
+      "tags": [
+        "Google Antigravity",
+        "Entitlement",
+        "Verification",
+        "Community"
+      ]
+    },
+    {
+      "title": "GitHub Blog：Copilot Day 核心问答——Copilot Fusion 路由、Tailscale 沙盒私网接入与组织级 GitHub App 计费",
+      "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+      "source": "GitHub Blog",
+      "publishedAt": "2026-12-17",
+      "summary": "系统阐释 Single/Cascade/Critique 三模式动态模型路由（较 Opus 5.5 Max 降本 58%、节能 41%，12 月底前享 7 折）、云沙盒端口转发与 Tailscale 接入、GitHub App 服务器到服务器组织归因计费及 Adaptive 代码审查成本。",
+      "tags": [
+        "GitHub Copilot",
+        "Copilot Fusion",
+        "Cloud Sandbox",
+        "Governance",
+        "Billing"
+      ]
+    },
+    {
+      "title": "GitHub Changelog：通过 dotfiles 仓库将个人 Copilot 技能、自定义 Agent 与指令同步至云端会话",
+      "url": "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/",
+      "source": "GitHub Changelog",
+      "publishedAt": "2026-12-17",
+      "summary": "云端 Copilot 可自动读取个人 dotfiles 中的 .copilot 目录并覆盖 github.com 与移动端云会话，支持 GHEC 并在 GHES 3.25 跟进。",
+      "tags": [
+        "GitHub Copilot",
+        "Cloud Session",
+        "Customization"
+      ]
+    },
+    {
+      "title": "GitHub Changelog：Usage Metrics API 正式开放 Copilot App 版本字段（GA）",
+      "url": "https://blog.github.com/changelog/2026-12-17-copilot-app-versions-now-available-in-the-usage-metrics-api-ga/",
+      "source": "GitHub Changelog",
+      "publishedAt": "2026-12-17",
+      "summary": "企业与组织级逐日用量报告新增 last_known_app_version 字段，方便管理员排查版本灰度与合规审计。",
+      "tags": [
+        "GitHub Copilot",
+        "Observability",
+        "Metrics API",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "GitHub Changelog：修正 VS Code Copilot Agent 指标双倍统计问题",
+      "url": "https://blog.github.com/changelog/2026-12-17-corrected-vs-code-agent-counts-in-copilot-usage-metrics/",
+      "source": "GitHub Changelog",
+      "publishedAt": "2026-12-17",
+      "summary": "因迁移至 Copilot SDK 后同时上报导致重复计数，自 12 月 11 日起按 SDK 单源精准统计代码行数与交互次数。",
+      "tags": [
+        "GitHub Copilot",
+        "Metrics API",
+        "Telemetry"
+      ]
+    },
+    {
+      "title": "GitHub Changelog：GitHub MCP Server 新增 list_code_quality_findings 工具（v2.4.1）",
+      "url": "https://blog.github.com/changelog/2026-12-17-list-github-code-quality-findings-with-the-github-mcp-server/",
+      "source": "GitHub Changelog",
+      "publishedAt": "2026-12-17",
+      "summary": "允许云端与本地 Agent 直接检索、分页排序并自动修复仓库 Code Quality 告警。",
+      "tags": [
+        "GitHub",
+        "MCP",
+        "Code Quality"
+      ]
+    },
+    {
+      "title": "github/github-mcp-server v2.4.1 Release：加强仓库标识符校验与 HTTP 模式图标支持",
+      "url": "https://github.com/github/github-mcp-server/releases/tag/v2.4.1",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T13:32:37Z",
+      "summary": "配合 list_code_quality_findings 工具落地，执行工具前强制验证仓库标识符，提升多租户调用安全性。",
+      "tags": [
+        "GitHub",
+        "MCP",
+        "GitHub Release"
+      ]
+    },
+    {
+      "title": "github/gh-aw v1.4.15：GitHub Agentic Workflows 运行时更新",
+      "url": "https://github.com/github/gh-aw/releases/tag/v1.4.15",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T16:18:09Z",
+      "summary": "持续完善 GitHub Actions 驱动的托管代理自动化工作流引擎。",
+      "tags": [
+        "GitHub",
+        "gh-aw",
+        "Agentic Workflows"
+      ]
+    },
+    {
+      "title": "github/gh-aw-firewall PR #13447：新增基于 Cloud Hypervisor 的浏览器安全飞地与强制签名回执代理",
+      "url": "https://github.com/github/gh-aw-firewall/pull/13447",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17",
+      "summary": "为 Agent 网页浏览引入摘要锁定的 Cloud Hypervisor 浏览器 enclave 及强制 receipt-signing 代理防篡改隔离。",
+      "tags": [
+        "GitHub",
+        "Sandbox",
+        "Cloud Hypervisor",
+        "Browser Enclave",
+        "Security"
+      ]
+    },
+    {
+      "title": "github/copilot-cli v1.0.129-5：Copilot CLI 伴随 SDK 与工作流持续迭代",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.129-5",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T02:14:56Z",
+      "summary": "同步演进程序化工具调用、本地模型实验路由与组织策略同步。",
+      "tags": [
+        "GitHub Copilot",
+        "CLI",
+        "GitHub Release"
+      ]
+    },
+    {
+      "title": "Anthropic 官方文章：面向第三方应用开放 Enterprise Frontier Safeguards 零数据保留（EFS ZDR）公测（详见 Claude 专题页）",
+      "url": "https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-17",
+      "summary": "允许 Blitzy、Grok Build 等 AaaS 平台为企业终端客户签发 ZDR 凭证；Anthropic 仅在边缘网关执行自动化分类器，提示词不落盘不训练（详见 Claude 专题页）。",
+      "tags": [
+        "Anthropic",
+        "ZDR",
+        "Enterprise Governance",
+        "Claude"
+      ]
+    },
+    {
+      "title": "Anthropic Changelog：推出 Smart Reports MCP Beta 并扩展 Box 企业内容智能体连接（详见 Claude 专题页）",
+      "url": "https://claude.com/changelog/smart-reports-mcp",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-17",
+      "summary": "新增受控托管 MCP 数据源与企业内容编排接口，完善 Claude Managed Agents 商业数据接入层（详见 Claude 专题页）。",
+      "tags": [
+        "Anthropic",
+        "MCP",
+        "Claude",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "Box 与 Anthropic 扩大合作：为企业内容安全提供原生 Claude Agent 接入（详见 Claude 专题页）",
+      "url": "https://www.businesswire.com/news/home/20261217435761/en/Box-and-Anthropic-Expand-Partnership-to-Power-Secure-Agentic-Work-Across-Enterprise-Content",
+      "source": "BusinessWire",
+      "publishedAt": "2026-12-17",
+      "summary": "将企业非结构化内容权限与 Claude 工具执行闭环打通，扩展企业工作流 AaaS 覆盖面（详见 Claude 专题页）。",
+      "tags": [
+        "Anthropic",
+        "Box",
+        "Enterprise",
+        "Claude"
+      ]
+    },
+    {
+      "title": "anthropics/claude-code v2.1.352 与 Agent SDK TS v0.3.352：同步强化远程会话与沙盒隔离（详见 Claude 专题页）",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T18:35:15Z",
+      "summary": "联动 Agent SDK 保持托管执行控制面与本地 CLI 的一致性（详见 Claude 专题页）。",
+      "tags": [
+        "Anthropic",
+        "Claude Code",
+        "Agent SDK",
+        "GitHub Release"
+      ]
+    },
+    {
+      "title": "anthropics/claude-agent-sdk-typescript v0.3.352：Agent SDK 持续同步生产运行时协议（详见 Claude 专题页）",
+      "url": "https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.352",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T18:34:33Z",
+      "summary": "为自建或托管 AaaS 编排层提供最新工具与会话协议适配（详见 Claude 专题页）。",
+      "tags": [
+        "Anthropic",
+        "Agent SDK",
+        "TypeScript",
+        "GitHub Release"
+      ]
+    },
+    {
+      "title": "openai/openai-openapi 提交：正式加入可配置 Agent 执行环境规范（详见 OpenAI 专题页）",
+      "url": "https://github.com/openai/openai-openapi/commit/9b3364b1cf103cb8192d521687d666a4b1cee4bf",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T00:21:37Z",
+      "summary": "在 OpenAPI 层面标准化 Agent 执行环境（configurable agent execution environments）配置，标志着 OpenAI 将托管运行环境抽象为一等 API 资源（详见 OpenAI 专题页）。",
+      "tags": [
+        "OpenAI",
+        "OpenAPI",
+        "Execution Environment",
+        "AaaS"
+      ]
+    },
+    {
+      "title": "openai/openai-node PR #3332：TypeScript SDK 合入可配置 Agent 执行环境支持（详见 OpenAI 专题页）",
+      "url": "https://github.com/openai/openai-node/pull/3332",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T02:45:22Z",
+      "summary": "第一时间将 OpenAPI 执行环境定义暴露给 Node/TS 开发者调用（详见 OpenAI 专题页）。",
+      "tags": [
+        "OpenAI",
+        "SDK",
+        "Execution Environment"
+      ]
+    },
+    {
+      "title": "openai/codex rust-v0.179.0 与 PR #69032/#69026：强化托管历史 harness_v1 与执行器重连（详见 OpenAI 专题页）",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T22:51:58Z",
+      "summary": "正式版发布伴随云端 executor rendezvous 地址刷新（PR #69026）与托管历史/笔记 harness_v1 支持（PR #69032），补齐长程异步云执行稳健性（详见 OpenAI 专题页）。",
+      "tags": [
+        "OpenAI",
+        "Codex",
+        "Harness",
+        "Cloud Execution"
+      ]
+    },
+    {
+      "title": "openai/codex PR #69032：为托管会话历史与笔记能力提供 harness_v1 支持（详见 OpenAI 专题页）",
+      "url": "https://github.com/openai/codex/pull/69032",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T02:49:28Z",
+      "summary": "让托管层持久会话状态与工作笔记直接嵌入 Codex harness 生命周期（详见 OpenAI 专题页）。",
+      "tags": [
+        "OpenAI",
+        "Codex",
+        "Harness",
+        "Hosted State"
+      ]
+    },
+    {
+      "title": "openai/codex PR #69026：重连时自动刷新已过期或被拒绝的执行器 rendezvous 地址（详见 OpenAI 专题页）",
+      "url": "https://github.com/openai/codex/pull/69026",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T02:35:36Z",
+      "summary": "解决长程远程执行会话休眠或网络中断恢复后旧回调地址失效导致的断连问题（详见 OpenAI 专题页）。",
+      "tags": [
+        "OpenAI",
+        "Codex",
+        "Cloud",
+        "Executor"
+      ]
+    },
+    {
+      "title": "openai/openai-cookbook 提交：联合 Daytona、Modal、E2B、Vercel、Cloudflare 等 10+ 沙盒验证回合完成协议（详见 OpenAI 专题页）",
+      "url": "https://github.com/openai/openai-cookbook/commit/a922c0f59acb36357e4007bd21e25c7b950f8244",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T21:30:44Z",
+      "summary": "横跨主流第三方托管沙盒验证 Agent 轮次完成协议，巩固 OpenAI 作为异构云沙盒标准制定方的地位（详见 OpenAI 专题页）。",
+      "tags": [
+        "OpenAI",
+        "Sandbox",
+        "E2B",
+        "Vercel",
+        "Cloudflare"
+      ]
+    },
+    {
+      "title": "ChatGPT Business 更新：ChatGPT Sheets 在 Business Space 内测上线共享智能表格（详见 OpenAI 专题页）",
+      "url": "https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes",
+      "source": "OpenAI Help Center",
+      "publishedAt": "2026-12-17",
+      "summary": "将表格生成、数据提取与团队共享工作区纳入企业 Space 管理，扩大知识型协同 Agent 版图（详见 OpenAI 专题页）。",
+      "tags": [
+        "OpenAI",
+        "ChatGPT Business",
+        "Space",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "Microsoft Copilot Blog：GPT-6.3 Astra 正式上线 Copilot Cowork 与 Office 智能体套件（详见 OpenAI 专题页）",
+      "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-openais-gpt-6-3-astra-in-microsoft-copilot/4583376",
+      "source": "Microsoft",
+      "publishedAt": "2026-12-17",
+      "summary": "依托 Work IQ 企业上下文与 PAYG 按量计费进入 Copilot Cowork 及 Office 全家桶，降低长程工作流推理延迟（详见 OpenAI 专题页）。",
+      "tags": [
+        "Microsoft",
+        "Copilot Cowork",
+        "GPT-6.3 Astra",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "TeslaNorth：Grok Build 上线原生 Android 应用（Google Play），随时启动与接管云端编码 Agent",
+      "url": "https://teslanorth.com/2026/12/17/grok-build-android-app-cloud-agents/",
+      "source": "TeslaNorth",
+      "publishedAt": "2026-12-17",
+      "summary": "Grok Build 发布原生 Android 客户端，补齐 Web/iOS 之外的移动端异步 Cloud Agents 启动、进度跟踪与 PR 接管能力。",
+      "tags": [
+        "xAI",
+        "Grok Build",
+        "Cloud Agents",
+        "Android"
+      ]
+    },
+    {
+      "title": "TeslaNorth：Grok Bot 新增 150+ 工作应用连接器并支持一键接入 Google Workspace 与 Microsoft 365",
+      "url": "https://teslanorth.com/2026/12/17/grok-bot-150-connectors-google-workspace-microsoft-365/",
+      "source": "TeslaNorth",
+      "publishedAt": "2026-12-17",
+      "summary": "本月累计新增逾 150 个工作套件连接器，支持单次授权打通整个 Workspace 或 M365 组织套件（企业账号受管理员权限约束）。",
+      "tags": [
+        "xAI",
+        "Grok Bot",
+        "Connectors",
+        "Enterprise Integration"
+      ]
+    },
+    {
+      "title": "WindowsForum：Grok Build Windows Cloud Agents Beta 配置要求与硬性限制实测拆解",
+      "url": "https://windowsforum.com/news/how-to-set-up-grok-windows-cloud-agents-build-requirements-and-beta-limits.457477/post-1022384",
+      "source": "WindowsForum",
+      "publishedAt": "2026-12-17",
+      "summary": "披露每任务独立 Windows Server 2022 Datacenter 虚机、屏蔽 Free/Plus 档、须首轮 Build 成功后才解锁桌面控制，且暂不支持原生 Docker、自定义镜像、AWS IAM 角色与 HTTP Secrets。",
+      "tags": [
+        "xAI",
+        "Grok Build",
+        "Windows VM",
+        "Sandbox",
+        "Beta Limits"
+      ]
+    },
+    {
+      "title": "Grok 社区论坛 #180966：Grok Build 3.35.4 局部 Agent 循环鉴权被拒后静默回退云端并丢失本地 MCP",
+      "url": "https://forum.cursor.com/t/local-agent-loop-rejected-inferenceservice-runinference-is-not-enabled-for-this-account/180966",
+      "source": "Grok / Cursor Community Forum",
+      "publishedAt": "2026-12-17",
+      "summary": "官方 Staff 确认：桌面端守护进程未识别桌面身份时会触发 InferenceService.RunInference 拒绝并切至服务端循环，导致未同步上云的本地 Jira MCP 悄然失效。",
+      "tags": [
+        "xAI",
+        "Grok Build",
+        "Cursor",
+        "MCP",
+        "Hybrid Execution"
+      ]
+    },
+    {
+      "title": "cursor/sdk-bridge v1.6.1 与 cursor/plugins PR #1576：保持 sdk.v1 协议桥接与生态插件同步",
+      "url": "https://github.com/cursor/sdk-bridge/releases/tag/v1.6.1",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T00:08:38Z",
+      "summary": "发布 sdk.v1 稳定协议二进制桥接器 v1.6.1，保持本地客户端与云端 SDK 契约一致。",
+      "tags": [
+        "Cursor",
+        "xAI",
+        "SDK"
+      ]
+    },
+    {
+      "title": "cursor/plugins PR #1576：新增 Y Combinator 等第三方托管插件同步（#1575 bigcommerce）",
+      "url": "https://github.com/cursor/plugins/pull/1576",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T02:24:58Z",
+      "summary": "Cursor/Grok Build 插件仓库连续合入 y-combinator 与 bigcommerce 官方第三方集成。",
+      "tags": [
+        "Cursor",
+        "Plugins",
+        "MCP"
+      ]
+    },
+    {
+      "title": "xai-org/plugin-marketplace PR #2797：每日插件版本锁同步（2026-12-17）",
+      "url": "https://github.com/xai-org/plugin-marketplace/pull/2797",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T16:22:41Z",
+      "summary": "维持 xAI / Grok 生态插件市场的每日锁定提交同步。",
+      "tags": [
+        "xAI",
+        "Plugins",
+        "Marketplace"
+      ]
+    },
+    {
+      "title": "Devin Threat Catalog：Cognition 威胁情报库在 12 月 17 日持续发布 CVE 自动预警（如 CVE-2026-131524）",
+      "url": "https://devin.ai/security/threats/gthreat-c76131c8525842ff86063b31257a8362",
+      "source": "Devin Threat Catalog",
+      "publishedAt": "2026-12-17",
+      "summary": "虽然 Cognition 官方博客、CLI Changelog 与定价页在 24h 内无新增，但 Devin Security 威胁目录在 12-17 持续滚动更新 CISA KEV 漏洞条目以驱动自动扫描与 Red Teaming。",
+      "tags": [
+        "Cognition",
+        "Devin",
+        "Security",
+        "Threat Catalog"
+      ]
+    },
+    {
+      "title": "AWS What's New：Amazon Connect Customer 为自助聊天 AI Agent 全面上线逐步骤追踪与流日志",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-visibility-ai-agents-self-service-chat-traces-flow-logs/",
+      "source": "AWS",
+      "publishedAt": "2026-12-17",
+      "summary": "将此前语音端的 Agent Traces 与 Flow Logs 扩展至所有支持区域的自助聊天客服 Agent，完整回溯多 Agent 路由、推理、工具参数报错与超时原因。",
+      "tags": [
+        "AWS",
+        "Amazon Connect",
+        "Observability",
+        "Tracing"
+      ]
+    },
+    {
+      "title": "CIO BrandPost（Salesforce）：披露内部跨厂商编码支出视图 DevBar 与在建企业级统一控制层 Enterprise AI Harness",
+      "url": "https://www.cio.com/article/4262827/scaling-ai-agents-for-the-enterprise.html",
+      "source": "CIO / Salesforce",
+      "publishedAt": "2026-12-17",
+      "summary": "Salesforce 分享按岗位切分月度 Token 预算并自动在 Slack 告警的 FinOps 经验，披露正在构建横跨 Claude、Cursor、OpenCode 与 Codex 的统一企业 Agent 治理控制层（正式发布日未定）。",
+      "tags": [
+        "Salesforce",
+        "FinOps",
+        "Enterprise Governance",
+        "AI Harness"
+      ]
+    },
+    {
+      "title": "Artificial Analysis：Salesforce Koa Decisions（Preview）以 81 分登顶 Decision Index v2.1 榜首",
+      "url": "https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview",
+      "source": "Artificial Analysis",
+      "publishedAt": "2026-12-17",
+      "summary": "Salesforce 专用于 Agentforce 请求路由决策的模型现已在 Agentforce Labs API 开放限时免费预览，独立评测端到端均值 251ms，高于此前宣传的 26ms 内部路由延迟。",
+      "tags": [
+        "Salesforce",
+        "Koa Decisions",
+        "Agentforce",
+        "Benchmark"
+      ]
+    },
+    {
+      "title": "microsoft/waza v0.42.6 与 microsoft/litebox PR #2163：推进 Agent 技能评测与 CRI 沙盒微内核隔离",
+      "url": "https://github.com/microsoft/waza/releases/tag/v0.42.6",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T22:54:58Z",
+      "summary": "Waza 发布 v0.42.6 强化代理评测流水线，巩固微软侧评测标准与分发控制。",
+      "tags": [
+        "Microsoft",
+        "Waza",
+        "Evaluation"
+      ]
+    },
+    {
+      "title": "microsoft/litebox PR #2163：微内核安全沙盒支持 CRI 容器可写卷与 FIFO",
+      "url": "https://github.com/microsoft/litebox/pull/2163",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T19:38:09Z",
+      "summary": "微软安全微内核容器项目持续完善 CRI Pod 可写卷、mkfifo 及 containerd shim 内存安全加固。",
+      "tags": [
+        "Microsoft",
+        "Litebox",
+        "Sandbox",
+        "CRI"
+      ]
+    },
+    {
+      "title": "Cloudflare Changelog：发布全链路 Agents 追踪（Agent Tracing），原生支持 Pi、Flue v3 与 AI SDK",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-17-agent-tracing/",
+      "source": "Cloudflare",
+      "publishedAt": "2026-12-17",
+      "summary": "提供遵循 OpenTelemetry GenAI 语义规范的全程会话回放、与 Workers/D1 追踪串联，支持通过 cf sql query CLI 让 Agent 自查自身运行轨迹。",
+      "tags": [
+        "Cloudflare",
+        "Agent Tracing",
+        "Pi",
+        "Observability",
+        "OTel"
+      ]
+    },
+    {
+      "title": "Cloudflare Changelog：推出 @cloudflare/artifacts SDK，为远程沙盒代理内建仓库浏览与 Diff UI",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-17-artifacts-sdk/",
+      "source": "Cloudflare",
+      "publishedAt": "2026-12-17",
+      "summary": "面向代码工作流与沙盒产物发布 @cloudflare/artifacts 与 Kumo Artifacts 组件，简化云端 Coding Agent 的代码文件审阅体验。",
+      "tags": [
+        "Cloudflare",
+        "Artifacts",
+        "Cloud Coding"
+      ]
+    },
+    {
+      "title": "cloudflare/agents agents@0.37.1：同步强化 Workers 持久化有状态 Agent 运行时",
+      "url": "https://github.com/cloudflare/agents/releases/tag/agents%400.37.1",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T16:33:49Z",
+      "summary": "配合 Agent Tracing 与 Artifacts 能力发布 SDK 升级，支撑边缘有状态长程调度。",
+      "tags": [
+        "Cloudflare",
+        "Agents SDK",
+        "GitHub Release"
+      ]
+    },
+    {
+      "title": "cloudflare/cloudflare-os PR #1483：Workshop Next 将 Automations 折叠进资源库并细化目录控制",
+      "url": "https://github.com/cloudflare/cloudflare-os/pull/1483",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T19:14:38Z",
+      "summary": "Cloudflare 多 Agent 工作区项目持续打磨自动化任务入口与目录级权限体验。",
+      "tags": [
+        "Cloudflare",
+        "cloudflare-os",
+        "Automations"
+      ]
+    },
+    {
+      "title": "vercel/eve eve@1.19.0：整合 @eve/self-improvement@0.7.0 与 @eve/board@0.6.0 升级多 Agent 任务接力",
+      "url": "https://github.com/vercel/eve/releases/tag/eve%401.19.0",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T23:44:57Z",
+      "summary": "实现从反复失败中提取教训防止盲目重试（@eve/self-improvement 0.7.0），支持 Agent 间显式转交任务、异常中断自动退回认领及适配 Hosted Board 300s 租约上限（@eve/board 0.6.0）。",
+      "tags": [
+        "Vercel",
+        "Eve",
+        "Multi-Agent",
+        "Durable Execution"
+      ]
+    },
+    {
+      "title": "OpenHands-Cloud 0.140.0 与 PR #1746：在 AKS 云沙盒引入 Sysbox 嵌套容器并强化企业审计日志",
+      "url": "https://github.com/OpenHands/OpenHands-Cloud/pull/1746",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17",
+      "summary": "OpenHands-Cloud 在 0.140.0 发版同时为 Azure Kubernetes Service 增加 opt-in Sysbox 支持以在沙盒内安全运行 Docker/Compose；enterprise 1.115.0（PR #1829）新增实例超管操作审计日志，automation 1.43.1（01:51Z）与 software-agent-sdk v1.73.1 同步更新。",
+      "tags": [
+        "OpenHands",
+        "OpenHands-Cloud",
+        "Sysbox",
+        "Sandbox",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "OpenHands/enterprise PR #1829：记录实例超管配置与用户操作至不可变审计日志",
+      "url": "https://github.com/OpenHands/enterprise/pull/1829",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T05:04:37Z",
+      "summary": "解决自托管企业版高权限管理操作仅写入零散应用日志的合规盲区。",
+      "tags": [
+        "OpenHands",
+        "Enterprise",
+        "Audit Log"
+      ]
+    },
+    {
+      "title": "mastra-ai/mastra @mastra/core@1.90.0：细化 Vault 宿主权属与单代理委托边界（PR #33824/#33821）",
+      "url": "https://github.com/mastra-ai/mastra/releases/tag/%40mastra/core%401.90.0",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T23:00:04Z",
+      "summary": "发布 @mastra/core@1.90.0 并把事件驱动 Agent 默认切换至 Storage v2（弃用旧 createDurableAgent/createEventedAgent）。",
+      "tags": [
+        "Mastra",
+        "Durable Agent",
+        "GitHub Release"
+      ]
+    },
+    {
+      "title": "mastra-ai/mastra PR #33824：由 Vault 凭据源自主持有宿主权属并审批凭据授权",
+      "url": "https://github.com/mastra-ai/mastra/pull/33824",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T01:10:42Z",
+      "summary": "防止宿主/域策略与多凭据源权限错配，加强多租户托管凭据隔离。",
+      "tags": [
+        "Mastra",
+        "Vault",
+        "Security"
+      ]
+    },
+    {
+      "title": "mastra-ai/mastra PR #33821：将 Vault 委托授权严格收紧至 Agent 所有者及单一受托代理",
+      "url": "https://github.com/mastra-ai/mastra/pull/33821",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T01:13:34Z",
+      "summary": "阻止子代理或跨编排链路对高敏凭证进行无约束二次传递。",
+      "tags": [
+        "Mastra",
+        "Vault",
+        "Authorization"
+      ]
+    },
+    {
+      "title": "davidondrej/cloudroom gui-v208 与 core-v0.1.165：高频迭代云端多工作区桌面控制面",
+      "url": "https://github.com/davidondrej/cloudroom/releases/tag/gui-v208",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T23:40:30Z",
+      "summary": "继续推进桌面 GUI 与云端 Agent 会话桥接核心双端同步发布。",
+      "tags": [
+        "Cloudroom",
+        "Cloud Workspace",
+        "GitHub Release"
+      ]
+    },
+    {
+      "title": "browserbase/stagehand PR #3716：改进远程云浏览器 browse open --remote 密钥提示与引导",
+      "url": "https://github.com/browserbase/stagehand/pull/3716",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T08:46:51Z",
+      "summary": "降低云端托管无头浏览器接入门槛，并修复 getByPrompt 在 iframe 与复选框中的交互问题。",
+      "tags": [
+        "Browserbase",
+        "Stagehand",
+        "Cloud Browser"
+      ]
+    },
+    {
+      "title": "e2b-dev/code-interpreter PR #374：为代码解释器沙盒模板增加 AWS 构建目标",
+      "url": "https://github.com/e2b-dev/code-interpreter/pull/374",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T11:27:00Z",
+      "summary": "拓展 E2B 云沙盒模板面向 AWS 环境的自动化构建管道。",
+      "tags": [
+        "E2B",
+        "Sandbox",
+        "AWS",
+        "CI"
+      ]
+    },
+    {
+      "title": "langchain-ai/langsmith-claude-code-plugins PR #289：关闭追踪后暂停排队上传，联动 deepagents-code 0.2.27",
+      "url": "https://github.com/langchain-ai/langsmith-claude-code-plugins/pull/289",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T00:08:26Z",
+      "summary": "防止 LangSmith 插件在用户禁用遥测后仍后台上送历史排队事件；deepagents-code==0.2.27 与 langchain-quickjs==0.4.3 同期发布。",
+      "tags": [
+        "LangChain",
+        "LangSmith",
+        "Observability",
+        "DeepAgents"
+      ]
+    },
+    {
+      "title": "crewAIInc/crewAI PR #10847：修复规划器工具注入与流程步骤作用域（博客无新增）",
+      "url": "https://github.com/crewAIInc/crewAI/pull/10847",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T23:59:56Z",
+      "summary": "CrewAI 官网博客无新增商业发布，GitHub 端合并规划器重规划终结与步骤事件隔离修复。",
+      "tags": [
+        "CrewAI",
+        "GitHub",
+        "Agent Orchestration"
+      ]
+    },
+    {
+      "title": "IT之家：火山引擎正式发布知识引擎 veKnow，输出 LLM Wiki/图谱并打通 10 种企业协议",
+      "url": "https://www.ithome.com/1/043/542.htm",
+      "source": "IT之家",
+      "publishedAt": "2026-12-17",
+      "summary": "FORCE 2026 Agent 主论坛上线 veKnow，把文档/群聊/会议纪要编译为 LLM Wiki、知识图谱与本体模型，贯通个人/团队/企业三层上下文并支持 OpenAPI/MCP/Skill/CLI 接入与 Trace 归因再编译闭环。",
+      "tags": [
+        "字节跳动",
+        "火山引擎",
+        "veKnow",
+        "AaaS",
+        "Enterprise Context"
+      ]
+    },
+    {
+      "title": "大河财立方：火山引擎披露 Managed Agents 付费用户超 1 万，Higgsfield Token 降耗 93.8%",
+      "url": "https://www.dahecube.com/article/296198.html",
+      "source": "大河财立方",
+      "publishedAt": "2026-12-17",
+      "summary": "9 月公测以来 MA 付费用户破万、有客户单日调用超 200 万次，Higgsfield 单任务消耗从 50 万降至 3.1 万 Tokens；四川航空借 veKnow 日均接通量涨 2.5 倍、自助办结涨近 4 倍；飞书与豆包工作企业 ARR 达 65 亿元，但谭待坦言现阶段按经营结果付费仍依赖重 FDE 驻场服务。",
+      "tags": [
+        "字节跳动",
+        "火山引擎",
+        "Managed Agents",
+        "豆包工作",
+        "商业化"
+      ]
+    },
+    {
+      "title": "科技日报：火山引擎总裁谭待提出“AI 组织提效五步路径”，国金证券引入 FDE 驻场共建",
+      "url": "https://www.stdaily.com/web/gdxw/2026-12/17/content_631735.html",
+      "source": "科技日报",
+      "publishedAt": "2026-12-17",
+      "summary": "明确从个人 AI 助理、AI 同事协同、veKnow 知识资产、统一 Agent API 基建到 FDE 固化的五步落地框架，并展示大北农、携程商旅、国金证券生产级落地指标。",
+      "tags": [
+        "字节跳动",
+        "火山引擎",
+        "FDE",
+        "Enterprise AaaS"
+      ]
+    },
+    {
+      "title": "广州日报：豆包工作、飞书第二届 AI 先锋大赛总决赛收官，国航 3 分钟测算 22 份航班调整方案",
+      "url": "https://huacheng.gz-cmc.com/pages/2026/12/17/388ebb62bd634151938b86d2d69592e7.html",
+      "source": "广州日报",
+      "publishedAt": "2026-12-17",
+      "summary": "累计已与 850+ 企业举办超 1,000 场内部 AI 实战赛、培养近 10 万名 AI 先锋，中国国航、南钢、歌力思、海信等集中亮出生产级财务可审计成效。",
+      "tags": [
+        "字节跳动",
+        "豆包工作",
+        "飞书",
+        "行业案例"
+      ]
+    },
+    {
+      "title": "bytedance/deer-flow PR #9414 与 PR #9364：升级 OpenSandbox 至 1.3.1 并保障记忆关机排空",
+      "url": "https://github.com/bytedance/deer-flow/pull/9414",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T12:40:23Z",
+      "summary": "后端接入新版 opensandbox 1.3.1（PR #9414），并要求网关关闭记忆前先排空在途 Agent 运行（PR #9364），增强长程任务状态一致性。",
+      "tags": [
+        "字节跳动",
+        "DeerFlow",
+        "OpenSandbox",
+        "GitHub"
+      ]
+    },
+    {
+      "title": "volcengine/OpenViking PR #9541：优化 SuperAgent 控制台嵌入式/窄屏响应布局",
+      "url": "https://github.com/volcengine/OpenViking/pull/9541",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T03:07:50Z",
+      "summary": "面向内嵌企业工作台场景完善 SuperAgent 交互控制台与飞书配置提示（PR #9530）。",
+      "tags": [
+        "字节跳动",
+        "火山引擎",
+        "OpenViking",
+        "SuperAgent"
+      ]
+    },
+    {
+      "title": "国际金融报：阿里 Qoder 入选 Forrester Wave™ Q4 2026 AI 编程全球领导者（唯一中国厂商）",
+      "url": "https://www.ifnews.com/article/2026/12/17/895148.html",
+      "source": "国际金融报",
+      "publishedAt": "2026-12-17",
+      "summary": "在 23 项维度中斩获 11 项最高分，依托统一 Qoder Harness 与 Agent SDK 服务全球超 800 万用户及数十万家企业（中国移动、东方航空、吉利汽车等）。",
+      "tags": [
+        "阿里巴巴",
+        "Qoder",
+        "Forrester Wave",
+        "Harness"
+      ]
+    },
+    {
+      "title": "杭州政协网：杭州未来科技城智能体生态大会召开，千问办公大赛标杆案例与模域空间揭牌",
+      "url": "https://www.hzzx.gov.cn/content/2026-12/18/content_9439054.htm",
+      "source": "杭州政协网",
+      "publishedAt": "2026-12-18",
+      "summary": "阿里巴巴联合余杭区发布智能体应用场景创新中心并复盘千问办公 AI 生产力大赛实战案例，加速智能体进入园区运营与百业流程。",
+      "tags": [
+        "阿里巴巴",
+        "千问办公",
+        "智能体生态"
+      ]
+    },
+    {
+      "title": "alibaba/loongsuite-pilot v1.24.0：全面纳入 Qoder CLI/桌面端与千问办公可观测追踪及工具脱敏",
+      "url": "https://github.com/alibaba/loongsuite-pilot/releases/tag/v1.24.0",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T03:53:24Z",
+      "summary": "打通 Qoder（CLI 启动/桌面库）与千问办公的调用链采集，并新增工具返回内容敏感字段自动脱敏能力。",
+      "tags": [
+        "阿里巴巴",
+        "LoongSuite",
+        "Qoder",
+        "千问办公",
+        "Observability"
+      ]
+    },
+    {
+      "title": "QwenLM/qwen-code PR #21141：加固 Web Shell / serve 服务端 Worker 回退路由（详见开源专题页）",
+      "url": "https://github.com/QwenLM/qwen-code/pull/21141",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T00:01:30Z",
+      "summary": "在开源 v0.30.6 迭代基础上完善远程 serve 模式下解析前 Worker 降级路由与 diff 稳定性（详见开源专题页）。",
+      "tags": [
+        "阿里巴巴",
+        "Qwen Code",
+        "Web Shell"
+      ]
+    },
+    {
+      "title": "每日经济新闻：腾讯 WorkBuddy 开放平台已接入近 50 家头部 AI 视频创作平台，联合算力补贴取代传统抽成",
+      "url": "https://www.nbd.com.cn/articles/2026-12-17/4681282.html",
+      "source": "每日经济新闻",
+      "publishedAt": "2026-12-17",
+      "summary": "WorkBuddy 成为高付费意愿办公用户流量新入口：Flova 借道获客超 10 万、调用超 280 万次，oiioii 累计调用 70 万次，双方暂以联合算力补贴共拓企业办公市场。",
+      "tags": [
+        "腾讯",
+        "WorkBuddy",
+        "开放平台",
+        "生态商业化"
+      ]
+    },
+    {
+      "title": "Tencent/teamai-cli v0.33.0-beta.0 与 PR #2582：将云端 Agent 生命周期同步接入腾讯云 CLS 日志采集",
+      "url": "https://github.com/Tencent/teamai-cli/releases/tag/v0.33.0-beta.0",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T11:50:02Z",
+      "summary": "PR #2582（11:16Z 合入）实现本地/云端 Agent 生命周期与腾讯云日志服务 CLS 联动，配合 tencentcloud-agentobs-skill 升级企业 Agent 可观测链路。",
+      "tags": [
+        "腾讯",
+        "teamai-cli",
+        "CLS",
+        "Cloud Agent",
+        "Observability"
+      ]
+    },
+    {
+      "title": "Tencent/tencentcloud-agentobs-skill 提交：合并 AgentObs 查询层支持默认/自动 API Key 模式",
+      "url": "https://github.com/Tencent/tencentcloud-agentobs-skill/commit/baefca18a2a57842246b651a5551d555e16f7f2a",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T13:32:43Z",
+      "summary": "打通腾讯云 AgentObs 多云容器与自动化 API Key 指标查询。",
+      "tags": [
+        "腾讯",
+        "腾讯云",
+        "AgentObs",
+        "Observability"
+      ]
+    },
+    {
+      "title": "MiniMax OpenAgentCore v0.19.0：上线基于沙盒安全通道执行的第二引擎 mcode（MiniMax Code 内核）",
+      "url": "https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.19.0",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T01:12:55Z",
+      "summary": "支持在 Agent 配置中选择 mcode 作为会话内隔离沙盒执行引擎，所有文件读写与终端进程均受会话权限与沙盒边界约束。",
+      "tags": [
+        "MiniMax",
+        "OpenAgentCore",
+        "mcode",
+        "Sandbox",
+        "Multi-Harness"
+      ]
+    },
+    {
+      "title": "MiniMax OpenAgentCore v0.18.0：原生兼容自托管 E2B 沙盒服务、出口代理加密Vault与飞书 CLI",
+      "url": "https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.18.0",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T17:44:03Z",
+      "summary": "支持通过 E2B_API_URL 对接自托管 E2B 沙盒并使 Vault 密钥仅驻留出口代理外，新增飞书机器人身份调用 Feishu CLI 及 oac migrate 平滑迁移。",
+      "tags": [
+        "MiniMax",
+        "OpenAgentCore",
+        "E2B",
+        "Security",
+        "飞书"
+      ]
+    },
+    {
+      "title": "MiniMax OpenAgentCore v0.16.0：密封 Engine Manifest 校验与单会话全生命周期引擎绑定",
+      "url": "https://github.com/MiniMax-AI/OpenAgentCore/releases/tag/v0.16.0",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T10:06:53Z",
+      "summary": "算子/托管商可按哈希签名清单装配并隔离多版本 Agent 执行引擎。",
+      "tags": [
+        "MiniMax",
+        "OpenAgentCore",
+        "Engine Manifest",
+        "AaaS"
+      ]
+    },
+    {
+      "title": "MoonshotAI/kimi-code PR #6540：验证 ACP 会话归属权限并持续高频发布桌面 Canary",
+      "url": "https://github.com/MoonshotAI/kimi-code/pull/6540",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T15:25:37Z",
+      "summary": "补强 ACP 会话归属校验与 Web 端上传 E2E 稳定性；托管端尚未宣布新 GA 云执行形态。",
+      "tags": [
+        "Moonshot",
+        "Kimi Code",
+        "ACP",
+        "GitHub"
+      ]
+    },
+    {
+      "title": "OpenCode v2.6.0 / v2.6.3：告别 Electron 全面迁移至 Rust Rune 原生架构（详见开源专题页）",
+      "url": "https://opencode.ai/changelog/v2.6.0",
+      "source": "OpenCode",
+      "publishedAt": "2026-12-17",
+      "summary": "开源本地客户端重构，自身属开源工具（详见开源专题页）；但其 AaaS 衍生路径凸显：Cohere 今日直接以 OpenCode 为底座打造托管主权企业平台 North Code。",
+      "tags": [
+        "OpenCode",
+        "Harness",
+        "Boundary",
+        "开源边界"
+      ]
+    },
+    {
+      "title": "DeepSeek Harness dsh-v0.3.0-rc.4：发布开源本地终端与实验性多插件框架候选版（详见开源专题页）",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T11:51:53Z",
+      "summary": "属本地/自托管开源 Harness（详见开源专题页），尚无 DeepSeek 官方托管云沙盒或企业 SLA 控制面，但已被 Harbor 与火山引擎 MA 纳入支持目标。",
+      "tags": [
+        "DeepSeek",
+        "Harness",
+        "Boundary",
+        "开源边界"
+      ]
+    },
+    {
+      "title": "Hugging Face Introducing Oppi：面向 Pi Harness 排行榜的 400 行极简插件（详见开源专题页）",
+      "url": "https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har",
+      "source": "Hugging Face",
+      "publishedAt": "2026-12-17",
+      "summary": "Pi 开源本体仍在社区演进（详见开源专题页），而今日 Cloudflare Agent Tracing 正式将 Pi 列为一等全链路追踪托管运行时，划出清晰的开源内核 vs 云托管监控边界。",
+      "tags": [
+        "Pi",
+        "Hugging Face",
+        "Oppi",
+        "Cloudflare",
+        "开源边界"
+      ]
+    },
+    {
+      "title": "OpenHands v1.55.0：同步更新开源客户端与 DigitalOcean 会话配对支持（详见开源专题页）",
+      "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.55.0",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T02:51:49Z",
+      "summary": "开源版负责本地/自助一键部署连接能力（详见开源专题页），而 OpenHands-Cloud 0.140.0 与 enterprise 1.115.0 承担 AKS Sysbox 托管沙盒与超管审计商业控制面。",
+      "tags": [
+        "OpenHands",
+        "Boundary",
+        "开源边界"
+      ]
+    },
+    {
+      "title": "harbor-framework/harbor v0.29.0：新增统一智能体轨迹规范 ATIF 与容器沙盒基准框架（详见开源专题页）",
+      "url": "https://github.com/harbor-framework/harbor/releases/tag/v0.29.0",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T19:19:00Z",
+      "summary": "开源评测基准标准更新（详见开源专题页），配合 Google Cloud 托管 Harbor 预览共同推动云端 Agent 沙盒评估标准化。",
+      "tags": [
+        "Harbor",
+        "Benchmark",
+        "Evaluation",
+        "开源边界"
+      ]
+    },
+    {
+      "title": "Devin Release Notes（2026-12-15/16 补录）：Finished 状态、胶片式桌面回放、组织域名红队与跨组织会话锁",
+      "url": "https://docs.devin.ai/release-notes/overview",
+      "source": "Devin Docs",
+      "publishedAt": "2026-12-16",
+      "summary": "昨日扫描仅见至 12-14，今日复查补录 12-15 至 12-16 连续迭代：增加 Finished 状态标记、暂停会话发信自动唤醒、Computer 标签实时截图胶片轨、Red Teaming 覆盖 LLM 代理与 Webhook 攻击面、去除安全扫描交互暂停、企业 IP 变更审计日志及 Enforce for all organizations 全局可见性锁。",
+      "tags": [
+        "Cognition",
+        "Devin",
+        "Release Notes",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Grok Bot 1.12.1（2026-12-16 补录）：Teams 电话开关、无仓库 Ubuntu 启动、本地连接器组织策略与共享桌面接管",
+      "url": "https://grok.com/product/bot/changelog",
+      "source": "Grok Changelog",
+      "publishedAt": "2026-12-16",
+      "summary": "24-72h 窗口内更新补录：新增 Teams 管理员电话总开关、允许在无代码库空白 Ubuntu 虚机启动云端 Agent、企业本地连接器白名单与远程触发管控、Teams Bot 接续所有者私有云会话。",
+      "tags": [
+        "xAI",
+        "Grok Bot",
+        "Enterprise",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Grok Build Desktop 3.35（2026-12-16 补录）：Bitbucket PR 唤醒、My Machines 项目运行与额外用量上限",
+      "url": "https://grok.com/product/build/changelog",
+      "source": "Grok Changelog",
+      "publishedAt": "2026-12-16",
+      "summary": "24-72h 窗口更新补录（页面顶部标注 Updated Dec 16）：桌面端升级 Markdown 预览编辑、支持 Bitbucket Cloud PR 唤醒云 Agent、在 My Machines 远程执行 Project Agent 及月度超额预算封顶。",
+      "tags": [
+        "xAI",
+        "Grok Build",
+        "Desktop",
+        "观察池"
+      ]
+    },
+    {
+      "title": "openai/openai-cookbook PR #3513（开放中）：《从 Claude Managed Agents 迁移指南》（详见 OpenAI 专题页）",
+      "url": "https://github.com/openai/openai-cookbook/pull/3513",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T01:27:16Z",
+      "summary": "尚处于开放审阅状态未合入的迁移手册，反映 OpenAI 试图以最新执行环境 API 正面对标并抢占 Anthropic Managed Agents 存量客户（详见 OpenAI 专题页）。",
+      "tags": [
+        "OpenAI",
+        "Anthropic",
+        "Managed Agents",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Dome Systems：MCP for AI Agents 运行时安全控制与托管治理沙盒方案",
+      "url": "https://www.domesystems.ai/blog/mcp-security-for-ai-agents",
+      "source": "Dome Systems",
+      "publishedAt": "2026-12-15",
+      "summary": "72 小时内行业治理实践：拆解注入参数与失控循环两类 Agent 特有威胁，倡导在 Agent Runtime/Tool Gateway/Governed Sandboxes 层按风险分段拦截。",
+      "tags": [
+        "MCP",
+        "Security",
+        "Sandbox",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Aurascape：赋予 Devin 仓库、终端与 MCP 访问权限的运行时泄露风险与出网治理分析",
+      "url": "https://aurascape.ai/answers/risks-of-giving-devin-repository-terminal-mcp-access/",
+      "source": "Aurascape",
+      "publishedAt": "",
+      "summary": "页面未标明发布日期；援引 Censys 2026 数据称公网存在超 12,520 个无认证 MCP 服务，强调仅靠 Okta/Entra 身份签发不足以防杜提示注入导致的跨会话污染与出网泄露，须配合交互层出网策略与 MCP 工具调用内联审计。",
+      "tags": [
+        "Devin",
+        "MCP",
+        "Security",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "TeslaNorth（单信源预告）：马斯克在 X 预告下周推出 Grok 4.8（1.7T）、3–4 周后推出 Grok 4.9（1.8T Looped）",
+      "url": "https://teslanorth.com/2026/12/17/musk-grok-4-8-grok-4-9-release-timeline/",
+      "source": "TeslaNorth",
+      "publishedAt": "2026-12-17",
+      "summary": "仅源自马斯克个人 X 贴文口头预测且明确尚无基准评测报告、API/Grok Build 上线排期或公式化发布说明，属单信源未证实上线排期传闻，不可视为已发布能力。",
+      "tags": [
+        "xAI",
+        "Grok",
+        "未证实传闻",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "Vercel Changelog：AI Gateway 正式上线 Audited ZDR 模式（首期含 Baseten 与 Modal 季审）",
+      "url": "https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway",
+      "source": "Vercel",
+      "publishedAt": "2026-12-17",
+      "summary": "属 MaaS 模型推理网关路由隐私增强（Standard/Strict 两档），通过独立安全审计验证无落盘、无训练与子处理商合规并辅以 Canary 探针，为上层 Vercel Eve 与 Enterprise AaaS 补齐合规推理底座。",
+      "tags": [
+        "Vercel",
+        "AI Gateway",
+        "ZDR",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "Google AI Studio：YC 总裁 Garry Tan 披露将 12 仓库、周均千条 PR 软件工厂迁移至 Gemini 4 Neon + Carbon",
+      "url": "https://aistudio.google.com/learn/garry-tan-autonomous-software-factory-gemini-4?e=0",
+      "source": "Google AI Studio",
+      "publishedAt": "2026-12-18",
+      "summary": "属 MaaS 大模型推理与异构交叉审计案例（gstack 路由 + Neon 写码 + Carbon 盲审），凸显高阶生产级代码工厂转向多模型交叉验证模式。",
+      "tags": [
+        "Google",
+        "Gemini 4",
+        "Software Factory",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "人民网：东风奕派携手火山引擎以豆包大模型开创“AI+新造车”及智能座舱与 L4 超级架构合作",
+      "url": "http://finance.people.com.cn/n1/2026/1218/c1004-40853895.html",
+      "source": "人民网",
+      "publishedAt": "2026-12-18",
+      "summary": "属垂直车端 MaaS 与底座算力合作，未涉及通用企业异步云端 AaaS 编排平台升级，收入邻近信号关注火山引擎产业渗透。",
+      "tags": [
+        "字节跳动",
+        "火山引擎",
+        "豆包大模型",
+        "车端AI",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "QwenLM/open-computer-use cua-driver-rs-v0.33.1：Rust 桌面控制驱动更新",
+      "url": "https://github.com/QwenLM/open-computer-use/releases/tag/cua-driver-rs-v0.33.1",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T12:10:22Z",
+      "summary": "偏底层桌面自动化执行驱动组件而非独立托管云服务，纳入 PaaS/底层组件邻近信号。",
+      "tags": [
+        "阿里巴巴",
+        "Qwen",
+        "CUA",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "alibaba/open-guardrail 提交：完善 GuardrailSpec 运行截止时间与决策有效性规范",
+      "url": "https://github.com/alibaba/open-guardrail/commit/cdb2ef742ea81dfdf366fa711b7661bdce6cf7dc",
+      "source": "GitHub",
+      "publishedAt": "2026-12-18T01:56:10Z",
+      "summary": "属开源运行时安全护栏中间件，为上层企业级 Agent 服务提供规则与时限约束参考。",
+      "tags": [
+        "阿里巴巴",
+        "OpenGuardrail",
+        "Security",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "xai-org/xai-sdk-ts v0.2.16：新增 Realtime SIP 语音与上下文压缩事件类型",
+      "url": "https://github.com/xai-org/xai-sdk-ts/releases/tag/v0.2.16",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T18:36:48Z",
+      "summary": "属 xAI MaaS TypeScript SDK 更新（非 Grok Build/Bot 托管云执行本体），作邻近信号保留。",
+      "tags": [
+        "xAI",
+        "SDK",
+        "MaaS",
+        "邻近信号"
+      ]
+    }
+  ]
+}

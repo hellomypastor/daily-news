@@ -1,0 +1,1140 @@
+{
+  "slug": "claude",
+  "title": "Claude 全家桶过去 24 小时动态与口碑日报",
+  "description": "Claude 编码、Agent、模型、桌面与企业生态的每日动态和社区口碑。",
+  "tags": [
+    "Claude",
+    "Claude Code",
+    "Anthropic",
+    "Agent"
+  ],
+  "order": 10,
+  "updatedAt": "2026-12-18T11:08:54+08:00",
+  "image": {
+    "url": "https://assets.claude.com/aacf9f6622eaace511246bdbe028296ab8f0eedf.jpg?w=1920&q=70&fm=webp&fit=max",
+    "alt": "Anthropic《Introducing Claude Conjectures》官方配图（生物学公开数据发现目录专题视觉）",
+    "sourceUrl": "https://www.anthropic.com/conjectures",
+    "caption": "Anthropic 12 月 17 日发布的 Claude Conjectures 官方配图（270 条由 Claude Agent 团队筛出的生物学候选发现目录及最高 1 亿美元研究资助）。"
+  },
+  "scan": {
+    "checkedSources": [
+      "https://api.github.com/orgs/anthropics/repos?sort=pushed (via gh api, pushed >= 2026-12-17T03:00:00Z)",
+      "https://github.com/anthropics/claude-code (release v2.1.352 & 297 issues >= 2026-12-17T03:00:00Z)",
+      "https://github.com/anthropics/claude-agent-sdk-typescript (v0.3.352)",
+      "https://github.com/anthropics/claude-agent-sdk-python (v0.2.199)",
+      "https://github.com/anthropics/claude-code-action",
+      "https://github.com/anthropics/claude-quickstarts",
+      "https://github.com/anthropics/knowledge-work-plugins",
+      "https://github.com/anthropics/claude-plugins-official",
+      "https://github.com/anthropics/claude-plugins-community",
+      "https://github.com/anthropics/skills",
+      "https://github.com/anthropics/sandbox-runtime",
+      "https://github.com/anthropics/oss-scanner",
+      "https://github.com/anthropics/FlashProve",
+      "https://github.com/anthropics/healthcare",
+      "https://github.com/anthropics/life-sciences",
+      "https://github.com/anthropics/via-align",
+      "https://github.com/anthropics/anthropic-sdk-rust",
+      "https://github.com/anthropics/anthropic-cli",
+      "https://github.com/anthropics/claude-for-legal",
+      "https://github.com/anthropics/claude-tag-wif-gateway-sample",
+      "https://github.com/cline/cline",
+      "https://github.com/earendil-works/pi",
+      "https://github.com/badlogic/pi-mono",
+      "https://github.com/deepseek-ai/deepseek-harness",
+      "https://github.com/openai/codex",
+      "https://www.anthropic.com/news",
+      "https://www.anthropic.com/research",
+      "https://www.anthropic.com/engineering",
+      "https://www.anthropic.com/conjectures",
+      "https://assets.claude.com/2f8597c2309bb90e3d0ff585508583bc4a045f3b.pdf",
+      "https://claude.com/changelog",
+      "https://claude.com/resources/articles",
+      "https://code.claude.com/docs/en/changelog",
+      "https://platform.claude.com/docs/en/release-notes/overview",
+      "https://platform.claude.com/docs/en/models/overview",
+      "https://status.claude.com/",
+      "https://claude.com/pricing",
+      "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+      "https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code",
+      "https://plugins.jetbrains.com/plugin/27310-claude-code-beta-",
+      "https://www.npmjs.com/package/@anthropic-ai/claude-code",
+      "https://www.businesswire.com/news/home/20261217435761/en/Box-and-Anthropic-Expand-Partnership-to-Power-Secure-Agentic-Work-Across-Enterprise-Content",
+      "https://endpoints.news/anthropic-launches-claude-conjectures-ai-made-catalog-of-research-ideas/",
+      "https://siliconangle.com/2026/12/17/anthropic-launches-claude-conjectures-biology-catalog-with-up-to-100m-in-grants/",
+      "https://www.nacionale.com/en/articles/why-was-anthropic-claude-crispr-like-discovery-controversial-conjectures-skeptics",
+      "https://superpowerdaily.com/posts/anthropic-extends-zero-data-retention-to-eligible-customers-of-claude-powered-apps",
+      "https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/",
+      "https://ppc.land/anthropic-wants-laws-in-2027-that-put-outside-inspectors-inside-ai-labs/",
+      "https://captaincompliance.com/news/former-ai-researchers-state-ag-frontier-ai-lawsuit-safety/",
+      "https://www.nacionale.com/en/articles/is-anthropic-nvidia-17-billion-chip-loan-circular-financing-what-it-means",
+      "https://www.orcarouter.ai/blog/gpt-6-3-astra-vs-claude-fable-5-5",
+      "https://www.reddit.com/r/ClaudeAI/new/",
+      "https://www.reddit.com/r/ClaudeCode/new/",
+      "https://www.reddit.com/r/Anthropic/new/",
+      "https://www.reddit.com/r/LocalLLaMA/new/",
+      "https://www.reddit.com/r/technology/comments/1yn9gtz/introducing_claude_conjectures/",
+      "https://www.reddit.com/r/singularity/comments/1yna561/anthropic_has_unveiled_claude_conjectures_after/",
+      "https://news.ycombinator.com/item?id=50938868",
+      "https://news.ycombinator.com/item?id=50930674",
+      "https://www.youtube.com/watch?v=wCXixnW3W_g",
+      "https://www.youtube.com/watch?v=GlAqpbc1AqE"
+    ],
+    "failedSources": [
+      "https://registry.npmjs.org/@anthropic-ai/claude-code (沙箱外网限制致 curl 无返回，已改用 google:browse 核查 npmjs.com 公开包页面)",
+      "https://assets.claude.com/aacf9f6622eaace511246bdbe028296ab8f0eedf.jpg (沙箱外网限制致 curl 无返回，该官方公开图链已由 google_search 针对 anthropic.com/conjectures 直接返回并核实)",
+      "https://claude.com/resources/articles/talk-instead-of-type-with-claude-in-more-apps-and-languages (预设长 URL 不可访问，已检索并完整浏览真实 URL https://claude.com/resources/articles/talk-instead-of-type)",
+      "https://claude.com/changelog/connect-multiple-google-accounts (google:browse 访问受阻，已通过 https://claude.com/changelog 主页条目核实内容)",
+      "https://fortune.com/2026/12/17/anthropic-claude-ai-agents-biology-discoveries-conjectures-100-million-grants/ (未穿透全文，已改用官网、Endpoints News 与 SiliconANGLE 交叉核验)",
+      "site:x.com (X 平台检索无直接结果，官方公告及讨论已通过官网、CellCog 与主流科技媒体交叉印证)",
+      "gh api search/issues & repos/deepseek-ai/deepseek-harness/pulls (REST 接口返回 HTTP 404，已改用 repos/anthropics/claude-code/issues 分页及 deepseek-harness releases/commits 完整核实)"
+    ],
+    "candidateCount": 142,
+    "secondPass": true
+  },
+  "content": "过去 24 小时（北京时间 `2026-12-17 11:00` 至 `2026-12-18 11:00`），Anthropic 生态呈现“**前沿科学公开赌注与消费/企业端套件大步扩围，但主力编码模型口碑承压与防护误杀加剧**”的鲜明双轨格局。官方侧在研究与产品线齐发重磅：生命科学团队发布 [**Claude Conjectures**](https://www.anthropic.com/conjectures) 开源生物发现目录并设立最高 1 亿美元外部实验资助；产品矩阵一次性落地 **Claude Code `v2.1.352`**、**Quick Write 跨应用听写（Beta）与 50 语种实时翻译**、**Claude Sheets / Whiteboards / Motion / Data（认证查询与实时共享）四大能力全面 GA**、**Smart Reports MCP（Beta）**、**Box 插件 MCP 文件流**以及 **Enterprise Frontier Safeguards（EFS）零数据保留对客户开放公测**。但社区侧的负面摩擦同步走高：`claude-code` 过去 24 小时新增 **297** 条 Issue（`reasoning_extraction` 误拦突增、2.1.351–352 上下文 3 倍膨胀与 Desktop 内置浏览器拒访 `claude.ai`），Reddit 用户对 Opus 5.5/Fable 5.2 稳定性及“把算力拿去做科研却限制用户提示词”的怨气明显升温，而数学界则在 HN 上围绕“1,450 万行混淆 Lean 证明是否违背科学规范”展开激烈声讨。（注：12 月 16 日 Arm MHS、Rust SDK、OTel GA 与 M365 更新已由昨日基线覆盖，本文仅收录本窗口新增发布、渠道推进及新爆发议题。）\n\n## Tier 1：核心编码、Agent 与官方模型矩阵\n\n| 模块 | 过去 24 小时状态 | 关键事实与官方/可验证依据 |\n| --- | --- | --- |\n| **Claude Code CLI** | **密集更新（`v2.1.352`）** | [`v2.1.352`](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)（`12-17 18:35Z`）带来 `/code-review --stack` 堆叠 PR 审查、MCP 工具单参数 `deny`/`ask` 规则、`pluginRedirects` 托管重定向、`/diff` 多仓标签页、`sandbox.network.allowLocalPorts`、Google Cloud 托管 `/fast`、`OTEL_LOG_TOOL_NAMES`、`/claude-api` 支持 Rust 及 73 项修复；[官方文档日志](https://code.claude.com/docs/en/changelog) 已同步至 `2.1.352`，[npm `@anthropic-ai/claude-code`](https://www.npmjs.com/package/@anthropic-ai/claude-code) 升至 `2.1.351`（周下载 `11,683,499`），[`claude-code-action`](https://github.com/anthropics/claude-code-action/commit/541f394b361b49f423ac9c68ef5267cda2b08bda) 跟进至 `2.1.352`。另发 [AI-native SDLC 落地指南](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start)。 |\n| **VS Code / JetBrains 集成** | **VS Code 同步至 `v2.1.352`；JetBrains 无新增** | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code) 于美东 `12/17 11:11 AM` 同步推送 `v2.1.352`（累计 `32,516,983` 安装，893 评分），新增登录过期前 3 天提示及 8 项 `[VSCode]` 编辑器 Diff/重载修复；[JetBrains 插件市场](https://plugins.jetbrains.com/plugin/27310-claude-code-beta-) 仍停留在 12 月 14 日 `0.1.16-beta`（`5,168,885` 下载，2.3 分），**无新增**。 |\n| **Managed Agents（sessions / webhooks / environments / memory stores）** | **联动增强；核心接口无独立发版** | `v2.1.352` 为 `[Claude Code on the web]` 加入 GitHub 仓推送权限警告、Team/Enterprise“Skip for now”及 4 项会话恢复/MCP 表单修复；[`claude-agent-sdk-typescript v0.3.352`](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.352) 接入 Google Cloud 托管 `fastMode`；[`claude-quickstarts` PR `#582`](https://github.com/anthropics/claude-quickstarts/pull/582) 更新 `pr-review-crew` 沙盒处理；[Platform Release Notes](https://platform.claude.com/docs/en/release-notes/overview) 新增面向客户提供的 EFS 零数据保留支持。`sessions`/`webhooks`/`environments`/`memory stores` 本体过去 24 小时**无新增**独立发布。 |\n| **Skills 与 marketplaces** | **多方同步推进** | **Box** 宣布强化官方 [Claude Plugin（Business Wire）](https://www.businesswire.com/news/home/20261217435761/en/Box-and-Anthropic-Expand-Partnership-to-Power-Secure-Agentic-Work-Across-Enterprise-Content)，支持 MCP 文件上传及法律/金融/生命科学 Skills；[`knowledge-work-plugins` PR `#1502`](https://github.com/anthropics/knowledge-work-plugins/pull/1502) 合入移除 `small-business` 1.35.4 的 `allowed-tools` 消除“运行代码”弹窗；[`claude-plugins-official` PR `#7389`](https://github.com/anthropics/claude-plugins-official/pull/7389) 提交 `claude-academy` 插件、[`PR #7391`](https://github.com/anthropics/claude-plugins-official/pull/7391) 提交制造业插件 `1.0.2`；[`anthropics/skills` PR `#2406`](https://github.com/anthropics/skills/pull/2406) 为 `academy-guide` 接入 Claude Academy 连接器；`claude-plugins-community` **无新增**。 |\n| **Claude Developer Platform** | **安全与评测重磅更新** | [Platform Release Notes](https://platform.claude.com/docs/en/release-notes/overview) 与 [官方文章](https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards) 公布 **Enterprise Frontier Safeguards（EFS）ZDR** 向合规应用厂商的终端客户开放公测；[六团队模型评估指南](https://claude.com/resources/articles/how-teams-evaluate-new-models) 公开 Optiver、Rogo、Deloitte、Walleye Capital、Factory 与 Box 实测基准；[`anthropic-sdk-rust` PR `#11`](https://github.com/anthropics/anthropic-sdk-rust/pull/11) 等 9 个 PR 持续修复流式超时与内存冲突映射，暂未出新 tag。 |\n| **Agent SDK** | **双端同步发版** | [`claude-agent-sdk-typescript v0.3.352`](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.352)（`18:34Z`）新增 `SESSION_NOT_FOUND` 错误码、`/context` 分项 `id`、Google Cloud `fastMode` 及空 `type` MCP 拦截；[`claude-agent-sdk-python v0.2.199`](https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.199)（`19:27Z`）同步捆绑 CLI `2.1.352`。 |\n| **Cowork** | **配套插件小修；本体无新增** | 面向 Cowork 知识工作者的 [`knowledge-work-plugins`](https://github.com/anthropics/knowledge-work-plugins/pull/1502) 合入 `small-business` 权限弹窗修复，Cowork 产品本体过去 24 小时**无新增**公告。 |\n| **Design** | **Artifact 容量扩至 32 MiB；独立版无新增** | `v2.1.352` 将 Artifact 工具发布单页/文件上限从 `23 MiB` 提至 `32 MiB`；独立 Claude Design 站点已停服，过去 24 小时**无新增**独立功能。 |\n| **Tag / `@Claude` 会话** | **功能更新** | `v2.1.352` 新增 `[Claude Tag]` 在 Slack 对话中通过 `!effort <级别>`（如 `!effort xhigh`）即时设定推理力度，并在 Access bundles 域名白名单加入路径级匹配控制。 |\n| **官方编码模型矩阵（Sonnet / Opus / Haiku / Fable / Mythos）** | **无新型号；传闻型号未确认** | 核查 [Models Overview](https://platform.claude.com/docs/en/models/overview)，在列仍为 `Claude Fable 5.2`（`$8/$40`）、`Claude Opus 5.5`（`$4/$20`）、`Claude Sonnet 5.5`（`$2/$10`）、`Claude Haiku 5.5`（`$0.10/$0.50` 起）与受控 `Claude Mythos 5.2`（`$8/$40`），**无新增**。社区与评测机构提及的 **`Claude Fable 5.5` / `Opus 5.6` / `Sonnet 5.6` 均为“未确认”**。 |\n\n## Tier 2：桌面、办公套件、企业连接与服务状态\n\n| 模块 | 过去 24 小时状态 | 关键事实与官方依据 |\n| --- | --- | --- |\n| **Voice Mode（Quick Write 与实时翻译）** | **重大更新** | 发布 [Talk instead of type](https://claude.com/resources/articles/talk-instead-of-type) 与 [Quick Write Changelog（Beta）](https://claude.com/changelog/dictate-with-quick-write)：桌面端（macOS/Windows/Linux X11，面向 Free–Ultra）按住右 Command/Ctrl 可在任意外部应用光标处直接听写或让 Claude 改写回复；移动端 iOS/Android 上线 **50 语种实时同传翻译（Beta）**；Voice Mode 现支持在对话中执行做幻灯片、写文档与改表格，听写语种由 23 扩至 60、语音模式由 15 扩至 50。 |\n| **创作与视频模型（Claude Motion）** | **GA 正式版；无新视频模型** | [Claude Motion](https://claude.com/changelog/claude-motion-is-now-generally-available) 结束 Beta 向 Team 与 Enterprise 正式发布，由 Claude 编写可调代码为图表、文字、图形与图片制作动画，并于 1 月 6 日向未做设置的合格企业默认启用；无新增独立生成式视频大模型。 |\n| **Desktop / Preview（Sheets / Whiteboards / Data / Duet）** | **四大办公组件 GA / 自动开启** | [Claude Sheets](https://claude.com/changelog/claude-sheets-is-generally-available)（含 Free 计划、连接器刷新与滑块动态模型）、[Claude Whiteboards](https://claude.com/changelog/claude-whiteboards-is-now-generally-available) 与 [Claude Data 认证查询和 Live Sharing](https://claude.com/changelog/claude-data-certified-queries-live-sharing-ga) 同日 GA；[Claude Duet 帮助文档](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) 确认 12 月 17 日在 153 国自动为 Team 启用；`v2.1.352` 修复 Desktop 覆盖 `~/.claude.json` 账号并把 3P 标签页 Sonnet/Haiku 5.5 自动压缩窗口改为 500K。 |\n| **Marketplace / Connectors / Plugins** | **多项更新** | [Smart Reports MCP（Beta）](https://claude.com/changelog/smart-reports-mcp) 开放企业管理员对话查询组织用量与 CRM 交叉分析；[Box 插件](https://www.businesswire.com/news/home/20261217435761/en/Box-and-Anthropic-Expand-Partnership-to-Power-Secure-Agentic-Work-Across-Enterprise-Content) 支持 MCP 文件上传；`mgdb` 蛋白/DNA 数据库连接器公开；`v2.1.352` 新增 `pluginRedirects`、取消 30 分钟 MCP 事件订阅超时并移除实验性 XAA；[官方 Changelog](https://claude.com/changelog) 另补录 12 月 16 日 **多 Google 账号连接（Beta）** 并预告 12 月 18 日 [Connectors 专题研讨会](https://claude.com/resources/webinars/connectors-put-claude-to-work-in-the-tools-you-use)。 |\n| **Chrome / browser agent** | **仅修复回归，无新功能** | `v2.1.352` 修复 `2.1.349` 引入的 `/compact` 后 Chrome 替换正在填写标签页的回归；但 `#114233` 封锁 `amazon.com` 仍未解除，Desktop 内置浏览器拒访 `claude.ai` 新增 `#118134`/`#118198` 投诉。 |\n| **无新增合并项（Microsoft 365 集成、Status 与 Pricing）** | **无新增** | 继 12 月 16 日大规模更新后，Microsoft 365 集成过去 24 小时**无新增**；[status.claude.com](https://status.claude.com/) 12 月 17–18 日均无事故报告、9 个核心服务全部 Operational；[claude.com/pricing](https://claude.com/pricing) 定价、额度与计划权益**无新增**调整。 |\n\n## Tier 3：垂直领域、安全治理与行业动态\n\n- **Science & Life Sciences（`Claude Conjectures` 与 1 亿美元资助）**：Anthropic 12 月 17 日发布 [**Claude Conjectures**](https://www.anthropic.com/conjectures) 与[技术预印本论文](https://assets.claude.com/2f8597c2309bb90e3d0ff585508583bc4a045f3b.pdf)，披露数千个 Claude Agent 在两个月内扫描公开基因组与蛋白结构数据，从约 230 万条初筛线索中沉淀出 **270** 条经人类科学家精选的生物学候选猜想（包括土壤病毒“八字母遗传密码”、新型 RNA 引导 DNA 切割酶家族 **FRIDGE**、拟议中的第 23 种遗传编码氨基酸与鲨鱼嗅觉受体新家族），并同步开放 `mgdb` 蛋白/DNA 连接器与开源蛋白结构比对工具 [`VIA-align`](https://github.com/anthropics/via-align)。公司同时承诺提供最高 **1 亿美元**研究资助（每项批准课题获 `$120,000` 现金 + `$100,000` Claude 额度，2027 年 1 月首周起评审），重启 Guest Investigators 访问学者项目并通过 Life Sciences Verification Program 放宽生物研究合规护栏；[`anthropics/life-sciences`](https://github.com/anthropics/life-sciences/pull/53) 亦活跃推进商业/适应症 Skill PR（`#52`/`#53`/`#56`），[`FlashProve` PR `#7`](https://github.com/anthropics/FlashProve/pull/7) 提交 `0.20.0` 候选。不过 [Endpoints News](https://endpoints.news/anthropic-launches-claude-conjectures-ai-made-catalog-of-research-ideas/)、[SiliconANGLE](https://siliconangle.com/2026/12/17/anthropic-launches-claude-conjectures-biology-catalog-with-up-to-100m-in-grants/) 与 [Nacionale 深度梳理](https://www.nacionale.com/en/articles/why-was-anthropic-claude-crispr-like-discovery-controversial-conjectures-skeptics) 均强调：270 条猜想中仅 4 条获内部湿实验初步支持（技术论文 600 条抽样线索人工判定准确率约 62%），且受 9 月 ART 争议影响，生物学者仍对“文献未覆盖未发表研究”与湿实验验证瓶颈持审慎态度。\n- **Security**：面向构建垂直 AI 产品的企业，[Enterprise Frontier Safeguards（EFS）零数据保留公测](https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards)正式将加密安全数据存储与自动化滥用监测延伸至 SaaS 厂商的下游合规客户（Blitzy、Grok Build、Harvey 参与内测，支持 AWS/Bedrock 与 Google Cloud，Accenture/KPMG/PwC 协助部署）；[Superpower Daily 解读](https://superpowerdaily.com/posts/anthropic-extends-zero-data-retention-to-eligible-customers-of-claude-powered-apps) 提醒该架构虽保证 Anthropic 与云厂商不留存副本，但输入输出仍会写入客户或服务商自有桶以供自动监测和 `Safety Case` 人工复核。工程侧，[`sandbox-runtime` PR `#916`](https://github.com/anthropics/sandbox-runtime/pull/916) 新增 `--parent-proxy` 链式代理，`oss-scanner` 合入 [RabbitMQ 仅发送高危与严重漏洞报告 PR `#1779`](https://github.com/anthropics/oss-scanner/pull/1779)；合规与诉讼方面，[Captain Compliance](https://captaincompliance.com/news/former-ai-researchers-state-ag-frontier-ai-lawsuit-safety/) 跟踪指出四州总检察长禁令动议中 Anthropic 与 OpenAI 等被告方须于 **12 月 30 日**提交法庭回应。\n- **Financial Services**：Anthropic 联合 **Optiver、Rogo、Walleye Capital、Deloitte、Factory、Box** 发布[真实业务模型评估最佳实践](https://claude.com/resources/articles/how-teams-evaluate-new-models)——Optiver 交易实习生 88 题测试显示 `Opus 5.5 (medium)` 达 `75.7%`（超过 `Opus 5 xhigh` 的 `75.0%` 且输出 token 少 `53%`），纳秒级行情精度测试以 `96.3%` 在 8 个参测模型中居首；Rogo 构建 928 题 `BigFinance Bench` 并测试 EFS ZDR 以满足投行零留存合规；Box 发布金融服务预置 Claude Skills；[Claude Sheets GA](https://claude.com/changelog/claude-sheets-is-generally-available) 亦直接面向财务建模与动态滑块推演。资本市场有关 170 亿美元芯片借贷谈判的股价脉冲另入观察池。\n- **Legal**：法律 AI 平台 **Harvey** 作为 EFS ZDR 公测合作伙伴亮相，以解决律所客户机密性与零留存刚需；**Box** 同步发布法律工作流预置 Claude Skills；`anthropics/claude-for-legal` 过去 24 小时**无新增**。\n- **Healthcare**：官方面向医疗的产品线过去 24 小时**无新增**发布；[`anthropics/healthcare` PR `#92`](https://github.com/anthropics/healthcare/pull/92) 仅完成 GitHub Actions SHA 锁定维护，社区方面则有大学研究团队反馈 [`claude-code #118227`](https://github.com/anthropics/claude-code/issues/118227)（Haiku 误拦日常蚊虫饲养研究且申请审核长期停滞）。\n- **Customer Support**：Anthropic 发布 [**T-Mobile 客户体验实战案例**](https://claude.com/resources/articles/how-t-mobile-uses-claude)，披露这家服务超 1.4 亿用户的运营商通过基于 Claude 的内部开发平台 **NexCode** 将界面与分析功能交付提速 3 倍、App 发版节奏翻倍并在首轮评审拦截 70% 严重问题，同时借助 **MIRA** 排障代理将常规 API 故障根因定位耗时缩短一半以上。\n- **Nonprofits & Education**：`Claude Conjectures` 最高 1 亿美元资助**仅向学术机构与非营利组织开放**（排除了营利企业，要求通过 Team/Enterprise 权限申请并可在 6 个月内公开阴性结果）；开源仓库方面 [`claude-plugins-official` PR `#7389`](https://github.com/anthropics/claude-plugins-official/pull/7389) 与 [`skills` PR `#2406`](https://github.com/anthropics/skills/pull/2406) 同步推进基于 MCP 连接器的 `Claude Academy` 教学技能与插件，[Claude 定价页](https://claude.com/pricing) Education 方案条款无变更。\n- **Government**：官方产品发布过去 24 小时**无新增**；政策讨论层面，[PPC.land 12 月 17 日分析](https://ppc.land/anthropic-wants-laws-in-2027-that-put-outside-inspectors-inside-ai-labs/) 详解 Anthropic 本周推动 2027 年立法的七项独立验证组织（IVO）原则及其与美国州/联邦 AI 监管法案的衔接。\n\n## 官方更新（最新优先）\n\n1. **`2026-12-17T19:27Z`（`12-18 03:27`）— Agent SDK 双端同步至 `2.1.352` 体系**：[`claude-agent-sdk-python v0.2.199`](https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.199) 捆绑升级至 `2.1.352` CLI；稍早的 [`claude-agent-sdk-typescript v0.3.352`](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.352)（`18:34Z`）落地 `SESSION_NOT_FOUND` 错误码、Google Cloud `fastMode` 计费与子代理恢复修复。\n2. **`2026-12-17T18:35Z`（`12-18 02:35`）— Claude Code `v2.1.352` 全端推送**：[`v2.1.352`](https://github.com/anthropics/claude-code/releases/tag/v2.1.352) 联同 [VS Code 扩展 `2.1.352`](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code) 与 [`claude-code-action`](https://github.com/anthropics/claude-code-action/commit/541f394b361b49f423ac9c68ef5267cda2b08bda) 同步发布，主力新增 `/code-review --stack`、`pluginRedirects`、MCP 工具单参数权限、`OTEL_LOG_TOOL_NAMES`、`!effort` Slack 控制、32 MiB Artifacts 上限以及 73 项稳定性修复；[npm](https://www.npmjs.com/package/@anthropic-ai/claude-code) 当前追至 `2.1.351`。\n3. **`2026-12-17` — `Claude Conjectures`、1 亿美元生物资助与 `VIA-align` 发布**：[Anthropic 官网公告](https://www.anthropic.com/conjectures) 与[技术论文](https://assets.claude.com/2f8597c2309bb90e3d0ff585508583bc4a045f3b.pdf) 正式公开 270 条 AI 辅助筛出的生物学猜想及 `$120K+$100K` 资助条款，并开放 `mgdb` 连接器与 [`VIA-align`](https://github.com/anthropics/via-align)。\n4. **`2026-12-17` — Quick Write（Beta）、实时同传与语音任务执行**：[官方博客](https://claude.com/resources/articles/talk-instead-of-type) 与 [Changelog](https://claude.com/changelog/dictate-with-quick-write) 推出跨应用桌面听写 `Quick Write`、移动端 50 语种双向同传及支持边说边生成幻灯片/表格的 Voice Mode 任务能力（[MacRumors 报道](https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/)）。\n5. **`2026-12-17` — 四大办公与创作套件齐步 GA + Team 版自动开启 Duet**：[Claude Sheets](https://claude.com/changelog/claude-sheets-is-generally-available)、[Claude Whiteboards](https://claude.com/changelog/claude-whiteboards-is-now-generally-available)、[Claude Motion](https://claude.com/changelog/claude-motion-is-now-generally-available)（Team/Enterprise）与 [Claude Data 认证查询和实时共享](https://claude.com/changelog/claude-data-certified-queries-live-sharing-ga) 全面转正；[Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) 同日起在 153 个国家/地区向 Team 套餐默认激活。\n6. **`2026-12-17` — 企业治理与伙伴生态扩展（EFS ZDR / Smart Reports MCP / Box）**：[EFS ZDR 面向下游客户公测](https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards)、[Smart Reports MCP（Beta）](https://claude.com/changelog/smart-reports-mcp) 上线、[Box 合作升级](https://www.businesswire.com/news/home/20261217435761/en/Box-and-Anthropic-Expand-Partnership-to-Power-Secure-Agentic-Work-Across-Enterprise-Content)，并连发 [AI-native SDLC 指南](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start)、[六团队模型评估指南](https://claude.com/resources/articles/how-teams-evaluate-new-models) 与 [T-Mobile 案例](https://claude.com/resources/articles/how-t-mobile-uses-claude)。\n\n## 社区口碑：Love\n\n- **硬核硬件与全栈工程突破令人惊艳**：`r/ClaudeCode` 热门帖 [《我用 Rust 重写了全部 KiCad 10》](https://www.reddit.com/r/ClaudeCode/comments/1yng8tf/vibe_hardware_is_real_now_i_ported_all_of_kicad/) 获得 **131** 赞与 **20** 评，开发者用 Opus 5.5 编排 Sonnet 5.5 子代理在 1 个月内产出约 94.6 万行 Rust 代码（13,886 次提交）构建开源工具 [**Kelvin**](https://github.com/hridaya423/kelvin)（53 星），138 项基准跑分全面快过 KiCad 10.0.8（DRC 提速 `21x`、中位提速 `9.3x`），其将 686 个 CAD 工具浓缩为 4 个 MCP 原语的做法更使 Claude PCB 任务 token 消耗直降 **`56.3%`**（`1.02M` vs `2.33M`）。另有一批社区实用开源配套同日涌现：[`falsify`](https://github.com/maxymlyskov/falsify)（独立 QA 子代理 + 确定性门禁防“模拟通过”）、[`Graph Vader`](https://github.com/ZOUKSH101/graph-vader)（跨 Claude/Codex/ChatGPT 的本地知识图谱 MCP）与 [`ChargeSurf`](https://github.com/mirakoz/ChargeSurf)（用第二套全新上下文 Claude 审查首套代码，一次抓出 10 个真实硬件控制 bug）。\n- **Quick Write 戳中无障碍与订阅替代刚需**：在 [`r/ClaudeAI` 官方发布帖](https://www.reddit.com/r/ClaudeAI/comments/1ynej1c/talk_instead_of_type_with_claude_in_more_apps_and/)（`94` 赞，`58` 评）中，多名慢性病患者与付费用户直言系统级跨应用听写与语义整理可直接替代 Wispr Flow 订阅，Linux 用户亦对原生覆盖 X11 表示惊喜。\n- **科学界与大众社区认可开放式生物目录方向**：[`r/technology` 讨论帖](https://www.reddit.com/r/technology/comments/1yn9gtz/introducing_claude_conjectures/)（`3.5K` 赞，`581` 评）、[`r/singularity`](https://www.reddit.com/r/singularity/comments/1yna561/anthropic_has_unveiled_claude_conjectures_after/)（原帖 `976` 赞、`204` 评）与 [HN 讨论（503 分，293 评）](https://news.ycombinator.com/item?id=50938868) 中，计算生物从业者高度评价论文披露的 `VIA-align` 算法精度较两个月前 *Nature Methods* 新基线再高约 50% 且已实现 4 项湿实验初证，同时肯定“公开全部猜想而非闭门独占”的资助机制。\n\n## 社区口碑：Hate\n\n- **“主力编码模型变笨变懒 + 算力被内部抽走”怨声爆发**：[`r/ClaudeCode` 高赞吐槽帖](https://www.reddit.com/r/ClaudeCode/comments/1ylw1gw/claude_became_unrecognizably_lazy_and_dumb/) 累积 **188** 赞与 **76** 评，Ultra/Max 用户痛批 Opus 5.5 与 Fable 5.2 频频在中途停工、未跑回归即宣称完成、且自动记忆膨胀出约 80% 重复笔记（单仓一夜攒出 29,000 词）；随后 [`r/ClaudeAI` 对 `Claude Conjectures` 的讨论帖](https://www.reddit.com/r/ClaudeAI/comments/1yn98d5/claude_generated_tens_of_thousands_of_potential/)（`1.1K` 赞，`147` 评）被置顶摘要点破最高赞情绪——`\"So this is where our compute went.\"`，大批订阅者质疑 Anthropic 将付费算力向内部科研倾斜的同时锁死外部用户的生物探索权限；官方在 [`1ynej1c`](https://www.reddit.com/r/ClaudeAI/comments/1ynej1c/talk_instead_of_type_with_claude_in_more_apps_and/) 宣传 Quick Write 时评论区同样被`\"Stop building Beta Features, keep model quality consistent instead\"`与催促 Opus 5.6 刷屏，而 [Claude Sheets GA 官方帖](https://www.reddit.com/r/ClaudeAI/comments/1yniib2/claude_sheets_is_now_generally_available/) 仅获 `3` 赞 `2` 评，冷淡明显。\n- **防护误拦（`reasoning_extraction` / `[bio]`）突增打断真实开发**：GitHub 过去 24h 新增 [`#118073`](https://github.com/anthropics/claude-code/issues/118073)（代码审查子代理自 `12-16 23:50Z` 起在无任何配置变动下突然 26 次运行被拒 16 次）、[`#118202`](https://github.com/anthropics/claude-code/issues/118202)（关闭 hooks 仍频发误报）与 [`#118227`](https://github.com/anthropics/claude-code/issues/118227)（高校研究账号日常蚊虫饲养问答遭 Haiku 生物安全拦截）；`r/ClaudeCode` 同日爆发 [`1yni9wg`](https://www.reddit.com/r/ClaudeCode/comments/1yni9wg/got_flagged_for_reasoning_extraction_for_asking/)（`8` 赞，`8` 评），用户仅仅让 Claude 读取自己本地会话记录排查问题即遭 `[reasoning_extraction]` 封堵，评论怒斥“连复盘自身错误都被当成提取推理”。\n- **客户端退化与 297 条新 Issue 暴露品控短板**：过去 24h `claude-code` 新开 **297** 条 Issue，重磅故障包括 [`#118276`](https://github.com/anthropics/claude-code/issues/118276)（`2.1.351`/`2.1.352` 下长会话上下文按 3 倍速膨胀并拉高额度消耗，延续 [`#116934`](https://github.com/anthropics/claude-code/issues/116934) 56 赞 / 18 评问题）、[`#118343`](https://github.com/anthropics/claude-code/issues/118343)（Ultra 套餐 Projects 编排器用到周额度 ~75% 即提前停摆，5 评）、[`#118134`](https://github.com/anthropics/claude-code/issues/118134) 与 [`#118198`](https://github.com/anthropics/claude-code/issues/118198)（Desktop 内置浏览器封锁 `claude.ai` 却不回退至已连 Chrome）、[`#118168`](https://github.com/anthropics/claude-code/issues/118168)（macOS Desktop Code 页丢失权限模式选择器）、[`#118165`](https://github.com/anthropics/claude-code/issues/118165)（VS Code 扩展从未执行 `statusLine` 致无法读取限额）以及长尾痛点 [`#114233`](https://github.com/anthropics/claude-code/issues/114233)（Chrome 扩展封杀全站 `amazon.com` 累计 `391` 反应、`255` 评论）；[`r/claude` 用户](https://www.reddit.com/r/claude/comments/1yncc2k/claude_desktop_quick_write_beta_hotkey_issue/) 亦吐槽 Quick Write 强绑右 Ctrl 且无改键选项，在配备 Copilot 键的新款笔记本上无法使用。需求侧 [`#118149`](https://github.com/anthropics/claude-code/issues/118149) 与 [`#118323`](https://github.com/anthropics/claude-code/issues/118323) 分别呼吁向 Team 开放 `/buddy` 与为 `/clear` 提供对齐 Codex CLI 的清屏选项。\n- **数学界与 HN 强烈抨击“反科学竞赛”做派**：[HN 热门帖 `#50930674`](https://news.ycombinator.com/item?id=50930674)（`315` 分，`337` 评）集中转发 UConn 教授 Álvaro Lozano-Robledo 于 [Proofs and Prompts](https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/) 发表的公开抗议信，谴责 Anthropic 研究员 Levent Alpöge 为与 OpenAI 抢首发而丢出 1,450 万至 1,700 万行刻意混淆命名的 Lean 证明而不给人类可读推导，要求学界抵制并追问 Anthropic 为何放任内部未发布模型以“倾倒机器代码”方式破坏科学规范。\n\n## 情绪判断（含置信度与依据）\n\n- **综合情绪判断**：**负面摩擦主导下的结构性分化（大众与科研围观偏好奇/正面，付费核心编码用户持续偏负）**。\n- **置信度**：**中高（0.80）**。\n- **依据（严格剔除官方公告、产品宣传与公关案例）**：尽管 `r/technology`（3.5K 赞）、`r/singularity`（976 赞）与 HN（503 分）对 `Claude Conjectures` 给出高关注度，且社区仍产出 `Kelvin`（131 赞）等硬核工程样本与 Quick Write 实用好评，但直接衡量付费开发者体验的三条独立证据均呈明确下行压力——(1) 过去 24 小时 `claude-code` 仍有 **297** 条新 Issue，且 `#118276`、`#118343`、`#118073`、`#118134` 直击额度消耗、编排中断与突发性防护误拦；(2) `r/ClaudeAI`（`1yn98d5` 1.1K 赞、“算力被抽走”置顶结论）与 `r/ClaudeCode`（`1ylw1gw` 188 赞）显示付费用户对“新特性不断、核心模型退步”的不满已溢出至官方新品帖评论区；(3) HN `315` 分与 `337` 评学术伦理争议对 Anthropic 科研公信力形成持续对冲。\n\n## 对比与替代讨论\n\n- **OpenAI（`GPT-6.3 Astra` / `Codex` / `Skydive`）**：[OrcaRouter 12 月 17 日实测对比](https://www.orcarouter.ai/blog/gpt-6-3-astra-vs-claude-fable-5-5) 明确辟谣“Claude Fable 5.5 尚不存在”，并给出 12 月 18 日实查的 Artificial Analysis Intelligence Index v5.0.2 真实对位：`Claude Fable 5.2`（max effort 得分 **65**，排名第 1，单任务 `$26.54`）仅领先 `GPT-6.3 Astra`（得分 **64**，排名第 2，单任务 `$6.13`）1 分，但单任务成本高出约 **4.3 倍**；惟低 effort 档 `Fable 5.2` 仍以 `54` vs `43` 占优。产品响应上，[MacRumors](https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/) 等媒体普遍将 Quick Write 视为对 OpenAI 本周发布 **Skydive** 语音控机界面的正面反击；代码工具端 [`openai/codex`](https://github.com/openai/codex/releases/tag/rust-v0.179.0) 于 `12-17T22:51Z` 发布 `rust-v0.179.0` 并合并托管 `harness_v1` 历史与远程插件对账提交；多名被 `[reasoning_extraction]` 与 `[cryptanalysis]` 拦截或抱怨 Opus 退步的 Reddit 用户正试验切换至 `Astra 6.3` / `Sol 6.2`，但也有实测提醒 Astra 默认易交“50% 半成品”除非开启 Persistent Mode。\n- **Google（`Gemini 4 Neon` / `Antigravity`）**：在 `1ylw1gw` 与 `1yn98d5` 讨论中，部分工程团队反馈将原有 Claude Code Hooks 与 Skills 迁移至 `Antigravity` + `Gemini 4 Neon`（或采用 `Neon + Opus` 混合编排）以显著压低日常编码账单，不过仍有用户认为在最高难度任务上 `Neon` 尚无法全面取代 `Fable 5.2`。\n- **开源 / 竞品 Harness 生态（`Cline` / `Pi` / `DeepSeek Harness` / `OpenCode`）**：\n  - **`cline/cline`**：继 12 月 16 日发布 `v4.1.30` 与并入 Replit 过渡 PR 后，过去 24 小时**无新增**发版或主干提交。\n  - **`earendil-works/pi`**：继续高频提交至 `2026-12-18T02:26Z`，过去 24 小时合并 [TUI 模型版本模糊排序（PR `#13302`）](https://github.com/earendil-works/pi/pull/13302)、Windows `pi-env` 守护进程执行、图像返回标注来源路径及 `pi-roam` 登录/布局改进。\n  - **`deepseek-ai/deepseek-harness`**：于 `2026-12-17T11:51Z` 发布 [`dsh-v0.3.0-rc.4`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4)，并合并 Antigravity MCP 连接器导入特性（PR `#10634`）；Reddit 上亦有开发者将 `DeepSeek 1214` 与 `OpenCode` 作为应对 Claude 额度与波动的兜底切换方案。\n\n## 日期未确认\n\n- **开源蛋白结构比对工具 [`anthropics/via-align`](https://github.com/anthropics/via-align) 正式版本日期**：虽随 12 月 17 日 `Claude Conjectures` 正式对外公布（`0.3.1`），但仓库建于 12 月 14 日、最近推送在 12 月 16 日且未创建 GitHub Release tag，独立发版日期按“日期未确认”标注。\n- **Desktop Quick Write 最低客户端版本与 Linux Wayland 支持时间表**：官方公告仅说明 12 月 17 日起面向部分用户灰度、支持 Linux X11，未标明最低客户端版本号或 Wayland 排期；第三方日文教程 [`ai-crew-school.jp`](https://www.ai-crew-school.jp/blog/claude-quick-write/) 提及须 `19.28495.0+`，因无法直接核查帮助中心原页面版本时间戳而列为“日期未确认”。\n- **`Claude Team Projects` 12 月 17 日默认开启的官方帮助页变更时间**：安全厂商 [`Jazz Security`](https://jazz.security/dlp-explained/dlp-basics/claude-projects-on-by-default-team-plan-keep-disabled/)（12 月 6 日发布）援引 Anthropic Help Center 提示新版 Projects 自 12 月 17 日起对合格 Team 组织默认开启且暂无 Team 级 Compliance API 审计覆盖，因官方 Help Center 未公开精确变更时间日志而归入本栏。\n- **`Claude Fable 5.5` / `Opus 5.6` / `Sonnet 5.6` 发布时间**：至今无任何官方日期与模型 ID，时间线属“未确认”。\n\n## 观察池\n\n- **Anthropic 170 亿美元 Nvidia 芯片债务融资谈判后续市场反应**：据 [Nacionale 综合 Bloomberg、Reuters 与 Semafor 报道](https://www.nacionale.com/en/articles/is-anthropic-nvidia-17-billion-chip-loan-circular-financing-what-it-means)，该消息在 12 月 17 日推动 Nvidia 涨逾 10%、Apollo 涨 7%、Nebius 涨 10%，且路透称或于新年敲定、Nvidia 或兜底约 25%，但 Anthropic、高盛、Apollo 与 Blackstone 均拒绝置评，尚未签署正式协议，仍列观察池。\n- **传闻“内部已将 Claude Code effort 预算下调”及 `Fable 5.5` 年末上线猜测**：`r/ClaudeCode` 评论者 `Hedede` 声称基于 40 次会话抽样测出 `2.1.345/348` 将 `medium`（10→4）与 `xhigh`（40→25）内部思考参数减半（见 `1ylw1gw` 帖）；YouTube 视频 [`GlAqpbc1AqE`](https://www.youtube.com/watch?v=GlAqpbc1AqE) 则据 `25` vs `80` 返回值猜测 `Fable 5.5` 将于两周内发布。以上均属单一测试者或自媒体推测，未获 Anthropic 官方印证（`OrcaRouter` 已实测证伪当前 API 存在 `Fable 5.5`）。\n- **“订阅算力被挪去跑 `Claude Conjectures`”社区归因**：`r/ClaudeAI` 高赞帖 `1yn98d5` 将近期编码质量波动归咎于科研集群抢占计算资源，缺乏官方资源分配证据，仅作舆情情绪观察信号保留。\n- **四州总检察长诉讼与前研究员宣誓书后续节点**：[Captain Compliance](https://captaincompliance.com/news/former-ai-researchers-state-ag-frontier-ai-lawsuit-safety/) 汇总 Exhibits 13–16 进展并指明各被告对初步禁令动议的正式答辩截止 `2026-12-30`，相关指控均尚未经法院审理证实。\n\n## 来源链接\n\n### 官方发布、GitHub 与文档渠道\n- [Introducing Claude Conjectures（Anthropic 官网）](https://www.anthropic.com/conjectures)\n- [Scaling agentic discovery reveals anomalous biological phenomena（技术论文 PDF）](https://assets.claude.com/2f8597c2309bb90e3d0ff585508583bc4a045f3b.pdf)\n- [anthropics/via-align（开源蛋白结构比对工具）](https://github.com/anthropics/via-align)\n- [anthropics/claude-code v2.1.352](https://github.com/anthropics/claude-code/releases/tag/v2.1.352)\n- [Claude Code Changelog（含 2.1.352）](https://code.claude.com/docs/en/changelog)\n- [VS Code Marketplace：Claude Code v2.1.352](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)\n- [JetBrains Marketplace：Claude Code（0.1.16-beta 无新增）](https://plugins.jetbrains.com/plugin/27310-claude-code-beta-)\n- [npm：@anthropic-ai/claude-code（2.1.351）](https://www.npmjs.com/package/@anthropic-ai/claude-code)\n- [anthropics/claude-agent-sdk-typescript v0.3.352](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.352)\n- [anthropics/claude-agent-sdk-python v0.2.199](https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.199)\n- [anthropics/claude-code-action（同步 2.1.352 提交）](https://github.com/anthropics/claude-code-action/commit/541f394b361b49f423ac9c68ef5267cda2b08bda)\n- [anthropics/claude-quickstarts PR #582（pr-review-crew）](https://github.com/anthropics/claude-quickstarts/pull/582)\n- [anthropics/knowledge-work-plugins PR #1502（small-business）](https://github.com/anthropics/knowledge-work-plugins/pull/1502)\n- [anthropics/claude-plugins-official PR #7389（claude-academy）](https://github.com/anthropics/claude-plugins-official/pull/7389)\n- [anthropics/claude-plugins-official PR #7391（claude-for-manufacturing 1.0.2）](https://github.com/anthropics/claude-plugins-official/pull/7391)\n- [anthropics/skills PR #2406（academy-guide）](https://github.com/anthropics/skills/pull/2406)\n- [anthropics/sandbox-runtime PR #916（--parent-proxy）](https://github.com/anthropics/sandbox-runtime/pull/916)\n- [anthropics/oss-scanner PR #1779（RabbitMQ 高危告警筛选）](https://github.com/anthropics/oss-scanner/pull/1779)\n- [anthropics/FlashProve PR #7（FlashProve 2 / 0.20.0）](https://github.com/anthropics/FlashProve/pull/7)\n- [anthropics/healthcare PR #92（Actions SHA 固定）](https://github.com/anthropics/healthcare/pull/92)\n- [anthropics/life-sciences PR #53（opportunity brief skill）](https://github.com/anthropics/life-sciences/pull/53)\n- [anthropics/anthropic-sdk-rust PR #11（流式超时）](https://github.com/anthropics/anthropic-sdk-rust/pull/11)\n- [Claude Platform Release Notes（Dec 17, 2026）](https://platform.claude.com/docs/en/release-notes/overview)\n- [Claude Platform Models Overview（核查无新增）](https://platform.claude.com/docs/en/models/overview)\n- [Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers](https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards)\n- [Smart Reports MCP is now available in beta](https://claude.com/changelog/smart-reports-mcp)\n- [Claude Sheets is now generally available](https://claude.com/changelog/claude-sheets-is-generally-available)\n- [Claude Whiteboards is now generally available](https://claude.com/changelog/claude-whiteboards-is-now-generally-available)\n- [Claude Motion is now generally available](https://claude.com/changelog/claude-motion-is-now-generally-available)\n- [Claude Data certified queries and live sharing now generally available](https://claude.com/changelog/claude-data-certified-queries-live-sharing-ga)\n- [Dictate with quick write（Changelog）](https://claude.com/changelog/dictate-with-quick-write)\n- [Talk instead of type with Claude in more apps and languages](https://claude.com/resources/articles/talk-instead-of-type)\n- [Claude Changelog 总览（含多 Google 账号连接）](https://claude.com/changelog)\n- [The path to an AI-native SDLC: where and how to start](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start)\n- [How six teams evaluate new models（Optiver / Rogo / Deloitte / Walleye / Factory / Box）](https://claude.com/resources/articles/how-teams-evaluate-new-models)\n- [How T-Mobile uses Claude to reimagine the customer experience](https://claude.com/resources/articles/how-t-mobile-uses-claude)\n- [Connectors: put Claude to work in the tools you use every day（12/18 研讨会）](https://claude.com/resources/webinars/connectors-put-claude-to-work-in-the-tools-you-use)\n- [Get started with Claude Duet（Help Center）](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)\n- [Claude System Status](https://status.claude.com/)\n- [Claude Pricing](https://claude.com/pricing)\n\n### 伙伴生态、媒体与行业分析\n- [Business Wire：Box 与 Anthropic 扩展企业内容与垂直 Skills 合作](https://www.businesswire.com/news/home/20261217435761/en/Box-and-Anthropic-Expand-Partnership-to-Power-Secure-Agentic-Work-Across-Enterprise-Content)\n- [Endpoints News：Anthropic launches Claude Conjectures](https://endpoints.news/anthropic-launches-claude-conjectures-ai-made-catalog-of-research-ideas/)\n- [SiliconANGLE：Claude Conjectures biology catalog & $100M grants](https://siliconangle.com/2026/12/17/anthropic-launches-claude-conjectures-biology-catalog-with-up-to-100m-in-grants/)\n- [Nacionale：Claude's CRISPR-like find 与学界对 Conjectures 的质疑](https://www.nacionale.com/en/articles/why-was-anthropic-claude-crispr-like-discovery-controversial-conjectures-skeptics)\n- [Superpower Daily：EFS 零数据保留面向三方客户产品的机制解析](https://superpowerdaily.com/posts/anthropic-extends-zero-data-retention-to-eligible-customers-of-claude-powered-apps)\n- [MacRumors：Quick Write 与 Live Translation 报道](https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/)\n- [PPC.land：Anthropic 2027 年外部评估机构（IVO）立法七原则解析](https://ppc.land/anthropic-wants-laws-in-2027-that-put-outside-inspectors-inside-ai-labs/)\n- [Captain Compliance：四州总检察长诉讼与 12 月 30 日回应期限](https://captaincompliance.com/news/former-ai-researchers-state-ag-frontier-ai-lawsuit-safety/)\n- [Nacionale：170 亿美元 Nvidia 芯片贷款谈判与市场反应（观察池）](https://www.nacionale.com/en/articles/is-anthropic-nvidia-17-billion-chip-loan-circular-financing-what-it-means)\n- [Jazz Security：Claude Team Projects 默认开启的 DLP 风险提示（较旧背景/日期未确认）](https://jazz.security/dlp-explained/dlp-basics/claude-projects-on-by-default-team-plan-keep-disabled/)\n- [AI Crew School：Claude Quick Write 客户端版本线索（日期未确认）](https://www.ai-crew-school.jp/blog/claude-quick-write/)\n\n### GitHub Issue 追踪\n- [claude-code #118073（`reasoning_extraction` 误拦自 Dec 16 23:50Z 突增）](https://github.com/anthropics/claude-code/issues/118073)\n- [claude-code #118202（关闭 hooks 仍频发 `reasoning_extraction`）](https://github.com/anthropics/claude-code/issues/118202)\n- [claude-code #118276（2.1.351/352 上下文 3 倍膨胀推高消耗）](https://github.com/anthropics/claude-code/issues/118276)\n- [claude-code #118343（Ultra 编排器周用量 ~75% 即停摆）](https://github.com/anthropics/claude-code/issues/118343)\n- [claude-code #118134（Desktop 内置浏览器禁点击/输入 `claude.ai`）](https://github.com/anthropics/claude-code/issues/118134)\n- [claude-code #118198（内置浏览器拒绝后不回退至 Chrome 扩展）](https://github.com/anthropics/claude-code/issues/118198)\n- [claude-code #118168（macOS Desktop Code 页丢失权限模式选择器）](https://github.com/anthropics/claude-code/issues/118168)\n- [claude-code #118165（VS Code 扩展面板未执行 `statusLine`）](https://github.com/anthropics/claude-code/issues/118165)\n- [claude-code #118227（高校蚊虫饲养研究遭 Haiku 生物安全误拦）](https://github.com/anthropics/claude-code/issues/118227)\n- [claude-code #118149（呼吁向 Team 开放 `/buddy`）](https://github.com/anthropics/claude-code/issues/118149)\n- [claude-code #118323（建议 `/clear` 对齐 Codex CLI 清屏选项）](https://github.com/anthropics/claude-code/issues/118323)\n- [claude-code #116934（工具结果膨胀长尾追踪）](https://github.com/anthropics/claude-code/issues/116934)\n- [claude-code #114233（Claude in Chrome 持续封杀 `amazon.com`）](https://github.com/anthropics/claude-code/issues/114233)\n\n### 社区口碑与竞品对比\n- [Hacker News：Claude Conjectures（#50938868）](https://news.ycombinator.com/item?id=50938868)\n- [Hacker News：Condemn Alpöge and Anthropic's anti-scientific behavior（#50930674）](https://news.ycombinator.com/item?id=50930674)\n- [Proofs and Prompts：谴责 Alpöge 与 Anthropic 反科学行为公开信](https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/)\n- [r/ClaudeAI：Claude Conjectures 吐槽与算力阴谋论（1.1K 赞）](https://www.reddit.com/r/ClaudeAI/comments/1yn98d5/claude_generated_tens_of_thousands_of_potential/)\n- [r/ClaudeAI：Talk instead of type 官方发布帖（94 赞）](https://www.reddit.com/r/ClaudeAI/comments/1ynej1c/talk_instead_of_type_with_claude_in_more_apps_and/)\n- [r/ClaudeAI：Claude Sheets GA 官方帖（3 赞）](https://www.reddit.com/r/ClaudeAI/comments/1yniib2/claude_sheets_is_now_generally_available/)\n- [r/ClaudeCode：用 Rust 重写 KiCad 10（Kelvin，131 赞）](https://www.reddit.com/r/ClaudeCode/comments/1yng8tf/vibe_hardware_is_real_now_i_ported_all_of_kicad/)\n- [GitHub：hridaya423/kelvin](https://github.com/hridaya423/kelvin)\n- [GitHub：maxymlyskov/falsify](https://github.com/maxymlyskov/falsify)\n- [GitHub：ZOUKSH101/graph-vader](https://github.com/ZOUKSH101/graph-vader)\n- [GitHub：mirakoz/ChargeSurf](https://github.com/mirakoz/ChargeSurf)\n- [r/ClaudeCode：Claude 变得懒惰且反应变慢（188 赞）](https://www.reddit.com/r/ClaudeCode/comments/1ylw1gw/claude_became_unrecognizably_lazy_and_dumb/)\n- [r/ClaudeCode：读取自身会话记录被 `[reasoning_extraction]` 拦截](https://www.reddit.com/r/ClaudeCode/comments/1yni9wg/got_flagged_for_reasoning_extraction_for_asking/)\n- [r/claude：Quick Write 强绑右 Ctrl 无改键选项](https://www.reddit.com/r/claude/comments/1yncc2k/claude_desktop_quick_write_beta_hotkey_issue/)\n- [r/technology：Introducing Claude Conjectures（3.5K 赞）](https://www.reddit.com/r/technology/comments/1yn9gtz/introducing_claude_conjectures/)\n- [r/singularity：Claude Conjectures 讨论](https://www.reddit.com/r/singularity/comments/1yna561/anthropic_has_unveiled_claude_conjectures_after/)\n- [YouTube：Claude Conjectures 资助申请 12 项须知](https://www.youtube.com/watch?v=wCXixnW3W_g)\n- [YouTube：Fable 5.5 传闻预测视频（未证实传闻）](https://www.youtube.com/watch?v=GlAqpbc1AqE)\n- [OrcaRouter：GPT-6.3 Astra vs Claude Fable 5.5 事实核查与基准对比](https://www.orcarouter.ai/blog/gpt-6-3-astra-vs-claude-fable-5-5)\n- [openai/codex rust-v0.179.0](https://github.com/openai/codex/releases/tag/rust-v0.179.0)\n- [earendil-works/pi PR #13302](https://github.com/earendil-works/pi/pull/13302)\n- [deepseek-ai/deepseek-harness dsh-v0.3.0-rc.4](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4)\n\n## 采集状态\n\n- **采集窗口**：`2026-12-17 11:00:00+08:00` 至 `2026-12-18 11:00:00+08:00`（`2026-12-17T03:00:00Z` 至 `2026-12-18T03:00:00Z`）。\n- **已核查信源与补搜情况**：通过 `gh api` 全量扫描 `orgs/anthropics/repos` 最近推送及 20 个活跃仓库（含 `claude-code`、`claude-agent-sdk-typescript`、`claude-agent-sdk-python`、`via-align`、`FlashProve`、`healthcare`、`life-sciences`、`knowledge-work-plugins`、`sandbox-runtime`、`claude-plugins-official`、`skills`、`oss-scanner`、`anthropic-sdk-rust` 与 `297` 条新增 Issue）和 5 个外部对照仓（`cline/cline`、`earendil-works/pi`、`badlogic/pi-mono`、`deepseek-ai/deepseek-harness`、`openai/codex`）；经 `google:browse` 与 `google_search` 两轮交叉核查 Anthropic/Claude 官网全部栏目、三大包与 IDE 市场、服务状态与定价、主流媒体、Hacker News、Reddit 与 YouTube。初始候选 **142** 条，去重归档保留 **86** 条独立来源，已完成第二轮扩大检索（`secondPass: true`）。\n- **受阻与降级来源**：`registry.npmjs.org` 与 `assets.claude.com`（沙箱外网/DNS 限制致 `curl` 无返回，已分别改用 `npmjs.com` 公开包页及 `google_search` 针对 `anthropic.com/conjectures` 返回图链核验）；`claude.com/changelog/connect-multiple-google-accounts`（直接浏览受阻，已通过 `claude.com/changelog` 完整条目验证）；`fortune.com`（未穿透全文，改用 `anthropic.com/conjectures` 与 `Endpoints News`/`SiliconANGLE` 替代）；`site:x.com`（X 平台检索无直接结果，已通过官网与行业快讯交叉印证）；`gh api search/issues` 与 `deepseek-harness/pulls`（返回 HTTP 404，已分别改用 `repos/anthropics/claude-code/issues` 分页与 `releases`/`commits` 接口完整核查）。",
+  "sources": [
+    {
+      "title": "Introducing Claude Conjectures",
+      "url": "https://www.anthropic.com/conjectures",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-17",
+      "summary": "发布由 Claude Agent 团队筛出的 270 条生物学公开数据候选发现目录，设立最高 1 亿美元资助（每项 $120K 现金 + $100K Claude 额度）并公开 mgdb 连接器与 VIA-align。",
+      "tags": [
+        "官方发布",
+        "Science",
+        "Life Sciences",
+        "Claude Conjectures"
+      ]
+    },
+    {
+      "title": "Scaling agentic discovery reveals anomalous biological phenomena",
+      "url": "https://assets.claude.com/2f8597c2309bb90e3d0ff585508583bc4a045f3b.pdf",
+      "source": "Anthropic Science Technical Paper",
+      "publishedAt": "2026-12-15",
+      "summary": "随 Claude Conjectures 公布的技术论文：记录 ~230 万初筛线索至 270 条猜想（4 条已获实验室初证，600 抽样线索人工准确率为 62%），及 FRIDGE、潜在第 23 种氨基酸等案例。",
+      "tags": [
+        "官方论文",
+        "Science",
+        "Life Sciences"
+      ]
+    },
+    {
+      "title": "anthropics/via-align",
+      "url": "https://github.com/anthropics/via-align",
+      "source": "GitHub anthropics/via-align",
+      "publishedAt": "",
+      "summary": "随 Claude Conjectures 于 12 月 17 日公开宣传的 Apache-2.0 开源蛋白结构快速比对工具，仓库无正式 Release tag（建仓于 12 月 14 日、最新推送 12 月 16 日）。",
+      "tags": [
+        "GitHub",
+        "Open Source",
+        "Life Sciences",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "anthropics/claude-code v2.1.352",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+      "source": "GitHub anthropics/claude-code",
+      "publishedAt": "2026-12-17T18:35:15Z",
+      "summary": "新增 /code-review --stack、MCP 工具单参数规则、pluginRedirects、/diff 多仓标签页、allowLocalPorts、Google Cloud 快速模式、OTEL_LOG_TOOL_NAMES、Slack !effort 及 73 项修复。",
+      "tags": [
+        "GitHub",
+        "Claude Code",
+        "Release"
+      ]
+    },
+    {
+      "title": "Claude Code Changelog — 2.1.352",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "source": "Claude Code Docs",
+      "publishedAt": "2026-12-17",
+      "summary": "官方文档变更日志同步更新至 2.1.352，覆盖 CLI、VS Code、Web 云端会话、Claude Tag 及自托管 runner 破坏性变更。",
+      "tags": [
+        "官方文档",
+        "Claude Code"
+      ]
+    },
+    {
+      "title": "Claude Code for VS Code (v2.1.352)",
+      "url": "https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code",
+      "source": "Visual Studio Marketplace",
+      "publishedAt": "2026-12-17",
+      "summary": "VS Code 官方扩展于 12 月 17 日同步升级至 v2.1.352（32,516,983 次安装，893 条评分）。",
+      "tags": [
+        "IDE",
+        "VS Code",
+        "Marketplace"
+      ]
+    },
+    {
+      "title": "Claude Code [Beta] — JetBrains Marketplace",
+      "url": "https://plugins.jetbrains.com/plugin/27310-claude-code-beta-",
+      "source": "JetBrains Marketplace",
+      "publishedAt": "2026-12-14",
+      "summary": "过去 24 小时无新增更新，仍停留在 12 月 14 日发布的 0.1.16-beta（5,168,885 下载，492 条评分 2.3 分）。",
+      "tags": [
+        "IDE",
+        "JetBrains",
+        "无新增"
+      ]
+    },
+    {
+      "title": "@anthropic-ai/claude-code on npm (2.1.351)",
+      "url": "https://www.npmjs.com/package/@anthropic-ai/claude-code",
+      "source": "npm",
+      "publishedAt": "2026-12-17",
+      "summary": "npm 包渠道已推进至 2.1.351（周下载 11,683,499 次），尚未同步最新的 2.1.352。",
+      "tags": [
+        "渠道状态",
+        "npm",
+        "Claude Code"
+      ]
+    },
+    {
+      "title": "anthropics/claude-agent-sdk-typescript v0.3.352",
+      "url": "https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.352",
+      "source": "GitHub anthropics/claude-agent-sdk-typescript",
+      "publishedAt": "2026-12-17T18:34:33Z",
+      "summary": "新增 SESSION_NOT_FOUND 错误码、/context 分项 id、Google Cloud fastMode 支持并修复空内容 prefill 与子代理恢复故障。",
+      "tags": [
+        "GitHub",
+        "Agent SDK",
+        "TypeScript"
+      ]
+    },
+    {
+      "title": "anthropics/claude-agent-sdk-python v0.2.199",
+      "url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.199",
+      "source": "GitHub anthropics/claude-agent-sdk-python",
+      "publishedAt": "2026-12-17T19:27:35Z",
+      "summary": "Python Agent SDK 升级捆绑 CLI 2.1.352 并发布 v0.2.199 至 PyPI。",
+      "tags": [
+        "GitHub",
+        "Agent SDK",
+        "Python"
+      ]
+    },
+    {
+      "title": "anthropics/claude-code-action: bump to 2.1.352",
+      "url": "https://github.com/anthropics/claude-code-action/commit/541f394b361b49f423ac9c68ef5267cda2b08bda",
+      "source": "GitHub anthropics/claude-code-action",
+      "publishedAt": "2026-12-17T18:44:34Z",
+      "summary": "将 GitHub Action 依赖同步至 Claude Code 2.1.352 与 Agent SDK 0.3.352，并合入 Actions SHA 固定提交。",
+      "tags": [
+        "GitHub",
+        "CI",
+        "Claude Code"
+      ]
+    },
+    {
+      "title": "anthropics/claude-quickstarts PR #582",
+      "url": "https://github.com/anthropics/claude-quickstarts/pull/582",
+      "source": "GitHub anthropics/claude-quickstarts",
+      "publishedAt": "2026-12-17T21:07:51Z",
+      "summary": "更新 pr-review-crew 示例的沙盒处理并迁移至 Agent SDK 0.2.192。",
+      "tags": [
+        "GitHub",
+        "Quickstarts",
+        "Agent SDK"
+      ]
+    },
+    {
+      "title": "anthropics/knowledge-work-plugins PR #1502",
+      "url": "https://github.com/anthropics/knowledge-work-plugins/pull/1502",
+      "source": "GitHub anthropics/knowledge-work-plugins",
+      "publishedAt": "2026-12-17T15:31:57Z",
+      "summary": "small-business 1.35.4 移除 skill header 中 allowed-tools 字段，避免用户安装纯远程连接器插件时误弹“运行代码”确认。",
+      "tags": [
+        "GitHub",
+        "Plugins",
+        "Cowork"
+      ]
+    },
+    {
+      "title": "anthropics/claude-plugins-official PR #7389",
+      "url": "https://github.com/anthropics/claude-plugins-official/pull/7389",
+      "source": "GitHub anthropics/claude-plugins-official",
+      "publishedAt": "2026-12-17T21:03:01Z",
+      "summary": "新增 claude-academy 官方插件候选 PR，将 academy-guide 技能与 Claude Academy MCP 连接器打包。",
+      "tags": [
+        "GitHub",
+        "Plugins",
+        "Education"
+      ]
+    },
+    {
+      "title": "anthropics/claude-plugins-official PR #7391",
+      "url": "https://github.com/anthropics/claude-plugins-official/pull/7391",
+      "source": "GitHub anthropics/claude-plugins-official",
+      "publishedAt": "2026-12-18T01:16:41Z",
+      "summary": "claude-for-manufacturing 1.0.2 候选 PR，强化停机清单列明与报价流程 Gate 3 强制停顿。",
+      "tags": [
+        "GitHub",
+        "Plugins",
+        "Manufacturing"
+      ]
+    },
+    {
+      "title": "anthropics/skills PR #2406",
+      "url": "https://github.com/anthropics/skills/pull/2406",
+      "source": "GitHub anthropics/skills",
+      "publishedAt": "2026-12-17T21:05:56Z",
+      "summary": "更新 academy-guide skill 优先调用 Claude Academy 公开 MCP 连接器工具并在不可用时回退至 catalog.json。",
+      "tags": [
+        "GitHub",
+        "Skills",
+        "Education"
+      ]
+    },
+    {
+      "title": "anthropics/sandbox-runtime PR #916",
+      "url": "https://github.com/anthropics/sandbox-runtime/pull/916",
+      "source": "GitHub anthropics/sandbox-runtime",
+      "publishedAt": "2026-12-17",
+      "summary": "为 srt-proxy 增加 --parent-proxy 选项，支持将沙盒出站请求经由上级代理转发。",
+      "tags": [
+        "GitHub",
+        "Security",
+        "Sandbox"
+      ]
+    },
+    {
+      "title": "anthropics/oss-scanner PR #1779",
+      "url": "https://github.com/anthropics/oss-scanner/pull/1779",
+      "source": "GitHub anthropics/oss-scanner",
+      "publishedAt": "2026-12-17T17:58:16Z",
+      "summary": "合入 RabbitMQ 仅发送高危与严重漏洞报告调整并持续新项目入库（#1780/#1781）。",
+      "tags": [
+        "GitHub",
+        "Security",
+        "Open Source"
+      ]
+    },
+    {
+      "title": "anthropics/FlashProve PR #7",
+      "url": "https://github.com/anthropics/FlashProve/pull/7",
+      "source": "GitHub anthropics/FlashProve",
+      "publishedAt": "2026-12-18T00:16:54Z",
+      "summary": "提交 FlashProve 2 (0.20.0) 重大版本替换 PR，原 0.16.0 保留在 tag v0.16.0。",
+      "tags": [
+        "GitHub",
+        "Research"
+      ]
+    },
+    {
+      "title": "anthropics/healthcare PR #92",
+      "url": "https://github.com/anthropics/healthcare/pull/92",
+      "source": "GitHub anthropics/healthcare",
+      "publishedAt": "2026-12-17T20:55:58Z",
+      "summary": "医疗仓库合并 GitHub Actions commit SHA 固定安全维护（产品侧无新功能发布）。",
+      "tags": [
+        "GitHub",
+        "Healthcare"
+      ]
+    },
+    {
+      "title": "anthropics/life-sciences PR #53",
+      "url": "https://github.com/anthropics/life-sciences/pull/53",
+      "source": "GitHub anthropics/life-sciences",
+      "publishedAt": "2026-12-17",
+      "summary": "生命科学插件仓库于 12 月 17 日更新 opportunity brief、indication dossier 与 asset comps 技能 PR。",
+      "tags": [
+        "GitHub",
+        "Life Sciences",
+        "Skills"
+      ]
+    },
+    {
+      "title": "anthropics/anthropic-sdk-rust PR #11",
+      "url": "https://github.com/anthropics/anthropic-sdk-rust/pull/11",
+      "source": "GitHub anthropics/anthropic-sdk-rust",
+      "publishedAt": "2026-12-17T20:32:13Z",
+      "summary": "官方 Rust SDK 密集推进流式端到端超时及 AWS FIPS/token 刷新等修复 PR（v0.2.0 后尚待新发版）。",
+      "tags": [
+        "GitHub",
+        "SDK",
+        "Rust"
+      ]
+    },
+    {
+      "title": "Claude Platform Release Notes — December 17, 2026",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "source": "Claude Platform Docs",
+      "publishedAt": "2026-12-17",
+      "summary": "公布 12 月 17 日开发者平台唯一主更新：获批厂商现可向其合规终端客户公测提供 Enterprise Frontier Safeguards（EFS）零数据保留。",
+      "tags": [
+        "官方更新",
+        "Developer Platform",
+        "Security"
+      ]
+    },
+    {
+      "title": "Models overview — Claude Platform",
+      "url": "https://platform.claude.com/docs/en/models/overview",
+      "source": "Claude Platform Docs",
+      "publishedAt": "2026-12-18",
+      "summary": "核查官方在列模型仍为 Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 与 Mythos 5.2，无新型号上线。",
+      "tags": [
+        "官方文档",
+        "Models",
+        "无新增"
+      ]
+    },
+    {
+      "title": "Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers",
+      "url": "https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards",
+      "source": "Claude Articles",
+      "publishedAt": "2026-12-17",
+      "summary": "详述获批软件商向自身客户提供 EFS ZDR 的双模式托管架构及 Blitzy、Grok Build、Harvey、Rogo 等测试反馈。",
+      "tags": [
+        "官方发布",
+        "Security",
+        "Legal",
+        "Financial Services"
+      ]
+    },
+    {
+      "title": "Smart Reports MCP is now available in beta",
+      "url": "https://claude.com/changelog/smart-reports-mcp",
+      "source": "Claude Changelog",
+      "publishedAt": "2026-12-17",
+      "summary": "Claude Enterprise 管理员现可在对话中借助 Smart Reports MCP 查询组织用量并与 CRM 等自有连接器数据对比。",
+      "tags": [
+        "官方更新",
+        "MCP",
+        "Enterprise",
+        "Beta"
+      ]
+    },
+    {
+      "title": "Claude Sheets is now generally available",
+      "url": "https://claude.com/changelog/claude-sheets-is-generally-available",
+      "source": "Claude Changelog",
+      "publishedAt": "2026-12-17",
+      "summary": "Claude Sheets 向全计划（含 Free）全面开放，支持连接器自动填表刷新、滑块动态模型、网格内图表与透视表。",
+      "tags": [
+        "官方更新",
+        "Artifacts",
+        "GA",
+        "Financial Services"
+      ]
+    },
+    {
+      "title": "Claude Whiteboards is now generally available",
+      "url": "https://claude.com/changelog/claude-whiteboards-is-now-generally-available",
+      "source": "Claude Changelog",
+      "publishedAt": "2026-12-17",
+      "summary": "Claude Whiteboards 结束 11 月 Beta 向 Free 至 Enterprise 全档开放团队头脑风暴共享白板与转文档能力。",
+      "tags": [
+        "官方更新",
+        "Artifacts",
+        "GA"
+      ]
+    },
+    {
+      "title": "Claude Motion is now generally available",
+      "url": "https://claude.com/changelog/claude-motion-is-now-generally-available",
+      "source": "Claude Changelog",
+      "publishedAt": "2026-12-17",
+      "summary": "Claude Motion 向 Team 与 Enterprise 正式开放，将图表、文本、图形转为可编辑代码的动态动画（1 月 6 日企业默认启用）。",
+      "tags": [
+        "官方更新",
+        "Claude Motion",
+        "GA"
+      ]
+    },
+    {
+      "title": "Claude Data certified queries and live sharing now generally available",
+      "url": "https://claude.com/changelog/claude-data-certified-queries-live-sharing-ga",
+      "source": "Claude Changelog",
+      "publishedAt": "2026-12-17",
+      "summary": "Claude Data 认证查询与看板实时共享进入 GA，Team 计划默认双开，Enterprise 1 月 6 日默认启用认证查询。",
+      "tags": [
+        "官方更新",
+        "Artifacts",
+        "GA"
+      ]
+    },
+    {
+      "title": "Dictate with quick write",
+      "url": "https://claude.com/changelog/dictate-with-quick-write",
+      "source": "Claude Changelog",
+      "publishedAt": "2026-12-17",
+      "summary": "Claude Desktop（macOS/Windows/Linux X11）向 Free–Ultra 个人计划公测全局快捷键听写工具 Quick Write。",
+      "tags": [
+        "官方更新",
+        "Voice Mode",
+        "Desktop",
+        "Beta"
+      ]
+    },
+    {
+      "title": "Talk instead of type with Claude in more apps and languages",
+      "url": "https://claude.com/resources/articles/talk-instead-of-type",
+      "source": "Claude Articles",
+      "publishedAt": "2026-12-17",
+      "summary": "全面发布 Quick Write、iOS/Android 50 语种实时对话翻译（Beta）及边对话边生成幻灯片/文档的 Voice Mode 任务执行。",
+      "tags": [
+        "官方发布",
+        "Voice Mode",
+        "Desktop",
+        "Mobile"
+      ]
+    },
+    {
+      "title": "Claude Changelog（含 12 月 16 日多 Google 账号连接）",
+      "url": "https://claude.com/changelog",
+      "source": "Claude Changelog",
+      "publishedAt": "2026-12-17",
+      "summary": "官网总变更流收录全部 12 月 17 日条目及昨日未收录的 12 月 16 日 Beta 功能：支持在单个聊天连接多个 Gmail/Calendar/Drive 账号。",
+      "tags": [
+        "官方更新",
+        "Connectors",
+        "Google Workspace"
+      ]
+    },
+    {
+      "title": "The path to an AI-native SDLC: where and how to start",
+      "url": "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start",
+      "source": "Claude Articles",
+      "publishedAt": "2026-12-17",
+      "summary": "发布面向企业研发团队的 Claude Code / Claude Ship / Claude Approvals 落地三步法与沙盒降 84% 权限弹窗等实战数据。",
+      "tags": [
+        "官方文章",
+        "Claude Code",
+        "Best Practices"
+      ]
+    },
+    {
+      "title": "How six teams evaluate new models",
+      "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+      "source": "Claude Articles",
+      "publishedAt": "2026-12-17",
+      "summary": "分享 Optiver、Rogo、Deloitte、Walleye Capital、Factory 与 Box 以真实业务测试不同 effort 档位（含 Opus 5.5 medium 降本 53%）的最佳实践。",
+      "tags": [
+        "官方文章",
+        "Financial Services",
+        "Evaluations"
+      ]
+    },
+    {
+      "title": "How T-Mobile uses Claude to reimagine the customer experience",
+      "url": "https://claude.com/resources/articles/how-t-mobile-uses-claude",
+      "source": "Claude Articles",
+      "publishedAt": "2026-12-17",
+      "summary": "T-Mobile 披露借助 Claude 打造 NexCode 提速 3 倍研发与 MIRA 代理缩减一半以上 API 客户故障定位时间。",
+      "tags": [
+        "官方案例",
+        "Customer Support",
+        "Claude Code"
+      ]
+    },
+    {
+      "title": "Connectors: put Claude to work in the tools you use every day",
+      "url": "https://claude.com/resources/webinars/connectors-put-claude-to-work-in-the-tools-you-use",
+      "source": "Claude Webinars",
+      "publishedAt": "2026-12-17",
+      "summary": "官方预告于美西时间 12 月 18 日 10:00–11:00 举行 Connectors 实战网络研讨会。",
+      "tags": [
+        "官方活动",
+        "Connectors"
+      ]
+    },
+    {
+      "title": "Get started with Claude Duet",
+      "url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+      "source": "Claude Help Center",
+      "publishedAt": "2026-12-17",
+      "summary": "12 月 17 日更新确认 Claude Duet 按计划于今日在 153 个国家/地区为 Team 套餐自动开启。",
+      "tags": [
+        "官方支持",
+        "Claude Duet",
+        "Team"
+      ]
+    },
+    {
+      "title": "Claude System Status",
+      "url": "https://status.claude.com/",
+      "source": "Anthropic Status",
+      "publishedAt": "2026-12-18",
+      "summary": "12 月 17 日与 18 日均无事故报告，全部 9 个受监控服务组件保持 Operational。",
+      "tags": [
+        "官方状态",
+        "Status"
+      ]
+    },
+    {
+      "title": "Claude Pricing",
+      "url": "https://claude.com/pricing",
+      "source": "Claude Pricing",
+      "publishedAt": "2026-12-18",
+      "summary": "核查 Free/Pro/Max/Ultra/Team/Enterprise/Education 各档价格与权益无新增变更。",
+      "tags": [
+        "官方定价",
+        "Pricing",
+        "无新增"
+      ]
+    },
+    {
+      "title": "Box and Anthropic Expand Partnership to Power Secure Agentic Work Across Enterprise Content",
+      "url": "https://www.businesswire.com/news/home/20261217435761/en/Box-and-Anthropic-Expand-Partnership-to-Power-Secure-Agentic-Work-Across-Enterprise-Content",
+      "source": "Business Wire / Box",
+      "publishedAt": "2026-12-17",
+      "summary": "Box 强化 Claude 官方插件以支持 MCP 文件上传并发布覆盖生命科学、法律与金融服务的开箱即用 Claude Skills。",
+      "tags": [
+        "合作公告",
+        "MCP",
+        "Legal",
+        "Life Sciences",
+        "Financial Services"
+      ]
+    },
+    {
+      "title": "Anthropic launches Claude Conjectures, AI-made catalog of research ideas",
+      "url": "https://endpoints.news/anthropic-launches-claude-conjectures-ai-made-catalog-of-research-ideas/",
+      "source": "Endpoints News",
+      "publishedAt": "2026-12-17",
+      "summary": "生物医药媒体追踪报道 Claude Conjectures 发布，梳理外部实验室对 AI 生物假设落地验证的期待与门槛。",
+      "tags": [
+        "媒体报道",
+        "Life Sciences",
+        "Science"
+      ]
+    },
+    {
+      "title": "Anthropic launches Claude Conjectures biology catalog with up to $100M in grants",
+      "url": "https://siliconangle.com/2026/12/17/anthropic-launches-claude-conjectures-biology-catalog-with-up-to-100m-in-grants/",
+      "source": "SiliconANGLE",
+      "publishedAt": "2026-12-17",
+      "summary": "详述资助仅限非营利及学术科研机构申请、成果须于半年内公开（含阴性结果），并与 OpenAI Rosalind 路线对照。",
+      "tags": [
+        "媒体报道",
+        "Nonprofits",
+        "Education",
+        "Life Sciences"
+      ]
+    },
+    {
+      "title": "Claude's CRISPR-like find: why scientists pushed back",
+      "url": "https://www.nacionale.com/en/articles/why-was-anthropic-claude-crispr-like-discovery-controversial-conjectures-skeptics",
+      "source": "Nacionale",
+      "publishedAt": "2026-12-17",
+      "summary": "回顾 9 月 ART 酶系统宣布引发的哥本哈根大学学者争议与生物学者对假设未证实、文献盲区及湿实验瓶颈的审慎评价。",
+      "tags": [
+        "媒体分析",
+        "Science",
+        "Skepticism"
+      ]
+    },
+    {
+      "title": "Anthropic extends zero data retention to eligible customers of Claude-powered apps",
+      "url": "https://superpowerdaily.com/posts/anthropic-extends-zero-data-retention-to-eligible-customers-of-claude-powered-apps",
+      "source": "Superpower Daily",
+      "publishedAt": "2026-12-17",
+      "summary": "拆解 EFS 零数据保留边界：Anthropic 不存副本但对话仍需写入托管桶接受自动安全扫描，命中案件仍须由存储方人工审阅。",
+      "tags": [
+        "媒体分析",
+        "Security",
+        "EFS"
+      ]
+    },
+    {
+      "title": "Anthropic's Claude Gains Quick Write Dictation and Live Translation",
+      "url": "https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/",
+      "source": "MacRumors",
+      "publishedAt": "2026-12-17",
+      "summary": "报道 Quick Write 登陆 macOS/Windows/Linux 及 50 语种实时翻译上线，指出其正面对标 OpenAI Skydive。",
+      "tags": [
+        "媒体报道",
+        "Voice Mode",
+        "Desktop"
+      ]
+    },
+    {
+      "title": "Anthropic wants laws in 2027 that put outside inspectors inside AI labs",
+      "url": "https://ppc.land/anthropic-wants-laws-in-2027-that-put-outside-inspectors-inside-ai-labs/",
+      "source": "PPC.land",
+      "publishedAt": "2026-12-17",
+      "summary": "政策分析解析 Anthropic 推动 2027 年立法要求 >10^25 FLOP 前沿模型接受驻场独立验证机构（IVO）审计的七项原则。",
+      "tags": [
+        "政策分析",
+        "Government",
+        "Security"
+      ]
+    },
+    {
+      "title": "Ex-OpenAI, Anthropic Researchers' Sworn Statements in AI Suit",
+      "url": "https://captaincompliance.com/news/former-ai-researchers-state-ag-frontier-ai-lawsuit-safety/",
+      "source": "Captain Compliance",
+      "publishedAt": "2026-12-17",
+      "summary": "梳理四州总检察长诉讼 Exhibits 13–16 进展并确认被告方对初步禁令的回应截止日期为 2026 年 12 月 30 日。",
+      "tags": [
+        "观察池",
+        "Legal",
+        "Government"
+      ]
+    },
+    {
+      "title": "Anthropic's $17B Nvidia loan and the circular-financing fear",
+      "url": "https://www.nacionale.com/en/articles/is-anthropic-nvidia-17-billion-chip-loan-circular-financing-what-it-means",
+      "source": "Nacionale",
+      "publishedAt": "2026-12-17",
+      "summary": "170 亿美元芯片借贷谈判传闻带动 Nvidia 涨逾 10%，传 Nvidia 仅兜底约 25% 且新年或落地，但涉事各方均拒评未证实。",
+      "tags": [
+        "观察池",
+        "未证实传闻",
+        "Financial Services"
+      ]
+    },
+    {
+      "title": "Claude Projects on by default for Team: keep it disabled?",
+      "url": "https://jazz.security/dlp-explained/dlp-basics/claude-projects-on-by-default-team-plan-keep-disabled/",
+      "source": "Jazz Security",
+      "publishedAt": "",
+      "summary": "援引帮助中心提醒新版 Projects 于 12 月 17 日对 Team 计划默认启用，但 Team 套餐缺乏合规 API 审计且官方帮助页未标变更日期。",
+      "tags": [
+        "较旧背景",
+        "日期未确认",
+        "Security",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "Claude Quick Write 客户端要求整理（ai-crew-school.jp）",
+      "url": "https://www.ai-crew-school.jp/blog/claude-quick-write/",
+      "source": "AI Crew School",
+      "publishedAt": "",
+      "summary": "第三方日语指南指 Quick Write 须桌面客户端 19.28495.0+（且与 Quick Entry 区分），该最低版本细则未获官网更新日志确认。",
+      "tags": [
+        "日期未确认",
+        "观察池",
+        "Quick Write"
+      ]
+    },
+    {
+      "title": "claude-code #118073: reasoning_extraction false positives spiked from ~Dec 16",
+      "url": "https://github.com/anthropics/claude-code/issues/118073",
+      "source": "GitHub Issues",
+      "publishedAt": "2026-12-17T06:13:38Z",
+      "summary": "代码审查子代理在无版本和提示词变更的情况下，自 Dec 16 23:50Z 起 26 次运行被 reasoning_extraction 误拦 16 次。",
+      "tags": [
+        "GitHub Issue",
+        "Safeguards",
+        "Bug"
+      ]
+    },
+    {
+      "title": "claude-code #118202: Spurious reasoning_extraction alerts; disabling hooks doesn't help",
+      "url": "https://github.com/anthropics/claude-code/issues/118202",
+      "source": "GitHub Issues",
+      "publishedAt": "2026-12-17T15:07:14Z",
+      "summary": "报告 Sonnet 5.5 突发无提示原因的 reasoning_extraction 误报，禁用自定义 hooks 无法缓解。",
+      "tags": [
+        "GitHub Issue",
+        "Safeguards",
+        "Bug"
+      ]
+    },
+    {
+      "title": "claude-code #118276: Context grows ~3x faster per call since 2.1.351 (and 2.1.352)",
+      "url": "https://github.com/anthropics/claude-code/issues/118276",
+      "source": "GitHub Issues",
+      "publishedAt": "2026-12-17T19:59:18Z",
+      "summary": "确认 2.1.351 与 2.1.352 中长会话 Bash 工具返回使上下文按约 3 倍速膨胀并显著放大订阅额度消耗。",
+      "tags": [
+        "GitHub Issue",
+        "Bug",
+        "Usage"
+      ]
+    },
+    {
+      "title": "claude-code #118343: Orchestrator sessions stop working early once plan usage passes ~75%",
+      "url": "https://github.com/anthropics/claude-code/issues/118343",
+      "source": "GitHub Issues",
+      "publishedAt": "2026-12-18T01:59:33Z",
+      "summary": "Ultra 用户反馈 Projects - Beta 中的编排器会话在周额度仅达约 75% 时即提前停止拉起子线程。",
+      "tags": [
+        "GitHub Issue",
+        "Usage",
+        "Bug"
+      ]
+    },
+    {
+      "title": "claude-code #118134: Desktop built-in browser blocks click/type/JS on claude.ai",
+      "url": "https://github.com/anthropics/claude-code/issues/118134",
+      "source": "GitHub Issues",
+      "publishedAt": "2026-12-17T11:09:49Z",
+      "summary": "确认 Desktop 内置浏览器近期已封锁在 claude.ai 上点击、输入及执行 JS（12 月 10 日仍可运行）。",
+      "tags": [
+        "GitHub Issue",
+        "Desktop",
+        "Browser",
+        "Bug"
+      ]
+    },
+    {
+      "title": "claude-code #118198: Built-in browser refuses claude.ai without falling back to Chrome",
+      "url": "https://github.com/anthropics/claude-code/issues/118198",
+      "source": "GitHub Issues",
+      "publishedAt": "2026-12-17T14:59:38Z",
+      "summary": "内置浏览器拦截 claude.ai 后 Claude 直接判为受限并交还任务，未尝试已连接的 Claude in Chrome 扩展。",
+      "tags": [
+        "GitHub Issue",
+        "Desktop",
+        "Chrome",
+        "Bug"
+      ]
+    },
+    {
+      "title": "claude-code #118168: Desktop (macOS) permission-mode picker missing in Code tab",
+      "url": "https://github.com/anthropics/claude-code/issues/118168",
+      "source": "GitHub Issues",
+      "publishedAt": "2026-12-17T13:20:00Z",
+      "summary": "macOS 版 Claude Desktop Code 标签页更新后丢失权限模式选择器，已授权条件下仍无法切到 Bypass permissions。",
+      "tags": [
+        "GitHub Issue",
+        "Desktop",
+        "macOS",
+        "Bug"
+      ]
+    },
+    {
+      "title": "claude-code #118165: [VS Code] statusLine is never executed in extension panel",
+      "url": "https://github.com/anthropics/claude-code/issues/118165",
+      "source": "GitHub Issues",
+      "publishedAt": "2026-12-17T13:07:37Z",
+      "summary": "VS Code 扩展面板从不执行 settings.json 中的 statusLine 命令，导致无法读取 5h/7d rate_limits 数据。",
+      "tags": [
+        "GitHub Issue",
+        "VS Code",
+        "Bug"
+      ]
+    },
+    {
+      "title": "claude-code #118227: Haiku false positive bio safety flag on mosquito husbandry queries",
+      "url": "https://github.com/anthropics/claude-code/issues/118227",
+      "source": "GitHub Issues",
+      "publishedAt": "2026-12-17T16:59:54Z",
+      "summary": "大学研究团队反馈 Haiku 误判常规蚊虫饲养研究为生物安全风险，且合法研究用例审批申请长期积压未复核。",
+      "tags": [
+        "GitHub Issue",
+        "Safeguards",
+        "Healthcare"
+      ]
+    },
+    {
+      "title": "claude-code #118149: Make /buddy available on Team plans",
+      "url": "https://github.com/anthropics/claude-code/issues/118149",
+      "source": "GitHub Issues",
+      "publishedAt": "2026-12-17T12:15:05Z",
+      "summary": "Team 席位用户联合请求在组织管理员开关控制下向 Team/Enterprise 开放 /buddy 伙伴功能。",
+      "tags": [
+        "GitHub Issue",
+        "Feature"
+      ]
+    },
+    {
+      "title": "claude-code #118323: Opt-in setting for /clear to clear terminal scrollback like Codex CLI",
+      "url": "https://github.com/anthropics/claude-code/issues/118323",
+      "source": "GitHub Issues",
+      "publishedAt": "2026-12-17T23:58:36Z",
+      "summary": "参照 Codex CLI 请求为 /clear 提供可选配置，一并清空终端滚屏历史（4 反应）。",
+      "tags": [
+        "GitHub Issue",
+        "Feature",
+        "Codex"
+      ]
+    },
+    {
+      "title": "claude-code #116934: Tool results 3-7x larger since VS Code 2.1.346 (Dec 18 update)",
+      "url": "https://github.com/anthropics/claude-code/issues/116934",
+      "source": "GitHub Issues",
+      "publishedAt": "2026-12-18T01:06:17Z",
+      "summary": "工具结果体积与上下文膨胀持续跟进更新，累计达 56 反应与 18 条评论。",
+      "tags": [
+        "GitHub Issue",
+        "VS Code",
+        "Bug"
+      ]
+    },
+    {
+      "title": "claude-code #114233: Claude in Chrome blocks all of amazon.com (Dec 17 update)",
+      "url": "https://github.com/anthropics/claude-code/issues/114233",
+      "source": "GitHub Issues",
+      "publishedAt": "2026-12-17T23:24:14Z",
+      "summary": "Claude in Chrome 全站封杀 amazon.com 仍持续引发大量开发者跟帖投诉（累计 391 反应、255 评论）。",
+      "tags": [
+        "GitHub Issue",
+        "Chrome",
+        "Bug"
+      ]
+    },
+    {
+      "title": "Claude Conjectures (HN #50938868)",
+      "url": "https://news.ycombinator.com/item?id=50938868",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-17",
+      "summary": "503 分、293 评论：技术圈肯定 VIA-align 性能提升并热议“数据中心里的天才”与物理湿实验瓶颈及生物安全边界。",
+      "tags": [
+        "Hacker News",
+        "Science",
+        "口碑"
+      ]
+    },
+    {
+      "title": "Condemn Alpöge and Anthropic's anti-scientific behavior (HN #50930674)",
+      "url": "https://news.ycombinator.com/item?id=50930674",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-17",
+      "summary": "315 分、337 评论：数学与技术社区围绕 Anthropic 团队丢出千万行混淆 Lean 证明是否损害科学可理解性展开激辩。",
+      "tags": [
+        "Hacker News",
+        "Hate",
+        "Science"
+      ]
+    },
+    {
+      "title": "Condemn Alpöge and Anthropic's anti-scientific behavior",
+      "url": "https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/",
+      "source": "Proofs and Prompts",
+      "publishedAt": "2026-12-16",
+      "summary": "UConn 数学教授发布公开抗议信，批评 Alpöge 与 Anthropic 竞速发布 1,450 万行故意混淆命名的 Lean 代码而拒不解释证明思路。",
+      "tags": [
+        "学术批评",
+        "Hate",
+        "Science"
+      ]
+    },
+    {
+      "title": "Claude generated tens of thousands of potential biological discoveries (r/ClaudeAI)",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yn98d5/claude_generated_tens_of_thousands_of_potential/",
+      "source": "Reddit r/ClaudeAI",
+      "publishedAt": "2026-12-17",
+      "summary": "1.1K 赞、147 评论：高赞情绪高度讽刺——用户质疑付费算力被挪去跑内部生物发现同时削弱外部模型与封堵生信提问。",
+      "tags": [
+        "Reddit",
+        "Hate",
+        "Claude Conjectures"
+      ]
+    },
+    {
+      "title": "Talk instead of type with Claude in more apps and languages (r/ClaudeAI)",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1ynej1c/talk_instead_of_type_with_claude_in_more_apps_and/",
+      "source": "Reddit r/ClaudeAI",
+      "publishedAt": "2026-12-17",
+      "summary": "94 赞、58 评：官方帖获无障碍用户和拟退订 Wispr Flow 者肯定，但评论主调催更 Opus 5.6 并抱怨勿只发 Beta 功能。",
+      "tags": [
+        "Reddit",
+        "Quick Write",
+        "口碑"
+      ]
+    },
+    {
+      "title": "Claude Sheets is now generally available (r/ClaudeAI)",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yniib2/claude_sheets_is_now_generally_available/",
+      "source": "Reddit r/ClaudeAI",
+      "publishedAt": "2026-12-18",
+      "summary": "Anthropic 官方发布的 Claude Sheets GA 公告帖互动冷清，仅获 3 赞 2 评。",
+      "tags": [
+        "Reddit",
+        "Claude Sheets"
+      ]
+    },
+    {
+      "title": "Vibe hardware is real now: I ported all of KiCad 10 to Rust (r/ClaudeCode)",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yng8tf/vibe_hardware_is_real_now_i_ported_all_of_kicad/",
+      "source": "Reddit r/ClaudeCode",
+      "publishedAt": "2026-12-17",
+      "summary": "131 赞、20 评：用 Opus 5.5 协同 Sonnet 5.5 子代理 1 个月构建 Rust 版 KiCad（Kelvin），DRC 提速 21 倍并省 56.3% token。",
+      "tags": [
+        "Reddit",
+        "Love",
+        "Hardware"
+      ]
+    },
+    {
+      "title": "hridaya423/kelvin",
+      "url": "https://github.com/hridaya423/kelvin",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T22:55:18Z",
+      "summary": "GPL-3.0 开源 Rust 移植版 KiCad 10（53 星），提供 4 工具精简 MCP 接口供 Claude Code 实时编辑 PCB 与查验 DRC。",
+      "tags": [
+        "GitHub",
+        "Open Source",
+        "Love"
+      ]
+    },
+    {
+      "title": "maxymlyskov/falsify",
+      "url": "https://github.com/maxymlyskov/falsify",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17",
+      "summary": "r/ClaudeCode 分享的开源 MIT 验证插件，在开 PR 前串联确定性门禁与独立对抗 QA 子代理阻断假阳性测试。",
+      "tags": [
+        "GitHub",
+        "Open Source",
+        "Claude Code",
+        "Love"
+      ]
+    },
+    {
+      "title": "ZOUKSH101/graph-vader",
+      "url": "https://github.com/ZOUKSH101/graph-vader",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T15:54:51Z",
+      "summary": "r/ClaudeCode 开源自托管 MCP 知识图谱服务端，在 Claude、Codex 与 ChatGPT 间共享决策与纠错记忆。",
+      "tags": [
+        "GitHub",
+        "Open Source",
+        "MCP",
+        "Love"
+      ]
+    },
+    {
+      "title": "mirakoz/ChargeSurf",
+      "url": "https://github.com/mirakoz/ChargeSurf",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17T21:06:26Z",
+      "summary": "r/ClaudeCode 实战案例：用第二套全新上下文 Claude 审查第一套生成代码，在硬件风扇控制中发现 10 个真实致命缺陷。",
+      "tags": [
+        "GitHub",
+        "Open Source",
+        "Claude Code",
+        "Love"
+      ]
+    },
+    {
+      "title": "Claude became unrecognizably lazy and dumb (r/ClaudeCode)",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1ylw1gw/claude_became_unrecognizably_lazy_and_dumb/",
+      "source": "Reddit r/ClaudeCode",
+      "publishedAt": "2026-12-17",
+      "summary": "188 赞、76 评：Ultra/Max 用户痛批 Opus 5.5 与 Fable 5.2 中途停工、自动记忆 80% 冗余及部分用户迁移 Astra 6.3/Neon。",
+      "tags": [
+        "Reddit",
+        "Hate",
+        "Opus 5.5",
+        "Fable 5.2"
+      ]
+    },
+    {
+      "title": "Got flagged for reasoning_extraction for asking Claude to analyze my own transcripts",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yni9wg/got_flagged_for_reasoning_extraction_for_asking/",
+      "source": "Reddit r/ClaudeCode",
+      "publishedAt": "2026-12-18",
+      "summary": "8 赞、8 评：用户让 Claude Code 读取本地自身会话日志排查分歧即遭 reasoning_extraction 拦截，引发强烈反感。",
+      "tags": [
+        "Reddit",
+        "Hate",
+        "Safeguards"
+      ]
+    },
+    {
+      "title": "Claude Desktop Quick Write Beta hotkey issue (r/claude)",
+      "url": "https://www.reddit.com/r/claude/comments/1yncc2k/claude_desktop_quick_write_beta_hotkey_issue/",
+      "source": "Reddit r/claude",
+      "publishedAt": "2026-12-17",
+      "summary": "反馈 Quick Write 强绑右 Ctrl 且不允许自定义改键，导致缺少右 Ctrl 的现代笔记本无法开箱使用。",
+      "tags": [
+        "Reddit",
+        "Hate",
+        "Quick Write"
+      ]
+    },
+    {
+      "title": "Introducing Claude Conjectures (r/technology)",
+      "url": "https://www.reddit.com/r/technology/comments/1yn9gtz/introducing_claude_conjectures/",
+      "source": "Reddit r/technology",
+      "publishedAt": "2026-12-17",
+      "summary": "3.5K 赞、581 评：主流科技区围绕通用 LLM vs 专用生物模型及 AI 自动化湿实验前景展开热议。",
+      "tags": [
+        "Reddit",
+        "Science",
+        "口碑"
+      ]
+    },
+    {
+      "title": "Anthropic has unveiled Claude Conjectures (r/singularity)",
+      "url": "https://www.reddit.com/r/singularity/comments/1yna561/anthropic_has_unveiled_claude_conjectures_after/",
+      "source": "Reddit r/singularity",
+      "publishedAt": "2026-12-17",
+      "summary": "跨区转引原帖获 976 赞、204 评（本区 33 赞、31 评），既肯定百万资助推动外部验证也担忧 AI 湿实验医疗责任归属。",
+      "tags": [
+        "Reddit",
+        "Science",
+        "口碑"
+      ]
+    },
+    {
+      "title": "CLAUDE CONJECTURES: 12 Things to Know BEFORE Applying",
+      "url": "https://www.youtube.com/watch?v=wCXixnW3W_g",
+      "source": "YouTube",
+      "publishedAt": "2026-12-17",
+      "summary": "视频解析 Claude Conjectures 申请细则、$120K 现金 + $100K 额度构成、mgdb 接入及仅限学术/非营利资格要求。",
+      "tags": [
+        "YouTube",
+        "Claude Conjectures"
+      ]
+    },
+    {
+      "title": "Claude Fable 5.5 Is Coming Soon?! Fable 5.5 vs GPT-6.3",
+      "url": "https://www.youtube.com/watch?v=GlAqpbc1AqE",
+      "source": "YouTube",
+      "publishedAt": "2026-12-17",
+      "summary": "创作者依据非官方 effort 返回值测试猜测 Fable 5.5 将在两周内上线（属未经官方证实传闻，列观察池）。",
+      "tags": [
+        "YouTube",
+        "观察池",
+        "未证实传闻"
+      ]
+    },
+    {
+      "title": "GPT-6.3 Astra vs Claude Fable 5.5: Only One Side Exists",
+      "url": "https://www.orcarouter.ai/blog/gpt-6-3-astra-vs-claude-fable-5-5",
+      "source": "OrcaRouter",
+      "publishedAt": "2026-12-17",
+      "summary": "核查官方模型目录辟谣 Fable 5.5 并不存在，并列出 Artificial Analysis v5.0.2 中 Fable 5.2（65 分/$26.54）与 GPT-6.3 Astra（64 分/$6.13）实测对位。",
+      "tags": [
+        "评测对比",
+        "Models",
+        "OpenAI"
+      ]
+    },
+    {
+      "title": "openai/codex rust-v0.179.0",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+      "source": "GitHub openai/codex",
+      "publishedAt": "2026-12-17T22:51:58Z",
+      "summary": "竞品对照：OpenAI Codex 于 12 月 17 日发布 rust-v0.179.0 并合入托管 harness_v1 历史与远程插件对账提交。",
+      "tags": [
+        "竞品对比",
+        "Codex",
+        "GitHub"
+      ]
+    },
+    {
+      "title": "earendil-works/pi PR #13302",
+      "url": "https://github.com/earendil-works/pi/pull/13302",
+      "source": "GitHub earendil-works/pi",
+      "publishedAt": "2026-12-18T00:05:07Z",
+      "summary": "开源 Harness 对照：Pi 持续活跃合并模型模糊搜索排序、Windows pi-env 守护进程及图像源标注提交。",
+      "tags": [
+        "竞品对比",
+        "Open Source",
+        "Pi"
+      ]
+    },
+    {
+      "title": "deepseek-ai/deepseek-harness dsh-v0.3.0-rc.4",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4",
+      "source": "GitHub deepseek-ai/deepseek-harness",
+      "publishedAt": "2026-12-17T11:51:53Z",
+      "summary": "开源 Harness 对照：DeepSeek Harness 发布 dsh-v0.3.0-rc.4 并合入 Antigravity MCP 连接器导入功能。",
+      "tags": [
+        "竞品对比",
+        "Open Source",
+        "DeepSeek Harness"
+      ]
+    }
+  ]
+}

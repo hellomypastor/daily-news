@@ -1,0 +1,894 @@
+{
+  "slug": "open-source",
+  "order": 30,
+  "title": "今日 AI / Agent 开源项目与技术博客精选",
+  "description": "经过时效验证的 AI、Agent、LLM 开源项目、技术博客与研究精选。",
+  "tags": [
+    "AI",
+    "Agent",
+    "Open Source",
+    "LLM"
+  ],
+  "updatedAt": "2026-12-18T11:05:00+08:00",
+  "image": {
+    "url": "https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/Desktop_blog_banner_updated.original.jpg",
+    "alt": "Google LiteRT 桌面端 Gemma 4 硬件加速器发布横幅",
+    "sourceUrl": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+    "caption": "Google AI Edge LiteRT 联合 NVIDIA TensorRT RTX、Apple Core AI 与 Intel OpenVINO 加速桌面端 Gemma 4 推理（2026-12-17）"
+  },
+  "scan": {
+    "checkedSources": [
+      "https://github.com/cline/cline",
+      "https://cline.bot/",
+      "https://cline.bot/blog",
+      "https://docs.cline.bot/joining-replit",
+      "https://github.com/earendil-works/pi",
+      "https://pi.dev/changelog",
+      "https://github.com/deepseek-ai/deepseek-harness",
+      "https://api-docs.deepseek.com/updates/",
+      "https://github.com/anomalyco/opencode",
+      "https://opencode.ai/changelog",
+      "https://github.com/Aider-AI/aider",
+      "https://github.com/continuedev/continue",
+      "https://github.com/RooCodeInc/Roo-Code",
+      "https://github.com/openai/codex",
+      "https://github.com/QwenLM/qwen-code",
+      "https://github.com/google-gemini/gemini-cli",
+      "https://github.com/OpenHands/OpenHands",
+      "https://github.com/harbor-framework/harbor",
+      "https://github.com/aaif-goose/goose",
+      "https://github.com/can1357/oh-my-pi",
+      "https://github.com/pydantic/pydantic-ai",
+      "https://github.com/NousResearch/hermes-agent",
+      "https://github.com/langchain-ai/deepagents",
+      "https://github.com/openclaw/openclaw",
+      "https://github.com/zed-industries/zed",
+      "https://github.com/SakanaAI/SakanaCode",
+      "https://github.com/mksglu/context-mode",
+      "https://github.com/truefoundry/trueforge",
+      "https://github.com/AgnesAI-Labs/agnes-harness",
+      "https://news.ycombinator.com/front",
+      "https://news.ycombinator.com/best?h=24",
+      "https://news.ycombinator.com/show",
+      "https://github.com/trending",
+      "https://github.com/trending/python",
+      "https://github.com/trending/typescript",
+      "https://github.com/trending/rust",
+      "https://arxiv.org/list/cs.AI/new",
+      "https://arxiv.org/list/cs.LG/new",
+      "https://arxiv.org/list/cs.CL/new",
+      "https://arxiv.org/list/cs.SE/new",
+      "https://huggingface.co/papers/date/2026-12-17",
+      "https://huggingface.co/blog",
+      "https://simonwillison.net/2026/Dec/17/",
+      "https://vllm.ai/blog",
+      "https://developers.googleblog.com/",
+      "https://blog.cloudflare.com/",
+      "https://github.com/ggml-org/llama.cpp",
+      "https://github.com/vllm-project/vllm",
+      "https://github.com/sgl-project/sglang"
+    ],
+    "failedSources": [
+      "https://news.ycombinator.com/newest (页面访问受工具限制，已通过 /front、/best?h=24、/show 与搜索回补)",
+      "https://hn.algolia.com/api/v1/search (沙箱网络白名单限制 DNS 解析，已通过 web 搜索与 browse 回补)",
+      "https://huggingface.co/papers/date/2026-12-18 (截至采集时间尚无独立页面，已核查 /papers/date/2026-12-17 与 arXiv 最新列表)",
+      "https://roocode.com/ (浏览器抓取无返回，已通过官方 GitHub RooCodeInc/Roo-Code 核实归档与停更状态)"
+    ],
+    "candidateCount": 82,
+    "secondPass": true
+  },
+  "content": "## 概览\n\n过去 24 小时（截至 Asia/Shanghai `2026-12-18 11:00`，重点增量覆盖 `2026-12-17T03:00:00Z` 之后的新发布与讨论），AI / Agent 开源生态在 **Coding Agent 客户端重构、轨迹驱动 Harness 调优、本地推理硬件后端** 与 **Prompt Cache 成本治理** 四个方向出现集中突破：\n\n1. **Harness 客户端与沙箱大步重构**：OpenCode 在 `v2.6.0`–`v2.6.3` 正式移除 Electron，以 Rust + **Rune** 与原生 Ghostty-VT 交付桌面端及 Wasm JSPI Web UI，并默认开启两级子代理嵌套；Hugging Face 基于 2.4 TB 榜单个案轨迹开源 400 行 Pi 插件 **Oppi**，仅微调四项工具输出与精简提示词便将 Pi 的综合解决率从 `50.4%` 拉升至 `53.6%`；Codex `rust-v0.179.0`、Qwen Code `v0.30.6`、OpenHands `v1.55.0`、Harbor `v0.29.0` 与 Goose `v1.64.0` 亦密集补齐脱沙箱二次确认、上下文压缩阈值与 ATIF v2 演进。\n2. **推理栈与路由实战数据密集公开**：Google AI Edge 为 LiteRT 引入 NVIDIA TensorRT RTX 1.7、Apple Core AI 与 Intel OpenVINO 桌面加速后端（RTX 5080 上 Gemma 4 26B-A4B 预填充 `1.6x`、解码 `1.4x` 快于 llama.cpp）；NVIDIA Nemotron 3.5 Decision 单向交接与 IBM Granite Switch 4.1.2 分别给出生产级模型路由降本数字；Cloudflare 与 Adaption 借助 AutoScientist 对 SGLang 调参，2 次试验即在 8×B200 上实现单用户推理最高 `73%` 提速；vLLM 团队与 Ai2 则分别披露了 TikTok OneTrans 服务架构、MI355X Roofline 排障及 Molmo 3 适配 vLLM-Omni 的工程代价。\n3. **学术界聚焦缓存账单与自演进 Harness**：`arXiv:2612.25352`（Frames）对 20.6 万次模型调用的审计表明，即便缓存命中率高达 `89.9%`，`9.3%` 的缓存写入仍吞噬 `54%–68%` 的输入开销；`Online Context Distillation`、`JevAgent`、`NavRSI`、`RoVeRSI` 与 `AuraWorld` 也进一步将“单步决策头”“推理期在线微调”与“防噪自改进 Harness”推进至可验证阶段。\n\n---\n\n## Coding Agent / Harness 雷达\n\n### Tier 1 必检（逐一核实仓库、Release 与官网日志）\n\n- **Cline (`cline/cline`)**：截至 `2026-12-18T03:00Z` **无新增**。最新 Release 仍为 `v4.1.30`（`2026-12-16T20:55:44Z`），最近提交停留在 `2026-12-16T19:26Z`；`cline.bot` 与 `cline.bot/blog`、`docs.cline.bot/joining-replit` 均未发布新文章或新版本（不重复收录昨日基线条目）。\n- **Pi Coding Agent (`earendil-works/pi`，原 `badlogic/pi-mono`)**：`pi.dev/changelog` 与正式 Release 仍停留在 `v1.10.0`（`2026-12-11`），但 `main` 分支持续落地 `p4` 架构提交——截至 `2026-12-18T03:00:05Z`，提交 [`d7fdb6f`] 为 Changes 面板增加隐藏后保活状态（`keepMounted`），[`2f5b9b2`](https://github.com/earendil-works/pi/commit/2f5b9b232ba0e1fc7d0669979dd67c27c81acd02)（`2026-12-18T02:50:36Z`）将 docs、terminal、review 工具收归 `pi__docs__tools__list` 等 kind 命名空间并与 MCP server、`ownNamespace` 隔离。外部生态出现重大进展：Hugging Face 围绕 Pi `1.2.0` 发布 400 行扩展 **Oppi**（详见亮点）。\n- **DeepSeek Harness / DSH (`deepseek-ai/deepseek-harness`)**：`2026-12-17T11:51:53Z` 发布预发行版 **`dsh-v0.3.0-rc.4`**（https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4 ），优化 Bash 工具在省略 `description` 参数时的调用兼容性；`api-docs.deepseek.com/updates/` 最新动态仍为 `2026-12-14` 的 DeepSeek-V4.1-Flash。社区方面，Show HN 推出 MIT 开源套件 [`lukstei/dsh-plugins`](https://github.com/lukstei/dsh-plugins/releases/tag/v0.3.0-rc.2.2)（`v0.3.0-rc.2.2`，`2026-12-17T22:26:39Z`），提供看板、Sidecar 工作区、Git 评审与 YAML 定时工作流。\n\n### Tier 2 必检\n\n- **OpenCode (`anomalyco/opencode`)**：**重大发布**。`2026-12-17` 连续推送 [`v2.6.0`](https://opencode.ai/changelog/v2.6.0)（`08:44:52Z`）、`v2.6.1`（`12:59:06Z`）与 [`v2.6.3`](https://github.com/anomalyco/opencode/releases/tag/v2.6.3)（`20:43:56Z`），以 Rust 原生 Rune + Ghostty-VT 替换 Electron，并引入 Psychoscript GUI 插件与两级子代理默认嵌套；`dev` 分支在 `2026-12-18T02:35Z` 已进一步将 GUI Plugin SDK 推进到 `1.22`。\n- **Aider (`Aider-AI/aider`)**：**无新增**。最新 Release 仍为 `v0.86.0`（`2025-08-09`），最后提交时间为 `2026-05-22`。\n- **Continue (`continuedev/continue`)**：**无新增**。最新 Release 仍为 `v2.1.0-vscode`（`2026-06-19`），最后主分支提交为 `2026-07-21`。\n- **Roo Code (`RooCodeInc/Roo-Code`)**：仓库自 `2026-05-15`（`v3.54.0`）起处于官方只读归档停更状态，**无新增**（未采用任何非官方 fork 替代）。\n\n### 外围活跃 Harness 实质更新矩阵\n\n| 项目 | 最新版本 / 提交（UTC） | 核心技术变化（Agent Loop / 权限沙箱 / 上下文 / MCP 与多代理） | 来源链接 |\n| --- | --- | --- | --- |\n| **OpenAI Codex** | `rust-v0.179.0` (`2026-12-17T22:51Z`) | 脱沙箱重试强制二次审批（`#67933`）、保护穿透软链接的只读沙箱边界（`#68036`）、`/mcp login` 自动补全；`main` 新增 `harness_v1` 托管历史/笔记与远程插件两阶段对账 | https://github.com/openai/codex/releases/tag/rust-v0.179.0 |\n| **Qwen Code** | `v0.30.6` (`2026-12-17T17:30Z`) | 上下文环形面板新增快照/详情与百分比化 `context.autoCompactThreshold`（默认 `85%`）、结构化 `!` Shell 卡片、`SubSessions` 批量跟进视图与 24h Daemon 图表 | https://github.com/QwenLM/qwen-code/releases/tag/v0.30.6 |\n| **Gemini CLI** | `v0.76.0-nightly.20261218` (`2026-12-18T01:11Z`) | MCP 发现失败快速熔断与独立超时（`#30835`）、按 JSON 转义 UTF-8 字节实施工具输出上限（`#30893`）、Browser Agent 支持 `settings.json` 覆盖、修复带端口镜像仓名推导容器名（`#30909`） | https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf |\n| **OpenHands** | `v1.55.0` (`2026-12-18T02:51Z`) | 支持通过 session key 驱动 DigitalOcean 会话（`#18707`）、一次性链接/二维码设备配对（`#18711`）、组织内分享与复现不可复用沙箱的新建提示 | https://github.com/OpenHands/OpenHands/releases/tag/v1.55.0 |\n| **Harbor** | `v0.29.0` (`2026-12-17T19:19Z`) | 新增 `harbor hub collection` CLI、托管推理计费选项、匹配 OpenHands SDK 观察与工具调用；发布后主干已上线 **ATIF v2 过渡计划**（`#4896`/`#4903`） | https://github.com/harbor-framework/harbor/releases/tag/v0.29.0 |\n| **Goose** | `v1.64.0` (`2026-12-17T17:58Z`) | 向 `PostToolUse` hook 透传工具结果与报错（`#13624`）、基于 `models.dev` 统一供应商目录（`#14122`）、修复 DeepSeek 关闭思考模式标记（`#14258`） | https://github.com/aaif-goose/goose/releases/tag/v1.64.0 |\n| **Oh-My-Pi** | `v19.8.1` (`2026-12-18T02:39Z`) | `v19.8.0` 新增 `/v1/systemone` 决策端点、WAV/MP3 音频附件与 WebSocket 增量隧道；`v19.8.1` 隔离 xAI 根级 `anyOf`/`oneOf` 工具 schema 以防整轮 HTTP 400（`#23308`）并修复 Antigravity steering 超时 | https://github.com/can1357/oh-my-pi/releases/tag/v19.8.1 |\n| **OpenClaw** | `v2026.12.14` (`2026-12-17T07:45Z`) | 包含 177 次提交、104 个 PR 的稳定版发布，提供标准说明与面向 AI Agent 的纯 Markdown 变更日志，主干最新加入群组电话工具权限边界与 llama-cpp HF URI 识别 | https://github.com/openclaw/openclaw/releases/tag/v2026.12.14 |\n| **Hermes Agent** | `canary.20261217T064500Z-v1.0.6` | 修复本地模型空闲卸载后建议重读问题与管理配置下的定时任务边界（`#172225`） | https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261217T064500Z-v1.0.6 |\n| **Pydantic AI** | `main` `d4f7fcf` (`2026-12-17T21:32Z`) | 在 `NativeCompaction` 发送历史前先渲染 instruction state（`#18548`），并将 `SubAgentWorker` 权限范围下沉至 `WrapperCapability` | https://github.com/pydantic/pydantic-ai/commit/d4f7fcfd35a3fedc9d68b24e07f790359f564747 |\n| **LangChain DeepAgents** | `langchain-quickjs==0.4.3` (`2026-12-17T23:44Z`) | 发布 `deepagents-code==0.2.27` 与 QuickJS 沙箱 `0.4.3`，主干默认停止截短 `write_file`/`edit_file` 参数并拒绝含 NUL 字符的路径（`#8122`） | https://github.com/langchain-ai/deepagents/releases/tag/langchain-quickjs%3D%3D0.4.3 |\n| **Zed** | `main` `729ff57` (`2026-12-17T11:49Z`) | 防止协作模式中项目自定 MCP Server 在访客端执行（`#68319`），并补充 `sandbox_linux` 文档与测试（`#68344`） | https://github.com/zed-industries/zed/commit/729ff577c89b4a54253cd8cde5fa253e7a0c6c88 |\n| **SakanaCode** | `main` `a11bcdf` (`2026-12-17T12:42Z`) | 支持在 Windows 下将受限 PowerShell 命令放入微软 MXC 沙箱运行（`#43`） | https://github.com/SakanaAI/SakanaCode/commit/a11bcdf87d91d5454ab460d6e5e61127fdc0dabd |\n| **TrueForge** | `@truefoundry/trueforge@0.190.0` (`2026-12-17T14:08Z`) | 为 Code Mode 脚本内嵌工具调用引入人工审批卡片（`CODE_MODE_APPROVALS_ENABLED`），新增 `update_artifact` 与共享产物角色权限，默认清空 SRT 沙箱危险环境变量（`LD_*`/`BASH_ENV`） | https://github.com/truefoundry/trueforge/releases/tag/%40truefoundry/trueforge%400.190.0 |\n\n---\n\n## 已验证亮点\n\n### 1. OpenCode v2.6.0–v2.6.3 正式告别 Electron：Rust 原生 Rune 客户端与两级子代理\n- **是什么**：OpenCode 在 `2026-12-17` 推出重大架构版本 `v2.6.0`（同日快速跟进 `v2.6.1` 与 `v2.6.3` 修复导航与代理凭据问题），全面放弃 Electron + SolidJS，将桌面端与内嵌 Web UI 迁移至自研 Rust UI 运行时 **Rune** 与原生 Ghostty-VT 终端；官方称桌面端可低至 Windows 任务管理器 `40 MB CPU / 90 MB GPU` 内存占用，安装包体积缩减最多 `40%`，交互速度提升最高 `100×`（Embedded Web UI 需 Chrome 137+ 等支持 Wasm JSPI 的现代浏览器）。\n- **核心技术细节**：新增基于零构建 `.js` + `plugin.toml` 的实验性 **Psychoscript** GUI 插件及 `--plugin-hot` 热重载；上下文压缩策略对齐上游模型商默认值（1M 上下文 Claude 模型统一在 `432k` 封顶并在约 `367.2k` 触发自动压缩，OpenAI API 直连 GPT-6.1+ Sol/Terra 按 Codex 封顶 `500k`）；默认开放 **2 级子代理嵌套**、`<server>:<skill>` MCP 技能发现、无 Cookie 的 `/#pair=<code>` 配对鉴权，以及跨域媒体重定向剥离自定义请求头安全修复（`#70088`）。\n- **为什么重要**：作为开源 Coding Agent 客户端代表，OpenCode 的原生 Rust + Wasm JSPI 重写迅速点燃了 HN 关于“AI 降本 Rust 前端开发以对抗内存膨胀”的大规模讨论。\n- **来源与状态**：OpenCode 官方 Changelog（`2026-12-17`）｜https://opencode.ai/changelog/v2.6.0 ｜ https://github.com/anomalyco/opencode/releases/tag/v2.6.3\n\n### 2. Hugging Face 发布 Oppi：基于 2.4 TB 轨迹挖掘的 400 行 Pi 插件跻身榜首\n- **是什么**：Hugging Face `harness-hub` 团队于 `2026-12-17` 公开了约 2.4 TB（超过 15 万条运行轨迹）的评测轨迹库与可编程 API 空间 `Trajectory Analyser`，并据此打造了面向 Pi `1.2.0` 的 400 行单文件插件 **Oppi**（MIT 级扩展，`pi -e git:github.com/huggingface/oppi`）。\n- **量化证据与方法**：在完全不改模型与底座权重的前提下，Oppi 仅替换 Pi 的系统提示词（由 ~1,480 tokens 压缩至 ~820 tokens 总固定开销）及 `bash`/`read`/`edit`/`write` 四项工具返回格式——默认 `300s` 超时且超时仅杀前台保留后台服务、长输出保留 `1/3` 头部与 `2/3` 尾部并落盘供 grep、折叠进度条、为图片附加文件名、`edit` 返回带行号 diff 替代空洞 `\"success\"`、兼容常见参数别名——便让 Pi 在 Terminal-Bench 2.1 + DeepSWE v1.1 五款基准模型平均解决率从 **`50.4%` 跃升至 `53.6%`（`+3.2` 个百分点）**，在官方默认榜单排名从并列第 5 升至与 OpenHands SDK 并列第 1（作者也诚实提示 Oppi 基于同套任务失败轨迹设计，存在一定非盲测先验）。\n- **为什么重要**：实证量化了工具报错、退出机制与 Diff 反馈等“纯粹 Harness 工程”对模型最终得分的决定性杠杆，并开放 SQL/Grep API 供其他 Harness 排查诸如“会话结束意外杀掉持久化服务”等隐蔽失分项。\n- **来源与状态**：Hugging Face 博客 & GitHub（`2026-12-17`）｜https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har ｜ https://github.com/huggingface/oppi\n\n### 3. Google LiteRT 桌面加速后端实测：RTX 5080 上 Gemma 4 预填充 1.6×、解码 1.4× 超越 llama.cpp\n- **是什么**：Google AI Edge 于 `2026-12-17` 为跨平台推理运行时 **LiteRT** 新增三款桌面硬件原生加速后端：NVIDIA **TensorRT RTX 1.7**、Apple **Core AI**（Apple Neural Engine）与 Intel **OpenVINO™**（Core Ultra Series 3 NPU），开发者无需修改上层调用即可运行离线桌面与编程助手模型。\n- **关键指标**：在 16 GB 显存的 NVIDIA GeForce RTX 5080（Windows 11，FP16 KV cache）上运行 Gemma 4 26B-A4B（64k 上下文，对比 `llama.cpp v1.1.1`），TensorRT RTX 1.7 将预填充吞吐推至 `7,157 tokens/s`（首字延迟从 `15.1s` 降至 `9.0s`，`1.6x` 加速），解码由 `108.2` 提升至 `159.8 tokens/s`（`1.4x`），并通过 CUDA host-mapped 溢出支持单卡 `256k` 上下文，现已作为可选项集成至 **Antigravity SDK**；在 MacBook Pro M4 Pro 上运行 Gemma 4 E2B（16k 长文摘要），Apple Neural Engine 较默认 Metal GPU 后端提速 `1.5x` 且能耗降低 `13.2x`；在 Intel Core Ultra 9 386H 上跑 Gemma 4 12B（32,640 tokens），OpenVINO NPU 解码较核显 WebGPU 快约 `1.30x` 且单 token SoC 能耗减半。\n- **来源与状态**：Google Developers Blog（`2026-12-17`）｜https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/\n\n### 4. 单向交接与模块路由双路线：NVIDIA Nemotron 3.5 Decision 与 IBM Granite Switch 4.1.2\n- **是什么**：同日两家大厂不约而同发布面向 Agent 运行时的轻量决策路由适配器更新——NVIDIA 公布在 Switchyard 中微调 `NVIDIA-Nemotron-3.5-Decision-8B-BF16` 做 **单向模型交接（Model Handoff）** 的实战结果；IBM 发布 **Granite Switch 4.1.2**（8B/30B），同时开放作为 MCP Server 给闭源前沿模型调用。\n- **关键数字**：NVIDIA 用老师模型在 1,727 条编码轨迹上标注最早安全交接轮次（`READY` / `NOT_READY`），LoRA 微调后验证准确率从 `76.00%` 升至 `86.95%`；在 Terminal-Bench 2.1（89 题）上以相同解题率水平（平均 70 题 vs 强模型独跑 69 题）将执行侧 API 开销压低 **`44.2%`**（每遍 `$51.58` 降至 `$28.79`），在 DeepSWE 1.1（阈值 `0.9`）上将 `72.9%` 编码请求转交高效模型、成本节省 `39.0%`（解题率 `66.08%` vs `69.03%`）。IBM Granite Switch 4.1.2 则重训 Decision 适配器（Jev Decision Index：30B LoRA 由 `53.8` 升至 `67.6`，8B 由 `48.2` 升至 `64.4`），对接 vLLM `/v1/systemone` 端点并在 AskIBM（日均 2 万会话）中用共享 prompt cache 的三适配器 8B 模型把路由中位延迟从 Claude Sonnet 5 的 `8.5s` 压到 **`3.65s`**（对 1,000 条未见真实对话一致率 `85%`），通过 MCP 暴露的澄清/幻觉检测适配器还让 Claude Opus 在 MT-RAG-UN 歧义题上的澄清率从 `31/78` 提升至 `67/78`。\n- **来源与状态**：NVIDIA / IBM on Hugging Face Blog（`2026-12-17`）｜https://huggingface.co/blog/nvidia/nemotron-decide-handoff ｜ https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2\n\n### 5. Cloudflare × Adaption AutoScientist 实战 SGLang 调优：2 次试验达标、提速最高 73%\n- **是什么**：Cloudflare 联合 Adaption Labs 于 `2026-12-16` 公布 **AutoScientist** 在单台 8×NVIDIA B200 服务器上自动化调优开源 **SGLang** 推理引擎配置的实验报告。\n- **可验证结果**：跨四款开源权重模型（8K 输入 / 1K 输出、并发最高 64 用户、严格约束 `p95 TTFT <= 8s` 与 `p95 端到端 <= 35s`），AutoScientist 相比默认 SGLang 参数将单用户生成速率提升 `33%–73%`（`DeepSeek-V3.2 +73%`、`GLM-5.3-Flash +62%`、`GLM-5.2 +50%`、`GLM-5.3 +33%`），且在未见过专家调优参数的情况下超越已公开专家配置 `5%–9%`（GLM-5.2 `59.5` vs `56.7 tok/s/user`；GLM-5.3 `66.2` vs `60.5 tok/s/user`）。在同模型、同工具与 10 次试验上限对照中，AutoScientist 仅用 **2 次试验**即满足全部 SLA 指标，而 OpenAI Codex CLI 需用满 10 次，OpenCode 与 Prime Agent 未能在 10 次内达标。\n- **来源与状态**：Adaption Labs × Cloudflare（`2026-12-16`）｜https://huggingface.co/blog/adaptionlabs/cloudflare-adaption-self-improving-intelligence\n\n### 6. vLLM 团队工程深水区复盘：TikTok OneTrans 生产服务架构与 AMD MI355X Roofline 排障\n- **是什么**：vLLM 官方博客连发两篇重磅一线系统复盘——TikTok 电商团队披露生成式推荐检索模型 **OneTrans** 基于 `vLLM-GR` 的在线部署实践（`2026-12-16`），vLLM 性能团队则详细剖析了在 8×AMD Instinct MI355X 上用 Roofline 模型戳穿“Profiler 假性归因 All-Reduce”的全过程（`2026-12-15`）。\n- **关键工程经验**：TikTok OneTrans 每次请求输入数千 token 并在 3 个语义 ID（SID）位置进行大束宽搜索返回约 1,000 个候选。团队通过 gRPC + Protobuf 二进制数组 + 零拷贝 NumPy 视图与同进程 EngineCore 调用将 H20 端到端延迟从 HTTP/JSON 的 `152 ms` 降至 `114 ms`；引入 LIFO 排队与截止期淘汰防雪崩；依托带边界的一致性哈希与**跨 GPU 共享主机内存逐层异步还原 KV**，4K 历史 batch=4 全命中延迟由 `103.83 ms` 降到 `37.75 ms`（结果缓存 + 前缀缓存合计省去 `55%–80%` Prefill）。另一篇在 `gpt-oss-120b`（W4A8 MoE）上的 `rocprof` 分析则证明：`7.81 ms` 的跨 rank 停顿并非网络带宽受限（实际通信时间仅数十微秒），真凶是相邻宿主负载扰动与不完整 HIP Graph 捕获及 AITER 内核调度错位；全部优化上游合入后，相对此前 MI355X 公开基线在 decode 密集负载最高提速 **`63%`**、prefill 最高 **`48%`**。\n- **来源与状态**：vLLM Blog（`2026-12-15`–`16`）｜https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving ｜ https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce\n\n### 7. Ai2 详解 Molmo 3 接入 vLLM-Omni：文本无关定位头的 Side-Channel 工程与“基建锁定”警告\n- **是什么**：Ai2 工程师 Christopher Clark 于 `2026-12-17` 撰文复盘将具备注意力指向（Pointing）和分割头的多模态模型 **Molmo 3** 移植到 `vLLM-Omni` 插件体系的完整链路（代码使用 Claude Opus 5.1–5.4 协同开发，并在此过程中定位了一个 vLLM 核心切分图像 token 破坏双向注意力的 Bug）。\n- **技术看点**：Molmo 3 并非用文本吐出坐标，而是由 `<|PATCH|>`/`<|SUBPATCH|>`/`<|LOCATION|>`/`<|MASK|>` 与图像块键做点积注意力和 RoPE 相对定位。为绕过 vLLM 严格分段的流水线限制而不 fork 主仓，插件在分词器层插入伪占位符编码位置 ID，在 `embed_multimodal` 中利用 bf16 base-256 拼接加宽张量夹带 ViT 特征与映射信息（从而兼容 vLLM 的多模态缓存），再借助 `vLLM-Omni` 的逐请求 `OmniOutput` 状态字典管理跨步推理和抢占重算。作者在文末尖锐指出**“基础设施锁定（Infrastructure lock-in）”**风险：当推理引擎围绕标准模型高度特化时，哪怕性能只加少量参数的新架构也会因适配成本过高而被迫退回主流形态的局部最优。\n- **来源与状态**：Ai2 on Hugging Face Blog（`2026-12-17`）｜https://huggingface.co/blog/allenai/molmo3-vllm\n\n### 8. Google Cloud 托管 Harbor 沙箱评测开放公开预览，同步对接 Harbor v0.29.0 与 ATIF v2\n- **是什么**：Google Developers Blog 于 `2026-12-16` 宣布在 Gemini 平台评测服务中正式开放 **托管 Harbor 沙箱评测**（Public Preview）；开源项目 **Harbor**（`harbor-framework/harbor`）亦在 `2026-12-17T19:19Z` 发布 **`v0.29.0`**，主干随即上线 **ATIF v2 过渡方案**（`#4896`/`#4903`）。\n- **关键实践**：Google 在博客中用 6 题多币种差旅报销任务演示了基于 Harbor 不可变数据集修订版（Revision 1 无 `SKILL.md` vs Revision 2 注入 `SKILL.md`）在 gVisor 隔离沙箱对 `antigravity-cli` 进行严格消融：不带 skill 时 36 次试验 0/6 全部失败且输入 token 暴增 `30×` 以上（30 次死磕搜规则直到 600s 超时）；挂载 `SKILL.md` 后两款模型全部跑出 `6/6`，且轨迹证明模型自主发现了技能文件。开源端 `Harbor v0.29.0` 则落地了 `harbor hub collection` 命令、内置支持 DeepSeek Harness 与 GitHub Copilot SDK 等 40+ Harness、以及对齐 OpenHands SDK 工具调用轨迹。\n- **来源与状态**：Google Developers Blog（`2026-12-16`）& GitHub（`2026-12-17`）｜https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/ ｜ https://github.com/harbor-framework/harbor/releases/tag/v0.29.0\n\n### 9. Coding Agent 安全与执行协议集体迭代：Codex、Qwen Code、Gemini CLI、Goose 与 Prison v1.0.0\n- **是什么**：过去 24 小时多个终端与云端编码框架密集更新执行边界与隔离机制，包括 **OpenAI Codex `rust-v0.179.0`**、**Qwen Code `v0.30.6`**、**Gemini CLI `v0.76.0-nightly.20261218`**、**Goose `v1.64.0`** 以及主打轻量级 per-project micro-VM 隔离的开源沙箱 **Prison `v1.0.0`**（`2026-12-17T15:15:45Z`，Apache-2.0）。\n- **技术要点**：Codex 强制“脱沙箱重试必须独立人工审批”（`#67933`）并封堵通过软链接逃逸只读目录限制的漏洞（`#68036`）；Qwen Code 在 UI 与核心层同步量化上下文压力（`85%` 压缩阈值设置）和无锁事件批处理；Gemini CLI 针对 JSON 转义后的真实 UTF-8 字节数限制工具输出体积（`#30893`），同时解决带端口私有镜像仓库的容器命名冲突；Goose 打通 `PostToolUse` 错误透传与 `models.dev` 统一清单；Prison `v1.0.0` 则把 Claude Code/Codex 等交互式编码工具直接关进支持 CIDR/端口出口过滤的每项目微虚拟机中。\n- **来源与状态**：各项目官方 Release（`2026-12-17`–`18`）｜https://github.com/gjazali/prison/releases/tag/v1.0.0\n\n### 10. 开发者生态与基础设施速递：Mojo v1.3.0、Datasette Paper、A2A 0.3.0 托管代理与 llama.cpp 前缀共享\n- **Mojo v1.3.0（`2026-12-17`）**：新增 `enum`、可携带数据的代数 `union` 与 `match/case` 解构、`guard` 提前返回语句、编译期检查的多类型 `except` 分支、Lambda 类型推导，以及标准库全面支持防止容器扩容悬垂引用的 **Interior Origin**（HN 讨论达 `104` 分）。｜https://mojolang.org/releases/v1.3.0/\n- **Simon Willison 开源生态（`2026-12-17`）**：Datasette Advent 第 17 天展示由 Alex Garcia 构建的插件 **Datasette Paper**（多人协同 Markdown 编辑并内嵌 SQLite 查询与 Leaflet 地图组件），同步发布面向 Datasette Agent 与 WebAssembly/Pyodide 的 `datasette-enrichments-re2 0.2a0` 与自打包轮子 `re2-pyodide`（让浏览器端 Datasette Lite 也可安全执行 RE2 正则清洗）。｜https://simonwillison.net/2026/Dec/17/\n- **Gemini Enterprise A2A 0.3.0 托管代理（`2026-12-17`）**：Google 发布指南说明外部系统（Slack/ServiceNow/其他 ADK 编排器）如何绕开 `v1 streamAssist` 交互确认阻塞，经由零改造的受控 **A2A 0.3.0 HTTP+JSON 代理**（`/v1/message:send`、`:stream`）在保留单 Agent IAM 权限边界的前提下实现无头远程调用。｜https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/\n- **`llama.cpp` 前缀槽位复用与服务模式（`2026-12-17`–`18`）**：合并 `#32358` 支持在 `llama-server` 跨槽位共享相同前缀 prompt（[`7de71dc`](https://github.com/ggml-org/llama.cpp/commit/7de71dc21235e82cec08abff967df6b1eec3c755)），并让 `llama serve` 进入 service mode（`#34350`）、新增 Mistral NemoChonk Nano/Flash 支持；同期 `vllm-project/vllm`（[`9c57e68`](https://github.com/vllm-project/vllm/commit/9c57e68c97abd6e5432533c9e3b5a623fd5d74c2)）继续完善 Rust Frontend 统计日志对齐，`sgl-project/sglang`（[`02f1f80`](https://github.com/sgl-project/sglang/commit/02f1f80b6a85f2b7f58dbaa91d488eaae3182bc5)）修复分离式部署下 retract 重连边界。\n\n---\n\n## GitHub Trending\n\n以下严格区分“榜单展示（仅按页面实时数据记录总星数与今日增量）”与“近期实质更新/发布”，并已核对许可证与最新推送时间：\n\n### 今日上榜且近期有实质发布或活跃维护（AI / Agent / 开发工具）\n- **`heygen-com/hyperframes`**（TypeScript，`109,433★` / 今日 `+1,633★`，Apache-2.0，最近推送 `2026-12-18T02:38Z`）：面向 Claude Code 与 Codex 的开源 HTML 转 MP4 视频编辑代理工具。\n- **`BitterSecurity/Decepticon`**（Python，`19,167★` Overall / `19,181★` Python 页，今日 `+1,419★`，Apache-2.0，最近推送 `2026-12-17T20:45Z`）：自主红队渗透 Agent，今日主干合并原生本地工作流接管提交（`#1641`）。\n- **`mattpocock/skills`**（Shell，`350,837★` / 今日 `+1,347★`，MIT，最近推送 `2026-12-17`）与 **`shanraisshan/claude-code-best-practice`**（HTML，`72,497★` / 今日 `+1,265★`，MIT，最近推送 `2026-12-18`）与 **`openai/plugins`**（JS，`11,227★` / 今日 `+1,248★`，`pushed 2026-12-18`）与 **`obra/superpowers`**（Shell，`339,777★` / 今日 `+571★`，MIT，最近推送 `2026-12-18`）：四大 Agent Skills / 插件与工程实践仓继续霸榜 Overall。\n- **`morluto/rea`**（TypeScript，`502,535★` / 今日 `+1,245★`，MIT，**近期发布**：[`rea-agents-7.2.0`](https://github.com/morluto/rea/releases/tag/rea-agents-7.2.0) 于 `2026-12-17T01:59Z`）：让 Coding Agent 结合 Ghidra 分析任意二进制应用行为，新版补全 ARMv7-A hard-float 与 MIPS32 o32 解码。\n- **`Leonxlnx/cinetic`**（TypeScript，`2,707★` / 今日 `+670★`，MIT，**近期发布** `v3.0.0` `2026-12-16T15:27Z`）：由 Coding Agent 编排的动效与发布会视频工作流（含 Codex / Claude Code 插件与 Remotion 技能）。｜https://github.com/Leonxlnx/cinetic\n- **`truefoundry/trueforge`**（TypeScript，`7,228★` / 今日 `+263★`，MIT，**今日发布** `@0.190.0` `2026-12-17T14:08Z`）：企业级开源 Agent Harness（详见上方雷达表）。\n- **`google-gemini/gemini-skills`**（Python，`5,943★` Overall / 今日 `+265★`，Apache-2.0，最近推送 `2026-12-17T10:10Z`）：`12-17` 合并 `gemini-embeddings-rag` 技能提交（`#109`/`#119`）。｜https://github.com/google-gemini/gemini-skills\n- **`t8y2/dbx`**（Rust，`33,774★` / 今日 `+226★`，Apache-2.0，最近推送 `2026-12-18T01:40Z`）：跨平台百余种数据库客户端，内置 AI 助手、MCP Server 与 CLI。｜https://github.com/t8y2/dbx\n- **`vllm-project/vllm-ascend`**（Python，`3,450★` / 今日 `+136★`，Apache-2.0，最近推送 `2026-12-18`）与 **`anthropics/knowledge-work-plugins`**（Python，`38,384★` / 今日 `+78★`，Apache-2.0，最近推送 `2026-12-17`）与 **`cloudflare/cloudflare-os`**（TS，`12,075★` / 今日 `+58★`，Apache-2.0，最近推送 `2026-12-18`）与 **`sun168567/cc-desk-tunnel`**（TS，`1,784★` / 今日 `+32★`，Apache-2.0，最近推送 `2026-12-17`：集中运行服务器端 Claude Code 并无公网穿透直连本地机，https://github.com/sun168567/cc-desk-tunnel ）。\n- 其他语种高星边界项目：`ardia-browser/ardia`（Rust 浏览器带 Agent CLI，`4,640★` / `+146★`，GPL-3.0，主干活跃至 `12-18`）、`Zaneris/passenger`（C# IDE 带 Agent 工具，`2,152★` / `+386★`）。其中老仓库或弱相关项目均按规列入下方 `观察池`。\n\n---\n\n## HN 讨论\n\n- **OpenCode 原生 Rust 重写引发“内存经济学与 Rust 前端”大讨论**：[`Goodbye Electron: Native desktop and web on Rune`](https://news.ycombinator.com/item?id=50936753) 在 `2026-12-17` HN `front` 拿下 **`833` 分、`486` 条评论**（`best?h=24` 第 5 名 `731` 分 / `412` 评）。高赞讨论指出硬件内存涨价正倒逼开发者淘汰 Electron、加上 AI 辅助编程显著降低了手写 Rust GUI 的工程门槛；反方则提醒需审视编译时长、Tauri 共享 WebView 内存统计口径与跨平台稳定性。\n- **Mojo v1.3.0 语言演化争论**：[`Mojo v1.3.0`](https://news.ycombinator.com/item?id=50940786) 收获 **`104` 分、`35` 条评论**。社区对 `enum`/`union` 与所有权“Interior Origin”的安全性表示认可，但也热议语言心智模型愈发复杂、“Python 超集”定位让位于 GPU 内核编程、以及与代理直接生成 CUDA/Triton 代码的定位重叠。\n- **Show HN: Kitten Red（C99 字节对齐 SIMD 压缩库）**：[`Show HN: Kitten Red`](https://news.ycombinator.com/item?id=50944081)（`FedNazar/KittenRed`，BSD-2-Clause）。以极慢离线压缩（level 9 仅 `0.29 MB/s`）换取接近 `zlib -9` 体积（`31.45%` vs `31.92%`）与超越 LZ4 的解压速度（Silesia 语料 AVX2 单核达 `5.15 GB/s`），引发“静态资源/模型资产一次压缩无限分发”讨论。\n- **HarnessKG 记忆图谱讨论**：[`HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering`](https://news.ycombinator.com/item?id=50906326)（`best?h=24&p=2` **`54` 分、`3` 评**）。开发者肯定其用验证集实证提升闭环筛选记忆结构（医疗/化学/法律评测跨模型有效），并追问在高频变更代码库场景下的适用边界。\n- **其他高关注 AI 社区信号**：`I don't want your Claude output` 在 HN `front` 获 `1,806` 分 / `802` 评（折射工程师对未校验 AI 输出刷屏的反感）；Google LiteRT Gemma 4 博客在 HN 刚进入视野（`#50944031`，4 分）。\n\n---\n\n## 论文与研究\n\n- **`arXiv:2612.25352` — Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills**（`cs.AI`，`2026-12-15` 投递 / `12-17` 公告）：审计单个开发者生产 Harness 7–11 月间 **206,753 次调用与 14,022 个会话**，揭示惊人事实——尽管 `89.9%` 的 prompt token 命中缓存，仅占 `9.3%` 词元的缓存写入却占据 **`54%–68%` 的输入账单**，说明传统“命中率看板”会严重误报健康度。作者提议把 **Frames** 列为与 Memory、Skills 并列的第三类声明式版本化上下文，显式管理共享策略、生命周期与重放成本台账。｜https://arxiv.org/abs/2612.25352\n- **`arXiv:2612.26372` — Online Context Distillation: Learning from a Single Forward Pass**（`cs.LG`，`2026-12-16` / HF Papers `12-17`）：通过融合 vLLM kernel 在单次前向推理同时完成文档上下文生成与 LoRA 适配器更新（仅比纯推理多 ~4% 计算，LoRA 仅占 `80 MiB` 显存对标 8K 文档 `1 GiB` KV cache）；Mistral-7B 约 50 次请求后即可脱掉长文档改走纯 LoRA，切换 3 次请求即回本并较静态 KV 节省 `26.6%–46.9%`（真实生产缓存命中下省 `75.5%–90%`）。｜https://huggingface.co/papers/2612.26372\n- **`arXiv:2612.25636` — Apriel Agent Preview: Efficient Post-Training for Enterprise Agents**（ServiceNow-AI，`2026-12-15` / HF Papers `12-17`，16↑）：以约 12,500 GPU-小时预算通过 `AutoSynthData` 生成可控难度的可验证企业工作流与电子表格诊断任务，开源 MIT 权重，在多应用协同与客服场景显著提升并保留基座通用能力。｜https://arxiv.org/abs/2612.25636\n- **`arXiv:2612.26255` — JevAgent: Bringing Decision Models into Agent Systems**（`2026-12-16` / HF Papers `12-17`，7↑）：将预训练 VLM 词表头替换为无偏置线性决策头，经通用决策 SFT、专家单步动作 SFT 与重要性采样回合级 RL，使 Agent 用单次前向完成“直觉式 System 1 选动作”——在 BALROG 6 款交互游戏中 4 款排名第一，在 AndroidControl（步准 `+0.25`）与 AndroidWorld（任务成功率 `+2.56`）超越 MobileRL。｜https://huggingface.co/papers/2612.26255\n- **`arXiv:2612.25663` — NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses**（UCSB，`2026-12-16` / HF Papers `12-17`）：利用动态帕累托前沿引导多目标（效用、安全、Token 与工具调用成本）Agent RSI 搜索，并通过持续蒸馏成功/失败经验的 `NavSkill` 指导 Hook 定向修改。｜https://huggingface.co/papers/2612.25663\n- **`arXiv:2612.26709` — AuraWorld: An Agent Harness for Self-Evolving Code to World**（NoizAI，`2026-12-17` / HF Papers `12-17`，34↑）：让代码 Agent 构建可执行代理世界、审核渲染视频并反过来迭代训练专属 LoRA 视频渲染器，闭合“编码-视觉审校-适配器进化”环路。｜https://arxiv.org/abs/2612.26709\n- **`arXiv:2612.25282` — RoVeRSI: Rolling-Verified Recursive Self-Improvement from Noisy Feedback**（Microsoft，`2026-12-15` / HF Papers `12-17`，13↑）：针对带噪反馈流，用后续未参与生成/筛选的任务做滚动验证，决定 Harness 改动的合入、修订或回滚。｜https://arxiv.org/abs/2612.25282\n- **`arXiv:2612.26861` — WebSearchActions: Harnessing Site Search Endpoints for Agentic and Federated Search**（AAIRE，`2026-12-16` / HF Papers `12-17`）：基于 `schema.org` `SearchAction` 梳理 `794 万` 站点搜索模板并验证 `130,484` 个核心可用站点，实测通用搜索引擎（Brave `site:`）会漏掉站内前 10 结果中的平均 **`64%`**，并发布 586 题评测基准及 MCP Server / REST API / Agent Skill（LLM 重排 nDCG@10 达 `0.669` vs BM25 `0.276`）。｜https://arxiv.org/html/2612.26861v1\n- **`arXiv:2612.25444` — BoolGPT: Towards Pretraining and Scaling Pure Boolean Language Models**（`cs.AI`，`2026-12-15` / `12-17` 公告）：Transformer 主干全部替换为 4 输入布尔逻辑门（LUT-4），主干零浮点参数并以纯整数/位运算运行，在 FineWeb 预训练至 1.55 亿逻辑门规模时峰值训练显存骤降 **`72.5%`** 至 `4.18 GiB`。｜https://arxiv.org/abs/2612.25444\n- **`arXiv:2612.25449` — Learning Latent Specifications from Structural Peers (IntentMiner)**（`cs.AI`，`2026-12-15` / `12-17` 公告）：用符号分析先聚合“结构同侪”代码片段，再让 LLM 归纳隐式规约与豁免条件，在 wolfSSH 历史检出中召回全部 `5/5` CVE 与 `72.8%` 上游修复缺陷（非结构化 LLM 基线仅 `4/5` 与 `47.2%`）。｜https://arxiv.org/abs/2612.25449\n- **`arXiv:2612.25471` — Can LLMs Plan Without PDDL Post-Training?**（`cs.AI`，`2026-12-15` / `12-17` 公告）：完整审计 Olmo 3 预训练与后训练公开语料，确认 IPC 评测任务零泄露、且全语料仅 2 条含 PDDL 偏好提示，而 7B/32B 推理模型在 977 道规划题上仍从 `0.0%`/`0.6%` 跃升至 **`21.9%`/`49.4%`**。｜https://arxiv.org/abs/2612.25471\n- **`arXiv:2612.25628` — FEAL: The First Exam for Agentic Laboratories**（`cs.AI`，`2026-12-15` / `12-17` 公告）：覆盖 9 个学科 90 组实测仪器实验（2,317 实例），最强模型 GPT-6 Astra 仅在 15/90 任务族通过全实例；`50.1%` 失败源自误读测量或样本过少断言，2,800 次审计中出现 `6.4%` 安全违规。｜https://arxiv.org/abs/2612.25628\n- **`arXiv:2612.23239` — SoloSpec: Turning Any LLM into Its Own Diffusion Drafter**（NVIDIA Research，HF Papers `12-13` / `cs.LG` `12-16` / `12-17` CyberQ 在两台 DGX Spark 独立实测复核）：在目标模型注意力层加挂约 1 亿参数 LoRA 与 LiteTree 头，打开 LoRA 双向起草、关闭 LoRA 因果验证并复用同一 KV cache；独立实测指出公开 two-pass 版在代码任务可从 `11.8` 拉至 `90.7 tok/s`（写作约 `2×`），但社群热传 `3.65×` 实为未放出的 one-pass 指标，且公开代码目前限单请求与 Blackwell/DGX 内核微调。｜https://huggingface.co/papers/2612.23239\n- **`arXiv:2612.21142` — Evaluating AI Agents on Open-Ended Computer Architecture Design (ArchEval-Bench)**（`2026-12-13`，`12-17` 登上 HF Papers）：横跨 10 个体系结构领域的 15 项设计基准（含 152 处漏洞检查防作弊），发现 6 款主流编码 Agent “会写代码不会做架构”——最高可在 2/3 运行击败已发表基线，但面对作者未见强化基线胜率跌破一半。｜https://arxiv.org/html/2612.21142\n- **`arXiv:2612.10899` — Mathes: Multi-Agent Tool Harness Framework with Evolving Strategies**（HF Papers `2026-12-16`–`17`，代码 `adamcwan/mathes`）：用专用 3D 子代理将工具模块化为积木并用演化顾问沉淀修复经验，解决单图 Blender 3D 重建时的感知幻觉与无效微调死循环。｜https://huggingface.co/papers/2612.10899\n\n---\n\n## 旧文回热\n\n- **Perplexity：Introducing the browser in the Agent API**（原发表时间：**2026-12-10**，距今 8 天；过去 24 小时在 Hacker News 重新发酵进入 `best?h=24` 榜单前 40，[#50905922](https://news.ycombinator.com/item?id=50905922) 当前 `91` 分、`57` 条评论）：为沙箱中运行的 Agent 配备 Chromium 与 23 个控制函数，采用 Code Mode 编写脚本并以结构化 Accessibility Tree 优先（按需截图），在 BU Bench V2.1（200 题）对比各家原生浏览器工具记录了 `8.6–24.0` 个百分点差异（单位任务成本略高于模型直呼工具）。HN 二次讨论聚焦于“文本树对比截图的交互优势、GitHub Trending 演示场景的效率争议，以及面对反爬 CAPTCHA 墙时浏览器代理的长期上限”。｜原文：https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api\n\n---\n\n## 日期未确认\n\n- **`AgnesAI-Labs/agnes-harness` 主干释放提交（`4,757★`）**：仓库于 `2026-12-17T14:11:23Z` 合并标题为 `Agnes Harness Release | Workspace Knowledge Bases, Better Conversation Search, and an Interactive Windows Terminal (#924)` 的提交（https://github.com/AgnesAI-Labs/agnes-harness/commit/a42dd5204ce1638648a409def06bf4f66dabbb77 ），但 GitHub `releases` 页面完全为空（`[]`），缺少正式 Release Tag 与可核验的发行包时间线，暂列入 `日期未确认`（`publishedAt` 留空）。\n- **`sdkyuanpanda/FWEM`（`arXiv:2612.27029` Fast Weight External Memory 关联仓库）**：`2026-12-17` 登上 HF Daily Papers 的论文宣称通过快速权重编程让 LLM 无需测试期反传即在恒定显存下召回 100 万+ token 上下文，但论文所指开源仓库 https://github.com/sdkyuanpanda/FWEM 截至采集时仅有 `Coming soon / TODO` 占位 `README.md`（最近提交为 `2026-12-08`，`releases: []`），代码与权重实际发布日期未确认，标注为 `日期未确认` 并并入下方 `观察池` 追踪。\n\n---\n\n## 观察池\n\n- **BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization（`arXiv:2611.09218`）**：微软研究院在长时软件性能优化基准 PerfRace（100 题）上让 Agent 在任务执行中途实时改写自身 Harness 并保留工作区，4 小时预算下取得 `1.702×` Speedup@4h（高于 Harness Scaling 的 `1.539×` 与冻结 Harness 的 `1.442×`）。虽于 `2026-12-17` 被提交登上 HF Daily Papers（28↑），但论文 `v3` 原发表时间为 `2026-11-14`，属**较旧背景**（`\"观察池\"`, `\"较旧背景\"`）。｜https://huggingface.co/papers/2611.09218\n- **`jamwithai/production-agentic-rag-course`**：登上 Python Trending（`11,147★` / 今日 `+374★`，MIT），但代码仓最近推送停留在 `2026-06-05`，属老教程榜单回潮（`\"观察池\"`, `\"较旧背景\"`）。｜https://github.com/jamwithai/production-agentic-rag-course\n- **`elder-plinius/T3MP3ST`**：登上 TypeScript Trending（`7,356★` / 今日 `+84★`，AGPL-3.0），自主多代理红队元框架，但最新代码推送为 `2026-09-08`（`\"观察池\"`, `\"较旧背景\"`）。｜https://github.com/elder-plinius/T3MP3ST\n- **`yikart/AiToEarn`**：登上 TypeScript Trending（`29,801★` / 今日 `+215★`，MIT），最新推送 `2026-12-14`，整体偏项目宣发与营销应用叙事，暂入观察池。｜https://github.com/yikart/AiToEarn\n- **Show HN: Turf（MCP 原生 OpenTofu 新引擎）**：在 Restate 与 RocksDB 上重构计划/执行引擎并引入资源 `deferral` 与 Agent `actions` 交互点，讨论中出现但属有免费限额的商业自托管软件（闭源商用优先），置入观察池。｜https://news.ycombinator.com/item?id=50942296\n- **宇树科技 `UnifoLM-WBT-Dataset V3.0`**：`2026-12-17` 在 Hugging Face 公布超过 300 小时全身遥操作/交互数据集合集，价值高但主属具身机器人数据集而非软件与通用 Agent 工程，保留作跨界跟踪。｜https://huggingface.co/collections/unitreerobotics/unifolm-wbt-dataset-v30\n\n---\n\n## 来源链接\n\n1. https://opencode.ai/changelog/v2.6.0\n2. https://github.com/anomalyco/opencode/releases/tag/v2.6.3\n3. https://github.com/earendil-works/pi/commit/2f5b9b232ba0e1fc7d0669979dd67c27c81acd02\n4. https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har\n5. https://github.com/huggingface/oppi\n6. https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4\n7. https://github.com/lukstei/dsh-plugins/releases/tag/v0.3.0-rc.2.2\n8. https://github.com/openai/codex/releases/tag/rust-v0.179.0\n9. https://github.com/QwenLM/qwen-code/releases/tag/v0.30.6\n10. https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf\n11. https://github.com/OpenHands/OpenHands/releases/tag/v1.55.0\n12. https://github.com/harbor-framework/harbor/releases/tag/v0.29.0\n13. https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/\n14. https://github.com/aaif-goose/goose/releases/tag/v1.64.0\n15. https://github.com/can1357/oh-my-pi/releases/tag/v19.8.1\n16. https://github.com/openclaw/openclaw/releases/tag/v2026.12.14\n17. https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261217T064500Z-v1.0.6\n18. https://github.com/pydantic/pydantic-ai/commit/d4f7fcfd35a3fedc9d68b24e07f790359f564747\n19. https://github.com/langchain-ai/deepagents/releases/tag/langchain-quickjs%3D%3D0.4.3\n20. https://github.com/zed-industries/zed/commit/729ff577c89b4a54253cd8cde5fa253e7a0c6c88\n21. https://github.com/SakanaAI/SakanaCode/commit/a11bcdf87d91d5454ab460d6e5e61127fdc0dabd\n22. https://github.com/truefoundry/trueforge/releases/tag/%40truefoundry/trueforge%400.190.0\n23. https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/\n24. https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/\n25. https://huggingface.co/blog/nvidia/nemotron-decide-handoff\n26. https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2\n27. https://huggingface.co/blog/adaptionlabs/cloudflare-adaption-self-improving-intelligence\n28. https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving\n29. https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce\n30. https://huggingface.co/blog/allenai/molmo3-vllm\n31. https://github.com/ggml-org/llama.cpp/commit/7de71dc21235e82cec08abff967df6b1eec3c755\n32. https://mojolang.org/releases/v1.3.0/\n33. https://simonwillison.net/2026/Dec/17/\n34. https://github.com/google-gemini/gemini-skills\n35. https://github.com/Leonxlnx/cinetic\n36. https://github.com/gjazali/prison/releases/tag/v1.0.0\n37. https://github.com/sun168567/cc-desk-tunnel\n38. https://github.com/morluto/rea/releases/tag/rea-agents-7.2.0\n39. https://github.com/t8y2/dbx\n40. https://news.ycombinator.com/item?id=50936753\n41. https://news.ycombinator.com/item?id=50940786\n42. https://news.ycombinator.com/item?id=50944081\n43. https://news.ycombinator.com/item?id=50906326\n44. https://arxiv.org/abs/2612.25352\n45. https://huggingface.co/papers/2612.26372\n46. https://arxiv.org/abs/2612.25636\n47. https://huggingface.co/papers/2612.26255\n48. https://huggingface.co/papers/2612.25663\n49. https://arxiv.org/abs/2612.26709\n50. https://arxiv.org/abs/2612.25282\n51. https://arxiv.org/html/2612.26861v1\n52. https://arxiv.org/abs/2612.25444\n53. https://arxiv.org/abs/2612.25449\n54. https://arxiv.org/abs/2612.25471\n55. https://arxiv.org/abs/2612.25628\n56. https://huggingface.co/papers/2612.23239\n57. https://arxiv.org/html/2612.21142\n58. https://huggingface.co/papers/2612.10899\n59. https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api\n60. https://github.com/AgnesAI-Labs/agnes-harness/commit/a42dd5204ce1638648a409def06bf4f66dabbb77\n61. https://github.com/sdkyuanpanda/FWEM\n62. https://huggingface.co/papers/2611.09218\n63. https://github.com/jamwithai/production-agentic-rag-course\n64. https://github.com/elder-plinius/T3MP3ST\n65. https://github.com/yikart/AiToEarn\n66. https://news.ycombinator.com/item?id=50942296\n67. https://huggingface.co/collections/unitreerobotics/unifolm-wbt-dataset-v30\n\n---\n\n## 采集状态\n\n- **采集基准时间**：Asia/Shanghai `2026-12-18 11:05:00+08:00`（`2026-12-18T03:05:00Z`），重点核查 `2026-12-17T03:00:00Z` 之后的新增版本、提交、博文、HN 讨论及论文。\n- **基线去重策略**：已对照 `2026-12-17` 基线去重；对当日无新增的 Tier 1/2 必查渠道（`cline/cline`、`Aider-AI/aider`、`continuedev/continue`、`RooCodeInc/Roo-Code`）仅在雷达中如实标记“无新增”或“已归档”，未重复搬运昨日基线旧条目。\n- **渠道覆盖**：已完成 Coding Agent / Harness Tier 1（3 项）+ Tier 2（4 项）+ 15 个外围活跃仓库 `gh api` 全量核查，GitHub Trending（overall/python/typescript/rust）、HN（front/best/show/讨论帖）、arXiv（`cs.AI`/`cs.LG`/`cs.CL`/`cs.SE`）、HF Daily Papers（`2026-12-17`）、HF Blog、Google Developers Blog、vLLM Blog、Simon Willison 及 Mojo 官网。\n- **失败/受限来源**：`news.ycombinator.com/newest`、`hn.algolia.com`、`roocode.com` 与 `huggingface.co/papers/date/2026-12-18`（未生成或受沙箱/工具限制），均已通过替代入口完成二次补扫（`secondPass: true`）。\n- **候选与入选统计**：共筛查 `82` 个候选条目，去重与时效分类后正式收录 `67` 条唯一信源（包含 `1` 条旧文回热、`2` 条日期未确认、`7` 条观察池），并完成 Google LiteRT 横幅配图字段与 URL 全量引用校验。",
+  "sources": [
+    {
+      "title": "OpenCode v2.6.0: Goodbye Electron — Native Desktop and Web on Rune",
+      "url": "https://opencode.ai/changelog/v2.6.0",
+      "source": "OpenCode Changelog",
+      "publishedAt": "2026-12-17",
+      "summary": "以 Rust 原生 Rune 与 Ghostty-VT 替代 Electron/SolidJS，新增实验性 Psychoscript GUI 插件、默认两级子代理嵌套，并将自动压缩阈值对齐 Claude 367k 与 OpenAI 500k 官方默认值。",
+      "tags": [
+        "Coding Agent",
+        "Harness",
+        "Rust",
+        "OpenCode"
+      ]
+    },
+    {
+      "title": "anomalyco/opencode v2.6.3 Release",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.3",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-17T20:43:56Z",
+      "summary": "紧随 v2.6.0/v2.6.1 发布的快速修复版，恢复桌面侧栏与标题栏 Home 会话聚合视图、修复反向代理同源鉴权、Firefox 子代理崩溃及 Wayland 窗口状态记忆。",
+      "tags": [
+        "Coding Agent",
+        "OpenCode",
+        "Release"
+      ]
+    },
+    {
+      "title": "earendil-works/pi main 提交：p4 工具命名空间与视图保活演进",
+      "url": "https://github.com/earendil-works/pi/commit/2f5b9b232ba0e1fc7d0669979dd67c27c81acd02",
+      "source": "GitHub Commits",
+      "publishedAt": "2026-12-18T02:50:36Z",
+      "summary": "Tier 1 渠道 pi 正式 Release 仍为 v1.10.0，但 main 分支在 12-18 持续落地 p4 工具命名空间隔离（pi__docs__tools__list 等）及 Changes 面板 keepMounted 状态保活。",
+      "tags": [
+        "Coding Agent",
+        "Harness",
+        "Pi"
+      ]
+    },
+    {
+      "title": "Introducing Oppi: A Pi plugin optimized for the harness leaderboard",
+      "url": "https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har",
+      "source": "Hugging Face Blog",
+      "publishedAt": "2026-12-17",
+      "summary": "分析 2.4 TB 榜单个案轨迹后为 Pi 1.2.0 编写的 400 行扩展，优化超时后台保活、首尾混合截断、编辑返回 diff 与精简系统提示，使平均解决率从 50.4% 升至 53.6%。",
+      "tags": [
+        "Harness",
+        "Pi",
+        "Benchmark",
+        "Hugging Face"
+      ]
+    },
+    {
+      "title": "huggingface/oppi 开源扩展仓库",
+      "url": "https://github.com/huggingface/oppi",
+      "source": "GitHub",
+      "publishedAt": "2026-12-17",
+      "summary": "Oppi 扩展与评测锁文件及 Harbor 集成脚本开源实现，通过单个 extension/oppi.ts 替换 Pi 的 bash/read/edit/write 与系统提示词。",
+      "tags": [
+        "Open Source",
+        "Harness",
+        "Pi"
+      ]
+    },
+    {
+      "title": "deepseek-ai/deepseek-harness dsh-v0.3.0-rc.4 Pre-release",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-17T11:51:53Z",
+      "summary": "DeepSeek Harness 新候选版本，优化 Bash 工具参数兼容性，支持在省略 description 参数时直接执行命令。",
+      "tags": [
+        "Coding Agent",
+        "Harness",
+        "DeepSeek"
+      ]
+    },
+    {
+      "title": "lukstei/dsh-plugins v0.3.0-rc.2.2（Show HN DeepSeek Harness 插件套件）",
+      "url": "https://github.com/lukstei/dsh-plugins/releases/tag/v0.3.0-rc.2.2",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-17T22:26:39Z",
+      "summary": "MIT 开源的 DeepSeek Harness 插件集，提供看板、模型交接、Sidecar 卡片、Git 审查与 YAML 定时工作流。",
+      "tags": [
+        "Coding Agent",
+        "DeepSeek",
+        "Show HN",
+        "Plugins"
+      ]
+    },
+    {
+      "title": "openai/codex rust-v0.179.0 Release",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-17T22:51:58Z",
+      "summary": "强化安全边界（脱沙箱重试强制二次审批、封堵软链接绕过只读沙箱），增加 Vim 式对话文本选择复制、/mcp login 自动补全及对话专注快捷键。",
+      "tags": [
+        "Coding Agent",
+        "Codex",
+        "Sandbox",
+        "Security"
+      ]
+    },
+    {
+      "title": "QwenLM/qwen-code v0.30.6 Release",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.6",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-17T17:30:16Z",
+      "summary": "支持点击上下文使用率圆环查看快照、设置百分比化 autoCompactThreshold（默认 85%）、结构化 ! Shell 卡片、SubSessions 视图及 24 小时 Daemon 用量图。",
+      "tags": [
+        "Coding Agent",
+        "Qwen",
+        "Context Management"
+      ]
+    },
+    {
+      "title": "google-gemini/gemini-cli v0.76.0-nightly.20261218 Release",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-18T01:11:33Z",
+      "summary": "合入 MCP 发现失败快速熔断与独立超时、按 JSON 转义 UTF-8 字节截断工具输出、Browser Agent 支持 settings.json 覆盖及带端口镜像名容器修复。",
+      "tags": [
+        "Coding Agent",
+        "Gemini CLI",
+        "MCP"
+      ]
+    },
+    {
+      "title": "OpenHands/OpenHands v1.55.0 Release",
+      "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.55.0",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-18T02:51:49Z",
+      "summary": "支持基于 session key 驱动 DigitalOcean 会话、一次性链接或二维码设备配对、组织内共享会话与沙箱不可复用时显式新建提示。",
+      "tags": [
+        "Coding Agent",
+        "OpenHands",
+        "Release"
+      ]
+    },
+    {
+      "title": "harbor-framework/harbor v0.29.0 Release",
+      "url": "https://github.com/harbor-framework/harbor/releases/tag/v0.29.0",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-17T19:19:00Z",
+      "summary": "新增 harbor hub collection 命令、托管推理计费选项及 OpenHands SDK 观察/调用匹配；主干随后落入 ATIF v2 过渡指南与排行榜 JSON Schema。",
+      "tags": [
+        "Benchmark",
+        "Harness",
+        "Harbor",
+        "ATIF"
+      ]
+    },
+    {
+      "title": "Evaluating sandbox agents with Harbor on Gemini platform",
+      "url": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/",
+      "source": "Google Developers Blog",
+      "publishedAt": "2026-12-16",
+      "summary": "Google Cloud 托管 Harbor gVisor 沙箱评测开放 Public Preview，以 6 题差旅报销 SKILL.md 消融验证（0/6→6/6，无技能时 token 高 30×）展示结果与轨迹联合评分。",
+      "tags": [
+        "Evaluation",
+        "Harbor",
+        "Sandbox",
+        "Google Cloud"
+      ]
+    },
+    {
+      "title": "aaif-goose/goose v1.64.0 Release",
+      "url": "https://github.com/aaif-goose/goose/releases/tag/v1.64.0",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-17T17:58:54Z",
+      "summary": "支持向 PostToolUse hooks 传递工具结果与错误详情、接入 models.dev 统一供应商目录、修复 DeepSeek 关闭思考模式标记与 Windows ARM64 自更新。",
+      "tags": [
+        "Coding Agent",
+        "Goose",
+        "MCP"
+      ]
+    },
+    {
+      "title": "can1357/oh-my-pi v19.8.1 Release",
+      "url": "https://github.com/can1357/oh-my-pi/releases/tag/v19.8.1",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-18T02:39:10Z",
+      "summary": "隔离 xAI 兼容模型携带根级 anyOf/oneOf 的工具 schema 以防整轮报错、修复 Antigravity CLI 120s 引导超时，并承接 v19.8.0 新增的 /v1/systemone 决策端点与音频附件支持。",
+      "tags": [
+        "Coding Agent",
+        "Oh-My-Pi",
+        "Release"
+      ]
+    },
+    {
+      "title": "openclaw/openclaw v2026.12.14 Release",
+      "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.14",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-17T07:45:32Z",
+      "summary": "包含 177 次提交与 104 个 PR 的稳定版发布，提供面向人类与 AI Agent 的双格式发布说明，主干同步新增群组语音工具限权等修复。",
+      "tags": [
+        "Agent",
+        "OpenClaw",
+        "Release"
+      ]
+    },
+    {
+      "title": "NousResearch/hermes-agent canary.20261217T064500Z-v1.0.6",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261217T064500Z-v1.0.6",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-17T07:22:00Z",
+      "summary": "Hermes Agent 每日金丝雀构建，随后主干跟进修复本地模型空闲卸载缓存指示与管理策略下的 cron 定时配置。",
+      "tags": [
+        "Agent",
+        "Hermes",
+        "Release"
+      ]
+    },
+    {
+      "title": "pydantic/pydantic-ai main 提交：NativeCompaction 前渲染指令状态",
+      "url": "https://github.com/pydantic/pydantic-ai/commit/d4f7fcfd35a3fedc9d68b24e07f790359f564747",
+      "source": "GitHub Commits",
+      "publishedAt": "2026-12-17T21:32:38Z",
+      "summary": "在 NativeCompaction 向模型发送压缩历史前先渲染 instruction state，同步合并 WrapperCapability 全子树权限下沉与子代理任务权限透传。",
+      "tags": [
+        "Agent Framework",
+        "Pydantic AI",
+        "Compaction"
+      ]
+    },
+    {
+      "title": "langchain-ai/deepagents langchain-quickjs==0.4.3 Release",
+      "url": "https://github.com/langchain-ai/deepagents/releases/tag/langchain-quickjs%3D%3D0.4.3",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-17T23:44:13Z",
+      "summary": "继 deepagents-code 0.2.27 后发布 QuickJS 沙箱 0.4.3，主干默认停止缩略 write_file/edit_file 参数并拦截含 NUL 字符的非法文件路径。",
+      "tags": [
+        "Agent Framework",
+        "LangChain",
+        "Sandbox"
+      ]
+    },
+    {
+      "title": "zed-industries/zed main 提交：禁止协作访客端执行项目 MCP Server",
+      "url": "https://github.com/zed-industries/zed/commit/729ff577c89b4a54253cd8cde5fa253e7a0c6c88",
+      "source": "GitHub Commits",
+      "publishedAt": "2026-12-17T11:49:17Z",
+      "summary": "Zed 协作模式下阻止项目配置定义的 MCP Server 在访客（guest）机器自动运行（#68319），并补充 Linux 沙箱文档与测试（#68344）。",
+      "tags": [
+        "IDE",
+        "MCP",
+        "Security",
+        "Zed"
+      ]
+    },
+    {
+      "title": "SakanaAI/SakanaCode main 提交：Windows 受限命令接入 MXC 沙箱",
+      "url": "https://github.com/SakanaAI/SakanaCode/commit/a11bcdf87d91d5454ab460d6e5e61127fdc0dabd",
+      "source": "GitHub Commits",
+      "publishedAt": "2026-12-17T12:42:34Z",
+      "summary": "SakanaCode（Apache-2.0）为 Windows PowerShell 工具增加微软 MXC 沙箱受限执行路径，并优化 doctor 诊断与 Wasm 取消检查。",
+      "tags": [
+        "Coding Agent",
+        "Sandbox",
+        "Windows"
+      ]
+    },
+    {
+      "title": "truefoundry/trueforge @truefoundry/trueforge@0.190.0 Release",
+      "url": "https://github.com/truefoundry/trueforge/releases/tag/%40truefoundry/trueforge%400.190.0",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-17T14:08:17Z",
+      "summary": "TypeScript Trending 活跃开源 Agent Harness，引入 Code Mode 内部调用宿主审批机制、Artifact 共享角色授权、Auto 模型路由重构与沙箱环境敏感变量过滤。",
+      "tags": [
+        "Harness",
+        "Open Source",
+        "MCP",
+        "Sandbox"
+      ]
+    },
+    {
+      "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
+      "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+      "source": "Google Developers Blog",
+      "publishedAt": "2026-12-17",
+      "summary": "LiteRT 联合 TensorRT RTX 1.7、Apple Core AI 与 Intel OpenVINO 加速桌面端 Gemma 4：RTX 5080 上 64k 预填充 1.6x/解码 1.4x 快于 llama.cpp 并扩展至 256k，Apple NPU 能耗降 13.2x，Antigravity SDK 已支持。",
+      "tags": [
+        "Inference",
+        "Local LLM",
+        "LiteRT",
+        "Agent SDK"
+      ]
+    },
+    {
+      "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
+      "url": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/",
+      "source": "Google Developers Blog",
+      "publishedAt": "2026-12-17",
+      "summary": "详解无需搭建独立服务器即可通过 Gemini Enterprise 托管 A2A 0.3.0 HTTP+JSON 代理，在遵守单 Agent IAM 权限边界下绕过 streamAssist 确认门禁供外部系统无头调用。",
+      "tags": [
+        "A2A",
+        "Enterprise Agent",
+        "Google Cloud"
+      ]
+    },
+    {
+      "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "source": "NVIDIA on Hugging Face Blog",
+      "publishedAt": "2026-12-17",
+      "summary": "在 Switchyard 中微调 Nemotron 3.5 Decision 8B 预测强弱模型单向交接点，Terminal-Bench 2.1 持平解题率同时削减 44.2% API 费用，DeepSWE 1.1 降本 39.0%。",
+      "tags": [
+        "Model Routing",
+        "Decision Model",
+        "Coding Agent"
+      ]
+    },
+    {
+      "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+      "source": "IBM Granite on Hugging Face Blog",
+      "publishedAt": "2026-12-17",
+      "summary": "重训 8B/30B Decision 适配器并对接 vLLM /v1/systemone，在 AskIBM 路由场景以 3.65s 对 8.5s 提速超两倍（85% 一致率），并以 MCP Server 形式辅助 Claude Opus 提升澄清准确率。",
+      "tags": [
+        "Model Routing",
+        "MCP",
+        "Granite"
+      ]
+    },
+    {
+      "title": "Cloudflare and Adaption: Self-Improving Intelligence for Optimized Inference",
+      "url": "https://huggingface.co/blog/adaptionlabs/cloudflare-adaption-self-improving-intelligence",
+      "source": "Adaption Labs & Cloudflare",
+      "publishedAt": "2026-12-16",
+      "summary": "在 8×B200 服务器上用 AutoScientist 自动优化 SGLang 配置，相比默认设置提升单用户推理速度 33%–73%，仅 2 次试验即满足 64 并发 SLA 目标（Codex 需 10 次）。",
+      "tags": [
+        "Inference",
+        "SGLang",
+        "Self-Improving"
+      ]
+    },
+    {
+      "title": "vLLM-GR in Production: Serving OneTrans at TikTok",
+      "url": "https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving",
+      "source": "vLLM Blog",
+      "publishedAt": "2026-12-16",
+      "summary": "TikTok 电商 OneTrans 检索服务实录：gRPC 打包与同进程 EngineCore 将 H20 延迟由 152ms 压至 114ms，LIFO 驱逐防雪崩，跨 GPU 主机共享 RAM 异步恢复 KV 省去 55%–80% prefill。",
+      "tags": [
+        "vLLM",
+        "Inference",
+        "Production"
+      ]
+    },
+    {
+      "title": "When the Trace Blamed All-Reduce: Checking a Profiler Against Physical Bounds in vLLM",
+      "url": "https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce",
+      "source": "vLLM Blog",
+      "publishedAt": "2026-12-15",
+      "summary": "结合物理通信带宽边界与 Roofline 在 8×AMD MI355X 查明 gpt-oss-120b（W4A8 MoE）rocprof 假性 All-Reduce 耗时，上游优化合入后 decode 最高提速 63%、prefill 最高 48%。",
+      "tags": [
+        "vLLM",
+        "AMD MI355X",
+        "Profiling"
+      ]
+    },
+    {
+      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+      "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+      "source": "Ai2 on Hugging Face Blog",
+      "publishedAt": "2026-12-17",
+      "summary": "详解不 fork 主仓情况下利用分词器伪 token、加宽 bf16 嵌入及 vLLM-Omni 逐请求状态字典接入 Molmo 3 注意力定位头，并呼吁警惕架构优化带来的“基建锁定”。",
+      "tags": [
+        "vLLM",
+        "VLM",
+        "Engineering Blog"
+      ]
+    },
+    {
+      "title": "ggml-org/llama.cpp 提交：跨槽位共享前缀提示词 (#32358) 与 llama serve 服务模式",
+      "url": "https://github.com/ggml-org/llama.cpp/commit/7de71dc21235e82cec08abff967df6b1eec3c755",
+      "source": "GitHub Commits",
+      "publishedAt": "2026-12-17T23:19:45Z",
+      "summary": "llama.cpp 主干合并 server 跨槽位共享前缀提示（#32358）及 llama serve 切换服务模式（#34350），同期上线 NemoChonk Nano/Flash 与 MTP 支持。",
+      "tags": [
+        "llama.cpp",
+        "Local LLM",
+        "Inference"
+      ]
+    },
+    {
+      "title": "Mojo v1.3.0 Release Notes",
+      "url": "https://mojolang.org/releases/v1.3.0/",
+      "source": "Mojo Release Notes",
+      "publishedAt": "2026-12-17",
+      "summary": "引入 enum 与可携带数据 union 类型及 match/case、guard 提前退出、多类型 except、lambda 推断及标准库 Interior Origin 生命周期保护。",
+      "tags": [
+        "Mojo",
+        "Programming Language",
+        "GPU"
+      ]
+    },
+    {
+      "title": "Simon Willison: Datasette Paper, datasette-enrichments-re2 0.2a0 & re2-pyodide",
+      "url": "https://simonwillison.net/2026/Dec/17/",
+      "source": "Simon Willison's Weblog",
+      "publishedAt": "2026-12-17",
+      "summary": "展示集成实时查询与地图组件的协同 Markdown 插件 Datasette Paper，并发布适配 Datasette Agent 与 WebAssembly/Pyodide 的 RE2 正则清洗插件及 PyPI 轮子。",
+      "tags": [
+        "Simon Willison",
+        "Datasette",
+        "WebAssembly"
+      ]
+    },
+    {
+      "title": "google-gemini/gemini-skills (GitHub Trending)",
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "source": "GitHub Trending",
+      "publishedAt": "2026-12-17T10:10:29Z",
+      "summary": "同时登上今日 GitHub Overall 与 Python Trending（页面显示 5,943★ / 今日 +265★，Apache-2.0），12-17 新增并修复 gemini-embeddings-rag 技能配置。",
+      "tags": [
+        "GitHub Trending",
+        "Skills",
+        "Gemini"
+      ]
+    },
+    {
+      "title": "Leonxlnx/cinetic (v3.0.0, GitHub Trending TypeScript)",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "source": "GitHub Trending",
+      "publishedAt": "2026-12-16T15:27:17Z",
+      "summary": "登上 TypeScript Trending（页面显示 2,707★ / 今日 +670★，MIT），v3.0.0 发布面向 Codex 与 Claude Code 的代码驱动产品动效/发布会视频编排技能与插件。",
+      "tags": [
+        "GitHub Trending",
+        "Coding Agent",
+        "Video"
+      ]
+    },
+    {
+      "title": "gjazali/prison v1.0.0: Per-project micro-VMs for interactive coding agents",
+      "url": "https://github.com/gjazali/prison/releases/tag/v1.0.0",
+      "source": "GitHub Releases",
+      "publishedAt": "2026-12-17T15:15:45Z",
+      "summary": "Apache-2.0 开源微虚拟机隔离工具（12-17 发布 1.0.0），将 AI 编程工具限域至项目目录并支持 CIDR/端口级网络出口过滤。",
+      "tags": [
+        "Sandbox",
+        "MicroVM",
+        "Coding Agent"
+      ]
+    },
+    {
+      "title": "sun168567/cc-desk-tunnel (GitHub Trending TypeScript)",
+      "url": "https://github.com/sun168567/cc-desk-tunnel",
+      "source": "GitHub Trending",
+      "publishedAt": "2026-12-17T08:40:59Z",
+      "summary": "登上 TypeScript Trending（页面显示 1,784★ / 今日 +32★，Apache-2.0），在单台服务器上集中运行 Claude Code 并免公网穿透共享控制多台本地设备。",
+      "tags": [
+        "GitHub Trending",
+        "Claude Code",
+        "DevTools"
+      ]
+    },
+    {
+      "title": "morluto/rea rea-agents-7.2.0 Release (GitHub Trending TypeScript)",
+      "url": "https://github.com/morluto/rea/releases/tag/rea-agents-7.2.0",
+      "source": "GitHub Trending",
+      "publishedAt": "2026-12-17T01:59:40Z",
+      "summary": "TypeScript Trending 榜前列项目（页面显示 502,535★ / 今日 +1,245★，MIT），新版扩展 Coding Agent 结合 Ghidra 对 ARMv7-A hard-float 与 MIPS32 o32 二进制文件的分析支持。",
+      "tags": [
+        "GitHub Trending",
+        "Reverse Engineering",
+        "Coding Agent"
+      ]
+    },
+    {
+      "title": "t8y2/dbx (GitHub Trending Rust)",
+      "url": "https://github.com/t8y2/dbx",
+      "source": "GitHub Trending",
+      "publishedAt": "2026-12-18T01:40:17Z",
+      "summary": "登上 Rust Trending（页面显示 33,774★ / 今日 +226★，Apache-2.0），支持百余种数据库的轻量跨平台 Rust 客户端，原生集成 AI 助手与 MCP Server。",
+      "tags": [
+        "GitHub Trending",
+        "Rust",
+        "MCP"
+      ]
+    },
+    {
+      "title": "HN 讨论：Goodbye Electron: Native desktop and web on Rune (opencode.ai)",
+      "url": "https://news.ycombinator.com/item?id=50936753",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-17",
+      "summary": "HN 热门前五讨论（front 833 分 / 486 评），聚焦 AI 编程如何让 Rust 原生桌面 UI 替代内存高企的 Electron 成为可行选择，以及 Tauri/Rust 编译成本辩论。",
+      "tags": [
+        "Hacker News",
+        "OpenCode",
+        "Rust"
+      ]
+    },
+    {
+      "title": "HN 讨论：Mojo v1.3.0",
+      "url": "https://news.ycombinator.com/item?id=50940786",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-17",
+      "summary": "HN 热门讨论（104 分 / 35 评），围绕 Mojo 1.3 引入代数类型与 Interior Origin 后语言复杂度、Python 超集愿景变迁及与 Agent 生成 CUDA 内核的竞争展开探讨。",
+      "tags": [
+        "Hacker News",
+        "Mojo",
+        "GPU"
+      ]
+    },
+    {
+      "title": "Show HN: Kitten Red — 字节对齐 SIMD 友好 C99 无损压缩库",
+      "url": "https://news.ycombinator.com/item?id=50944081",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-17",
+      "summary": "Show HN 讨论帖（对应 FedNazar/KittenRed v1.0.0，BSD-2-Clause），Silesia 语料下 level 9 压缩比接近 zlib -9 且单核 AVX2 解压速度达 5.15 GB/s。",
+      "tags": [
+        "Show HN",
+        "Compression",
+        "SIMD"
+      ]
+    },
+    {
+      "title": "HN 讨论：HarnessKG — Evolving Hypergraph Memory for LLM Context Engineering",
+      "url": "https://news.ycombinator.com/item?id=50906326",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-17",
+      "summary": "HN best?h=24 讨论帖（54 分 / 3 评），探讨以知识超图演化外部记忆并结合验证集实证筛选改动的方式在医疗/法律场景的效果及代码库场景局限。",
+      "tags": [
+        "Hacker News",
+        "Memory",
+        "Context Engineering"
+      ]
+    },
+    {
+      "title": "Frames: The Prompt Cache as a Third Category of Agent Context, Beside Memory and Skills",
+      "url": "https://arxiv.org/abs/2612.25352",
+      "source": "arXiv cs.AI",
+      "publishedAt": "2026-12-15",
+      "summary": "审计 206,753 次模型调用揭示 89.9% 缓存命中下仅 9.3% 缓存写入仍占 54%–68% 输入开销，提出声明式版本化 Prompt 前缀“Frames”显式治理缓存生命周期与成本。",
+      "tags": [
+        "Paper",
+        "Prompt Cache",
+        "Context Engineering"
+      ]
+    },
+    {
+      "title": "Online Context Distillation: Learning from a Single Forward Pass",
+      "url": "https://huggingface.co/papers/2612.26372",
+      "source": "Hugging Face Papers",
+      "publishedAt": "2026-12-16",
+      "summary": "用融合 vLLM kernel 在推理前向传播同步更新 80 MiB LoRA（仅多 ~4% 计算），约 50 次请求后即摘除长文档改纯 LoRA，较静态 1 GiB KV 省本 26.6%–90%。",
+      "tags": [
+        "Paper",
+        "vLLM",
+        "Context Distillation"
+      ]
+    },
+    {
+      "title": "Apriel Agent Preview: Efficient Post-Training for Enterprise Agents",
+      "url": "https://arxiv.org/abs/2612.25636",
+      "source": "arXiv cs.AI",
+      "publishedAt": "2026-12-15",
+      "summary": "ServiceNow-AI 以 ~12,500 GPU-h 与 AutoSynthData 可验证合成管线完成企业 Agent 后训练，在跨系统工作流与表格分析超越同尺寸模型并开源 MIT 权重。",
+      "tags": [
+        "Paper",
+        "Enterprise Agent",
+        "Post-Training"
+      ]
+    },
+    {
+      "title": "JevAgent: Bringing Decision Models into Agent Systems",
+      "url": "https://huggingface.co/papers/2612.26255",
+      "source": "Hugging Face Papers",
+      "publishedAt": "2026-12-16",
+      "summary": "用线性决策头取代 VLM 词表头并配合 SFT + 回合级重要性采样 RL，以单次前向 System-1 选动作在 BALROG 4/6 游戏夺第一、AndroidWorld 胜过 MobileRL。",
+      "tags": [
+        "Paper",
+        "Decision Model",
+        "Agent"
+      ]
+    },
+    {
+      "title": "NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses",
+      "url": "https://huggingface.co/papers/2612.25663",
+      "source": "Hugging Face Papers",
+      "publishedAt": "2026-12-16",
+      "summary": "提出基于演进帕累托前沿的多目标 Agent Harness 递归自改进框架与经验技能库 NavSkill，平衡效用、安全与 Token/工具成本。",
+      "tags": [
+        "Paper",
+        "Harness",
+        "Self-Improvement"
+      ]
+    },
+    {
+      "title": "AuraWorld: An Agent Harness for Self-Evolving Code to World",
+      "url": "https://arxiv.org/abs/2612.26709",
+      "source": "arXiv cs.AI",
+      "publishedAt": "2026-12-17",
+      "summary": "由代码 Agent 构建可执行代理世界并持续审核渲染视频与缺陷，反过来训练专属 LoRA 视频渲染器（HF Papers 12-17 34↑）。",
+      "tags": [
+        "Paper",
+        "Harness",
+        "World Model"
+      ]
+    },
+    {
+      "title": "RoVeRSI: Rolling-Verified Recursive Self-Improvement from Noisy Feedback",
+      "url": "https://arxiv.org/abs/2612.25282",
+      "source": "arXiv cs.AI",
+      "publishedAt": "2026-12-15",
+      "summary": "微软提出面向带噪反馈流的滚动验证自改进工作流，用未参与提案生成的后续真实任务累计证据决定 Harness 改动留存或回退。",
+      "tags": [
+        "Paper",
+        "Self-Improvement",
+        "Harness"
+      ]
+    },
+    {
+      "title": "WebSearchActions: Harnessing Site Search Endpoints for Agentic and Federated Search",
+      "url": "https://arxiv.org/html/2612.26861v1",
+      "source": "arXiv cs.IR",
+      "publishedAt": "2026-12-16",
+      "summary": "整理 794 万条 schema.org SearchAction 并验证 13 万+ 核心站内搜索，发现常规 web 搜索漏掉站内前 10 结果的 64%，发布 586 题基准与 MCP/Skill 工具。",
+      "tags": [
+        "Paper",
+        "Agentic Search",
+        "MCP"
+      ]
+    },
+    {
+      "title": "BoolGPT: Towards Pretraining and Scaling Pure Boolean Language Models",
+      "url": "https://arxiv.org/abs/2612.25444",
+      "source": "arXiv cs.AI",
+      "publishedAt": "2026-12-15",
+      "summary": "用 4 输入布尔门（LUT-4）取代 Transformer 线性层实现无浮点主干与纯位运算推理训练，1.55 亿门模型峰值训练显存降低 72.5% 至 4.18 GiB。",
+      "tags": [
+        "Paper",
+        "Architecture",
+        "Boolean LM"
+      ]
+    },
+    {
+      "title": "Learning Latent Specifications from Structural Peers (IntentMiner)",
+      "url": "https://arxiv.org/abs/2612.25449",
+      "source": "arXiv cs.AI",
+      "publishedAt": "2026-12-15",
+      "summary": "以静态分析聚合“结构同侪”实现并结合 LLM Agent 提炼隐式规约，在 wolfSSH 缺陷检测召回全部 5/5 CVE 与 72.8% 上游修复 Bug。",
+      "tags": [
+        "Paper",
+        "Neuro-Symbolic",
+        "Code Analysis"
+      ]
+    },
+    {
+      "title": "Can LLMs Plan Without PDDL Post-Training?",
+      "url": "https://arxiv.org/abs/2612.25471",
+      "source": "arXiv cs.AI",
+      "publishedAt": "2026-12-15",
+      "summary": "审计 Olmo 3 全部公开预训练与后训练语料，证明在未做专门 PDDL 训练且零任务泄露条件下，推理模型仍在 IPC 经典规划上由 0%/0.6% 升至 21.9%/49.4%。",
+      "tags": [
+        "Paper",
+        "Planning",
+        "Olmo"
+      ]
+    },
+    {
+      "title": "FEAL: The First Exam for Agentic Laboratories",
+      "url": "https://arxiv.org/abs/2612.25628",
+      "source": "arXiv cs.AI",
+      "publishedAt": "2026-12-15",
+      "summary": "构建 90 个实测仪器仿真实验家族，评估科学智能体选测量、防伪信号与停机安全能力；GPT-6 Astra 仅在 15/90 任务全通，50.1% 失败来自读数错误。",
+      "tags": [
+        "Paper",
+        "Benchmark",
+        "Science Agent"
+      ]
+    },
+    {
+      "title": "SoloSpec: Turning Any LLM into Its Own Diffusion Drafter",
+      "url": "https://huggingface.co/papers/2612.23239",
+      "source": "Hugging Face Papers",
+      "publishedAt": "2026-12-16",
+      "summary": "NVIDIA 以约 1 亿参数注意力 LoRA + LiteTree 让模型兼任自身扩散草稿器；12-17 CyberQ 实测代码加速显著但强调 3.65x 属未公开 one-pass 版且公开版限单并发。",
+      "tags": [
+        "Paper",
+        "Speculative Decoding",
+        "Inference"
+      ]
+    },
+    {
+      "title": "Evaluating AI Agents on Open-Ended Computer Architecture Design (ArchEval-Bench)",
+      "url": "https://arxiv.org/html/2612.21142",
+      "source": "arXiv / HF Papers",
+      "publishedAt": "2026-12-13",
+      "summary": "10 个体系结构方向 15 项设计基准（含 152 处防作弊校验），揭示编码 Agent 在 2/3 运行可胜过公开基线但面对未见强基线胜率不足 50%。",
+      "tags": [
+        "Paper",
+        "Benchmark",
+        "Coding Agent"
+      ]
+    },
+    {
+      "title": "Mathes: Multi-Agent Tool Harness Framework with Evolving Strategies",
+      "url": "https://huggingface.co/papers/2612.10899",
+      "source": "Hugging Face Papers",
+      "publishedAt": "2026-12-16",
+      "summary": "以 3D 子代理积木化编排专业工具并借助经验顾问总结历史修复策略，改善编码 Agent 单图三维场景重建中的空间穿模与循环微调。",
+      "tags": [
+        "Paper",
+        "Multi-Agent",
+        "Harness"
+      ]
+    },
+    {
+      "title": "Introducing the browser in the Agent API（Perplexity）",
+      "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api",
+      "source": "Perplexity Blog (HN 回热)",
+      "publishedAt": "2026-12-10",
+      "summary": "原发于 12-10，12-17/18 在 HN 重登热门（#50905922，91 分/57 评）；以沙箱 Chromium + 23 个工具及 Accessibility Tree 文本模式执行网页交互。",
+      "tags": [
+        "旧文回热",
+        "Browser Agent",
+        "Hacker News"
+      ]
+    },
+    {
+      "title": "AgnesAI-Labs/agnes-harness Workspace Knowledge Bases & Windows Terminal 提交",
+      "url": "https://github.com/AgnesAI-Labs/agnes-harness/commit/a42dd5204ce1638648a409def06bf4f66dabbb77",
+      "source": "GitHub Commits",
+      "publishedAt": "",
+      "summary": "12-17 提交标题包含“Agnes Harness Release”，但仓库 releases 列表为空（[]）缺少正式 Tag 与发行日期凭证，按规范留空日期等待正式发布确认。",
+      "tags": [
+        "日期未确认",
+        "Harness"
+      ]
+    },
+    {
+      "title": "sdkyuanpanda/FWEM（Fast Weight External Memory 占位代码仓）",
+      "url": "https://github.com/sdkyuanpanda/FWEM",
+      "source": "GitHub",
+      "publishedAt": "",
+      "summary": "arXiv:2612.27029（12-17 HF Daily Papers）关联仓库，当前仅含 Coming soon / TODO 占位 README（12-08 提交），实际代码与权重发布日期未确认。",
+      "tags": [
+        "观察池",
+        "日期未确认",
+        "Memory"
+      ]
+    },
+    {
+      "title": "BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization",
+      "url": "https://huggingface.co/papers/2611.09218",
+      "source": "Hugging Face Papers / arXiv",
+      "publishedAt": "2026-11-14",
+      "summary": "原发于 2026-11（v3 11-14）并于 12-17 登上 HF Daily Papers（28↑），在 PerfRace 100 题以运行中实时重构 Harness 实现 1.702x Speedup@4h。",
+      "tags": [
+        "观察池",
+        "较旧背景",
+        "Paper"
+      ]
+    },
+    {
+      "title": "jamwithai/production-agentic-rag-course (GitHub Trending Python)",
+      "url": "https://github.com/jamwithai/production-agentic-rag-course",
+      "source": "GitHub Trending",
+      "publishedAt": "2026-06-05",
+      "summary": "今日 Python Trending 上榜（11,147★ / +374★），但最近推送停留在 2026-06-05，属于老教程回流榜单，纳入观察池。",
+      "tags": [
+        "观察池",
+        "较旧背景",
+        "RAG"
+      ]
+    },
+    {
+      "title": "elder-plinius/T3MP3ST (GitHub Trending TypeScript)",
+      "url": "https://github.com/elder-plinius/T3MP3ST",
+      "source": "GitHub Trending",
+      "publishedAt": "2026-09-08",
+      "summary": "今日 TypeScript Trending 上榜的多代理红队攻击元框架（7,356★ / +84★，AGPL-3.0），最新提交停留在 2026-09-08，归入较旧观察池。",
+      "tags": [
+        "观察池",
+        "较旧背景",
+        "Security"
+      ]
+    },
+    {
+      "title": "yikart/AiToEarn (GitHub Trending TypeScript)",
+      "url": "https://github.com/yikart/AiToEarn",
+      "source": "GitHub Trending",
+      "publishedAt": "2026-12-14",
+      "summary": "今日 TypeScript Trending 上榜（29,801★ / +215★，MIT），最近推送 12-14 且偏自动化变现营销框架，相关性弱故放入观察池。",
+      "tags": [
+        "观察池",
+        "TypeScript"
+      ]
+    },
+    {
+      "title": "Show HN: Turf — MCP-native OpenTofu engine built on Restate",
+      "url": "https://news.ycombinator.com/item?id=50942296",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-17",
+      "summary": "Show HN 基于 Restate/RocksDB 的耐久性 OpenTofu 引擎，引入 deferral 与 Agent actions 交互点，但为限免商业闭源软件，保留至观察池。",
+      "tags": [
+        "观察池",
+        "Show HN",
+        "MCP"
+      ]
+    },
+    {
+      "title": "Unitree Open-Source: UnifoLM-WBT-Dataset V3.0 (300+ Hours Whole-Body Manipulation)",
+      "url": "https://huggingface.co/collections/unitreerobotics/unifolm-wbt-dataset-v30",
+      "source": "Hugging Face Collections",
+      "publishedAt": "2026-12-17",
+      "summary": "宇树科技 12-17 发布 300+ 小时 G1 人形机器人全身操作开源数据集，体量可观但主属具身数据范畴，保留于观察池。",
+      "tags": [
+        "观察池",
+        "Dataset",
+        "Embodied AI"
+      ]
+    }
+  ]
+}
