@@ -1,0 +1,755 @@
+{
+  "slug": "aaas",
+  "title": "AaaS（Agent-as-a-Service）行业动态日报",
+  "description": "托管 Agent、远程异步执行平台及其商业化与生态动态。",
+  "tags": [
+    "AaaS",
+    "Agent",
+    "Cloud Agent",
+    "Managed Agent"
+  ],
+  "order": 50,
+  "updatedAt": "2026-12-22T11:05:42+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/93cdb7cccb5fe879aff68e32ce9332d4254f99e74e7cf233be14e9c5a35ade7e/OpenHands/OpenHands/releases/tag/v1.58.0",
+    "alt": "OpenHands/OpenHands v1.58.0 官方发布页面预览图",
+    "sourceUrl": "https://github.com/OpenHands/OpenHands/releases/tag/v1.58.0",
+    "caption": "图片来源：GitHub Releases（OpenHands/OpenHands v1.58.0，2026-12-22）。新增服务账号 All Hands Mode 与工厂指标卡片；同日 OpenHands 宣布同意被 micro1 以逾 1 亿美元收购。"
+  },
+  "scan": {
+    "checkedSources": [
+      "Cognition Devin Release Notes (docs.devin.ai/release-notes/overview) — 必查，最新 2026-12-18，无新增",
+      "Cognition Devin Desktop Changelog (docs.devin.ai/desktop/changelog & changelog-next) — 必查，最新 2026-12-20 v3.17.27，无新增",
+      "Cognition Blog 检索 (cognition.com/blog & devin.ai/blog) — 必查，无新增",
+      "xAI / Grok Bot Changelog (grok.com/product/bot/changelog) — 必查，最新 2026-12-20，无新增",
+      "xAI / Grok Agent SDK Changelog (docs.grok.com/build/agents-window/agent-sdk/changelog) — 必查，最新 2026-12-18 0.8.3，无新增",
+      "SpaceXSI News (spacexsi.com/news) — 必查，最新产品公告 2026-09-21，无新增",
+      "micro1 Blog (micro1.ai/blog/micro1-acquires-openhands)",
+      "OpenHands Blog (openhands.dev/blog/openhands-joins-micro1)",
+      "OpenHands GitHub (OpenHands/OpenHands, OpenHands/OpenHands-Cloud, OpenHands/automation)",
+      "Earendil Blog (earendil.com/posts/announcing-roam-and-seed, pi-roam, radius)",
+      "Earendil Pi GitHub (earendil-works/pi) — 边界检查",
+      "Meta Newsroom (about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/)",
+      "Google Antigravity Blog (antigravity.google/blog/antigravity-mobile/) & Google ADK (google/adk-python, google/adk-js)",
+      "Anthropic Platform Release Notes, Claude Changelog & Articles Index (platform.claude.com, claude.com, anthropic.com)",
+      "Anthropic GitHub (claude-code, claude-agent-sdk-python, claude-agent-sdk-typescript)",
+      "OpenAI GitHub (openai/openai-agents-python, openai/codex)",
+      "AWS What's New (openai-daybreak-red-cyber-6-2-amazon-bedrock)",
+      "GitHub Agentic Workflows (github/gh-aw releases & blog)",
+      "Vercel GitHub (vercel/eve, vercel/sandbox)",
+      "OpenSandbox GitHub (opensandbox-group/OpenSandbox)",
+      "E2B GitHub (e2b-dev/e2b, e2b-dev/runtime)",
+      "Daytona GitHub (daytonaio/daytona)",
+      "Perplexity SPACE GitHub (perplexityai/SPACE)",
+      "Cloudflare GitHub (cloudflare/agents, cloudflare/sandbox-sdk)",
+      "CrewAI / LangGraph / Mastra / Pydantic AI GitHub",
+      "Microsoft GitHub (microsoft/agent-framework, microsoft/apm)",
+      "Modal / Inngest / Temporal / Trigger.dev GitHub (modal-labs/modal-client, inngest/inngest, temporalio/temporal, triggerdotdev/trigger.dev)",
+      "ByteDance / Volcengine GitHub (volcengine/OpenViking, bytedance/deer-flow, coze-dev/coze-studio, coze-dev/coze-loop)",
+      "Alibaba Qwen GitHub (QwenLM/qwen-code)",
+      "MoonshotAI Kimi Code GitHub (MoonshotAI/kimi-code) — 边界检查",
+      "DeepSeek Harness GitHub (deepseek-ai/deepseek-harness, dsh-superagent-prototype) — 边界检查",
+      "开源 Harness 边界检查 (cline/cline, anomalyco/opencode, RooCodeInc/Roo-Code, continuedev/continue, Aider-AI/aider)",
+      "Pluto Security Research (pluto.security/blog/ai-ides-zero-click-rce/)",
+      "海外科技媒体 (TechCrunch, SiliconANGLE, 9to5Google, MACCUS)",
+      "中国科技媒体定向检索 (IT之家, 36氪, 量子位, 机器之心) — 二次补搜",
+      "海外云厂商与独立平台检索 (AWS AgentCore, Copilot Studio, Azure Agent Service, Cursor, Replit, Factory, Amp, Lindy) — 窗口内无新增",
+      "中国大模型与智能体平台检索 (字节扣子/豆包/Trae, 阿里百炼/Qoder, 腾讯元宝/WorkBuddy, 百度 Comate, 智谱, MiniMax) — 二次补搜",
+      "DeepSeek 消费端按量计费传闻核查 (IT之家/晚点 LatePost, MACCUS) — 二次补搜"
+    ],
+    "failedSources": [
+      "replit/agent (gh api 返回 HTTP 404，仓库私有或路径不存在)",
+      "TriggerDev/trigger.dev (gh api 返回 HTTP 404；已改查 triggerdotdev/trigger.dev，窗口内无新 release/commit)",
+      "alibaba/Qoder 与 Tencent/Yuanbao (gh api 返回 HTTP 404，仓库私有或路径不存在)",
+      "docs.devin.ai/release-notes/overview 与 docs.devin.ai/desktop/changelog-next (google:browse 尾部截断，已核验顶部最新条目)",
+      "micro1.ai、antigravity.google、earendil.com (VM shell curl 无法直连返回空响应；正文已由 google:browse 完整核验，配图改用 github.com HTML 直接提取的 opengraph.githubassets.com 官方预览图)"
+    ],
+    "candidateCount": 92,
+    "secondPass": true
+  },
+  "content": "## 今日概览\n\n本报告统计主窗口为 **2026-12-21T11:00:00+08:00 至 2026-12-22T11:00:00+08:00**（`Asia/Shanghai`），辅以 24–72 小时观察窗口与开源 Harness 边界核查。本轮窗口迎来 AaaS 赛道高度密集的并购、融资、多智能体互联与安全事件：\n\n- **并购与数据闭环**：AI 训练数据公司 **micro1** 宣布达成协议以逾 1 亿美元收购 **OpenHands**，将生产级 Agent 控制平面与其评估/改进层 **Cortex** 融合，并推出“数据换免费 Token/额度”模式；同日 OpenHands 发布 `v1.58.0` 与 `automation 2.2.0`。\n- **Harness 迈向托管协作**：**Pi** 开发商 **Earendil** 完成 2,500 万美元种子轮融资，发布开源协作 Agent OS **Pi Roam** 公测版，并以可选云服务 **Radius**（公测期免费提供 **Radius Roaming**）承接远程接入、推理与预算管控。\n- **跨用户多智能体协同**：**Meta** 推出 **Muse Network** 与可共享 Spaces，在独立沙箱与端到端加密 VM 通道之上打通可信用户个人 Agent 之间的后台协作。\n- **移动端远程控制**：**Google Antigravity** 上线原生 Android 与 iOS/iPadOS 应用，统一管控云端隔离 **Remote Agents** 与加密配对桌面端/CLI，但暂排除 EEA、英国、瑞士与 Gemini Enterprise 账号。\n- **AI IDE 安全警钟**：**Pluto Security** 披露 VS Code 受限模式零点击 RCE 漏洞（`CVE-2026-70094`）在分支 IDE 中的修复分化：**Cognition Devin Desktop** 已修复，**Google Antigravity IDE** 修复中，**Anysphere Grok Build** 仍在等待回应。\n- **中国与字节跳动进展**：字节跳动火山引擎发布 **OpenViking v0.5.10**（统一多后端元数据存储、离线迁移与异步全量备份恢复），并推进 **DeerFlow** 异步 SSE 网关与上下文裁剪修复；阿里 **Qwen** 持续加固 `managed-agent` schema 兼容性与指标持久化解耦。\n\n> 必查厂商核查摘要：**Cognition Devin** 官方更新日志（`docs.devin.ai/release-notes/overview` 最新 2026-12-18、`desktop/changelog` 最新 2026-12-20 `v3.17.27`、`desktop/changelog-next` 最新 2026-12-15）与 **xAI / Grok** 官方更新日志（`grok.com/product/bot/changelog` 最新 2026-12-20、`docs.grok.com/build/agents-window/agent-sdk/changelog` 最新 2026-12-18、`spacexsi.com/news` 无 12 月新公告）在主窗口内均**无新增**产品发布，故不重复收录昨日旧条目；本页仅收录 12 月 21 日 Pluto Security 新披露的安全状态对比（涉及 Devin Desktop 与 Grok Build）。\n\n---\n\n## 今日重点\n\n| 主题 | 核心进展 | AaaS 意义 | 主要来源 |\n|---|---|---|---|\n| **micro1 收购 OpenHands（逾 1 亿美元）** | micro1 同意收购 OpenHands（28 人团队加入），整合成 Agent 部署+评估+自改进闭环，并开放“共享运行数据换免费额度/Token” | 头部开源 Agent 平台与数据/RL 飞轮合流，企业级自托管控制平面与数据主权成为核心卖点 | [micro1 官方公告](https://www.micro1.ai/blog/micro1-acquires-openhands)、[OpenHands 官方博文](https://www.openhands.dev/blog/openhands-joins-micro1)、[SiliconANGLE](https://siliconangle.com/2026/12/21/micro1-acquires-ai-agent-startup-openhands-for-100m/) |\n| **Earendil 融资 2,500 万美元并推 Pi Roam + Radius Roaming** | USV/Accel/Balderton 领投种子轮，开源多人协作 Agent 平台 Pi Roam 公测，搭配 Radius 提供远程连接与推理预算控制 | 典型开源 Harness（Pi）向托管远程接入与商业化控制面延伸，但当前 Alpha 尚缺沙箱隔离 | [Earendil 融资公告](https://earendil.com/posts/announcing-roam-and-seed/)、[Pi Roam 详解](https://earendil.com/posts/pi-roam/)、[TechCrunch](https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/)、[SiliconANGLE](https://siliconangle.com/2026/12/21/agent-harness-developer-earendil-raises-25m-in-seed-funding/) |\n| **Meta 发布 Muse Network 与共享 Spaces** | 允许个人 Muse 在双端授权、端到端加密通道与独立沙箱审核下与其他用户的 Muse 后台协同，并将接入 WhatsApp | 将托管 Agent 从“单用户执行”推进到“跨用户 Agent-to-Agent 协同网络”，同时强化提示注入隔离 | [Meta Newsroom](https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/)、[SiliconANGLE](https://siliconangle.com/2026/12/21/metas-muse-agents-can-now-talk-to-other-muse-agents-and-collaborate-on-shared-goals/) |\n| **Google Antigravity 上线原生 Android / iOS 应用** | 移动端统一调度隔离云端 Remote Agents 与配对桌面端/CLI，支持审批与代码 diff 预览，暂排除 EEA/UK/CH 及 Enterprise | 远程异步编程 Agent 的“随身审批控制台”标配化，加速移动端与云端长任务绑定 | [Antigravity 官方博客](https://antigravity.google/blog/antigravity-mobile/)、[9to5Google](https://9to5google.com/2026/12/21/google-antigravity-android-iphone/)、[MACCUS](https://maccus.fr/en/google-antigravity-android-ios/) |\n| **AI IDE 零点击 RCE（CVE-2026-70094）分化** | 上游 VS Code 修复逾一月后，Devin Desktop 已于 12 月 8 日修复，Antigravity IDE 修复中，Grok Build 3.34.14 仍待回应 | 凸显桌面 Fork 型 IDE 的安全补丁滞后风险，进一步强化隔离云端沙箱执行的企业理由 | [Pluto Security](https://pluto.security/blog/ai-ides-zero-click-rce/)、[MACCUS](https://maccus.fr/en/cursor-antigravity-folder-rce/) |\n| **OpenHands `v1.58.0` 与 `automation 2.2.0`** | 服务账号自动化任务支持 All Hands Mode 跟进，新增 git-sync 旧密钥轮换与工厂指标卡片 | 持续夯实企业级无人值守自动化、服务账号治理与可观测性面板 | [OpenHands v1.58.0](https://github.com/OpenHands/OpenHands/releases/tag/v1.58.0)、[automation 2.2.0](https://github.com/OpenHands/automation/releases/tag/2.2.0) |\n\n---\n\n## 远程 / 云端 Agent 执行与沙箱运行时\n\n- **OpenSandbox（阿里云开源体系关联）持续打磨启动性能、安全接入与存储**：\n  - PR `#4033` 将 `execd` 资源快照预热移出 `/internal/init`，缩短沙箱初始化关键路径（`2026-12-22T10:20:25+08:00`）：https://github.com/opensandbox-group/OpenSandbox/commit/c9f550c9ac19ae7d828ca8b0453e02cbe2e04869\n  - PR `#4019` 为 `sandbox create` CLI 新增 `--secure-access` 参数（`2026-12-21T20:25:04+08:00`）：https://github.com/opensandbox-group/OpenSandbox/commit/020362e517dfb2f6ba4d1e2499a70f4783435b6d\n  - PR `#4007` 为 `fast-sandbox` Helm Chart 新增 `volumestore` 配置（`2026-12-21T17:58:17+08:00`）：https://github.com/opensandbox-group/OpenSandbox/commit/24115dc06958711d4d2939d6e21a14473e4bcd1c\n- **E2B Runtime 强化快照并发安全、日志回退与密钥审计**：\n  - 修复同名模板构建启动时误丢弃正在保存的快照（`2026-12-22T04:22:03+08:00`）：https://github.com/e2b-dev/runtime/commit/abcafafb8a5480d1459b7afb191a878fc443547d\n  - 未配置日志采集器时，orchestrator 将沙箱日志写入服务日志（`2026-12-22T03:22:17+08:00`）：https://github.com/e2b-dev/runtime/commit/44dac83de7b2838291d1673773090fbc1b68ddef\n  - API 层新增发布 API Key 创建与吊销事件（`2026-12-22T01:22:20+08:00`）：https://github.com/e2b-dev/runtime/commit/d584c917afbabadb719258f8ab31e4407fdd9665\n- **Perplexity SPACE 沙箱检查点与并发限流修复**：\n  - PR `#3647` 确保 `sbx-mgr` 在首次路由发布前恢复检查点（`2026-12-22T10:37:10+08:00`）：https://github.com/perplexityai/SPACE/commit/0fe0e0bbd41a21fee184dabc773b29e0d3701169\n  - PR `#3653` 允许高负载下的 `redis-limiter` 集群连接池突破短 checkout 截止时间扩容（`2026-12-22T09:28:13+08:00`）：https://github.com/perplexityai/SPACE/commit/5baa731d0af326689fa98bfcfcddb02bd3a79062\n- **Cloudflare Agents**：PR `#3524` 在 `codemode` 的 `DynamicWorkerExecutor` 中支持 Worker Loader 限制（`2026-12-21T22:52:54+08:00`）：https://github.com/cloudflare/agents/commit/c2b6fb04f7fc6ed0c3394e728f64d249970af54a\n- **GitHub Agentic Workflows（`gh-aw`）**：\n  - `v1.5.4` 预发布（`2026-12-22T09:26:35+08:00`）迎来破坏性重构：队列运行时迁至 JS，编译后的队列作业不再挂载 `gh-aw` 二进制并移除多个 `work-queue` CLI 子命令；同时新增 `blocked_by` 依赖链、自适应路由 9 项判定观察值及 MCP 网关透传 `OTEL_RESOURCE_ATTRIBUTES`：https://github.com/github/gh-aw/releases/tag/v1.5.4\n  - 12 月 21 日官方博文复盘每小时自动修复 CI 的 `avenger` 工作流（Copilot 引擎、上限 50 轮），如实记录了 PR 回退为 Issue `#90930`、三次运行均触发 `github.com:443` 防火墙拦截及审计工具 session checkpoint 报错等现实摩擦：https://github.github.com/gh-aw/blog/2026-12-21-agent-of-the-day/\n- **Vercel `eve`**：\n  - `eve@1.23.0`（`2026-12-22T08:12:29+08:00`）支持按通道/调用方自定义 MCP 指令与工具白名单、`replaceSession()` 无重挂载切换持久化会话，并通过有界持久定时器在等待子 Agent 或持久工作流工具期间刷新 Slack 线程状态：https://github.com/vercel/eve/releases/tag/eve%401.23.0\n  - `eve@1.22.0`（`2026-12-22T03:30:25+08:00`）增加跨框架自定义 `fetch` 选项及 transcript block reducer 导出：https://github.com/vercel/eve/releases/tag/eve%401.22.0\n\n---\n\n## 海外厂商动态\n\n### micro1 × OpenHands：并购与“数据换算力”闭环\n- 12 月 21 日，micro1 宣布达成收购 **OpenHands** 的协议，交易价值**逾 1 亿美元**（含留任方案）。[micro1 官方博客](https://www.micro1.ai/blog/micro1-acquires-openhands)披露 OpenHands 拥有逾 95,000 GitHub Stars 与 6,000 万次以上下载；[OpenHands CEO Robert Brennan 公告](https://www.openhands.dev/blog/openhands-joins-micro1)确认 28 名成员将作为 Open Source Agents 团队加入 micro1。[SiliconANGLE 报道](https://siliconangle.com/2026/12/21/micro1-acquires-ai-agent-startup-openhands-for-100m/)补充 OpenHands 此前累计融资约 2,340 万美元，micro1 此前融资据报估值达 40 亿美元，整合后 Graham Neubig 将出任 micro1 研究副总裁。\n- **商业化与 AaaS 含义**：OpenHands 企业版提供主权控制平面（云端或客户自有基础设施），叠加 micro1 Cortex 评估与改进层形成“部署—评估—回流改进”闭环；同时 SaaS/开源用户可选择自愿共享 Agent 轨迹数据换取免费额度/Token（不共享也可继续自带 LLM 使用开源版）。\n- 同日，[OpenHands/OpenHands v1.58.0](https://github.com/OpenHands/OpenHands/releases/tag/v1.58.0) 与 [OpenHands/automation 2.2.0](https://github.com/OpenHands/automation/releases/tag/2.2.0) 落地服务账号 All Hands Mode 跟进、git-sync 密钥轮换与工厂指标卡片。\n\n### Earendil（Pi / Pi Roam / Radius）：开源 Harness 跨入托管服务\n- 12 月 21 日，[Earendil 宣布](https://earendil.com/posts/announcing-roam-and-seed/)完成 **2,500 万美元种子轮融资**（USV、Accel、Balderton 领投），并公测开源多人协作 Agent OS **Pi Roam**。[Pi Roam 官方技术说明](https://earendil.com/posts/pi-roam/)指出其基于 Pi Durable 与 Chord、以 Web 协议优先，**数据留在用户可控设备**；但明确标注当前 Alpha **尚未内置沙箱隔离**（Agent 对宿主机拥有完整访问权限），也不含备份与定时任务。\n- [TechCrunch 报道](https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/)引用 CEO Colin Daymond Hanna 称 Pi Durable 周下载量达 240 万次。[SiliconANGLE](https://siliconangle.com/2026/12/21/agent-harness-developer-earendil-raises-25m-in-seed-funding/)强调其商业化载体 **Radius**（公测期免费提供 **Radius Roaming** 远程接入，后续规划存储与算力）提供预算上限、用量监控与提示词精简能力。\n- 较旧背景（定价参照，不计入当日新品）：[Radius 12 月 10 日公告](https://earendil.com/posts/radius/)显示正式会员月费 15–195 美元（每消费 5 美元赠 1 美元），PAYG 每 1,000 美元赠 100 美元，含托管推理、MCP 服务、路由规则与产物托管。\n\n### Meta：Muse Network 与跨用户多智能体协同\n- [Meta Newsroom 12 月 21 日公告](https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/)发布 **Muse Network** 与可共享 **Spaces**：个人 Muse 可在后台与伴侣、家人、朋友及同事的 Muse 协作比对日历、协调行程、跟进项目，用户可逐连接设置共享规则并在连接页实时查看对话，后续将接入 WhatsApp。\n- [SiliconANGLE 补充报道](https://siliconangle.com/2026/12/21/metas-muse-agents-can-now-talk-to-other-muse-agents-and-collaborate-on-shared-goals/)指出，为防提示注入，每段跨 Agent 对话都在独立沙箱中运行，负责读取对方消息的 Agent 仅能提出回复草案，须经独立审核 Agent 核对共享规则后才可发出，且仅限向 Facebook 好友或 Instagram 互关用户发起邀请。\n\n### Google Antigravity & ADK\n- [Google Antigravity 官方博客](https://antigravity.google/blog/antigravity-mobile/) 12 月 21 日推出原生 Android 与 iOS/iPadOS 应用，将云端隔离 **Remote Agents**（无需开机，支持 GitHub 与 Google Cloud 插件）与加密配对桌面端/CLI 的 **Remote Control** 收敛到单一移动端仪表盘，支持锁屏推送（仅阻塞或完成时触发）、代码 diff 审阅与终端命令审批；**暂不支持 EEA、英国、瑞士及 Gemini Enterprise 账号**。\n- [9to5Google](https://9to5google.com/2026/12/21/google-antigravity-android-iphone/) 确认其取代原网页端 `antigravity.google.com/remote`（注：其文末表述 Workspace 暂先支持 Android、iOS 即将上线，与官方博客“on Android and iOS”口径略有出入）。[MACCUS 核查](https://maccus.fr/en/google-antigravity-android-ios/)补充移动端暂不支持文件树、终端、Git 界面与实时语音，且 Play 商店说明 EEA/UK/CH 限制属临时性，同时重申 Jules 将于 12 月 31 日关闭。\n- 生态组件方面，[`google/adk-python`](https://github.com/google/adk-python/commit/60566084d3e4a5c0986db6168740709e6cdb8c9f) 修复为 `AgentRegistry` 凭据请求 `cloud-platform` OAuth scope。\n\n### Anthropic（详见 Claude 专题页）\n- [Claude Platform Release Notes（12 月 21 日）](https://platform.claude.com/docs/en/release-notes/overview)：发布 Opus 5.6 与 Sonnet 5.6，同步落地 Amazon Bedrock、Claude Platform on AWS、Google Cloud Agent Platform（Anthropic/Google 托管）及 Microsoft Foundry；Google Cloud 推出 Opus 5.6 fast mode；新增 `schema_enforcement_failed` 停止原因及 Enterprise Admin API 读取 Claude Academy 进度。*AaaS 含义*：多云托管平台同步上线与严格结构化输出错误处理直接降低企业生产 Agent 的跨云迁移与解析故障风险。详见 Claude 专题页。\n- [Claude Changelog（12 月 21 日）](https://claude.com/changelog)：主动式托管 Agent **Claude Duet** 现支持在 Pro/Max/Ultra（及组织允许的 Team）方案自选模型与 effort 强度，并上线 Claude 3D Builds 测试版。*AaaS 含义*：托管 Agent 开始将“成本—智能档位”控制下放给终端用户与组织管理员。详见 Claude 专题页。\n- [`anthropics/claude-agent-sdk-typescript v0.3.354`](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.354)（`2026-12-22T03:34:37+08:00`）：修复刚唤醒后台子 Agent 时 `query()` 提前退出丢失结果，以及定时唤醒挂起时后台子 Agent/工作流在 10 分钟被误杀的问题；[`claude-agent-sdk-python v0.2.201`](https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.201)（`2026-12-22T04:19:31+08:00`）同步发版（未附详细变更日志）；[`claude-code v2.1.354`](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)（`2026-12-22T03:35:06+08:00`）默认切换至 Opus/Sonnet 5.6 并为企业保留管理员审批开关。详见 Claude 专题页。\n\n### OpenAI（详见 OpenAI 专题页）\n- [`openai/openai-agents-python v0.29.0`](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0)（`2026-12-22T05:11:58+08:00`）：新增可选 **A2A Agent executor**（`#6670`）、非流式 Runner 任务协作式取消（`#6778`），并在 A2A 侧加强畸形 Agent Card 与超长 continuation 防护。*AaaS 含义*：标准化 A2A 执行器与协作取消直接补齐跨平台多智能体编排与长任务中止语义。详见 OpenAI 专题页。\n\n### 安全与必查厂商（Cognition Devin / xAI Grok）核查\n- **Pluto Security 披露 CVE-2026-70094 在 AI IDE 分支中的滞后**（[原文](https://pluto.security/blog/ai-ides-zero-click-rce/)、[MACCUS 跟进](https://maccus.fr/en/cursor-antigravity-folder-rce/)）：上游 VS Code 1.145.3 已于 11 月 10 日修复受限模式 JavaScript Debugger 零点击 RCE，且研究者已发现武器化 PoC。截至 12 月 21 日：**Cognition Devin Desktop** 已于 12 月 8 日在 `3.17.16` 发布修复；**Google Antigravity IDE** `2.8.0` 仍受影响（官方已接受并修复中）；**Anysphere Grok Build** `3.34.14` 于 12 月 14 日经 HackerOne 上报后尚待回复；Posit Positron 仍受影响；Amazon Kiro `1.7.25` 包含修复组件但尚未经 Pluto 复测确认。\n- **必查厂商核查（无新增产品更新）**：\n  - **Cognition Devin**：已查 `docs.devin.ai/release-notes/overview`（最新停留在 2026-12-18）、`docs.devin.ai/desktop/changelog`（最新 2026-12-20 `v3.17.27`）、`docs.devin.ai/desktop/changelog-next`（最新 2026-12-15）与 `devin.ai/blog` 检索——主窗口内**无新增**云端/托管功能公告。\n  - **xAI / Grok**：已查 `grok.com/product/bot/changelog`（最新停留在 2026-12-20）、`docs.grok.com/build/agents-window/agent-sdk/changelog`（最新 2026-12-18 `0.8.3`）与 `spacexsi.com/news`（最新产品公告 2026-09-21）——主窗口内**无新增**托管 Agent/Grok Bot/Grok Build 更新。\n\n---\n\n## 中国厂商动态（重点关注字节跳动）\n\n### 字节跳动 / 火山引擎（重点）\n- **`volcengine/OpenViking v0.5.10` 发布**（`2026-12-21T11:11:48+08:00`，同步发布 `python-sdk@0.1.25` 与 `cli@0.5.7`）：新增统一 `storage.meta_store` 入口，支持 `file`、`sqlite`、`http`、`mysql`、`postgres` 统一装配 Account、Task/Work、Watch、Compile 四类持久化存储；提供保留 API Key 与 OAuth 授权的 `File → SQLite` 离线迁移工具；新增覆盖多账号身份、向量、ACL 与 Live Context 的 ROOT 全量备份与恢复（HTTP 返回 `202` 与 `task_id` 异步下载）。https://github.com/volcengine/OpenViking/releases/tag/v0.5.10\n- **OpenViking 数据库并发调优**：PR `#9685`（`2026-12-21T21:25:31+08:00`）保留 PostgreSQL 连接池连接并将默认大小调至 32。https://github.com/volcengine/OpenViking/commit/41a2347c37e92e70fe246529804f9985a298ccb2\n- **`bytedance/deer-flow` 异步网关与上下文稳定性修复**：\n  - PR `#9565`（`2026-12-22T08:36:45+08:00`）：首读前 SSE 流中断时重新核验 store-only 运行状态。https://github.com/bytedance/deer-flow/commit/02c707933b2713740dccc223509de36372b7b37f\n  - PR `#9569`（`2026-12-22T09:36:41+08:00`）：上下文裁剪时保持异常/原始工具调用与结果配对。https://github.com/bytedance/deer-flow/commit/f8fa22e2e23adef1ad27a17b9a006b7f39b56f8f\n- 其余字节线（Coze 开源仓库 `coze-dev/coze-studio`、`coze-dev/coze-loop`、Trae、豆包）：本轮主窗口内未检索到新增托管 Agent 产品级公告。\n\n### 阿里 Qwen / 其他中国厂商\n- **阿里 `QwenLM/qwen-code` `managed-agent` 持续演进**：\n  - PR `#21738`（`2026-12-22T10:57:25+08:00`）：允许旧版本构建在兼容的新 schema 上启动，改善托管集群灰度发布与回滚平滑度。https://github.com/QwenLM/qwen-code/commit/4c9f71cc68b6a031149eca5aa6bd0ea5e69aaa56\n  - PR `#21739`（`2026-12-22T10:33:36+08:00`）：支持独立于 OpenTelemetry 开关关闭 Turn/Tool 阶段耗时持久化。https://github.com/QwenLM/qwen-code/commit/256590cbe3317b289458e71a8b48af26eb312aad\n- **阿里百炼 / Qoder、腾讯元宝 / WorkBuddy、百度智能体 / Comate、智谱、MiniMax**：本轮公开渠道与已检查仓库内未发现主窗口内可核实的新增 AaaS 产品发布（注：百度文心智能体平台 12 月 31 日停服属此前 12 月 16 日旧闻，本页不作重复列示；Moonshot Kimi Code 补丁见下方边界检查）。\n\n---\n\n## 开源 Harness 边界检查与 AaaS vs MaaS/PaaS 说明\n\n- **AaaS 边界判定原则**：凡由服务商托管/管理 Agent 执行生命周期、异步任务、隔离环境、远程接入、多租户编排、可观测性或企业权限计费的服务纳入主内容；纯模型推理 API 归 **MaaS**，通用持久函数/计算底座归 **PaaS**，仅在本地运行的 CLI/IDE/自托管 Harness 归**开源专题页**。\n- **跨界重点（Pi / Earendil）**：开源 Harness `earendil-works/pi` 的 [`v1.11.0`](https://github.com/earendil-works/pi/releases/tag/v1.11.0)（`2026-12-22T06:24:09+08:00`，新增 `classifier`/`image` 模型声明及 Opus/Sonnet 5.6）本身仍属本地/开源框架（详见开源专题页），但同日 Earendil 以 **Pi Roam + Radius Roaming** 提供托管远程访问与推理预算管理，正式跨入 AaaS 边界。\n- **其余 Harness 边界核查（主窗口内无新增托管云执行）**：\n  - `anomalyco/opencode` [`cli-rs-v0.1.0-preview.7`](https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.7)（`2026-12-22T06:27:34+08:00`）：Rust 重写终端客户端 `opencode-native`，属本地客户端。详见开源专题页。\n  - `MoonshotAI/kimi-code` [`@moonshot-ai/kimi-code@2.10.2`](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai/kimi-code%402.10.2)（`2026-12-21T21:53:11+08:00`）与 [`kimi-code-desktop@1.7.2`](https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.2)（`2026-12-21T22:10:48+08:00`）：仅修复本地 CLI/桌面端 Anthropic redacted thinking 问题，无托管云执行证据。详见开源专题页。\n  - `cline/cline`（最新 `v4.1.30`，2026-12-16）、`deepseek-ai/deepseek-harness`（最新 `dsh-v0.3.0-rc.4`，2026-12-17）、`RooCodeInc/Roo-Code`（最新 `v3.54.0`，2026-05-15）、`continuedev/continue`（最新 `v2.1.0-vscode`，2026-06-19）、`Aider-AI/aider`（最新 `v0.86.0`，2025-08-09）：主窗口内均无新发布。\n\n---\n\n## 日期未确认\n\n本轮无新增“日期未确认”条目。先前收录且未发生实质变化的历史文档（如 Google Antigravity Jules 迁移文档）不作重复列示，详见 `2026-12-21` 专题页。\n\n---\n\n## 未证实传闻\n\n- **DeepSeek 拟首次向网页/App 端普通用户按量计费（信源数：1 组原始爆料 + 媒体转引/核查，官方未证实）**：\n  - [IT之家转引晚点 LatePost（2026-12-21）](https://www.ithome.com/1/045/360.htm)称，DeepSeek 计划默认免费，在额度用尽后允许用户自行开启按量付费（费率参考 API 定价：Flash 空闲/高峰输入未命中 1/2 元每百万 Token、输出 4/8 元）。\n  - [MACCUS 核查（2026-12-21）](https://maccus.fr/en/deepseek-pay-as-you-go/)指出，截至 12 月 21 日 DeepSeek 定价页仍仅列开发者 API 费率，更新日志停留在 12 月 14 日，官方尚未回应。\n  - **边界提示**：即便属实，该举措仍属消费级聊天产品 / MaaS 计费模式创新，不等同于已确认的托管执行 AaaS 产品上线。\n\n---\n\n## 邻近信号观察池\n\n- **基础模型层（MaaS）—— Claude Opus 5.6 与 Sonnet 5.6**（[Anthropic 公告](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)，2026-12-21）：同价升级长程编程、视觉空间与计算机操控能力，12 月 21 日至 1 月 3 日合格付费方案额度提至 2x，作为上游底座支撑 Claude Duet 等托管 Agent。详见 Claude 专题页。\n- **托管推理安全层（MaaS）—— OpenAI Daybreak Red: GPT-6.2 Cyber 上线 Amazon Bedrock**（[AWS 公告](https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/)，2026-12-21）：面向受邀安全防御客户，提供芯片级零运维访问（ZOA）与 Private Safety Processing（数据留存客户自有 S3/KMS）；虽体现企业级安全托管范式，但本体为模型 API 服务。详见 OpenAI 专题页。\n- **持久执行平台（PaaS）—— `inngest/inngest v1.59.0`**（`2026-12-22T03:37:49+08:00`）：托管应用现可在 `inngest.toml` 声明 `secrets = [...]` 与控制台环境密钥映射，属于 Agent 下游编排基础设施信号。https://github.com/inngest/inngest/releases/tag/v1.59.0\n- **OpenAI Codex 云端目录兼容**（`2026-12-22T10:25:15+08:00`）：[`openai/codex` PR `#69980`](https://github.com/openai/codex/commit/e1362fcdb613772c25e7404ed044436d3a9e70ff) 允许初始云端目录发现而不使资源密钥失效，配合同日多个 `rust-v0.180.0-alpha.*` 预发布，侧重终端/云目录衔接。详见 OpenAI 专题页。\n\n---\n\n## 趋势研判\n\n1. **“数据闭环”成为 AaaS 并购核心逻辑**：micro1 收购 OpenHands 显示，单纯靠模型 API 或卖席位难以构建护城河；真实生产环境中的 Agent 执行轨迹正反哺 RL 环境与评估体系，“免费额度换数据 vs. 企业数据主权自托管”正形成双轨定价。\n2. **从单人云沙箱走向“多人协作 + 跨用户 Agent 网络”**：Earendil 的 Pi Roam 将开源 Harness 拉进浏览器多人协作，Meta Muse Network 则开启跨信任圈的个人 Agent 后台协商。随之而来，独立的“读/审/发”权限隔离、端到端加密与沙箱安全成为刚需。\n3. **移动端轻审批 + 桌面端安全债务倒逼云端隔离**：Antigravity 原生移动应用把异步长任务管控推向手机锁屏推送，而 `CVE-2026-70094` 暴露了 VS Code 分支 AI IDE 普遍存在补丁滞后，企业将更有动力将不信任仓库与高危命令迁移到托管远程沙箱中执行。\n4. **底层运行时的生产化收敛**：无论字节跳动火山引擎 OpenViking 引入统一 SQL/HTTP 存储与异步全量备份，阿里 Qwen 解耦托管指标持久化与兼容旧构建，还是 OpenSandbox、E2B、Perplexity SPACE 聚焦冷启动、检查点恢复与密钥事件审计，均表明 AaaS 正从“能跑起来”迈入“高可用运维治理”阶段。\n\n---\n\n## 参考来源\n\n1. https://www.micro1.ai/blog/micro1-acquires-openhands\n2. https://www.openhands.dev/blog/openhands-joins-micro1\n3. https://siliconangle.com/2026/12/21/micro1-acquires-ai-agent-startup-openhands-for-100m/\n4. https://github.com/OpenHands/OpenHands/releases/tag/v1.58.0\n5. https://github.com/OpenHands/automation/releases/tag/2.2.0\n6. https://earendil.com/posts/announcing-roam-and-seed/\n7. https://earendil.com/posts/pi-roam/\n8. https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/\n9. https://siliconangle.com/2026/12/21/agent-harness-developer-earendil-raises-25m-in-seed-funding/\n10. https://earendil.com/posts/radius/（较旧背景）\n11. https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/\n12. https://siliconangle.com/2026/12/21/metas-muse-agents-can-now-talk-to-other-muse-agents-and-collaborate-on-shared-goals/\n13. https://antigravity.google/blog/antigravity-mobile/\n14. https://9to5google.com/2026/12/21/google-antigravity-android-iphone/\n15. https://maccus.fr/en/google-antigravity-android-ios/\n16. https://pluto.security/blog/ai-ides-zero-click-rce/\n17. https://maccus.fr/en/cursor-antigravity-folder-rce/\n18. https://platform.claude.com/docs/en/release-notes/overview\n19. https://claude.com/changelog\n20. https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.354\n21. https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.201\n22. https://github.com/anthropics/claude-code/releases/tag/v2.1.354\n23. https://github.com/openai/openai-agents-python/releases/tag/v0.29.0\n24. https://github.com/github/gh-aw/releases/tag/v1.5.4\n25. https://github.github.com/gh-aw/blog/2026-12-21-agent-of-the-day/\n26. https://github.com/vercel/eve/releases/tag/eve%401.23.0\n27. https://github.com/vercel/eve/releases/tag/eve%401.22.0\n28. https://github.com/opensandbox-group/OpenSandbox/commit/c9f550c9ac19ae7d828ca8b0453e02cbe2e04869\n29. https://github.com/opensandbox-group/OpenSandbox/commit/020362e517dfb2f6ba4d1e2499a70f4783435b6d\n30. https://github.com/opensandbox-group/OpenSandbox/commit/24115dc06958711d4d2939d6e21a14473e4bcd1c\n31. https://github.com/e2b-dev/runtime/commit/abcafafb8a5480d1459b7afb191a878fc443547d\n32. https://github.com/e2b-dev/runtime/commit/44dac83de7b2838291d1673773090fbc1b68ddef\n33. https://github.com/e2b-dev/runtime/commit/d584c917afbabadb719258f8ab31e4407fdd9665\n34. https://github.com/perplexityai/SPACE/commit/0fe0e0bbd41a21fee184dabc773b29e0d3701169\n35. https://github.com/perplexityai/SPACE/commit/5baa731d0af326689fa98bfcfcddb02bd3a79062\n36. https://github.com/cloudflare/agents/commit/c2b6fb04f7fc6ed0c3394e728f64d249970af54a\n37. https://github.com/google/adk-python/commit/60566084d3e4a5c0986db6168740709e6cdb8c9f\n38. https://github.com/volcengine/OpenViking/releases/tag/v0.5.10\n39. https://github.com/volcengine/OpenViking/commit/41a2347c37e92e70fe246529804f9985a298ccb2\n40. https://github.com/bytedance/deer-flow/commit/02c707933b2713740dccc223509de36372b7b37f\n41. https://github.com/bytedance/deer-flow/commit/f8fa22e2e23adef1ad27a17b9a006b7f39b56f8f\n42. https://github.com/QwenLM/qwen-code/commit/4c9f71cc68b6a031149eca5aa6bd0ea5e69aaa56\n43. https://github.com/QwenLM/qwen-code/commit/256590cbe3317b289458e71a8b48af26eb312aad\n44. https://www.ithome.com/1/045/360.htm（未证实传闻 / 邻近信号）\n45. https://maccus.fr/en/deepseek-pay-as-you-go/（未证实传闻 / 邻近信号）\n46. https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6（邻近信号）\n47. https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/（邻近信号）\n48. https://github.com/inngest/inngest/releases/tag/v1.59.0（邻近信号）\n49. https://github.com/openai/codex/commit/e1362fcdb613772c25e7404ed044436d3a9e70ff（邻近信号）\n50. https://github.com/earendil-works/pi/releases/tag/v1.11.0（边界检查 / 邻近信号）\n51. https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.7（边界检查 / 邻近信号）\n52. https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai/kimi-code%402.10.2（边界检查 / 邻近信号）\n53. https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.2（边界检查 / 邻近信号）\n\n---\n\n## 采集状态\n\n- **采集窗口**：`2026-12-21T11:00:00+08:00` 至 `2026-12-22T11:00:00+08:00`（`Asia/Shanghai`）；24–72 小时及开源边界复核同步完成。\n- **已检查来源**：38 个（详见 JSON `scan.checkedSources`），包含必查项 **Cognition Devin**（无新增）与 **xAI / Grok**（无新增）、海外主流云/沙箱/Agent 平台官方渠道与 GitHub 仓库、中国厂商（字节跳动/火山引擎、阿里 Qwen、月之暗面 Kimi、DeepSeek 等）及 7 个开源 Harness 边界仓库。\n- **失败 / 受限来源**：\n  - `replit/agent`、`TriggerDev/trigger.dev`、`alibaba/Qoder`、`Tencent/Yuanbao`（`gh api` 返回 HTTP 404，仓库私有或路径不存在；`triggerdotdev/trigger.dev` 已补查且窗口内无新 release/commit）。\n  - `docs.devin.ai/release-notes/overview` 与 `docs.devin.ai/desktop/changelog-next` 长更新日志页面 `google:browse` 尾部截断（顶部最新条目已完整核验）。\n  - `micro1.ai`、`antigravity.google`、`earendil.com` 在 VM shell `curl` 无法直连返回空响应（正文已通过 `google:browse` 完整核验；配图改用可由 `github.com` HTML 直接提取的 `opengraph.githubassets.com` 官方 Release 预览图）。\n- **初始候选数**：92（含 GitHub releases/commits 与多轮中英文检索结果）｜**保留来源数**：53｜**二次补搜（`secondPass`）**：`true`（已针对中国厂商、Earendil/Pi Roam、Meta Muse Network 官方博文及 DeepSeek 传闻执行第二轮定向补搜）。\n\n今日扫描完成，共 53 条动态，重点：micro1 逾 1 亿美元收购 OpenHands（同日发布 v1.58.0 与 automation 2.2.0）、Earendil 融资 2,500 万美元并推 Pi Roam + Radius Roaming、Meta 发布 Muse Network 与共享 Spaces、Google Antigravity 上线原生 Android/iOS 应用、Pluto Security 披露 AI IDE 零点击 RCE（CVE-2026-70094）修复分化，以及字节跳动火山引擎 OpenViking v0.5.10 与阿里 Qwen managed-agent 持续迭代；必查项 Cognition Devin 与 xAI/Grok 官方更新日志在主窗口内均无新增。",
+  "sources": [
+    {
+      "title": "micro1 acquires OpenHands",
+      "url": "https://www.micro1.ai/blog/micro1-acquires-openhands",
+      "source": "micro1",
+      "publishedAt": "2026-12-21",
+      "summary": "AI 训练数据厂商 micro1 宣布达成收购开源 Agent 平台 OpenHands 的协议，交易估值逾 1 亿美元（含留任方案）；将整合 OpenHands 与 Cortex 形成企业级 Agent 部署—评估—改进闭环，并向愿意共享运行数据的开发者提供免费额度。",
+      "tags": [
+        "OpenHands",
+        "micro1",
+        "并购",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "OpenHands is joining micro1",
+      "url": "https://www.openhands.dev/blog/openhands-joins-micro1",
+      "source": "OpenHands",
+      "publishedAt": "2026-12-21",
+      "summary": "OpenHands CEO Robert Brennan 确认 28 人团队以 Open Source Agents 团队身份加入 micro1；开源平台、多模型选择及部署控制权不变，SaaS 与开源用户可自愿选择共享数据换取免费 Token。",
+      "tags": [
+        "OpenHands",
+        "micro1",
+        "并购",
+        "商业化"
+      ]
+    },
+    {
+      "title": "Micro1 acquires AI agent startup OpenHands for $100M+",
+      "url": "https://siliconangle.com/2026/12/21/micro1-acquires-ai-agent-startup-openhands-for-100m/",
+      "source": "SiliconANGLE",
+      "publishedAt": "2026-12-21",
+      "summary": "补充背景：OpenHands 此前累计融资约 2,340 万美元（投资方含 Madrona、Fujitsu Ventures 等），micro1 此前融资据报估值达 40 亿美元；Robert Brennan 将主导 OpenHands 与 Cortex 整合，Graham Neubig 任研究副总裁。",
+      "tags": [
+        "OpenHands",
+        "micro1",
+        "并购",
+        "媒体跟进"
+      ]
+    },
+    {
+      "title": "OpenHands/OpenHands v1.58.0 Release",
+      "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.58.0",
+      "source": "GitHub / OpenHands",
+      "publishedAt": "2026-12-22T07:19:18+08:00",
+      "summary": "新增服务账号会话的 All Hands Mode 跟进能力（#20196）、工厂表格与时序指标卡片（#20920、#20911），并修复首页选模型误改组织默认 LLM 配置的问题（#20907）。",
+      "tags": [
+        "OpenHands",
+        "Cloud Agent",
+        "企业治理",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "OpenHands/automation 2.2.0 Release",
+      "url": "https://github.com/OpenHands/automation/releases/tag/2.2.0",
+      "source": "GitHub / OpenHands",
+      "publishedAt": "2026-12-22T06:42:39+08:00",
+      "summary": "为服务账号自动化任务新增 All Hands Mode（#831），支持 git-sync 旧密钥轮换（#909）以及工厂表格指标卡片声明、流式读取与多位置摆放（#937、#938、#946）。",
+      "tags": [
+        "OpenHands",
+        "自动化编排",
+        "服务账号",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "Announcing Pi Roam & Our Seed Round",
+      "url": "https://earendil.com/posts/announcing-roam-and-seed/",
+      "source": "Earendil",
+      "publishedAt": "2026-12-21",
+      "summary": "Pi 背后的 Earendil 宣布完成 2,500 万美元种子轮融资（USV、Accel、Balderton 领投），并发布开源协作 Agent 平台 Pi Roam 公测版；可搭配云端服务 Radius（含公测期免费的 Radius Roaming、推理，及规划中的存储与算力）。",
+      "tags": [
+        "Earendil",
+        "Pi Roam",
+        "Radius",
+        "融资",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "Pi Goes Roaming",
+      "url": "https://earendil.com/posts/pi-roam/",
+      "source": "Earendil",
+      "publishedAt": "2026-12-21",
+      "summary": "详解 Pi Roam 架构：基于 Pi Durable 与 Chord，支持多人通过浏览器远程协作运行 Agent 应用（数据留在用户可控机器）。明确当前 Alpha 尚无沙箱隔离（完整宿主机访问）、备份与定时任务能力。",
+      "tags": [
+        "Earendil",
+        "Pi Roam",
+        "远程协作",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "Earendil releases Pi Roam, an open source agentic operating system",
+      "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+      "source": "TechCrunch",
+      "publishedAt": "2026-12-21",
+      "summary": "Earendil CEO Colin Daymond Hanna 披露 Pi Durable 每周下载量达 240 万次；联合创始人 Armin Ronacher 演示了内部问题分拣 Bot 与按需拉起的协作插件工具。",
+      "tags": [
+        "Earendil",
+        "Pi Roam",
+        "行业报道",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "Agent harness developer Earendil raises $25M in seed funding",
+      "url": "https://siliconangle.com/2026/12/21/agent-harness-developer-earendil-raises-25m-in-seed-funding/",
+      "source": "SiliconANGLE",
+      "publishedAt": "2026-12-21",
+      "summary": "强调 Earendil 通过付费云服务 Radius 降低远程可访问 Agent 的部署门槛，并提供 LLM 预算上限、模型用量监控与提示词精简等托管成本控制能力。",
+      "tags": [
+        "Earendil",
+        "Radius",
+        "商业化",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "Radius | Earendil（定价与服务背景）",
+      "url": "https://earendil.com/posts/radius/",
+      "source": "Earendil",
+      "publishedAt": "2026-12-10",
+      "summary": "较旧背景：Radius 正式会员月费 15–195 美元（每消费 5 美元赠 1 美元额度），亦支持按量付费（每 1,000 美元赠 100 美元），提供托管推理、预算、路由规则、MCP 服务与产物托管。",
+      "tags": [
+        "较旧背景",
+        "Earendil",
+        "Radius",
+        "定价"
+      ]
+    },
+    {
+      "title": "Muse Network: Connect Your Muses and Get More Done Together",
+      "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+      "source": "Meta Newsroom",
+      "publishedAt": "2026-12-21",
+      "summary": "Meta 发布 Muse Network 与可共享 Spaces，支持个人 Muse 智能体在后台与可信亲友/同事的 Muse 通过加密通道协同处理日程、项目与跟进，并可实时查看对话与逐连接设定共享规则，后续将接入 WhatsApp。",
+      "tags": [
+        "Meta",
+        "Muse Network",
+        "多智能体协同",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "Meta's Muse agents can now talk to other Muse agents and collaborate on shared goals",
+      "url": "https://siliconangle.com/2026/12/21/metas-muse-agents-can-now-talk-to-other-muse-agents-and-collaborate-on-shared-goals/",
+      "source": "SiliconANGLE",
+      "publishedAt": "2026-12-21",
+      "summary": "补充安全架构细节：Muse 间交互在独立沙箱内进行，读取对方消息的 Agent 仅能提出回复草案，须经独立审核 Agent 校验共享规则后方可发出；邀请限 Facebook 好友或 Instagram 互关账号。",
+      "tags": [
+        "Meta",
+        "Muse Network",
+        "安全隔离",
+        "媒体跟进"
+      ]
+    },
+    {
+      "title": "Introducing Google Antigravity on Android and iOS",
+      "url": "https://antigravity.google/blog/antigravity-mobile/",
+      "source": "Google Antigravity Blog",
+      "publishedAt": "2026-12-21",
+      "summary": "Google 发布 Antigravity 原生 Android 与 iOS/iPadOS 应用，统一调度隔离云端 Remote Agents（无需开电脑、可连 GitHub 与 Google Cloud 插件）和加密配对桌面端/CLI 的 Remote Control，仅在阻塞或完成时推送通知。暂不支持 EEA、英国、瑞士与 Gemini Enterprise 账号。",
+      "tags": [
+        "Google",
+        "Antigravity",
+        "Remote Agents",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "Google releases Antigravity app on Android and iPhone",
+      "url": "https://9to5google.com/2026/12/21/google-antigravity-android-iphone/",
+      "source": "9to5Google",
+      "publishedAt": "2026-12-21",
+      "summary": "确认原生移动应用替代原网页版 antigravity.google.com/remote，并指出折叠屏与平板采用多栏布局。注：其称 Workspace 支持先上 Android、iOS 即将跟进，与官方博文表述略有差异。",
+      "tags": [
+        "Google",
+        "Antigravity",
+        "Remote Agents",
+        "媒体跟进"
+      ]
+    },
+    {
+      "title": "Google Antigravity lands on Android and iOS but not in the EU or UK",
+      "url": "https://maccus.fr/en/google-antigravity-android-ios/",
+      "source": "MACCUS",
+      "publishedAt": "2026-12-22",
+      "summary": "核查区域与端侧限制：桌面端/CLI/Web 仍在 EEA/英国/瑞士可用，Play 商店称移动端暂缺属临时限制；移动端要求 Android 14+ / iOS 26+，不支持文件树、终端、Git 界面与实时语音；重申 Jules 将于 12 月 31 日关停。",
+      "tags": [
+        "Google",
+        "Antigravity",
+        "Jules",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "Exploited&Behind: Cursor and Major AI IDEs Are Vulnerable to Zero-Click RCE",
+      "url": "https://pluto.security/blog/ai-ides-zero-click-rce/",
+      "source": "Pluto Security",
+      "publishedAt": "2026-12-21",
+      "summary": "披露 VS Code 受限模式漏洞 CVE-2026-70094（上游 11 月 10 日已在 1.145.3 修复）在多家 AI IDE 分支中的滞后状况，且已出现武器化 PoC：Cognition Devin Desktop 已于 12 月 8 日在 3.17.16 修复；Google Antigravity IDE 2.8.0 确认受影响并修复中；Anysphere Grok Build 3.34.14 经 HackerOne 上报（12 月 14 日）待回应；Amazon Kiro 1.7.25 含修复组件但待实测确认。",
+      "tags": [
+        "安全治理",
+        "Devin",
+        "Grok Build",
+        "Antigravity",
+        "AI IDE"
+      ]
+    },
+    {
+      "title": "Opening a folder in Cursor or Google's Antigravity can run an attacker's code",
+      "url": "https://maccus.fr/en/cursor-antigravity-folder-rce/",
+      "source": "MACCUS",
+      "publishedAt": "2026-12-22",
+      "summary": "交叉核查 Pluto Security 报告：指出打开未信任仓库文件夹即可在信任提示前执行攻击代码，暴露 AI IDE 基于旧版 VS Code 分支维护的安全滞后风险，凸显云端隔离沙箱执行的企业价值。",
+      "tags": [
+        "安全治理",
+        "AI IDE",
+        "Grok Build",
+        "Antigravity"
+      ]
+    },
+    {
+      "title": "Claude Platform release notes (Dec 21, 2026)",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "发布 Claude Opus 5.6 与 Sonnet 5.6，同步覆盖 Amazon Bedrock、Claude Platform on AWS、Google Cloud Agent Platform（Anthropic/Google 托管）及 Microsoft Foundry；Google Cloud 推出 Opus 5.6 fast mode；新增 schema_enforcement_failed 停止原因与 Enterprise Admin API 读取 Claude Academy 课程记录。详见 Claude 专题页。",
+      "tags": [
+        "Anthropic",
+        "Managed Agents",
+        "企业治理",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "Claude Changelog (Dec 21, 2026)",
+      "url": "https://claude.com/changelog",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "主动式托管 Agent 产品 Claude Duet 现支持在 Pro/Max/Ultra（及组织允许的 Team 方案）自选模型与推理强度（effort）；同步发布 Claude 3D Builds 测试版与 Opus/Sonnet 5.6 正式上线公告。详见 Claude 专题页。",
+      "tags": [
+        "Anthropic",
+        "Claude Duet",
+        "Managed Agents",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "anthropics/claude-agent-sdk-typescript v0.3.354 Release",
+      "url": "https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.354",
+      "source": "GitHub / Anthropic",
+      "publishedAt": "2026-12-22T03:34:37+08:00",
+      "summary": "修复后台子 Agent 刚被唤醒时 query() 提前退出导致结果丢失，以及字符串提示词下有待触发定时唤醒时后台子 Agent/工作流在 10 分钟后被终止的问题；Grep/Glob 新增 stoppedByMessage。详见 Claude 专题页。",
+      "tags": [
+        "Anthropic",
+        "Agent SDK",
+        "后台子智能体",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "anthropics/claude-agent-sdk-python v0.2.201 Release",
+      "url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.201",
+      "source": "GitHub / Anthropic",
+      "publishedAt": "2026-12-22T04:19:31+08:00",
+      "summary": "发布 Python Agent SDK 0.2.201 至 PyPI（Release 正文仅含安装指令，未附详细变更条目）。详见 Claude 专题页。",
+      "tags": [
+        "Anthropic",
+        "Agent SDK",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "anthropics/claude-code v2.1.354 Release",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+      "source": "GitHub / Anthropic",
+      "publishedAt": "2026-12-22T03:35:06+08:00",
+      "summary": "默认 Opus/Sonnet 切换至 5.6（1M 上下文，分别 $4/$20 与 $2/$10 每百万 Token），默认 effort 调整为 medium；企业账号需管理员允许后才会从 5.5 迁移。详见 Claude 专题页。",
+      "tags": [
+        "Anthropic",
+        "Claude Code",
+        "企业管控",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "openai/openai-agents-python v0.29.0 Release",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0",
+      "source": "GitHub / OpenAI",
+      "publishedAt": "2026-12-22T05:11:58+08:00",
+      "summary": "新增可选 A2A Agent executor（#6670）、非流式 Runner 任务协作式取消（#6778），并在 A2A 侧修复畸形 Agent Card 拦截与超长 continuation 拒绝。详见 OpenAI 专题页。",
+      "tags": [
+        "OpenAI",
+        "Agents SDK",
+        "A2A",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "github/gh-aw v1.5.4 Release (prerelease)",
+      "url": "https://github.com/github/gh-aw/releases/tag/v1.5.4",
+      "source": "GitHub",
+      "publishedAt": "2026-12-22T09:26:35+08:00",
+      "summary": "破坏性变更：移除 step/rpc/mcp-server/plan/snapshot/memory 等 work-queue CLI 子命令，队列运行时迁至 JS 且不再挂载 gh-aw 二进制；新增 blocked_by 任务依赖链、自适应路由 9 项判定指标与 MCP 网关透传 OTEL_RESOURCE_ATTRIBUTES。",
+      "tags": [
+        "GitHub",
+        "Agentic Workflows",
+        "异步编排",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "Agent of the Day – December 21, 2026 | GitHub Agentic Workflows",
+      "url": "https://github.github.com/gh-aw/blog/2026-12-21-agent-of-the-day/",
+      "source": "GitHub Agentic Workflows Blog",
+      "publishedAt": "2026-12-21",
+      "summary": "剖析每小时自动修复 CI 故障的 avenger 工作流最近 3 次真实运行（Copilot 引擎、最多 50 轮）：暴露出 PR 创建降级为 Issue #90930、三次均出现 github.com:443 被防火墙拦截，以及审计工具 session checkpoint 解析失败等托管运维痛点。",
+      "tags": [
+        "GitHub",
+        "Agentic Workflows",
+        "可观测性",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "vercel/eve eve@1.23.0 Release",
+      "url": "https://github.com/vercel/eve/releases/tag/eve%401.23.0",
+      "source": "GitHub / Vercel",
+      "publishedAt": "2026-12-22T08:12:29+08:00",
+      "summary": "MCP 通道支持按通道/调用方配置指令及工具白名单过滤（#8175、#8176），SessionStore/useEveAgent 新增 replaceSession() 无重挂载切换持久化会话，并靠有界持久定时器维持 Slack 异步等待期间的状态刷新（#7959）。",
+      "tags": [
+        "Vercel",
+        "eve",
+        "MCP",
+        "持久执行",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "vercel/eve eve@1.22.0 Release",
+      "url": "https://github.com/vercel/eve/releases/tag/eve%401.22.0",
+      "source": "GitHub / Vercel",
+      "publishedAt": "2026-12-22T03:30:25+08:00",
+      "summary": "跨 React/Solid/Svelte/Vue 新增自定义 fetch 选项以将请求与流路由至进程内或浏览器内嵌处理器，并导出 transcript block reducer 与选择器。",
+      "tags": [
+        "Vercel",
+        "eve",
+        "Embedded Agent",
+        "海外厂商"
+      ]
+    },
+    {
+      "title": "opensandbox-group/OpenSandbox PR #4033: execd async resource warmup",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/commit/c9f550c9ac19ae7d828ca8b0453e02cbe2e04869",
+      "source": "GitHub / OpenSandbox",
+      "publishedAt": "2026-12-22T10:20:25+08:00",
+      "summary": "将资源快照预热迁出 /internal/init，减少沙箱启动初始化关键路径阻塞。",
+      "tags": [
+        "OpenSandbox",
+        "沙箱运行时",
+        "启动性能"
+      ]
+    },
+    {
+      "title": "opensandbox-group/OpenSandbox PR #4019: CLI --secure-access flag",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/commit/020362e517dfb2f6ba4d1e2499a70f4783435b6d",
+      "source": "GitHub / OpenSandbox",
+      "publishedAt": "2026-12-21T20:25:04+08:00",
+      "summary": "sandbox create 命令新增 --secure-access 参数，强化远程沙箱接入控制。",
+      "tags": [
+        "OpenSandbox",
+        "沙箱运行时",
+        "安全接入"
+      ]
+    },
+    {
+      "title": "opensandbox-group/OpenSandbox PR #4007: fast-sandbox chart volumestore",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/commit/24115dc06958711d4d2939d6e21a14473e4bcd1c",
+      "source": "GitHub / OpenSandbox",
+      "publishedAt": "2026-12-21T17:58:17+08:00",
+      "summary": "Fast Sandbox Helm Chart 新增 volumestore 支持，完善托管沙箱持久化存储编排。",
+      "tags": [
+        "OpenSandbox",
+        "沙箱运行时",
+        "存储编排"
+      ]
+    },
+    {
+      "title": "e2b-dev/runtime commit abcafafb: keep snapshot during same-name template build",
+      "url": "https://github.com/e2b-dev/runtime/commit/abcafafb8a5480d1459b7afb191a878fc443547d",
+      "source": "GitHub / E2B",
+      "publishedAt": "2026-12-22T04:22:03+08:00",
+      "summary": "修复同名模板构建启动时误影响正在保存中的沙箱快照的问题。",
+      "tags": [
+        "E2B",
+        "沙箱运行时",
+        "快照"
+      ]
+    },
+    {
+      "title": "e2b-dev/runtime commit 44dac83d: fallback sandbox log lines to service log",
+      "url": "https://github.com/e2b-dev/runtime/commit/44dac83de7b2838291d1673773090fbc1b68ddef",
+      "source": "GitHub / E2B",
+      "publishedAt": "2026-12-22T03:22:17+08:00",
+      "summary": "未配置外部日志采集器时，orchestrator 将沙箱日志回退写入服务日志，提升可观测性。",
+      "tags": [
+        "E2B",
+        "沙箱运行时",
+        "可观测性"
+      ]
+    },
+    {
+      "title": "e2b-dev/runtime commit d584c917: publish API key lifecycle events",
+      "url": "https://github.com/e2b-dev/runtime/commit/d584c917afbabadb719258f8ab31e4407fdd9665",
+      "source": "GitHub / E2B",
+      "publishedAt": "2026-12-22T01:22:20+08:00",
+      "summary": "API 层新增发布 API Key 创建与吊销事件，便于多租户审计与缓存同步。",
+      "tags": [
+        "E2B",
+        "沙箱运行时",
+        "企业治理"
+      ]
+    },
+    {
+      "title": "perplexityai/SPACE PR #3647: restore checkpoints before first route publication",
+      "url": "https://github.com/perplexityai/SPACE/commit/0fe0e0bbd41a21fee184dabc773b29e0d3701169",
+      "source": "GitHub / Perplexity",
+      "publishedAt": "2026-12-22T10:37:10+08:00",
+      "summary": "sbx-mgr 在首次发布路由前先恢复检查点，避免请求打入尚未完成状态恢复的沙箱。",
+      "tags": [
+        "Perplexity",
+        "SPACE",
+        "沙箱检查点"
+      ]
+    },
+    {
+      "title": "perplexityai/SPACE PR #3653: redis-limiter cluster pool scaling",
+      "url": "https://github.com/perplexityai/SPACE/commit/5baa731d0af326689fa98bfcfcddb02bd3a79062",
+      "source": "GitHub / Perplexity",
+      "publishedAt": "2026-12-22T09:28:13+08:00",
+      "summary": "允许高负载集群限流连接池突破短 checkout 截止时间扩容，缓解并发沙箱调度抖动。",
+      "tags": [
+        "Perplexity",
+        "SPACE",
+        "并发控制"
+      ]
+    },
+    {
+      "title": "cloudflare/agents PR #3524: Worker Loader limits in DynamicWorkerExecutor",
+      "url": "https://github.com/cloudflare/agents/commit/c2b6fb04f7fc6ed0c3394e728f64d249970af54a",
+      "source": "GitHub / Cloudflare",
+      "publishedAt": "2026-12-21T22:52:54+08:00",
+      "summary": "codemode 支持在 DynamicWorkerExecutor 中设置 Worker Loader 资源限制。",
+      "tags": [
+        "Cloudflare",
+        "Agents",
+        "边缘执行"
+      ]
+    },
+    {
+      "title": "google/adk-python commit 60566084: cloud-platform scope for AgentRegistry",
+      "url": "https://github.com/google/adk-python/commit/60566084d3e4a5c0986db6168740709e6cdb8c9f",
+      "source": "GitHub / Google",
+      "publishedAt": "2026-12-22T06:59:29+08:00",
+      "summary": "修复 Google ADK Python 为 AgentRegistry 凭据请求 cloud-platform OAuth scope。",
+      "tags": [
+        "Google",
+        "ADK",
+        "企业接入"
+      ]
+    },
+    {
+      "title": "volcengine/OpenViking v0.5.10 Release",
+      "url": "https://github.com/volcengine/OpenViking/releases/tag/v0.5.10",
+      "source": "GitHub / 火山引擎（字节跳动）",
+      "publishedAt": "2026-12-21T11:11:48+08:00",
+      "summary": "字节跳动火山引擎发布 OpenViking v0.5.10（同期发布 python-sdk@0.1.25 与 cli@0.5.7）：新增统一 storage.meta_store 入口（支持 file/sqlite/http/mysql/postgres 装配 Account、Task/Work、Watch、Compile 四类存储），提供保留 API Key 与 OAuth 的 File→SQLite 离线迁移工具，以及异步 HTTP 202 + task_id 的 ROOT 全量备份与恢复。",
+      "tags": [
+        "字节跳动",
+        "火山引擎",
+        "OpenViking",
+        "中国厂商"
+      ]
+    },
+    {
+      "title": "volcengine/OpenViking PR #9685: PostgreSQL pool default 32",
+      "url": "https://github.com/volcengine/OpenViking/commit/41a2347c37e92e70fe246529804f9985a298ccb2",
+      "source": "GitHub / 火山引擎（字节跳动）",
+      "publishedAt": "2026-12-21T21:25:31+08:00",
+      "summary": "保留 PostgreSQL 连接池连接并将默认大小调整至 32，服务于多租户 Agent 上下文与任务存储并发。",
+      "tags": [
+        "字节跳动",
+        "火山引擎",
+        "OpenViking",
+        "中国厂商"
+      ]
+    },
+    {
+      "title": "bytedance/deer-flow PR #9565: recheck store-only runs on SSE drop",
+      "url": "https://github.com/bytedance/deer-flow/commit/02c707933b2713740dccc223509de36372b7b37f",
+      "source": "GitHub / ByteDance",
+      "publishedAt": "2026-12-22T08:36:45+08:00",
+      "summary": "网关在首读前 SSE 流中断时重新检查仅存库（store-only）的运行记录，增强异步任务状态一致性。",
+      "tags": [
+        "字节跳动",
+        "DeerFlow",
+        "异步网关",
+        "中国厂商"
+      ]
+    },
+    {
+      "title": "bytedance/deer-flow PR #9569: keep invalid tool calls paired on trim",
+      "url": "https://github.com/bytedance/deer-flow/commit/f8fa22e2e23adef1ad27a17b9a006b7f39b56f8f",
+      "source": "GitHub / ByteDance",
+      "publishedAt": "2026-12-22T09:36:41+08:00",
+      "summary": "上下文裁剪时保留异常/原始工具调用及其返回配对关系，减少长程 Agent 运行状态损坏。",
+      "tags": [
+        "字节跳动",
+        "DeerFlow",
+        "上下文管理",
+        "中国厂商"
+      ]
+    },
+    {
+      "title": "QwenLM/qwen-code PR #21738: compatible newer schemas for managed-agent",
+      "url": "https://github.com/QwenLM/qwen-code/commit/4c9f71cc68b6a031149eca5aa6bd0ea5e69aaa56",
+      "source": "GitHub / Alibaba Qwen",
+      "publishedAt": "2026-12-22T10:57:25+08:00",
+      "summary": "managed-agent 支持旧版本构建在兼容的新 schema 上启动，降低托管运行时滚动发布与回滚风险。",
+      "tags": [
+        "阿里",
+        "Qwen",
+        "Managed Agent",
+        "中国厂商"
+      ]
+    },
+    {
+      "title": "QwenLM/qwen-code PR #21739: decouple Turn/Tool phase timing persistence",
+      "url": "https://github.com/QwenLM/qwen-code/commit/256590cbe3317b289458e71a8b48af26eb312aad",
+      "source": "GitHub / Alibaba Qwen",
+      "publishedAt": "2026-12-22T10:33:36+08:00",
+      "summary": "允许独立于 OpenTelemetry 开关关闭 Turn 与 Tool 阶段耗时持久化，便于控制托管侧存储开销。",
+      "tags": [
+        "阿里",
+        "Qwen",
+        "Managed Agent",
+        "可观测性",
+        "中国厂商"
+      ]
+    },
+    {
+      "title": "消息称 DeepSeek 将首次向普通用户收费，采用按量计费",
+      "url": "https://www.ithome.com/1/045/360.htm",
+      "source": "IT之家（转引晚点 LatePost）",
+      "publishedAt": "2026-12-21T20:02:01+08:00",
+      "summary": "单源爆料转引：晚点 LatePost 称 DeepSeek 拟首次在网页与 App 端推出按量付费模式（默认免费，耗尽额度后可切换并参考 API 价格）；DeepSeek 官方暂未回应，且属消费级对话/MaaS 变现而非已确认 AaaS。",
+      "tags": [
+        "未证实传闻",
+        "邻近信号",
+        "DeepSeek",
+        "商业化",
+        "中国厂商"
+      ]
+    },
+    {
+      "title": "DeepSeek will reportedly charge its chatbot users for the first time",
+      "url": "https://maccus.fr/en/deepseek-pay-as-you-go/",
+      "source": "MACCUS",
+      "publishedAt": "2026-12-21",
+      "summary": "二手核查：截至 12 月 21 日 DeepSeek 官方定价页仍仅列开发者 API 费率，更新日志停留在 12 月 14 日；尚无法核实消费端按量付费上线时间与细则。",
+      "tags": [
+        "未证实传闻",
+        "邻近信号",
+        "DeepSeek",
+        "核查"
+      ]
+    },
+    {
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "邻近 MaaS/模型层：Anthropic 发布 Opus 5.6 与 Sonnet 5.6，维持同价并增强长程编程、视觉空间与计算机操控，12 月 21 日至 1 月 3 日合格付费方案额度翻倍至 2x，直接支撑 Claude Duet 等托管 Agent。详见 Claude 专题页。",
+      "tags": [
+        "邻近信号",
+        "Anthropic",
+        "模型层",
+        "MaaS"
+      ]
+    },
+    {
+      "title": "Daybreak Red: GPT-6.2 Cyber from OpenAI is now available on Amazon Bedrock",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/",
+      "source": "AWS",
+      "publishedAt": "2026-12-21",
+      "summary": "邻近 MaaS/托管推理：OpenAI 网络安全防御模型 GPT-6.2 Cyber 上线 Amazon Bedrock（需 Daybreak 准入），支持芯片级零运维访问（ZOA）与 Private Safety Processing（数据留存客户自有 S3/KMS）。详见 OpenAI 专题页。",
+      "tags": [
+        "邻近信号",
+        "OpenAI",
+        "AWS Bedrock",
+        "MaaS"
+      ]
+    },
+    {
+      "title": "inngest/inngest v1.59.0 Release",
+      "url": "https://github.com/inngest/inngest/releases/tag/v1.59.0",
+      "source": "GitHub / Inngest",
+      "publishedAt": "2026-12-22T03:37:49+08:00",
+      "summary": "邻近 PaaS：托管持久工作流平台支持在 inngest.toml 声明环境密钥 secrets = [...]（由控制台 Compute → Secrets 管理）。",
+      "tags": [
+        "邻近信号",
+        "PaaS",
+        "Inngest",
+        "密钥管理"
+      ]
+    },
+    {
+      "title": "openai/codex PR #69980: cloud catalog discovery resource keys",
+      "url": "https://github.com/openai/codex/commit/e1362fcdb613772c25e7404ed044436d3a9e70ff",
+      "source": "GitHub / OpenAI",
+      "publishedAt": "2026-12-22T10:25:15+08:00",
+      "summary": "邻近/开源边界检查：Codex 允许初始云端目录发现而不使资源密钥失效（同日另发 rust-v0.180.0-alpha.14–20 预发布）。详见 OpenAI 专题页。",
+      "tags": [
+        "邻近信号",
+        "OpenAI",
+        "Codex",
+        "边界检查"
+      ]
+    },
+    {
+      "title": "earendil-works/pi v1.11.0 Release（边界检查）",
+      "url": "https://github.com/earendil-works/pi/releases/tag/v1.11.0",
+      "source": "GitHub / Earendil",
+      "publishedAt": "2026-12-22T06:24:09+08:00",
+      "summary": "边界检查：Pi 开源 CLI/框架新增 classifier/image 模型声明及 Claude Opus/Sonnet 5.6 支持；本身属本地/开源 Harness，AaaS 托管边界由同日 Pi Roam + Radius 承接。详见开源专题页。",
+      "tags": [
+        "邻近信号",
+        "边界检查",
+        "Pi",
+        "Earendil"
+      ]
+    },
+    {
+      "title": "anomalyco/opencode cli-rs-v0.1.0-preview.7（边界检查）",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.7",
+      "source": "GitHub / OpenCode",
+      "publishedAt": "2026-12-22T06:27:34+08:00",
+      "summary": "边界检查：发布 Rust 编写的终端客户端 opencode-native 预览版，属本地客户端迭代，无新增厂商托管云执行证据。详见开源专题页。",
+      "tags": [
+        "邻近信号",
+        "边界检查",
+        "OpenCode"
+      ]
+    },
+    {
+      "title": "MoonshotAI/kimi-code @2.10.2（边界检查）",
+      "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai/kimi-code%402.10.2",
+      "source": "GitHub / Moonshot AI",
+      "publishedAt": "2026-12-21T21:53:11+08:00",
+      "summary": "边界检查：CLI 补丁修复 Anthropic 工具调用场景误将 redacted thinking 作为普通 thinking 传回 API 的问题；属本地客户端，无新增托管 AaaS 证据。详见开源专题页。",
+      "tags": [
+        "邻近信号",
+        "边界检查",
+        "Kimi Code",
+        "中国厂商"
+      ]
+    },
+    {
+      "title": "MoonshotAI/kimi-code kimi-code-desktop@1.7.2（边界检查）",
+      "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.7.2",
+      "source": "GitHub / Moonshot AI",
+      "publishedAt": "2026-12-21T22:10:48+08:00",
+      "summary": "边界检查：桌面端同步合入 #6716 等补丁；属本地桌面客户端，无新增托管云执行证据。详见开源专题页。",
+      "tags": [
+        "邻近信号",
+        "边界检查",
+        "Kimi Code",
+        "中国厂商"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1205 @@
+{
+  "slug": "claude",
+  "title": "Claude 全家桶过去 24 小时动态与口碑日报",
+  "description": "Claude 编码、Agent、模型、桌面与企业生态的每日动态和社区口碑。",
+  "tags": [
+    "Claude",
+    "Claude Code",
+    "Anthropic",
+    "Agent"
+  ],
+  "order": 10,
+  "updatedAt": "2026-12-22T11:05:28+08:00",
+  "image": {
+    "url": "https://assets.claude.com/084273f14fd5e8f31a4df1a442b6220d65bcbff8.png",
+    "alt": "Claude 3D Builds（beta）编辑器界面截图，展示带有齿轮与车轮的飞翼独角兽 3D 模型",
+    "sourceUrl": "https://claude.com/changelog/design-3d-parts-in-claude",
+    "caption": "图片来源：Anthropic / Claude 官方更新日志（https://claude.com/changelog/design-3d-parts-in-claude）"
+  },
+  "scan": {
+    "checkedSources": [
+      "Anthropic Newsroom / Engineering / Research",
+      "Claude Changelog（含 2026-12-21 全部 9 篇子页）",
+      "Claude Code Docs Changelog（v2.1.354）",
+      "Claude Desktop / Cowork Docs Changelog（v19.39161.7）",
+      "Claude Platform Release Notes & Opus/Sonnet 5.6 Docs",
+      "Claude Help Center（Holiday 2026 usage promotion）",
+      "Claude Status（status.claude.com）",
+      "GitHub anthropics 组织（26 个 12-21 以来推送仓库）",
+      "GitHub the-shop/mitnc（星标实时核验）",
+      "竞品 GitHub（openai/codex、cline/cline、earendil-works/pi）",
+      "Visual Studio Marketplace & JetBrains Marketplace",
+      "Hacker News / Reddit（r/ClaudeAI、r/ClaudeCode、r/Anthropic、r/LocalLLaMA）",
+      "YouTube / V2EX / 36氪 / 财联社 / IT之家",
+      "Tenable Research / Frontier Model Forum / Artificial Analysis / Simon Willison / Boris Cherny"
+    ],
+    "failedSources": [
+      "X / Twitter：登录墙与检索无结果，未直读 @littmath、@__alpoge__ 等源推文",
+      "axios.com/2026/12/21/scoop-openai-anthropic-deals-unreleased-models：页面不可访问（付费墙/限制），仅经 AI Weekly 与搜索摘要记录于观察池",
+      "assets.claude.com curl -sI：VM Shell 非 GitHub 出站受限超时，配图取自搜索元数据中的官方页面直链",
+      "claude.com/marketplace/plugins：无 24h 全量 RSS 列表，定向检索未见新上架插件"
+    ],
+    "candidateCount": 142,
+    "secondPass": false
+  },
+  "content": "## 今日概览\n\n过去 24 小时（`2026-12-21T11:00:00+08:00` 至 `2026-12-22T11:00:00+08:00`，按 `Asia/Shanghai` 统计）是 Claude 生态年末最密集的发布窗口，核心呈现“**能力跃升、全栈齐发，但激进护栏误拦再次引爆社区信任危机**”的撕裂局面：\n\n- **双模型同步发布且维持原价**：Anthropic 正式推出 **Claude Opus 5.6**（`claude-opus-5-6`，1M / 128K，$4/$20 per MTok）与 **Claude Sonnet 5.6**（`claude-sonnet-5-6`，1M / 128K，$2/$10 per MTok，成为 claude.ai Free 免费版默认模型），同时带来 **Claude 3D Builds（beta）**、**Claude Duet 模型与 effort 选择器**、以及 **Holiday 2026 假期 2x 额度与免费重置**。\n- **全栈工具链同日升级**：**Claude Code CLI / VS Code 2.1.354**、**Claude Desktop v19.39161.7**、**Python/TS Agent SDK**、**8 种语言 Anthropic SDK**、**`anthropic-cli` v2.23.0**、**`terraform-provider-anthropic` v0.5.0** 与 **`ClaudeForFoundationModels` 0.2.4** 同步支持 5.6 模型；API 引入默认 30 天数据保留（Opus 5.6）、Sonnet 5.6 强制开启 thinking、Structured Outputs v2（`schema_enforcement_failed`）及 thinking summaries 停止流式输出等破坏性变更。\n- **治理与研究披露密集落地**：同日发布 v2 版《Claude 宪法》（CC0 1.0，聚焦多智能体协作）、对齐训练/评估双报告、Model 8 的 14 天 RSI 限速试点复盘（能力研发算力占比 12% → 0.3%），以及内部研发遥测（中位研究员 Agent 开销较 1 月增约 100 倍）。此外，iOS Sign in with Apple 登录故障已于 `12-22 00:37 +08:00` 确认恢复。\n- **口碑强烈撕裂**：社区高度认可 5.6 在前端 UI、3D/Blender 与编码效率上的提升（AA Index v5.1 Opus 5.6 以 65 分登顶 #1），但 Opus 5.6 同步落地的生物、密码分析、LLM 预训练与高等数学护栏引发大面积误拦（涵盖 Busy Beaver、NP-hard 证明、ASR 论文、量子化学、基础分词器编写与家谱研究），叠加 `Goodbye, Anthropic` 续热至 HN 1,712 分及 `the-shop/mitnc` 飙至 **19,864 stars**，总体开发者情绪仍明显偏负。\n\n---\n\n## Tier 1 覆盖清单\n\n| 产品 / 模块 | 24h 状态 | 核心动态与说明 |\n|---|---|---|\n| **Claude Code CLI** | **有重要更新** | 发布 **v2.1.354**（`2026-12-22 03:35 +08:00` / 12-21 UTC）：默认切至 Opus/Sonnet 5.6；新增连接器文件收发（本地 → 连接器及 `connector-downloads`）、`Shift+Up/Down` 调 effort、`sandbox.filesystem.ask`、Code Review 单仓月度支出上限、MEMORY.md 超限启动告警、iTerm2 缩略图及约 99 项修复（含 `/usage` Stats 虚高 2–3 倍修正）。见 [Changelog](https://code.claude.com/docs/en/changelog) 与 [v2.1.354](https://github.com/anthropics/claude-code/releases/tag/v2.1.354)。 |\n| **VS Code / JetBrains 集成** | **VS Code 更新 / JetBrains 无新增** | **VS Code** 同步更新至 **2.1.354**（累计 32,718,778 安装 / 894 评价），新增 `claudeCode.systemNotifications` 系统通知、禁用 prompt caching 警告及多项差异保存/标签修复（[VS Marketplace](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)）。**JetBrains** 过去 24h 无新增，最新仍为 12-18 的 `0.1.17-beta`（较旧背景：[JetBrains](https://plugins.jetbrains.com/plugin/27310-claude-code-beta-/)）。 |\n| **Managed Agents（sessions / webhooks / environments / memory stores）** | **配套更新 / 核心无新增** | sessions、webhooks、environments 与 memory stores 在 24h 内无独立新功能公告；但平台/SDK 同步支持 5.6 双模型，`anthropic-cli` v2.23.0 修复 webhook signing key 误写入 man page（[v2.23.0](https://github.com/anthropics/anthropic-cli/releases/tag/v2.23.0)），`terraform-provider-anthropic` v0.5.0 修复 GCP 上 `data.anthropic_beta_agents` 404（[v0.5.0](https://github.com/anthropics/terraform-provider-anthropic/releases/tag/v0.5.0)）。 |\n| **Skills 与市场（Skills & marketplaces）** | **有更新** | Claude Code 2.1.354 更新 `/claude-api` skill 以覆盖 Opus/Sonnet 5.6 迁移提示并提供 `ant` CLI 一键安装；`life-sciences` 合并 PR #56 新增 `asset comps` skill（[PR #56](https://github.com/anthropics/life-sciences/pull/56)）并跟进 PR #63（[PR #63](https://github.com/anthropics/life-sciences/pull/63)）；`claude-plugins-official` 新开文档 PR #7408 改推 Streamable HTTP（[PR #7408](https://github.com/anthropics/claude-plugins-official/pull/7408)），抗议性重授权 PR #7404 已关闭（观察池：[PR #7404](https://github.com/anthropics/claude-plugins-official/pull/7404)）。 |\n| **Claude Developer Platform** | **有重大更新** | 发布 5.6 双模型 API 与 4 项重点变更：Opus 5.6 默认强制 30 天数据保留（[Data Retention](https://claude.com/changelog/claude-opus-5-6-data-retention)）、Sonnet 5.6 始终开启 thinking（[Thinking Always On](https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on)）、Structured Outputs v2 `schema_enforcement_failed`（[Structured Outputs v2](https://claude.com/changelog/structured-outputs-v2)）、thinking summaries 停止流式输出（[Summaries](https://claude.com/changelog/thinking-summaries-no-longer-stream)）。另有 [Better Time Estimates](https://claude.com/changelog/better-time-estimates)、`thinking-display-titles-2026-12-01` beta、Google Cloud Opus 5.6 fast mode、Enterprise Admin API Academy 选课端点（[Admin API](https://claude.com/changelog/academy-enrollments-in-the-admin-api)），及 8 语言 SDK 齐发（详见 [Platform Release Notes](https://platform.claude.com/docs/en/release-notes/overview)）。 |\n| **Agent SDK** | **有更新** | **Python** 发布 [v0.2.201](https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.201)（捆绑 CLI 升至 2.1.354）；**TypeScript** 发布 [v0.3.354](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.354)（新增 `stoppedByMessage`，修复内容过滤时结构化输出误报成功及 `query()` 提前退出）。 |\n| **Cowork** | **随桌面端配套更新 / 无独立新功能** | 24h 内无 Cowork 独立新功能公告；随 Claude Desktop **v19.39161.7** 同步获得 Opus/Sonnet 5.6 支持，并触发 12-21 生效的 `coworkEgressAllowedHosts` 旧服务器兼容告警（见 [Cowork/Desktop Changelog](https://claude.com/docs/cowork/changelog)）。 |\n| **Design** | **无独立公告（衍生推出 3D Builds）** | 原独立 Claude Design 模块在 24h 内无新增公告；但面向物理对象设计的新型交互式 Artifact **Claude 3D Builds（beta）** 同日向 Pro/Max/Ultra 开放（见 [3D Builds](https://claude.com/changelog/design-3d-parts-in-claude)）。 |\n| **Tag / @Claude sessions** | **无新增** | 24h 内未见 Claude Tag 独立功能或 API 变更；关联的 `claude-code-action` 仅例行将捆绑 Claude Code 升至 2.1.354、Agent SDK 升至 0.3.354（[commit 92108e37](https://github.com/anthropics/claude-code-action/commit/92108e372b32161ccd627db3f850fe4b36e58a10)）。 |\n| **当前官方 Opus / Sonnet / Haiku 编码模型** | **Opus & Sonnet 重大更新 / Haiku 无新增** | **Opus 5.6**（[Overview](https://platform.claude.com/docs/en/models/opus-5-6/overview)）与 **Sonnet 5.6**（[Overview](https://platform.claude.com/docs/en/models/sonnet-5-6/overview)）GA 上线，均 1M 上下文/128K 输出、知识截止 2026-10、不早于 2027-12-21 退役、单价不变（$4/$20 与 $2/$10），Sonnet 5.6 成为免费版默认模型。**Haiku 5.5 无新增**，暂无 Haiku 5.6 发布时间表（[36氪](https://eu.36kr.com/zh/p/4122560022728963)）。*附注：主动式智能体 Claude Duet 非 Tier 1 编码模型，但同日上线 5.6 与模型/effort 选择器（[Duet Changelog](https://claude.com/changelog/choose-claude-duet-model-on-more-plans)）。* |\n\n---\n\n## Tier 2 覆盖清单\n\n| 产品 / 模块 | 24h 状态 | 说明 |\n|---|---|---|\n| **Desktop / Preview** | **有更新** | 发布 **v19.39161.7**（2026-12-21，内嵌 Claude Code 2.1.354），支持 Opus/Sonnet 5.6 并调整 Bedrock/Vertex/Foundry 默认模型映射，修复长响应 5 分钟中断及过期 token 切换失败问题（[Desktop Changelog](https://claude.com/docs/cowork/changelog)）。 |\n| **Marketplace / Connectors / Plugins** | **有配套更新** | Claude Code 2.1.354 落地连接器双向文件传输（Team/Enterprise 需管理员开启）；`claude-plugins-official` 新增文档 PR #7408 推荐 Streamable HTTP（[PR #7408](https://github.com/anthropics/claude-plugins-official/pull/7408)）；`claude.com/marketplace/plugins` 检索未见 24h 新上架插件。 |\n| **Chrome / 浏览器 Agent、官方创意/视频模型、Voice Mode、Microsoft 365 集成** | **无新增** | 上述四项在 24h 内均无新版本或新功能公告（Opus 5.6 展示的 20s 广告与 Blender 动画系代码驱动与电脑操控能力，非独立视频生成模型；Voice Mode 仅见新增 Bug 报告 [`#119438`](https://github.com/anthropics/claude-code/issues/119438) 反映断线重连后音色重置）。 |\n\n---\n\n## Tier 3 垂直领域动态与待观察\n\n- **Security（有更新）**：\n  - **Tenable Research 实测 Opus 5.6**（[Tenable Blog](https://www.tenable.com/blog/tenable-tests-anthropic-claude-opus-5-6-attack-path-analysis-benchmarks)）：在 Cyber Verification Program 的 Red Team Access 下，Opus 5.6 在合成攻击图排序仅需 6–9 回合（Opus 5.5 为 16–24、Mythos 为 28–42），漏洞验证输入 token 少 58.8%、耗时少 42.6%；但也报告了单次扫描遗漏 12 个漏洞并重复“尾随错误”、将 2 个 Critical 降级为 High，以及新增密码分析护栏拦截部分合法检测研究。\n  - **官方基准与开源扫描**：Opus 5.6 内部 CVE Rediscovery（关闭网络/生物护栏）得 91.2%，Sonnet 5.6 得 85.6%（[发布文](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)）；`oss-scanner` 持续纳入项目（[PR #1818](https://github.com/anthropics/oss-scanner/pull/1818)）。\n  - **安全工单**：[`claude-code #119433`](https://github.com/anthropics/claude-code/issues/119433) 指出防恶意评论工作流漏检内联 PR review；[`#119321`](https://github.com/anthropics/claude-code/issues/119321) 呼吁受管配置锁定 `CLAUDE_CODE_SHELL_PREFIX`；[`#119164`](https://github.com/anthropics/claude-code/issues/119164) 指出 `workflow-hardening` 检查执行 PR 自带脚本隐患。\n- **Science & Life Sciences（有更新）**：\n  - `uplifting-biomolecular-modeling` 合并 ShellFold 12 月更新（[PR #45](https://github.com/anthropics/uplifting-biomolecular-modeling/pull/45)）；`life-sciences` 合并治疗药物竞品分析 skill（[PR #56](https://github.com/anthropics/life-sciences/pull/56)）并跟进 [PR #63](https://github.com/anthropics/life-sciences/pull/63)。\n  - 基准方面，Opus 5.6 在 Terminal-Bench-Science 0.1 达 79.3%（vs Opus 5.5 58.7%），内部计算材料科学基准 56.6。但社区多位遗传学、量子化学、数论与纯数学研究者报告遭遇护栏阻断（详见 Hate）。\n- **Healthcare（基准更新，无新产品公告）**：官方公布 HealthBench Professional（AA raw）Opus 5.6 为 76.7%、Sonnet 5.6 为 76.1%（[发布文](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)）。第三方站点 [AI Release Tracker](https://aireleasetracker.com/model/anthropic/claude-opus-5.6) 称 PhysicianBench 通过率由 68.8% 降至 57.8%，暂列待核验观察池。\n- **Legal（基准更新与许可争议）**：Harvey LAB 2.0（Elo）上 Opus 5.6 达 2219、Sonnet 5.6 达 2109，均领先 GPT-6.3 Astra 的 1996；开源排他许可 `MITNC-1.0` 星标冲至 19,864（[the-shop/mitnc](https://github.com/the-shop/mitnc)），合法性与兼容性持续引发讨论。\n- **Education / Training（有更新）**：Enterprise Admin API 新增 Claude Academy 选课与结业读取端点（[Admin API](https://claude.com/changelog/academy-enrollments-in-the-admin-api)）；旧交互式提示词教程仓库归档（[PR #119](https://github.com/anthropics/prompt-eng-interactive-tutorial/pull/119)）。\n- **Financial services / Government / Nonprofits / Customer support**：24h 内均无独立新品公告；仅 [Holiday 2026 促销细则](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion) 明确将 HIPAA 组织及政府/公立学校/公立大学 Enterprise 计划排除在促销之外。\n- **待观察清单（未确认日期或未直核一手源）**：PhysicianBench 分数下降传闻、Axios 披露的九位数未发布模型交易（未获 Anthropic 官方回应）、X 上数学家 `@littmath` 与 `@__alpoge__` 的完整原始实验提示词。\n\n---\n\n## 官方与生态更新（按时间倒序）\n\n1. **`2026-12-22 08:16 +08:00`** — [`claude-plugins-official` PR #7408](https://github.com/anthropics/claude-plugins-official/pull/7408)（open）：plugin-dev 推荐 Streamable HTTP 替代已弃用的 SSE。\n2. **`2026-12-22 07:51 +08:00`** — [`oss-scanner` PR #1818](https://github.com/anthropics/oss-scanner/pull/1818)（open）：纳入 CLBOSS；同窗已合并 #1790/#1802/#1804。\n3. **`2026-12-22 06:39 +08:00`** — [`ClaudeForFoundationModels` v0.2.4](https://github.com/anthropics/ClaudeForFoundationModels/releases/tag/0.2.4)：新增 Opus 5.6、Sonnet 5.6 与 Fable 5.2 支持。\n4. **`2026-12-22 04:37 +08:00`** — [`terraform-provider-anthropic` v0.5.0](https://github.com/anthropics/terraform-provider-anthropic/releases/tag/v0.5.0)：移除删除 Admin API key 端点，修复 GCP 上 `data.anthropic_beta_agents` 404。\n5. **`2026-12-22 04:19 +08:00`** — [`claude-agent-sdk-python` v0.2.201](https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.201)：捆绑 CLI 升级至 2.1.354。\n6. **`2026-12-22 04:08 +08:00`** — [`anthropic-cli` v2.23.0](https://github.com/anthropics/anthropic-cli/releases/tag/v2.23.0)：支持 5.6 模型与 Academy enrollments，修复 webhook signing key 泄漏到 man page。\n7. **`2026-12-22 03:44 +08:00`** — [`claude-code-action` commit `92108e37`](https://github.com/anthropics/claude-code-action/commit/92108e372b32161ccd627db3f850fe4b36e58a10)：捆绑升级至 Claude Code 2.1.354 与 Agent SDK 0.3.354。\n8. **`2026-12-22 03:35 +08:00`** — [`claude-code` v2.1.354](https://github.com/anthropics/claude-code/releases/tag/v2.1.354) 与 [Claude Code Changelog](https://code.claude.com/docs/en/changelog)：默认切换 Opus/Sonnet 5.6、连接器文件收发、effort 快捷键、`sandbox.filesystem.ask` 及约 99 项修复。\n9. **`2026-12-22 03:34 +08:00`** — [`claude-agent-sdk-typescript` v0.3.354](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.354)：新增 `stoppedByMessage`，修复结构化输出与 `query()` 竞态。\n10. **`2026-12-22 03:30–03:33 +08:00`** — **8 语言官方 SDK 同步发版**：[Python v2.24.0](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0)、[TypeScript sdk-v1.24.0](https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.24.0)、[Go v2.26.0](https://github.com/anthropics/anthropic-sdk-go/releases/tag/v2.26.0)、[Java v3.26.0](https://github.com/anthropics/anthropic-sdk-java/releases/tag/v3.26.0)、[Ruby v2.24.0](https://github.com/anthropics/anthropic-sdk-ruby/releases/tag/v2.24.0)、[Rust v0.4.0](https://github.com/anthropics/anthropic-sdk-rust/releases/tag/v0.4.0)、[C# Vertex-v1.1.1（含 Anthropic 13.24.0）](https://github.com/anthropics/anthropic-sdk-csharp/releases/tag/Vertex-v1.1.1)、[PHP v1.24.0](https://github.com/anthropics/anthropic-sdk-php/releases/tag/v1.24.0)。\n11. **`2026-12-22 02:17 +08:00`** — [`prompt-eng-interactive-tutorial` PR #119](https://github.com/anthropics/prompt-eng-interactive-tutorial/pull/119)：添加仓库归档不再维护公告。\n12. **`2026-12-22 02:14 +08:00`** — [`claude-constitution` commit `6ac324c7`](https://github.com/anthropics/claude-constitution/commit/6ac324c75ae4c1e52c222b0a4c7ad10a2269a6f6)：合入 2026 年 12 月 v2 版《Claude 宪法》。\n13. **`2026-12-22 00:37 +08:00`**（`12-21 16:37 UTC`）— [Claude Status](https://status.claude.com/)：iOS Sign in with Apple 登录故障彻底恢复，当前全部系统 Operational。\n14. **`2026-12-21 19:27 / 19:08 +08:00`** — `life-sciences` [PR #56](https://github.com/anthropics/life-sciences/pull/56) 合并 `asset comps` skill，[PR #63](https://github.com/anthropics/life-sciences/pull/63)（open）补充药理与平台说明。\n15. **`2026-12-21 12:01 +08:00`** — [`uplifting-biomolecular-modeling` PR #45](https://github.com/anthropics/uplifting-biomolecular-modeling/pull/45)：完成 ShellFold 12 月更新（part 2–4）。\n16. **`2026-12-21`（官方页面未标明具体时刻）** — 重磅模型、产品与政策同步发布：\n    - [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) 与 [System Card PDF](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf) / [Claude Changelog](https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6)：FrontierCode 2.0 达 57.6% / 52.1%，Terminal-Bench 4.1 达 73.0% / 67.9%，BenchCAD 2.1（带工具）91.4% / 82.0%，RoboDojo Sim 82.2% / 59.6%。\n    - [Claude 3D Builds（beta）](https://claude.com/changelog/design-3d-parts-in-claude)：面向 Pro/Max/Ultra 开放自然语言/图片/草图/CAD → 3D 仿真与 STL/3MF/STEP 导出。\n    - [Claude Duet 模型与 effort 选择器](https://claude.com/changelog/choose-claude-duet-model-on-more-plans) 与 [Holiday 2026 用量促销](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion)（2x 额度生效至 2027-01-03 16:00 PT；1 次免费重置截止 12-24 23:59 PT）。\n    - [Claude Desktop v19.39161.7](https://claude.com/docs/cowork/changelog)、[VS Code 2.1.354](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)（显示 `12/21/2026 12:06:39 PM`，时区未注明）、[Platform Release Notes](https://platform.claude.com/docs/en/release-notes/overview) 与 [What's new in Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6)（8 项迁移破坏性变更）。\n    - [Admin API Academy 选课记录](https://claude.com/changelog/academy-enrollments-in-the-admin-api)、[数据保留要求](https://claude.com/changelog/claude-opus-5-6-data-retention)、[Structured Outputs v2](https://claude.com/changelog/structured-outputs-v2)、[Thinking Summaries](https://claude.com/changelog/thinking-summaries-no-longer-stream)、[Sonnet 5.6 Thinking Always On](https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on)、[Better Time Estimates](https://claude.com/changelog/better-time-estimates)。\n    - 治理与研究四连发：[《Claude 宪法》v2](https://www.anthropic.com/news/updating-claudes-constitution)、[对齐训练与评估报告](https://www.anthropic.com/research/aligning-claude)、[Model 8 自改进限速试点](https://www.anthropic.com/news/piloting-a-speed-limit)、[AI 如何改变 AI 研究](https://www.anthropic.com/research/ai-changing-ai-research)。\n    - 官方人员观点：[Boris Cherny《We are entering the software singularity》](https://borischerny.com/ai/2026/12/21/software-singularity.html)（个人博客，非正式产品公告）。\n\n---\n\n## 社区口碑：Love（正面声音）\n\n*(注：官方发布公告与公司自述不计入正面情绪)*\n\n1. **视觉、前端与 3D/游戏建模能力获高度评价**：\n   - [r/ClaudeAI `1yqkjye`](https://www.reddit.com/r/ClaudeAI/comments/1yqkjye/i_tested_astra_63_vs_opus_56_in_my_game_and_opus/)（129 赞 / 21 评论）：Godot 4.7 开发者实测称 Opus 5.6 采用分层独立构建（水体/地形/建筑），光影与细节明显优于 Astra 6.3 与 Opus 5.5。\n   - [V2EX `t/1266477`](https://www.v2ex.com/t/1266477)（2,549 浏览 / 20 回复）：国内开发者感叹 Opus 5.6 一句话产出前端 UI “AI 味淡到快看不出来了”。\n   - [Simon Willison 实测](https://simonwillison.net/2026/Dec/21/claude-5-6/)：在手机端用 Opus 5.6（medium）做出带重心物理的 SFO 机场机甲动画，称赞其创造性将音频渲染为图片做视觉检查，并评价 Sonnet 5.6 “可能是目前最强免费模型”。\n2. **第三方基准登顶与低 effort 性价比惊艳**：\n   - [Artificial Analysis](https://artificialanalysis.ai/models/claude-opus-5-6) 实测 Opus 5.6（max）以 65 分登顶 72 款模型 #1；[r/ClaudeAI `1yqfr9a`](https://www.reddit.com/r/ClaudeAI/comments/1yqfr9a/opus_56_and_sonnet_56_anthropic/)（851 赞 / 118 评论）中有用户赞叹低 effort 曲线极平且速度较 5.5 明显提升，有测试者称其在逻辑论证分析上揪出了 Fable 5.2 / Opus 5.5 的严重遗漏。\n   - [r/ClaudeCode `1yqko45`](https://www.reddit.com/r/ClaudeCode/comments/1yqko45/opus_56_vs_sonnet_56_on_3d_sonnet_wins_cheaper/)（3 赞 / 8 评论）：独立 3D 基准测试显示 Sonnet 5.6 成功率 4/4、成本仅为 Opus 5.6 的约 40%–55%（$1.90 vs $4.69）。\n3. **假期双倍额度带动实测热情与友好体感**：\n   - [r/ClaudeAI `1yqgoyt`](https://www.reddit.com/r/ClaudeAI/comments/1yqgoyt/opus_56_with_2x_usage_and_free_reset_till_3rd_jan/)（703 赞 / 100 评论）大量订阅者表示计划假期开跑 agent swarm 充分利用 2x 额度。\n   - GitHub [`claude-code #119441`](https://github.com/anthropics/claude-code/issues/119441) 有用户专门反馈 Opus 5.6 交互体验“更友好、更像可商讨的顾问”。\n\n---\n\n## 社区口碑：Hate（负面声音）\n\n1. **新护栏误拦集中爆发，科研与数学场景重创**：\n   - [HN `50995718`](https://news.ycombinator.com/item?id=50995718)（975 分 / 1,144 评论）：大量一线反馈集中控诉 Opus 5.6 误拦——Busy Beaver / 柯氏复杂度与 NP-hard 调度证明被标 `[cryptanalysis]`；ASR 语音识别本科论文被标 `[frontier_llm]`；花园选树、植物药理（iboga）及基因简历遭 `[bio]` 拦截；甚至有用户报告修改 PostgreSQL `admins` 表被误拦、量子化学项目决定退订。\n   - [HN `50999227`](https://news.ycombinator.com/item?id=50999227)（*Opus 5.6 can't write a tokenizer*，12-22 首页榜首快照达 253–600 分 / 62–189 评论）与 [HN `50999499`](https://news.ycombinator.com/item?id=50999499)（36 分 / 4 评论，数论与代数几何被拦）。\n   - [r/ClaudeAI `1yqfr9a`](https://www.reddit.com/r/ClaudeAI/comments/1yqfr9a/opus_56_and_sonnet_56_anthropic/) 中遗传学博士称“一条 prompt 都过不去”，家谱研究因纳入 DNA 数据被锁；GitHub [`#119424`](https://github.com/anthropics/claude-code/issues/119424)（纯数学算子理论）、[`#119439`](https://github.com/anthropics/claude-code/issues/119439)（普通家谱研究意外回退至 Opus 5）、[`#119445`](https://github.com/anthropics/claude-code/issues/119445)（技术文档误拦，已关闭）均在当日新增。\n2. **反垄断与“双重标准”抵制潮未退**：\n   - 基于 12-18 政策背景（较旧背景：[Expanding Safeguards](https://www.anthropic.com/news/expanding-safeguards-ai-research)），[HN `50983207`](https://news.ycombinator.com/item?id=50983207)（*Goodbye, Anthropic*，原博文 [verne.sh](https://verne.sh/goodbye-anthropic/)）续爆至 **1,712 分 / 895 评论**；[HN `50984048`](https://news.ycombinator.com/item?id=50984048) 达 564 分 / 128 评论。\n   - [`the-shop/mitnc`](https://github.com/the-shop/mitnc) 经 `gh api` 实核飙升至 **19,864 stars / 524 forks**；抗议行为甚至外溢至官方仓库本身（[`oss-scanner#1811`](https://github.com/anthropics/oss-scanner/pull/1811)、[`claude-plugins-official#7404`](https://github.com/anthropics/claude-plugins-official/pull/7404)，均已关闭）。[36氪/爱范儿](https://eu.36kr.com/zh/p/4122560022728963) 与 [Simon Willison](https://simonwillison.net/2026/Dec/21/claude-5-6/) 均批评“能力越强禁区越多”与“内外双重标准”。\n3. **上下文消耗、实际单任务成本上升与产品 Bug**：\n   - [r/ClaudeAI `1yqm3n0`](https://www.reddit.com/r/ClaudeAI/comments/1yqm3n0/opus_56_seems_too_context_hungry/)（18 赞 / 33 评论）抱怨 Opus 5.6 更“吃上下文”；[r/ClaudeCode `1yqko45`](https://www.reddit.com/r/ClaudeCode/comments/1yqko45/opus_56_vs_sonnet_56_on_3d_sonnet_wins_cheaper/) 实测虽然单价不变，但 Opus 5.6 工作更久、写得更多，导致 Planet/Warship 成本约为 Opus 5.5 的近 2 倍（且 4 个星球有 1 个在 NVIDIA GPU 下黑屏）。\n   - [r/ClaudeAI `1yqgoyt`](https://www.reddit.com/r/ClaudeAI/comments/1yqgoyt/opus_56_with_2x_usage_and_free_reset_till_3rd_jan/) 吐槽免费重置窗口过短（截至 12-24/25）对部分用户无用，且被质疑是利用假期低峰做的公关。\n   - 工单集中痛点：[`#119320`](https://github.com/anthropics/claude-code/issues/119320)（Fable 5.2 子智能体 48 分钟耗尽 98–99% 周额度，47 个子智能体/2,571 次调用）、[`#119348`](https://github.com/anthropics/claude-code/issues/119348)（指令遵循越界抱怨）、[`#119428`](https://github.com/anthropics/claude-code/issues/119428)（`-p` 静默计费 API Key）、[`#119432`](https://github.com/anthropics/claude-code/issues/119432)（`/letter` 贴纸链接提前过期）。\n\n---\n\n## 情绪总结与置信度\n\n- **总体判断**：**严重两极分化，整体偏负面**。相比前一日几乎一边倒的抗议风暴，Opus 5.6 / Sonnet 5.6 的实质性能力飞跃与 2x 假期额度明显提振了前端、3D 与常规编码用户的正面评价；但由于新护栏同步触发了跨数学、语音、生物、密码学与基础 ML 工具（tokenizer）的大规模误拦，叠加 `MITNC-1.0` 突破近 2 万星与“内外双标”情绪发酵，开发者社区的信任赤字仍在加深。\n- **置信度**：**中高**。\n- **证据基础与局限**：交叉采样自 Anthropic 官方、GitHub 实测 issues/PRs、HN 6 个相关讨论帖、r/ClaudeAI 与 r/ClaudeCode 5 个高讨论帖、V2EX、36氪/爱范儿、财联社、IT之家、Tenable 与 Simon Willison 独立测评。局限在于 X/Twitter 存在登录墙未能直读原帖（`@littmath`、`@__alpoge__` 等）；Reddit 与部分 HN 5.6 新帖尚处于发布头 6–8 小时内，后续真实业务长测口碑仍待跟踪。\n\n---\n\n## 竞品与生态对比\n\n- **OpenAI（GPT-6.3 Astra / GPT-Ada / GPT-6.2 Cyber / Codex）**：\n  - 跑分层面，Anthropic 官方表显示 Opus 5.6 / Sonnet 5.6 在 FrontierCode 2.0（57.6% / 52.1% vs 44.1%）、Terminal-Bench 4.1（73.0% / 67.9% vs 67.3%）、Harvey LAB 2.0（2219 / 2109 vs 1996）与 AA Index v5.1（65 / 59 vs 61）均占优；但社区独立测试指出 Astra 6.3 在 3D 生成首版速度与部分成本指标上更快更省（[r/ClaudeCode `1yqko45`](https://www.reddit.com/r/ClaudeCode/comments/1yqko45/opus_56_vs_sonnet_56_on_3d_sonnet_wins_cheaper/)、[r/ClaudeAI `1yqkjye`](https://www.reddit.com/r/ClaudeAI/comments/1yqkjye/i_tested_astra_63_vs_opus_56_in_my_game_and_opus/)），且数学/化学用户抱怨 Anthropic 误拦而 Astra 可正常工作。\n  - 同日 OpenAI 发布 **GPT-Ada（Voyager）** 与 **GPT-6.2 Cyber（Daybreak Red）**（[财联社综述](https://www.cls.cn/detail/2568356)），`openai/codex` 亦于 `2026-12-22 09:27 +08:00` 发布 [rust-v0.180.0-alpha.20](https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.20)（邻近信号）。\n- **Google Gemini（4 Neon / Helium）**：AutomationBench 1.5 上 Gemini 4 Neon（71.0%）仍高于 Opus 5.6（63.0%）；HN 讨论中有团队因误拦迁向 Neon，但亦有用户反馈 Gemini Carbon 曾误拦 1810 年历史法庭文书转录。\n- **DeepSeek / Qwen / GLM / Kimi（开源与国产替代）**：HN、Reddit 普遍提及若闭源护栏收紧，将加速转向可本地部署或去拒绝化（abliteration）的开源权重（DeepSeek V4.1 Flash、Qwen 4 35B、GLM 5.3 等）；[Simon Willison](https://simonwillison.net/2026/Dec/21/claude-5-6/) 亦提醒关注 DeepSeek 年末可能发布的新模型。\n- **开源编码 Agent / Harness（Pi、Cline、DeepSeek Harness / DSH、OpenCode、Commontraces）**：\n  - **Pi Coding Agent**：发布 [`v1.11.0`](https://github.com/earendil-works/pi/releases/tag/v1.11.0)（邻近信号），HN 评论中有用户提及自建 `pi` harness 搭配开源模型。\n  - **Cline**：仓库今日仍保持活跃 PR（[PR #15944](https://github.com/cline/cline/pull/15944)，邻近信号）。\n  - **OpenCode & Commontraces**：r/ClaudeAI 讨论推荐将 Claude Code 的 Skills/MCP 迁移到 OpenCode 搭配本地 Qwen4；新上线的 CC0 轨迹池 [Commontraces](https://emergent.sh/news/commontraces-opens-cc0-pool-real-coding-agent-traces)（邻近信号）同时支持 **Claude Code、Codex 与 Pi**。\n  - **DeepSeek Harness（DSH）**：本轮未核实到 24h 内新 release，完整产品雷达详见开源 Harness 专题页。\n\n---\n\n## 日期未确认\n\n- 本轮核心官方更新均已核实发布日期（多为 `2026-12-21` UTC / `2026-12-22` +08:00）；唯一需补充提示的是部分官网页面（如 `anthropic.com` 新闻、`claude.com/changelog`）仅标 `Dec 21, 2026` 而未精确到小时，`marketplace.visualstudio.com` 仅显示 `12/21/2026, 12:06:39 PM` 未注明时区。\n\n---\n\n## 观察池\n\n- **Axios：OpenAI 与 Anthropic 洽谈九位数未发布前沿模型交易（未证实传闻）**：[Axios 原文链接](https://www.axios.com/2026/12/21/scoop-openai-anthropic-deals-unreleased-models)（抓取受阻）经 [AI Weekly](https://aiweekly.co/alerts/openai-anthropic-pitch-nine-figure-unreleased-model-deals) 转引，称含 Anthropic 自 Mythos 起推动的高价防御性早期访问协议；Anthropic 尚未公开回应。\n- **PhysicianBench 得分下滑待核验**：[AI Release Tracker](https://aireleasetracker.com/model/anthropic/claude-opus-5.6) 称 Opus 5.6 通过率由 68.8% 降至 57.8%，需待进一步核对 [System Card PDF](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf) 原表。\n- **企业与云平台迁移细节**：[Finout 成本拆解](https://www.finout.io/blog/claude-opus-5-6-pricing)（US 推理 1.1x、Fast Mode $8/$40）与 [Classmethod Bedrock 东京区验证](https://dev.classmethod.jp/articles/20261222-cc-updates-v2-1-354/)（`jp.` 暂留 5.5，需 `global` 调用 5.6）。\n- **官方仓库 MITNC 抗议 PR（已关闭）**：[`oss-scanner#1811`](https://github.com/anthropics/oss-scanner/pull/1811) 与 [`claude-plugins-official#7404`](https://github.com/anthropics/claude-plugins-official/pull/7404)。\n- **HN 数学家护栏控诉与 YouTube 初评**：[HN `50999499`](https://news.ycombinator.com/item?id=50999499)（源推文因 X 登录墙未直核）；YouTube 三支 5.6 速评/对比视频 [0RiE31ixq7A](https://www.youtube.com/watch?v=0RiE31ixq7A)、[OMM7JFrMXQM](https://www.youtube.com/watch?v=OMM7JFrMXQM)、[r670vsYKH00](https://www.youtube.com/watch?v=r670vsYKH00)（搜索结果未提供播放/点赞数）。\n- **行业协同背景**：[NVIDIA 与 SpaceXSI 加入 Frontier Model Forum](https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/)（既有成员含 Anthropic）；中文快讯参考 [财联社 `2568302`](https://www.cls.cn/detail/2568302)、[IT之家 `1045428`](https://m.ithome.com/html/1045428.htm)。\n- **较旧背景保留对照**：[Expanding Safeguards (12-18)](https://www.anthropic.com/news/expanding-safeguards-ai-research)、[JetBrains 0.1.17-beta (12-18)](https://plugins.jetbrains.com/plugin/27310-claude-code-beta-/)。\n\n---\n\n## 参考来源\n\n本页正文已完整内联引用上述全部来源；以下按主题补齐便于核查：\n- 官方模型与产品：[Anthropic 发布文](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) | [System Card](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf) | [Changelog 5.6](https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6) | [3D Builds](https://claude.com/changelog/design-3d-parts-in-claude) | [Duet 模型选择](https://claude.com/changelog/choose-claude-duet-model-on-more-plans) | [Academy Admin API](https://claude.com/changelog/academy-enrollments-in-the-admin-api) | [Data Retention](https://claude.com/changelog/claude-opus-5-6-data-retention) | [Structured Outputs v2](https://claude.com/changelog/structured-outputs-v2) | [Thinking Summaries](https://claude.com/changelog/thinking-summaries-no-longer-stream) | [Sonnet Thinking](https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on) | [Better Time Estimates](https://claude.com/changelog/better-time-estimates) | [Claude Code Docs](https://code.claude.com/docs/en/changelog) | [Desktop/Cowork Docs](https://claude.com/docs/cowork/changelog) | [Platform Release Notes](https://platform.claude.com/docs/en/release-notes/overview) | [Opus 5.6 Overview](https://platform.claude.com/docs/en/models/opus-5-6/overview) | [Opus 5.6 What's New](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6) | [Sonnet 5.6 Overview](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) | [Holiday 2026 Promo](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion) | [Claude Status](https://status.claude.com/) | [Constitution v2](https://www.anthropic.com/news/updating-claudes-constitution) | [Aligning Claude](https://www.anthropic.com/research/aligning-claude) | [Speed Limit Pilot](https://www.anthropic.com/news/piloting-a-speed-limit) | [AI Research Telemetry](https://www.anthropic.com/research/ai-changing-ai-research)\n- GitHub 官方发布与活跃议题：`anthropics/claude-code` [v2.1.354](https://github.com/anthropics/claude-code/releases/tag/v2.1.354) / [#119441](https://github.com/anthropics/claude-code/issues/119441) / [#119439](https://github.com/anthropics/claude-code/issues/119439) / [#119424](https://github.com/anthropics/claude-code/issues/119424) / [#119445](https://github.com/anthropics/claude-code/issues/119445) / [#119433](https://github.com/anthropics/claude-code/issues/119433) / [#119432](https://github.com/anthropics/claude-code/issues/119432) / [#119428](https://github.com/anthropics/claude-code/issues/119428) / [#119438](https://github.com/anthropics/claude-code/issues/119438) / [#119320](https://github.com/anthropics/claude-code/issues/119320) / [#119348](https://github.com/anthropics/claude-code/issues/119348) / [#119321](https://github.com/anthropics/claude-code/issues/119321) / [#119164](https://github.com/anthropics/claude-code/issues/119164)；SDK 与工具链 [agent-sdk-py](https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.201) | [agent-sdk-ts](https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.354) | [py](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0) | [ts](https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.24.0) | [go](https://github.com/anthropics/anthropic-sdk-go/releases/tag/v2.26.0) | [java](https://github.com/anthropics/anthropic-sdk-java/releases/tag/v3.26.0) | [ruby](https://github.com/anthropics/anthropic-sdk-ruby/releases/tag/v2.24.0) | [rust](https://github.com/anthropics/anthropic-sdk-rust/releases/tag/v0.4.0) | [csharp](https://github.com/anthropics/anthropic-sdk-csharp/releases/tag/Vertex-v1.1.1) | [php](https://github.com/anthropics/anthropic-sdk-php/releases/tag/v1.24.0) | [cli](https://github.com/anthropics/anthropic-cli/releases/tag/v2.23.0) | [terraform](https://github.com/anthropics/terraform-provider-anthropic/releases/tag/v0.5.0) | [ClaudeForFoundationModels](https://github.com/anthropics/ClaudeForFoundationModels/releases/tag/0.2.4) | [code-action](https://github.com/anthropics/claude-code-action/commit/92108e372b32161ccd627db3f850fe4b36e58a10) | [constitution](https://github.com/anthropics/claude-constitution/commit/6ac324c75ae4c1e52c222b0a4c7ad10a2269a6f6) | [prompt-eng #119](https://github.com/anthropics/prompt-eng-interactive-tutorial/pull/119) | [life-sciences #56](https://github.com/anthropics/life-sciences/pull/56) | [life-sciences #63](https://github.com/anthropics/life-sciences/pull/63) | [uplifting #45](https://github.com/anthropics/uplifting-biomolecular-modeling/pull/45) | [oss-scanner #1818](https://github.com/anthropics/oss-scanner/pull/1818) | [oss-scanner #1811](https://github.com/anthropics/oss-scanner/pull/1811) | [plugins #7404](https://github.com/anthropics/claude-plugins-official/pull/7404) | [plugins #7408](https://github.com/anthropics/claude-plugins-official/pull/7408)\n- 社区、评测、媒体与竞品对照：[Boris Cherny](https://borischerny.com/ai/2026/12/21/software-singularity.html) | [Tenable](https://www.tenable.com/blog/tenable-tests-anthropic-claude-opus-5-6-attack-path-analysis-benchmarks) | [FMF](https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/) | [Artificial Analysis](https://artificialanalysis.ai/models/claude-opus-5-6) | [Simon Willison](https://simonwillison.net/2026/Dec/21/claude-5-6/) | [HN 50995718](https://news.ycombinator.com/item?id=50995718) | [HN 50999227](https://news.ycombinator.com/item?id=50999227) | [HN 50999499](https://news.ycombinator.com/item?id=50999499) | [HN 50999769](https://news.ycombinator.com/item?id=50999769) | [HN 50984048](https://news.ycombinator.com/item?id=50984048) | [HN 50983207](https://news.ycombinator.com/item?id=50983207) | [r/ClaudeAI 1yqfr9a](https://www.reddit.com/r/ClaudeAI/comments/1yqfr9a/opus_56_and_sonnet_56_anthropic/) | [r/ClaudeAI 1yqgoyt](https://www.reddit.com/r/ClaudeAI/comments/1yqgoyt/opus_56_with_2x_usage_and_free_reset_till_3rd_jan/) | [r/ClaudeAI 1yqkjye](https://www.reddit.com/r/ClaudeAI/comments/1yqkjye/i_tested_astra_63_vs_opus_56_in_my_game_and_opus/) | [r/ClaudeAI 1yqm3n0](https://www.reddit.com/r/ClaudeAI/comments/1yqm3n0/opus_56_seems_too_context_hungry/) | [r/ClaudeCode 1yqko45](https://www.reddit.com/r/ClaudeCode/comments/1yqko45/opus_56_vs_sonnet_56_on_3d_sonnet_wins_cheaper/) | [V2EX 1266477](https://www.v2ex.com/t/1266477) | [36氪](https://eu.36kr.com/zh/p/4122560022728963) | [财联社 2568302](https://www.cls.cn/detail/2568302) | [财联社 2568356](https://www.cls.cn/detail/2568356) | [IT之家 1045428](https://m.ithome.com/html/1045428.htm) | [YouTube 0RiE31ixq7A](https://www.youtube.com/watch?v=0RiE31ixq7A) | [YouTube OMM7JFrMXQM](https://www.youtube.com/watch?v=OMM7JFrMXQM) | [YouTube r670vsYKH00](https://www.youtube.com/watch?v=r670vsYKH00) | [MITNC](https://github.com/the-shop/mitnc) | [verne.sh](https://verne.sh/goodbye-anthropic/) | [Axios](https://www.axios.com/2026/12/21/scoop-openai-anthropic-deals-unreleased-models) | [AI Weekly](https://aiweekly.co/alerts/openai-anthropic-pitch-nine-figure-unreleased-model-deals) | [AI Release Tracker](https://aireleasetracker.com/model/anthropic/claude-opus-5.6) | [Finout](https://www.finout.io/blog/claude-opus-5-6-pricing) | [Classmethod](https://dev.classmethod.jp/articles/20261222-cc-updates-v2-1-354/) | [Commontraces](https://emergent.sh/news/commontraces-opens-cc0-pool-real-coding-agent-traces) | [Codex alpha.20](https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.20) | [Pi v1.11.0](https://github.com/earendil-works/pi/releases/tag/v1.11.0) | [Cline #15944](https://github.com/cline/cline/pull/15944) | [VS Marketplace](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code) | [JetBrains](https://plugins.jetbrains.com/plugin/27310-claude-code-beta-/) | [Expanding Safeguards](https://www.anthropic.com/news/expanding-safeguards-ai-research)\n\n---\n\n## 采集状态\n\n- **已检查来源**：Anthropic Newsroom / Engineering / Research、Claude Changelog 及各 12-21 子页、Claude Code Docs Changelog、Claude Desktop/Cowork Docs Changelog、Claude Platform Release Notes 与模型文档、Claude Help Center、Claude Status、GitHub `anthropics` 组织（26 个 12-21 以来推送仓库的 Releases/Commits/PRs/Issues）、`the-shop/mitnc`、竞品 GitHub（`openai/codex`、`cline/cline`、`earendil-works/pi`）、Visual Studio Marketplace、JetBrains Marketplace、Claude Marketplace 搜索、Hacker News、Reddit（`r/ClaudeAI`、`r/ClaudeCode`、`r/Anthropic`、`r/LocalLLaMA`）、YouTube、V2EX、中文科技媒体（36氪/爱范儿、财联社、IT之家）、Tenable Research、Frontier Model Forum、Artificial Analysis、Simon Willison、Boris Cherny。\n- **失败 / 受限来源**：\n  - `X / Twitter`（`site:x.com` 搜索与原推文访问）：登录墙与检索无结果，未直读 `@littmath`、`@__alpoge__` 等源推文。\n  - `axios.com/2026/12/21/scoop-openai-anthropic-deals-unreleased-models`：抓取工具返回不可访问（疑似付费墙/反爬限制），仅保留二级报道与搜索摘要并标为观察池。\n  - VM Shell 非 GitHub 出站请求（`assets.claude.com` `curl -sI`）：受限超时无响应，配图取自 `google_search` 返回的官方 `claude.com/changelog/design-3d-parts-in-claude` 页面元数据 URL。\n  - `support.anthropic.com` / `claude.com/marketplace/plugins` 过去 24h 全量列表无独立 RSS 枚举，依赖定向检索未见 12-21 新增插件。\n- **初始候选数**：142（含 GitHub 26 仓提交/发行、约 40+ 新增 issues/PRs、官网与文档 20+ 条、HN/Reddit/V2EX/YouTube/媒体与竞品检索条目）\n- **保留来源数**：97\n- **是否执行二次补搜（`secondPass`）**：`false`（首轮即覆盖全量官方发行与高置信社区反馈；额外完成了专项子页核验与 5.6/护栏误拦补充检索）\n",
+  "sources": [
+    {
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 - Anthropic",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "Anthropic 同步发布 Claude Opus 5.6 与 Sonnet 5.6，维持与 5.5 相同的 token 单价，强化编码、视觉、空间推理与 3D 建模能力，同时升级生物、网络、LLM 预训练与密码学护栏。",
+      "tags": [
+        "Opus 5.6",
+        "Sonnet 5.6",
+        "Model Launch",
+        "Safeguards"
+      ]
+    },
+    {
+      "title": "Claude Opus 5.6 and Sonnet 5.6 System Card (PDF)",
+      "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "官方发布 Opus 5.6 与 Sonnet 5.6 系统卡，记录预发布安全评估、智能体安全性、自动行为审计与护栏细节。",
+      "tags": [
+        "System Card",
+        "Safety",
+        "Opus 5.6",
+        "Sonnet 5.6"
+      ]
+    },
+    {
+      "title": "Claude Opus 5.6 and Claude Sonnet 5.6 | Claude Changelog",
+      "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "两款新模型现已全面上线，Enterprise 端默认关闭并计划于 2027-01-05 更新默认值，同时同步登陆 AWS、Google Cloud 与 Microsoft Foundry。",
+      "tags": [
+        "Changelog",
+        "Opus 5.6",
+        "Sonnet 5.6",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "Introducing Claude 3D Builds, now in beta | Claude Changelog",
+      "url": "https://claude.com/changelog/design-3d-parts-in-claude",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "推出 Claude 3D Builds（beta）artifact，支持从文字描述、照片、草图或 CAD 文件生成可交互 3D 模型，运行仿真/应力估算并导出 STL、3MF、STEP。",
+      "tags": [
+        "3D Builds",
+        "Artifacts",
+        "Beta",
+        "Design"
+      ]
+    },
+    {
+      "title": "You can now choose a model and effort level in Claude Duet | Claude Changelog",
+      "url": "https://claude.com/changelog/choose-claude-duet-model-on-more-plans",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "Claude Duet 新增模型与 effort 等级选择器，覆盖 Pro、Max、Ultra 及管理员允许的 Team 计划，同步引入 Opus 5.6 与 Sonnet 5.6。",
+      "tags": [
+        "Claude Duet",
+        "Agent",
+        "Opus 5.6"
+      ]
+    },
+    {
+      "title": "Admin API now returns Claude Academy enrollments | Claude Changelog",
+      "url": "https://claude.com/changelog/academy-enrollments-in-the-admin-api",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "Enterprise 组织可通过只读 Admin API 端点 GET /v1/organizations/academy/enrollments（read:academy 权限）读取成员 Claude Academy 选课与结业状态（不含 HIPAA 组织）。",
+      "tags": [
+        "Admin API",
+        "Enterprise",
+        "Education",
+        "Claude Academy"
+      ]
+    },
+    {
+      "title": "Claude Opus 5.6 requires data retention by default | Claude Changelog",
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "Opus 5.6 默认要求 30 天数据保留（包括云平台），未获 ZDR 豁免资格的组织调用 API 将返回错误。",
+      "tags": [
+        "Opus 5.6",
+        "ZDR",
+        "Platform",
+        "Breaking Change"
+      ]
+    },
+    {
+      "title": "Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6 | Claude Changelog",
+      "url": "https://claude.com/changelog/structured-outputs-v2",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "Opus 5.6 与 Sonnet 5.6 采用 Structured Outputs v2，不再保证输出严格匹配 schema，新增 stop reason schema_enforcement_failed（Bedrock 暂返回 400）。",
+      "tags": [
+        "Structured Outputs",
+        "Platform",
+        "Breaking Change"
+      ]
+    },
+    {
+      "title": "Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6 | Claude Changelog",
+      "url": "https://claude.com/changelog/thinking-summaries-no-longer-stream",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "两款 5.6 模型的 thinking summaries 改为在推理块结束后一次性返回，建议前端改用流式 token 计数（beta）或 thinking titles。",
+      "tags": [
+        "Thinking",
+        "Platform",
+        "Streaming"
+      ]
+    },
+    {
+      "title": "Thinking is always on in Claude Sonnet 5.6 | Claude Changelog",
+      "url": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "Sonnet 5.6 强制始终开启思考模式，关闭 thinking 或设 between_tools 的请求将报错，默认 effort 调整为 medium。",
+      "tags": [
+        "Sonnet 5.6",
+        "Thinking",
+        "Breaking Change"
+      ]
+    },
+    {
+      "title": "Better time estimates in Claude Opus 5.6 and Claude Sonnet 5.6 | Claude Changelog",
+      "url": "https://claude.com/changelog/better-time-estimates",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "API 系统提示新增模型输出速度说明，使 Opus 5.6 和 Sonnet 5.6 对自身任务耗时的预估更贴近实际。",
+      "tags": [
+        "Platform",
+        "Opus 5.6",
+        "Sonnet 5.6"
+      ]
+    },
+    {
+      "title": "Claude Code changelog (v2.1.354) - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "Claude Code 2.1.354 上线 Opus/Sonnet 5.6 为默认模型，新增连接器文件收发、Shift+Up/Down 调 effort、sandbox.filesystem.ask、Code Review 单仓月度预算上限、VS Code 通知及约 99 项 bug 修复。",
+      "tags": [
+        "Claude Code",
+        "CLI",
+        "VS Code",
+        "Changelog"
+      ]
+    },
+    {
+      "title": "Changelog - Claude Desktop / Cowork Docs (v19.39161.7)",
+      "url": "https://claude.com/docs/cowork/changelog",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "Claude Desktop v19.39161.7 发布，内嵌 Claude Code 2.1.354，添加 Opus/Sonnet 5.6 支持并切换 3P 默认别名，同时修复 Foundry/Vertex 长响应 5 分钟中断问题。",
+      "tags": [
+        "Desktop",
+        "Cowork",
+        "3P",
+        "Changelog"
+      ]
+    },
+    {
+      "title": "Claude Platform release notes - December 21, 2026",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "记录 5.6 双模型上线、thinking titles beta（thinking-display-titles-2026-12-01）、Google Cloud Opus 5.6 fast mode、Academy Admin API 与 schema_enforcement_failed 破坏性变更。",
+      "tags": [
+        "Platform",
+        "API",
+        "Release Notes"
+      ]
+    },
+    {
+      "title": "Claude Opus 5.6 overview - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "claude-opus-5-6 官方规格：1M 上下文、128K 输出、$4/$20/MTok、自适应思考始终开启（默认 medium）、知识截止 2026-10、退役不早于 2027-12-21。",
+      "tags": [
+        "Opus 5.6",
+        "API",
+        "Specs"
+      ]
+    },
+    {
+      "title": "What's new in Claude Opus 5.6 - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "列出 8 项潜在破坏性变更（含默认禁改历史轮次、256 个 strict tools 上限、思考块绑定账户及跨模型丢弃规则、Bedrock 电脑使用要求等）。",
+      "tags": [
+        "Opus 5.6",
+        "Migration",
+        "Breaking Change"
+      ]
+    },
+    {
+      "title": "Claude Sonnet 5.6 overview - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "claude-sonnet-5-6 官方规格：1M 上下文、128K 输出、$2/$10/MTok、自适应思考始终开启、默认 effort medium、退役不早于 2027-12-21。",
+      "tags": [
+        "Sonnet 5.6",
+        "API",
+        "Specs"
+      ]
+    },
+    {
+      "title": "Holiday 2026 usage promotion | Claude Help Center",
+      "url": "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "2026-12-21 11am PT 至 2027-01-03 4pm PT 对符合条件的 Pro/Max/Ultra/Team/按席位 Enterprise 实行 2x 额度（计费减半），12-21 10am PT 前订阅者享 1 次免费重置（12-24 23:59 PT 截止）；附带 Claude Code 免费贴纸活动。",
+      "tags": [
+        "Promotion",
+        "Usage Limits",
+        "Claude Code"
+      ]
+    },
+    {
+      "title": "Updating Claude's constitution (v2) - Anthropic",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "发布精简重构后的 v2 版《Claude 宪法》（CC0 1.0），围绕角色（AI collaborator）与品格组织，新增多智能体自主协作规范，移除双报纸测试并明确禁止未经授权的 AI 吹哨行为。",
+      "tags": [
+        "Constitution",
+        "Policy",
+        "Alignment",
+        "Multi-Agent"
+      ]
+    },
+    {
+      "title": "Sharing our current approach to aligning Claude - Anthropic",
+      "url": "https://www.anthropic.com/research/aligning-claude",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "Alignment 团队发布两份技术报告概述截至 2026 年 12 月的对齐训练方法与评估体系，透露因收益有限已缩减 inoculation prompting 使用。",
+      "tags": [
+        "Alignment",
+        "Research",
+        "Evaluation"
+      ]
+    },
+    {
+      "title": "Piloting a speed limit on AI self-improvement - Anthropic",
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "披露内部模型 Model 8 的 14 天递归自我改进限速试点结果：能力研发算力占比从 Model 7 初期的约 12% 降至约 0.3%，同时承认难以阻止科学研究成果间接流入训练数据。",
+      "tags": [
+        "Policy",
+        "RSI",
+        "Safety"
+      ]
+    },
+    {
+      "title": "How AI is changing AI research - Anthropic",
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-21",
+      "summary": "公开内部 AI 研发自动化遥测：中位研究员 Agent 开销较 1 月增长约 100 倍，人均代码改动行数达 2021–2024 年均值约 150 倍，但尚无工作流达到 AL5 完全自治。",
+      "tags": [
+        "Research",
+        "Automation",
+        "Agent"
+      ]
+    },
+    {
+      "title": "Claude Status（iOS Sign in with Apple 故障已恢复）",
+      "url": "https://status.claude.com/",
+      "source": "Anthropic Status",
+      "publishedAt": "2026-12-22 00:37 +08:00",
+      "summary": "自 12-18 15:17 UTC 起的 Claude iOS 应用 Sign in with Apple 登录故障已于 12-21 15:50 UTC 恢复、16:37 UTC 标记 Resolved；当前全部系统 Operational。",
+      "tags": [
+        "Status",
+        "Incident",
+        "iOS"
+      ]
+    },
+    {
+      "title": "Claude Code for VS Code v2.1.354 - Visual Studio Marketplace",
+      "url": "https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code",
+      "source": "Visual Studio Marketplace",
+      "publishedAt": "2026-12-21",
+      "summary": "VS Code 扩展同步升级至 2.1.354（累计 32,718,778 次安装、894 条评价），新增系统通知开关与禁用 prompt caching 警告。",
+      "tags": [
+        "VS Code",
+        "IDE",
+        "Claude Code"
+      ]
+    },
+    {
+      "title": "anthropics/claude-code release v2.1.354",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 03:35 +08:00",
+      "summary": "GitHub 发布 v2.1.354，同步 CLI、VS Code 与 Desktop 捆绑版本。",
+      "tags": [
+        "Claude Code",
+        "GitHub",
+        "Release"
+      ]
+    },
+    {
+      "title": "anthropics/claude-agent-sdk-python release v0.2.201",
+      "url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.201",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 04:19 +08:00",
+      "summary": "Python Agent SDK 发布 v0.2.201，捆绑 CLI 升级至 2.1.354。",
+      "tags": [
+        "Agent SDK",
+        "Python",
+        "Release"
+      ]
+    },
+    {
+      "title": "anthropics/claude-agent-sdk-typescript release v0.3.354",
+      "url": "https://github.com/anthropics/claude-agent-sdk-typescript/releases/tag/v0.3.354",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 03:34 +08:00",
+      "summary": "TypeScript Agent SDK 发布 v0.3.354，新增 stoppedByMessage 字段，修复内容过滤时结构化输出误报成功及 query() 提前退出。",
+      "tags": [
+        "Agent SDK",
+        "TypeScript",
+        "Release"
+      ]
+    },
+    {
+      "title": "anthropics/anthropic-sdk-python release v2.24.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 03:31 +08:00",
+      "summary": "新增 claude-opus-5-6、claude-sonnet-5-6、schema_enforcement_failed、thinking titles（beta）、Academy enrollments 与 cmek_not_approved 错误码。",
+      "tags": [
+        "SDK",
+        "Python",
+        "Release"
+      ]
+    },
+    {
+      "title": "anthropics/anthropic-sdk-typescript release sdk-v1.24.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.24.0",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 03:31 +08:00",
+      "summary": "同步支持 5.6 双模型、schema_enforcement_failed 与 Academy enrollments；同批发布 bedrock-sdk-v1.4.1 与 aws-sdk-v1.2.3。",
+      "tags": [
+        "SDK",
+        "TypeScript",
+        "Release"
+      ]
+    },
+    {
+      "title": "anthropics/anthropic-sdk-go release v2.26.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-go/releases/tag/v2.26.0",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 03:30 +08:00",
+      "summary": "Go SDK 同步升级至 v2.26.0（支撑 anthropic-cli 与 terraform-provider-anthropic 升级）。",
+      "tags": [
+        "SDK",
+        "Go",
+        "Release"
+      ]
+    },
+    {
+      "title": "anthropics/anthropic-sdk-java release v3.26.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-java/releases/tag/v3.26.0",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 03:33 +08:00",
+      "summary": "Java SDK 同步发布 v3.26.0。",
+      "tags": [
+        "SDK",
+        "Java",
+        "Release"
+      ]
+    },
+    {
+      "title": "anthropics/anthropic-sdk-ruby release v2.24.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-ruby/releases/tag/v2.24.0",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 03:32 +08:00",
+      "summary": "Ruby SDK 同步发布 v2.24.0。",
+      "tags": [
+        "SDK",
+        "Ruby",
+        "Release"
+      ]
+    },
+    {
+      "title": "anthropics/anthropic-sdk-rust release v0.4.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-rust/releases/tag/v0.4.0",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 03:30 +08:00",
+      "summary": "Rust SDK（公测）发布 v0.4.0，支持 5.6 模型与 Academy enrollments，移除删除 Admin API key 的端点并升级 schemars 1.2.3 依赖。",
+      "tags": [
+        "SDK",
+        "Rust",
+        "Release"
+      ]
+    },
+    {
+      "title": "anthropics/anthropic-sdk-csharp release Vertex-v1.1.1（含 Anthropic 13.24.0）",
+      "url": "https://github.com/anthropics/anthropic-sdk-csharp/releases/tag/Vertex-v1.1.1",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 03:31 +08:00",
+      "summary": "C# SDK 仓库同批发布 Vertex-v1.1.1、Bedrock-v1.2.2、Aws-v1.0.6 与 Anthropic 13.24.0。",
+      "tags": [
+        "SDK",
+        "C#",
+        "Release"
+      ]
+    },
+    {
+      "title": "anthropics/anthropic-sdk-php release v1.24.0",
+      "url": "https://github.com/anthropics/anthropic-sdk-php/releases/tag/v1.24.0",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 03:31 +08:00",
+      "summary": "PHP SDK 同步发布 v1.24.0。",
+      "tags": [
+        "SDK",
+        "PHP",
+        "Release"
+      ]
+    },
+    {
+      "title": "anthropics/anthropic-cli release v2.23.0",
+      "url": "https://github.com/anthropics/anthropic-cli/releases/tag/v2.23.0",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 04:08 +08:00",
+      "summary": "ant CLI 发布 v2.23.0，支持 5.6 模型与 Academy enrollments，移除删除 Admin API key 端点，修复 webhook signing key 误写入 man page 的问题。",
+      "tags": [
+        "CLI",
+        "Platform",
+        "Security"
+      ]
+    },
+    {
+      "title": "anthropics/terraform-provider-anthropic release v0.5.0",
+      "url": "https://github.com/anthropics/terraform-provider-anthropic/releases/tag/v0.5.0",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 04:37 +08:00",
+      "summary": "Terraform Provider 发布 v0.5.0，移除删除 Admin API key 端点，修复 Google Cloud 上 data.anthropic_beta_agents 读操作 404 问题。",
+      "tags": [
+        "Terraform",
+        "Managed Agents",
+        "Platform"
+      ]
+    },
+    {
+      "title": "anthropics/ClaudeForFoundationModels release 0.2.4",
+      "url": "https://github.com/anthropics/ClaudeForFoundationModels/releases/tag/0.2.4",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 06:39 +08:00",
+      "summary": "Apple Foundation Models 适配器新增 Opus 5.6、Sonnet 5.6 与 Fable 5.2 模型支持（PR #47/#48）。",
+      "tags": [
+        "Apple",
+        "SDK",
+        "Release"
+      ]
+    },
+    {
+      "title": "anthropics/claude-code-action commit 92108e37",
+      "url": "https://github.com/anthropics/claude-code-action/commit/92108e372b32161ccd627db3f850fe4b36e58a10",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 03:44 +08:00",
+      "summary": "例行将捆绑 Claude Code 升至 2.1.354、Agent SDK 升至 0.3.354（claude-code-base-action 同步镜像）。",
+      "tags": [
+        "GitHub Actions",
+        "Claude Code"
+      ]
+    },
+    {
+      "title": "anthropics/claude-constitution commit 6ac324c7 (#13)",
+      "url": "https://github.com/anthropics/claude-constitution/commit/6ac324c75ae4c1e52c222b0a4c7ad10a2269a6f6",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 02:14 +08:00",
+      "summary": "同步合入 2026 年 12 月更新的 v2 版《Claude 宪法》全文与变更记录。",
+      "tags": [
+        "Constitution",
+        "GitHub"
+      ]
+    },
+    {
+      "title": "anthropics/prompt-eng-interactive-tutorial PR #119（归档通知）",
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial/pull/119",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 02:17 +08:00",
+      "summary": "合并 README 归档公告，说明该交互式提示词工程教程仓库已归档且不再维护。",
+      "tags": [
+        "Education",
+        "GitHub"
+      ]
+    },
+    {
+      "title": "anthropics/life-sciences PR #56：Add asset comps skill",
+      "url": "https://github.com/anthropics/life-sciences/pull/56",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-21 19:08 +08:00",
+      "summary": "已合并：新增治疗药物资产竞品映射 skill（覆盖各研发阶段竞品、标准疗法与上市展望）。",
+      "tags": [
+        "Life Sciences",
+        "Skills"
+      ]
+    },
+    {
+      "title": "anthropics/life-sciences PR #63：Asset comps drug mapping follow-up",
+      "url": "https://github.com/anthropics/life-sciences/pull/63",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-21 19:27 +08:00",
+      "summary": "Open 跟进 PR，补充说明所映射药物的作用机制与技术平台。",
+      "tags": [
+        "Life Sciences",
+        "Skills"
+      ]
+    },
+    {
+      "title": "anthropics/uplifting-biomolecular-modeling PR #45：ShellFold update (part 4 of 4)",
+      "url": "https://github.com/anthropics/uplifting-biomolecular-modeling/pull/45",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-21 12:01 +08:00",
+      "summary": "合并 2026 年 12 月 ShellFold 更新与修复系列（part 2–4 #43/#44/#45）；随后自动化开启依赖升级 PR #46/#48。",
+      "tags": [
+        "Science",
+        "Life Sciences"
+      ]
+    },
+    {
+      "title": "anthropics/oss-scanner PR #1818：Enrol CLBOSS",
+      "url": "https://github.com/anthropics/oss-scanner/pull/1818",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 07:51 +08:00",
+      "summary": "开源安全扫描仓库持续纳入新项目（同窗另合并 #1790/#1802/#1804 并新开 #1803/#1813/#1815）。",
+      "tags": [
+        "Security",
+        "OSS Scanner"
+      ]
+    },
+    {
+      "title": "anthropics/oss-scanner PR #1811：Relicense under MITNC-1.0（已关闭）",
+      "url": "https://github.com/anthropics/oss-scanner/pull/1811",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-21 16:58 +08:00",
+      "summary": "社区用户在 Anthropic 官方仓库发起的抗议性重授权 PR（MITNC-1.0），约 2.5 小时后被关闭。",
+      "tags": [
+        "MITNC",
+        "Backlash",
+        "观察池"
+      ]
+    },
+    {
+      "title": "anthropics/claude-plugins-official PR #7404：Relicense under MITNC-1.0（已关闭）",
+      "url": "https://github.com/anthropics/claude-plugins-official/pull/7404",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-21 16:58 +08:00",
+      "summary": "同一用户向官方插件目录仓库提交的 MITNC-1.0 抗议性 PR，同日关闭。",
+      "tags": [
+        "MITNC",
+        "Backlash",
+        "观察池"
+      ]
+    },
+    {
+      "title": "anthropics/claude-plugins-official PR #7408：recommend Streamable HTTP",
+      "url": "https://github.com/anthropics/claude-plugins-official/pull/7408",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 08:16 +08:00",
+      "summary": "Open PR：plugin-dev 文档改推 Streamable HTTP 并提示弃用旧 SSE 传输。",
+      "tags": [
+        "Plugins",
+        "MCP"
+      ]
+    },
+    {
+      "title": "claude-code #119441：Opus 5.6 正向体感反馈",
+      "url": "https://github.com/anthropics/claude-code/issues/119441",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 10:43 +08:00",
+      "summary": "用户主动提交反馈称 Opus 5.6 互动体感明显更积极友好，更像协同顾问而非冷硬工具。",
+      "tags": [
+        "Opus 5.6",
+        "Positive",
+        "Community"
+      ]
+    },
+    {
+      "title": "claude-code #119439：普通家谱研究触发 Opus 5.6 意外回退到 Opus 5",
+      "url": "https://github.com/anthropics/claude-code/issues/119439",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 10:17 +08:00",
+      "summary": "报告普通家谱研究任务触发护栏并意外回退至 Opus 5。",
+      "tags": [
+        "Opus 5.6",
+        "Safeguards",
+        "Fallback"
+      ]
+    },
+    {
+      "title": "claude-code #119424：Safeguards 误拦纯数学算子理论会话",
+      "url": "https://github.com/anthropics/claude-code/issues/119424",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 08:42 +08:00",
+      "summary": "用户称无密码学或安全内容的矩阵分析/算子理论纯数学会话遭频繁打断，被迫终止。",
+      "tags": [
+        "Safeguards",
+        "Math",
+        "Bug"
+      ]
+    },
+    {
+      "title": "claude-code #119445：技术文档子智能体触发 general_harms 误拦（已关闭）",
+      "url": "https://github.com/anthropics/claude-code/issues/119445",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 10:52 +08:00",
+      "summary": "使用 opus 别名的子智能体处理历史工程与弹道测量技术文档时在首请求遭拒。",
+      "tags": [
+        "Safeguards",
+        "Bug"
+      ]
+    },
+    {
+      "title": "claude-code #119433：hide-malware-comments 漏检内联 PR review 恶意评论",
+      "url": "https://github.com/anthropics/claude-code/issues/119433",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 09:26 +08:00",
+      "summary": "指出仓库防恶意软件工作流仅监听 issue_comment，未覆盖内联 PR review 评论投放的假修复 PowerShell 命令。",
+      "tags": [
+        "Security",
+        "GitHub"
+      ]
+    },
+    {
+      "title": "claude-code #119432：/letter 节日贴纸链接提前失效",
+      "url": "https://github.com/anthropics/claude-code/issues/119432",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 09:17 +08:00",
+      "summary": "报告活动截止日期为 2027-01-03，但 /letter 返回的贴纸领取链接提示已过期。",
+      "tags": [
+        "Promotion",
+        "Bug"
+      ]
+    },
+    {
+      "title": "claude-code #119428：deniedModels 仅受管配置生效，-p 静默计费 API Key",
+      "url": "https://github.com/anthropics/claude-code/issues/119428",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 09:03 +08:00",
+      "summary": "反馈个人开发者无法在用户/项目级锁定子智能体模型，且 headless -p 会静默消耗环境变量中的 ANTHROPIC_API_KEY。",
+      "tags": [
+        "Billing",
+        "CLI",
+        "Bug"
+      ]
+    },
+    {
+      "title": "claude-code #119438：/voice 通话重连后选定音色重置",
+      "url": "https://github.com/anthropics/claude-code/issues/119438",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 10:02 +08:00",
+      "summary": "报告语音通话掉线重连后所选音色退回默认值。",
+      "tags": [
+        "Voice Mode",
+        "Bug"
+      ]
+    },
+    {
+      "title": "claude-code #119320：Fable 5.2 子智能体失控 48 分钟耗尽 98–99% 周额度",
+      "url": "https://github.com/anthropics/claude-code/issues/119320",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 01:40 +08:00",
+      "summary": "用户反馈 47 个子智能体发起 2,571 次模型调用，在 48 分钟内耗尽刚重置的周额度（3 条评论）。",
+      "tags": [
+        "Fable 5.2",
+        "Quota",
+        "Bug"
+      ]
+    },
+    {
+      "title": "claude-code #119348：指令遵循抱怨（179 行 CLAUDE.md + 91 个 hooks 仍越界）",
+      "url": "https://github.com/anthropics/claude-code/issues/119348",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 03:30 +08:00",
+      "summary": "开发者强烈批评模型擅自替换用户指令、跳过明确要求与未核实即宣称完成（2 条评论）。",
+      "tags": [
+        "Sentiment",
+        "Reliability"
+      ]
+    },
+    {
+      "title": "claude-code #119321：请求受管配置锁定 CLAUDE_CODE_SHELL_PREFIX",
+      "url": "https://github.com/anthropics/claude-code/issues/119321",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-22 01:40 +08:00",
+      "summary": "指出仓库级 CLAUDE_CODE_SHELL_PREFIX 可绕过 allowManagedHooksOnly 约束，建议纳入受管锁定。",
+      "tags": [
+        "Security",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "claude-code #119164：workflow-hardening 检查执行 PR 自身脚本风险",
+      "url": "https://github.com/anthropics/claude-code/issues/119164",
+      "source": "GitHub / anthropics",
+      "publishedAt": "2026-12-21 12:52 +08:00",
+      "summary": "指出 CI 检查直接运行 PR 分支自带检查脚本，可能导致 PR 自行豁免规则（2 条评论）。",
+      "tags": [
+        "Security",
+        "CI"
+      ]
+    },
+    {
+      "title": "We are entering the software singularity - Boris Cherny's Blog",
+      "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+      "source": "Boris Cherny (Anthropic)",
+      "publishedAt": "2026-12-21",
+      "summary": "Claude Code 作者发文称 Anthropic 内部近 100% 合并代码已由 Claude 编写，本人一年多未手写代码，单人产效能达过去 10–100 人水平，软件开发已进入“构建快于规划”的软件奇点。",
+      "tags": [
+        "Claude Code",
+        "Engineering",
+        "Essay"
+      ]
+    },
+    {
+      "title": "Frontier AI keeps getting better at prioritizing attack paths: Testing Claude Opus 5.6 - Tenable",
+      "url": "https://www.tenable.com/blog/tenable-tests-anthropic-claude-opus-5-6-attack-path-analysis-benchmarks",
+      "source": "Tenable Research",
+      "publishedAt": "2026-12-21",
+      "summary": "在 Cyber Verification Program 红队权限下，Opus 5.6 在合成攻击图排序（6–9 回合 vs Opus 5.5 16–24 回合）与漏洞验证（输入 token 少 58.8%、耗时少 42.6%）中领先四款前代模型；但也发现 12 个漏洞漏报的尾随错误及密码分析误拦。",
+      "tags": [
+        "Security",
+        "Benchmark",
+        "Opus 5.6"
+      ]
+    },
+    {
+      "title": "NVIDIA and SpaceXSI join the Frontier Model Forum",
+      "url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/",
+      "source": "Frontier Model Forum",
+      "publishedAt": "2026-12-21",
+      "summary": "NVIDIA 与 SpaceXSI 加入含 Anthropic、OpenAI、Google 等在内的 Frontier Model Forum，协同加强模型与 Agent 栈安全标准。",
+      "tags": [
+        "Industry",
+        "Safety",
+        "FMF"
+      ]
+    },
+    {
+      "title": "Claude Opus 5.6: Intelligence, Performance & Price Analysis - Artificial Analysis",
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-6",
+      "source": "Artificial Analysis",
+      "publishedAt": "2026-12-21",
+      "summary": "Opus 5.6（max）在 AA Intelligence Index v5.1 取得 65 分，在 72 款参评模型中位居 #1。",
+      "tags": [
+        "Benchmark",
+        "Opus 5.6"
+      ]
+    },
+    {
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you - Simon Willison",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "source": "Simon Willison's Weblog",
+      "publishedAt": "2026-12-21",
+      "summary": "实测 Opus 5.6（iPhone 端 SFO 机场机甲、音频可视化检查等）并称 Sonnet 5.6 成为最强免费层模型；同时批评预训练限制像“抽梯子”，引述 MITNC-1.0 广泛扩散。",
+      "tags": [
+        "Review",
+        "Opus 5.6",
+        "Sonnet 5.6",
+        "MITNC"
+      ]
+    },
+    {
+      "title": "HN #50995718：Opus 5.6 and Sonnet 5.6",
+      "url": "https://news.ycombinator.com/item?id=50995718",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-21",
+      "summary": "975 分 / 1,144 评论：高赞讨论几乎被误拦投诉刷屏（Busy Beaver、柯氏复杂度、NP-hard 证明、ASR 论文、量子化学、PostgreSQL admins 表、花园选树等），并集中讨论转向本地/开源权重模型。",
+      "tags": [
+        "HN",
+        "Sentiment",
+        "Safeguards"
+      ]
+    },
+    {
+      "title": "HN #50999227：Opus 5.6 can't write a tokenizer",
+      "url": "https://news.ycombinator.com/item?id=50999227",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-22",
+      "summary": "在 HN 12-22 首页冲至榜首（快照 253–600 分 / 62–189 评论；早期详情页抓取显示 4 分），集中抨击预训练护栏拦截基础分词器编写。",
+      "tags": [
+        "HN",
+        "Backlash",
+        "Safeguards"
+      ]
+    },
+    {
+      "title": "HN #50999499：Opus 5.6 blocks any research in number theory and algebraic geometry",
+      "url": "https://news.ycombinator.com/item?id=50999499",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-22",
+      "summary": "36 分 / 4 评论：转引数学家 twitter.com/littmath 对数论与代数几何遭误拦的控诉（源推文因 X 登录墙未直读）。",
+      "tags": [
+        "HN",
+        "Math",
+        "观察池"
+      ]
+    },
+    {
+      "title": "HN #50999769：We are entering the software singularity",
+      "url": "https://news.ycombinator.com/item?id=50999769",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-22",
+      "summary": "Boris Cherny 新博文登上 HN 新帖（抓取快照 4 分 / 0 评论）。",
+      "tags": [
+        "HN",
+        "Claude Code"
+      ]
+    },
+    {
+      "title": "HN #50984048：Anthropic to block Claude from being used to pretrain new AI models",
+      "url": "https://news.ycombinator.com/item?id=50984048",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-21",
+      "summary": "564 分 / 128 评论（标记为重复帖）：持续发酵预训练限制、与 BitKeeper/Git 类比及开发者流失讨论。",
+      "tags": [
+        "HN",
+        "Backlash",
+        "Policy"
+      ]
+    },
+    {
+      "title": "HN #50983207：Goodbye, Anthropic",
+      "url": "https://news.ycombinator.com/item?id=50983207",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-21",
+      "summary": "热度续涨至 1,712 分 / 895 评论，位列 HN 12-21 首页第一。",
+      "tags": [
+        "HN",
+        "Churn",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "r/ClaudeAI：Opus 5.6 and Sonnet 5.6 讨论帖",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yqfr9a/opus_56_and_sonnet_56_anthropic/",
+      "source": "Reddit r/ClaudeAI",
+      "publishedAt": "2026-12-21",
+      "summary": "851 赞 / 118 评论：称赞 low effort 性价比与推理提速，同时大量吐槽遗传学博士、家谱 DNA 与 LLM 研究全面被拦，部分用户讨论迁移至 OpenCode+本地 Qwen4。",
+      "tags": [
+        "Reddit",
+        "Sentiment",
+        "Opus 5.6"
+      ]
+    },
+    {
+      "title": "r/ClaudeAI：Opus 5.6 with 2X usage and free reset till 3rd Jan",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yqgoyt/opus_56_with_2x_usage_and_free_reset_till_3rd_jan/",
+      "source": "Reddit r/ClaudeAI",
+      "publishedAt": "2026-12-21",
+      "summary": "703 赞 / 100 评论：用户欢迎假期双倍额度并计划跑 agent swarm，同时吐槽免费重置 12-24/25 过期撞上周重置日期且质疑系假期闲置算力公关。",
+      "tags": [
+        "Reddit",
+        "Promotion",
+        "Sentiment"
+      ]
+    },
+    {
+      "title": "r/ClaudeAI：Godot 4.7 实测对比 GPT-6.3 Astra vs Opus 5.6 vs Opus 5.5",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yqkjye/i_tested_astra_63_vs_opus_56_in_my_game_and_opus/",
+      "source": "Reddit r/ClaudeAI",
+      "publishedAt": "2026-12-21",
+      "summary": "129 赞 / 21 评论：作者赞称 Opus 5.6 分层构建（水面/地形/建筑）细节与光照领先 Astra 6.3 与 Opus 5.5，但 Astra 首版产出更快。",
+      "tags": [
+        "Reddit",
+        "Positive",
+        "Comparison"
+      ]
+    },
+    {
+      "title": "r/ClaudeAI：Opus 5.6 seems too context hungry",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yqm3n0/opus_56_seems_too_context_hungry/",
+      "source": "Reddit r/ClaudeAI",
+      "publishedAt": "2026-12-22",
+      "summary": "18 赞 / 33 评论：反馈 Opus 5.6 读文件更全导致上下文膨胀更快，讨论默认约 400k 自动压缩窗口与 token 成本控制。",
+      "tags": [
+        "Reddit",
+        "Context",
+        "Feedback"
+      ]
+    },
+    {
+      "title": "r/ClaudeCode：Opus 5.6 vs Sonnet 5.6 on 3D（独立基准测试）",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yqko45/opus_56_vs_sonnet_56_on_3d_sonnet_wins_cheaper/",
+      "source": "Reddit r/ClaudeCode",
+      "publishedAt": "2026-12-21",
+      "summary": "3 赞 / 8 评论：实测 Three.js 与 Blender 任务中 Sonnet 5.6 成功 4/4（均值 $1.90）优于 Opus 5.6 的 3/4（均值 $4.69，一例在 NVIDIA GPU 黑屏）；GPT-6.3 Astra 均值 12.0 min/$2.99 更快更省。",
+      "tags": [
+        "Reddit",
+        "Benchmark",
+        "Sonnet 5.6",
+        "Comparison"
+      ]
+    },
+    {
+      "title": "V2EX：Opus 5.6 出了，真给我整有点破防了",
+      "url": "https://www.v2ex.com/t/1266477",
+      "source": "V2EX",
+      "publishedAt": "2026-12-22 10:03 +08:00",
+      "summary": "2,549 浏览 / 20 回复：开发者感叹 Opus 5.6 前端 UI 几乎去除了“AI 味”，评论围绕工程稳定性壁垒与程序员/UI 转型展开激烈讨论。",
+      "tags": [
+        "中文社区",
+        "V2EX",
+        "Opus 5.6"
+      ]
+    },
+    {
+      "title": "36氪（爱范儿）：Claude 5.6 深夜登场：能力越来越强，禁区越来越多",
+      "url": "https://eu.36kr.com/zh/p/4122560022728963",
+      "source": "36氪 / 爱范儿",
+      "publishedAt": "2026-12-21",
+      "summary": "详评 5.6 物理/3D 推理跃升与“能力升级、禁区增多”矛盾，指出 Haiku 5.6 尚无时间表并质疑训练阶段知识限制透明度。",
+      "tags": [
+        "中文报道",
+        "Opus 5.6",
+        "Policy"
+      ]
+    },
+    {
+      "title": "财联社：Anthropic 推出 Claude Opus 5.6 和 Sonnet 5.6",
+      "url": "https://www.cls.cn/detail/2568302",
+      "source": "财联社",
+      "publishedAt": "2026-12-22",
+      "summary": "中文快讯确认双模型定价不变、Claude Duet 上线及 3D Builds artifact 发布。",
+      "tags": [
+        "中文报道",
+        "Opus 5.6",
+        "Sonnet 5.6"
+      ]
+    },
+    {
+      "title": "财联社：就在 AI 安全争议风口？OpenAI 与 Anthropic 同日密集发布新模型",
+      "url": "https://www.cls.cn/detail/2568356",
+      "source": "财联社",
+      "publishedAt": "2026-12-22",
+      "summary": "综述 OpenAI（GPT-6.2 Cyber / GPT-Ada Voyager）与 Anthropic（Opus/Sonnet 5.6）同日密集发布及行业安全争议。",
+      "tags": [
+        "中文报道",
+        "Comparison",
+        "OpenAI"
+      ]
+    },
+    {
+      "title": "IT之家：Anthropic 发布 Claude Sonnet 5.6 与 Opus 5.6：一段话生成可 3D 打印模型",
+      "url": "https://m.ithome.com/html/1045428.htm",
+      "source": "IT之家",
+      "publishedAt": "2026-12-22",
+      "summary": "中文报道重点介绍 Unity 蒙特利尔办公室 3D 预发布测试与独角兽齿轮玩具 3D Builds 示例，关注对传统 CAD 软件的冲击。",
+      "tags": [
+        "中文报道",
+        "3D Builds"
+      ]
+    },
+    {
+      "title": "YouTube：Anthropic Just Dropped Claude Opus 5.6 (Full Breakdown)",
+      "url": "https://www.youtube.com/watch?v=0RiE31ixq7A",
+      "source": "YouTube",
+      "publishedAt": "2026-12-21",
+      "summary": "6 分钟速览 Opus 5.6 与 Sonnet 5.6 核心更新（视频互动数未在搜索结果返回）。",
+      "tags": [
+        "YouTube",
+        "Opus 5.6",
+        "观察池"
+      ]
+    },
+    {
+      "title": "YouTube：I Tested Opus 5.6 (Full Breakdown vs Astra-6.3 & Gemini 4 Neon)",
+      "url": "https://www.youtube.com/watch?v=OMM7JFrMXQM",
+      "source": "YouTube",
+      "publishedAt": "2026-12-21",
+      "summary": "跨 9 个场景对比 Opus 5.6、GPT-6.3 Astra 与 Gemini 4 Neon。",
+      "tags": [
+        "YouTube",
+        "Comparison",
+        "观察池"
+      ]
+    },
+    {
+      "title": "YouTube：Claude Opus 5.6: What You Get vs What You Don't",
+      "url": "https://www.youtube.com/watch?v=r670vsYKH00",
+      "source": "YouTube",
+      "publishedAt": "2026-12-22",
+      "summary": "结合“declaude”抵制潮与实测盲评剖析 Opus 5.6 的升级点与限制边界。",
+      "tags": [
+        "YouTube",
+        "Sentiment",
+        "观察池"
+      ]
+    },
+    {
+      "title": "the-shop/mitnc（实时 GitHub 星标 19,864 / 524 forks）",
+      "url": "https://github.com/the-shop/mitnc",
+      "source": "GitHub",
+      "publishedAt": "2026-12-19",
+      "summary": "MIT + NO CLAUDE 许可证仓库持续飙升，截至 2026-12-22T11:02+08:00 经 gh api 核验达 19,864 stars / 524 forks（较前日显著增长）。",
+      "tags": [
+        "MITNC",
+        "Backlash",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "verne.sh：Goodbye, Anthropic",
+      "url": "https://verne.sh/goodbye-anthropic/",
+      "source": "verne.sh",
+      "publishedAt": "2026-12-20",
+      "summary": "累计消费 $5,945.90 的重度开发者宣布退订全部 Claude Ultra 计划的原博文，24h 内在 HN 续爆至 1,712 分。",
+      "tags": [
+        "Churn",
+        "Backlash",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "Axios：OpenAI, Anthropic float multimillion-dollar deals for unreleased frontier AI",
+      "url": "https://www.axios.com/2026/12/21/scoop-openai-anthropic-deals-unreleased-models",
+      "source": "Axios（二手检索摘要）",
+      "publishedAt": "2026-12-21",
+      "summary": "Axios 援引匿名消息称 OpenAI 与 Anthropic 曾兜售达九位数美元的未发布前沿模型合作协议；因原页抓取受限且未见 Anthropic 官方回应，暂列观察池。",
+      "tags": [
+        "Business",
+        "未证实传闻",
+        "观察池"
+      ]
+    },
+    {
+      "title": "AI Weekly：OpenAI, Anthropic pitch nine-figure unreleased-model deals",
+      "url": "https://aiweekly.co/alerts/openai-anthropic-pitch-nine-figure-unreleased-model-deals",
+      "source": "AI Weekly",
+      "publishedAt": "2026-12-21",
+      "summary": "汇总 Axios 报道及 OpenAI Voyager 计划背景，指出 Anthropic 此前已随 Mythos 提供类似付费防御性早期访问。",
+      "tags": [
+        "Business",
+        "Comparison",
+        "观察池"
+      ]
+    },
+    {
+      "title": "AI Release Tracker：Claude Opus 5.6 Benchmarks & PhysicianBench note",
+      "url": "https://aireleasetracker.com/model/anthropic/claude-opus-5.6",
+      "source": "AI Release Tracker",
+      "publishedAt": "2026-12-21",
+      "summary": "汇总 Opus 5.6 规格与跑分，并称 PhysicianBench 通过率由 68.8% 降至 57.8%（暂列观察池待对照 System Card 原文核验）。",
+      "tags": [
+        "Healthcare",
+        "Benchmark",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Finout：Claude Opus 5.6 Pricing: API Rates, Cache & Real Costs",
+      "url": "https://www.finout.io/blog/claude-opus-5-6-pricing",
+      "source": "Finout",
+      "publishedAt": "2026-12-21",
+      "summary": "拆解 Opus 5.6 计费细节：1M 全窗不加价、缓存读取 $0.20/MTok、Batch 半价 $2/$10、US 推理 1.1x、Fast Mode 翻倍 $8/$40。",
+      "tags": [
+        "Pricing",
+        "Opus 5.6",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Classmethod：Claude Code v2.1.354 主要升级与 Bedrock 东京区验证",
+      "url": "https://dev.classmethod.jp/articles/20261222-cc-updates-v2-1-354/",
+      "source": "Classmethod (日语技术博客)",
+      "publishedAt": "2026-12-22",
+      "summary": "验证 Bedrock 东京区（jp.）暂保留 5.5 需切 global 使用 5.6，并整理 19 项破坏性/兼容性变更与 VS Code 7 项修复。",
+      "tags": [
+        "Claude Code",
+        "Bedrock",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Emergent：Commontraces Opens CC0 Pool of Real Coding-Agent Traces",
+      "url": "https://emergent.sh/news/commontraces-opens-cc0-pool-real-coding-agent-traces",
+      "source": "Emergent News Desk",
+      "publishedAt": "2026-12-22 05:08 +08:00",
+      "summary": "CC0 公共领域真实编码 Agent 轨迹池上线，支持 Claude Code、Codex 与 Pi 会话日志（隐私脱敏声明为项目自述）。",
+      "tags": [
+        "Agent",
+        "Open Source",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "openai/codex release rust-v0.180.0-alpha.20",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.20",
+      "source": "GitHub / openai",
+      "publishedAt": "2026-12-22 09:27 +08:00",
+      "summary": "竞品动态：Codex CLI 当日连发 alpha.19 与 alpha.20，持续迭代图像 token 估算与云目录发现。",
+      "tags": [
+        "Codex",
+        "Comparison",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "earendil-works/pi release v1.11.0",
+      "url": "https://github.com/earendil-works/pi/releases/tag/v1.11.0",
+      "source": "GitHub / earendil-works",
+      "publishedAt": "2026-12-22 06:24 +08:00",
+      "summary": "开源编码 Harness Pi 发布 v1.11.0（完整扫描详见开源 Harness 专题）。",
+      "tags": [
+        "Pi Coding Agent",
+        "Comparison",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "cline/cline PR #15944（活跃开发参考）",
+      "url": "https://github.com/cline/cline/pull/15944",
+      "source": "GitHub / cline",
+      "publishedAt": "2026-12-22 08:32 +08:00",
+      "summary": "Cline 仓库当日活跃 PR（与 #16192 同步推进；完整扫描详见开源 Harness 专题）。",
+      "tags": [
+        "Cline",
+        "Comparison",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "Claude Code [Beta] Plugin for JetBrains IDEs (0.1.17-beta)",
+      "url": "https://plugins.jetbrains.com/plugin/27310-claude-code-beta-/",
+      "source": "JetBrains Marketplace",
+      "publishedAt": "2026-12-18",
+      "summary": "核验 JetBrains 插件过去 24 小时无新增版本，最新仍为 12-18 发布的 0.1.17-beta。",
+      "tags": [
+        "JetBrains",
+        "IDE",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "Anthropic：Expanding our safeguards on AI research（12-18 政策背景）",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "source": "Anthropic",
+      "publishedAt": "2026-12-18",
+      "summary": "预训练研究限制政策源公告，用于对照 12-21 Opus 5.6 落地后的社区反弹。",
+      "tags": [
+        "Policy",
+        "Safeguards",
+        "较旧背景"
+      ]
+    }
+  ]
+}
