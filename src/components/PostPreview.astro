@@ -36,6 +36,8 @@ const href = `/blog/${id}`;
 
 <style>
   article {
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -44,6 +46,19 @@ const href = `/blog/${id}`;
     overflow-wrap: anywhere;
   }
   .topic-label a { margin-left: auto; font-weight: 500; }
+  /* Extend the headline link across the card, keeping the date and source independent. */
+  h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .topic-label a, footer a {
+    position: relative;
+    z-index: 1;
+  }
+  h2 a:focus-visible { outline: none; }
+  h2 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
+  h2 a:active, footer a:active { color: var(--accent); }
   h2 {
     margin: 7px 0 8px;
     font: 600 22px/1.28 var(--font-display);
@@ -69,15 +84,14 @@ const href = `/blog/${id}`;
     font-variant-numeric: tabular-nums;
   }
   footer a {
-    position: relative;
     border: 1px solid var(--line-strong);
     border-radius: 3px;
     font-size: 11.5px;
     padding: 1px 6px;
   }
+  footer a::after { content: ""; position: absolute; inset: -12px -4px; }
   footer a:hover { border-color: currentColor; text-decoration: none; }
   @media (pointer: coarse) {
     footer { padding-block: 6px; }
-    footer a::after { content: ""; position: absolute; inset: -12px -4px; }
   }
 </style>

@@ -1,5 +1,4 @@
 ---
-import { ViewTransitions } from 'astro:transitions';
 import { SITE } from "$/config";
 import "../styles/global.css";
 
@@ -19,7 +18,6 @@ const { title = SITE.title, description, permalink = new URL(Astro.url.pathname,
 <title>{title}</title>
 <meta name="title" content={title} />
 {description && <meta name="description" content={description} />}
-<ViewTransitions />
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="alternate" type="application/rss+xml" href="/rss.xml" title={SITE.name} />
@@ -44,7 +42,7 @@ const { title = SITE.title, description, permalink = new URL(Astro.url.pathname,
 {image && <meta property="twitter:image" content={image} />}
 
 <script is:inline>
-  function applyTheme() {
+  {
     let dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     try {
       const saved = localStorage.getItem("theme");
@@ -55,6 +53,4 @@ const { title = SITE.title, description, permalink = new URL(Astro.url.pathname,
     document.documentElement.classList.toggle("dark", dark);
     document.querySelector('meta[name="theme-color"]').content = dark ? "#201e1b" : "#fbf9f4";
   }
-  applyTheme();
-  document.addEventListener("astro:after-swap", applyTheme);
 </script>
