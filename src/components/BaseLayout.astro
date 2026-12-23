@@ -2,6 +2,51 @@
   <div class="site-shell">
     <slot />
   </div>
+  <script is:inline>
+    // An older CDN response can already be stale in the HTTP cache. Navigation
+    // prefetch keeps the response for the next click without taking over links.
+    (() => {
+      const connection = navigator.connection;
+      if (connection?.saveData || /2g/.test(connection?.effectiveType)) return;
+
+      const touch = matchMedia("(hover: none)").matches;
+      const topics = document.querySelectorAll('.briefings h2 a[data-astro-prefetch="hover"]');
+      if (!HTMLScriptElement.supports?.("speculationrules")) {
+        if (touch) for (const link of topics) link.dataset.astroPrefetch = "viewport";
+        return;
+      }
+
+      const selector = 'a[href^="/daily/"], a[href^="/blog/"]';
+      const immediate = new Set();
+      for (const link of document.querySelectorAll(selector)) {
+        if (link.dataset.astroPrefetch === "load") immediate.add(link.href);
+        // Do not let Astro issue a second prefetch for the same link.
+        link.dataset.astroPrefetch = "false";
+      }
+
+      function addRules(prefetch) {
+        const script = document.createElement("script");
+        script.type = "speculationrules";
+        script.textContent = JSON.stringify({ prefetch });
+        document.head.append(script);
+      }
+
+      const rules = [{ where: { selector_matches: selector }, eagerness: "moderate" }];
+      if (immediate.size) rules.push({ urls: [...immediate] });
+      addRules(rules);
+
+      if (touch && topics.length) {
+        const observer = new IntersectionObserver((entries) => {
+          for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            observer.unobserve(target);
+            addRules([{ urls: [target.href] }]);
+          }
+        });
+        for (const link of topics) observer.observe(link);
+      }
+    })();
+  </script>
 </body>
 
 <style>

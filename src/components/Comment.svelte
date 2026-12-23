@@ -11,6 +11,7 @@
   };
 
   let unavailable = false;
+  let mounted = false;
 
   function commentId(pathname: string) {
     let hash = 2166136261;
@@ -29,6 +30,7 @@
       return;
     }
 
+    mounted = true;
     const gitalk = new Gitalk({
       ...config,
       admin: [config.owner],
@@ -45,7 +47,7 @@
       Comments are temporarily unavailable.
     </p>
   {:else}
-    <link rel="stylesheet" href={gitalkStyles} />
+    {#if mounted}<link rel="stylesheet" href={gitalkStyles} />{/if}
     <div id="gitalk-container"></div>
   {/if}
 </section>

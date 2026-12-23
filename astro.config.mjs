@@ -20,6 +20,8 @@ export default defineConfig(
   /** @type {import('astro').AstroUserConfig} */ {
     output: "server",
     site: "https://ai.anchen.me",
+    // First paint should only depend on the document, even on a cold connection.
+    build: { inlineStylesheets: "always" },
     // Warm internal links on hover or focus without intercepting native navigation.
     prefetch: { prefetchAll: true },
     server: {
@@ -53,8 +55,6 @@ export default defineConfig(
       // decapCmsOauth(),
     ],
     vite: {
-      // Keep the small reading layout inline so the first article needs no extra CSS round trip.
-      build: { assetsInlineLimit: 5 * 1024 },
       plugins: [],
       resolve: {
         alias: {

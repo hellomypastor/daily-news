@@ -20,7 +20,7 @@ const { date } = Astro.props;
     {SITE.name}
   </a>
   <nav aria-label="站点导航">
-    {date && <a href={`/daily/${date}`}>返回本期</a>}
+    {date && <a href={`/daily/${date}`} data-astro-prefetch="load">返回本期</a>}
     <a class:list={[date && "archive"]} href="/blog">归档</a>
     <ModeSwitcherBtn client:load />
     <SearchBtn client:load />

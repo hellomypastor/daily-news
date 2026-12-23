@@ -13,8 +13,8 @@ const topic = topicFor(id);
 const { title, summary } = previewText(post);
 const date = data.date.slice(0, 10);
 const href = `/blog/${id}`;
-// Only warm the featured article automatically on single-issue pages.
-const prefetch = !showDate && topic.key === "daily-edition" ? "load" : "hover";
+// Leave archive lists on Astro's default hover strategy.
+const prefetch = showDate ? undefined : topic.key === "daily-edition" ? "load" : "hover";
 ---
 
 <article data-topic={topic.key}>

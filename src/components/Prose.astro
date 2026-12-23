@@ -12,7 +12,7 @@ const commentsEnabled = Boolean(
 <div class="prose-body">
   <slot />
 </div>
-{commentsEnabled && <Comment client:load />}
+{commentsEnabled && <Comment client:visible />}
 
 <style>
   .prose-body {
