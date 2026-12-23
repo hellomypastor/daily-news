@@ -22,8 +22,8 @@ export default defineConfig(
     site: "https://ai.anchen.me",
     // First paint should only depend on the document, even on a cold connection.
     build: { inlineStylesheets: "always" },
-    // Warm internal links on hover or focus without intercepting native navigation.
-    prefetch: { prefetchAll: true },
+    // The news loader shares in-flight requests with ClientRouter.
+    prefetch: false,
     server: {
       // port: 4321, // The port to run the dev server on.
     },

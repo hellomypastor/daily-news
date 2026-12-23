@@ -13,8 +13,7 @@ const topic = topicFor(id);
 const { title, summary } = previewText(post);
 const date = data.date.slice(0, 10);
 const href = `/blog/${id}`;
-// Leave archive lists on Astro's default hover strategy.
-const prefetch = showDate ? undefined : topic.key === "daily-edition" ? "load" : "hover";
+const prefetch = showDate ? undefined : topic.key === "daily-edition" ? "load" : "touch";
 ---
 
 <article data-topic={topic.key}>
@@ -22,7 +21,7 @@ const prefetch = showDate ? undefined : topic.key === "daily-edition" ? "load" :
     {topic.label}
     {showDate && <a href={`/daily/${date}`}><time datetime={date}>{date}</time></a>}
   </div>
-  <h2><a href={href} data-astro-prefetch={prefetch}>{title}</a></h2>
+  <h2><a href={href} data-prefetch={prefetch}>{title}</a></h2>
   {summary && <p>{summary}</p>}
   <footer>
     {data.updatedAt && <time datetime={data.updatedAt}>{updateTime(data.updatedAt)} 更新</time>}
