@@ -1,38 +1,37 @@
 ---
-import { SITE } from '$/config'
-import BaseHead from '$/components/BaseHead.astro';
-import MainLayout from '$/components/MainLayout.astro';
+import { SITE } from "$/config";
+import BaseHead from "$/components/BaseHead.astro";
+import MainLayout from "$/components/MainLayout.astro";
 
-const { content, showPageHeader = true } = Astro.props
+const { content, showPageHeader = true } = Astro.props;
 ---
+
 <!doctype html>
-<html lang="en">
-    <head>
-        <BaseHead title={SITE.title} description={content.description} image={SITE.image}/>
-    </head>
-    <MainLayout>
-        {showPageHeader &&
-            <div class="page__header">
-                <h1 class="page__title">{content.title}</h1>
-                <p class="page__desc">{content.description}</p>
-            </div>
-        }
-        <slot />
-    </MainLayout>
+<html lang="zh-CN">
+  <head>
+    <BaseHead title={`${content.title} · ${SITE.name}`} description={content.description} />
+  </head>
+  <MainLayout>
+    {showPageHeader && (
+      <header class="page-heading">
+        <h1>{content.title}</h1>
+        {content.description && <p>{content.description}</p>}
+      </header>
+    )}
+    <slot />
+  </MainLayout>
 </html>
+
 <style>
-    .page__header {
-        @apply mb-5 pt-1;
-        max-width: 52rem;
-    }
-    .page__title {
-        @apply text-3xl font-bold leading-tight md:text-4xl;
-        color: var(--ink);
-        font-family: var(--font-display);
-        letter-spacing: -0.02em;
-    }
-    .page__desc {
-        @apply mt-1 text-sm;
-        color: var(--muted);
-    }
+  .page-heading {
+    padding-block: clamp(30px, 4vw, 52px) 22px;
+    border-bottom: 3px double var(--ink);
+    margin-bottom: 8px;
+  }
+  h1 {
+    font: 600 clamp(32px, 4.5vw, 48px)/1.18 var(--font-display);
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+  }
+  p { color: var(--muted); margin-top: 8px; font-size: 14px; }
 </style>

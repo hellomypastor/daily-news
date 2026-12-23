@@ -1,27 +1,24 @@
 ---
-import BaseLayout from './BaseLayout.astro';
-import Header from './Header.astro';
-import Footer from './Footer.astro';
-import Nav from './Nav.astro';
-import Portal from './Portal.astro';
-import SearchModal from './SearchModal.svelte'
+import BaseLayout from "./BaseLayout.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import Portal from "./Portal.astro";
+import SearchModal from "./SearchModal.svelte";
 
+interface Props {
+  date?: string;
+}
+
+const { date } = Astro.props;
 ---
+
 <BaseLayout>
-    <Header/>
-    <Nav/>
-    <div class="content">
-        <slot />
-    </div>
-    <Footer/>
-    <Portal>
-            <SearchModal client:load/>
-    </Portal>
+  <Header {date} />
+  <main><slot /></main>
+  <Footer />
+  <Portal><SearchModal client:load /></Portal>
 </BaseLayout>
 
 <style>
-    .content {
-        min-height: 580px;
-        padding: 1rem 0 4rem;
-    }
+  main { flex: 1; min-width: 0; padding-inline: var(--gutter); }
 </style>

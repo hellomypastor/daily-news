@@ -1,32 +1,29 @@
 ---
-export const prerender = true
+export const prerender = true;
 
-import { getBlogPosts } from '$/lib/blog'
-import DefaultPageLayout from '$/layouts/default.astro'
-import PostPreviewList from '$/components/PostPreviewList.astro'
+import { postsByTag } from "$/lib/editions";
+import { PAGE_SIZE } from "$/config";
+import DefaultPageLayout from "$/layouts/default.astro";
+import PostPreviewList from "$/components/PostPreviewList.astro";
+import Paginator from "$/components/Paginator.astro";
 
-export async function getStaticPaths({ }) {
-  const allPosts = getBlogPosts()
-  const allTags = new Set()
-  allPosts.map(post => {
-      post.data.tags && post.data.tags.map(tag => allTags.add(tag))
-  })
-
-  return Array.from(allTags).map((tag) => {
-    const filteredPosts = allPosts.filter((post) => post.data.tags.includes(tag))
-    return {
-      params: { tag },
-      props: {
-          pages: filteredPosts
-      }
-    };
-  });
+export function getStaticPaths() {
+  return [...postsByTag()].map(([tag, posts]) => ({
+    params: { tag },
+    props: { tag, posts: posts.slice(0, PAGE_SIZE), total: posts.length },
+  }));
 }
 
-const { pages } = Astro.props
-const { tag } = Astro.params
+const { posts, total, tag } = Astro.props;
+const content = { title: tag, description: `标签下共有 ${total} 篇文章` };
+const page = {
+  currentPage: 1,
+  lastPage: Math.ceil(total / PAGE_SIZE),
+  url: { next: `/tags/${encodeURIComponent(tag)}/2` },
+};
 ---
 
-<DefaultPageLayout content={{ title: `Posts by Tag: ${tag}`, description: `all of the articles we have posted and linked so far under the tag: ${tag}` }}>
-    <PostPreviewList posts={pages} />
+<DefaultPageLayout {content}>
+  <PostPreviewList {posts} />
+  <Paginator {page} />
 </DefaultPageLayout>

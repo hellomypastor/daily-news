@@ -1,22 +1,18 @@
 ---
-import "@fontsource/fira-sans";
 import { ViewTransitions } from 'astro:transitions';
 import { SITE } from "$/config";
 import "../styles/global.css";
 
 export type Props = {
   title: string;
-  description: string;
-  permalink: string;
-  image: string;
+  description?: string;
+  permalink?: string;
+  image?: string;
 };
 
-const { title = SITE.title, description, permalink, image } = Astro.props;
+const { title = SITE.title, description, permalink = new URL(Astro.url.pathname, SITE.url).href, image } = Astro.props;
 ---
 
-<!-- Use Google Fonts, if you don't wanna prefer a self-hosted version --><!-- <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet"> -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -25,22 +21,13 @@ const { title = SITE.title, description, permalink, image } = Astro.props;
 {description && <meta name="description" content={description} />}
 <ViewTransitions />
 
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-<link
-  rel="shortcut icon"
-  type="image/png"
-  sizes="16x16"
-  href="/favicon-16x16.png"
-/>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="alternate" type="application/rss+xml" href="/rss.xml" title={SITE.name} />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="manifest" href="/site.webmanifest" />
-<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
 
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-<meta name="msapplication-TileColor" content="#da532c" />
-<meta name="msapplication-config" content="/browserconfig.xml" />
-<meta name="theme-color" content="#ffffff" />
+<meta name="theme-color" content="#fbf9f4" />
 
 <!-- Open Graph Tags (Facebook) -->
 <meta property="og:type" content="website" />
@@ -57,19 +44,17 @@ const { title = SITE.title, description, permalink, image } = Astro.props;
 {image && <meta property="twitter:image" content={image} />}
 
 <script is:inline>
-  const theme = (() => {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
-      return localStorage.getItem("theme");
+  function applyTheme() {
+    let dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved) dark = saved === "dark";
+    } catch {
+      // Storage can be unavailable in private browsing.
     }
-    if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    }
-    return "light";
-  })();
-
-  if (theme === "light") {
-    document.documentElement.classList.remove("dark");
-  } else {
-    document.documentElement.classList.add("dark");
+    document.documentElement.classList.toggle("dark", dark);
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#201e1b" : "#fbf9f4";
   }
+  applyTheme();
+  document.addEventListener("astro:after-swap", applyTheme);
 </script>

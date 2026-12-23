@@ -1,103 +1,62 @@
 ---
 import { SITE } from "$/config";
-import SvgIcon from "./SvgIcon.astro";
 import ModeSwitcherBtn from "./ModeSwitcherBtn.svelte";
 import SearchBtn from "./SearchBtn.svelte";
+
+interface Props {
+  date?: string;
+}
+
+const { date } = Astro.props;
 ---
 
-<header class="header">
-  <div class="header__top">
-    <div class="header__identity">
-    <h1 class="header__title">
-      <a href="/">{SITE.name}</a>
-    </h1>
-    <nav aria-label="Site tools">
-      <ul class="header__ref-list">
-          <li><a href="/about">About</a></li>
-          <li><a href="/blog">Archive</a></li>
-          <li><a href="/tags">Tags</a></li>
-          <li>
-            <a href="/rss.xml" title="RSS">
-              <SvgIcon>
-                <path d="M4 11a9 9 0 0 1 9 9"></path>
-                <path d="M4 4a16 16 0 0 1 16 16"></path>
-                <circle cx="5" cy="19" r="1"></circle>
-              </SvgIcon>
-            </a>
-          </li>
-          <li>
-            <ModeSwitcherBtn client:visible />
-          </li>
-      </ul>
-    </nav>
-    </div>
-    <div class="header__actions">
-      <a href={SITE.githubUrl} class="header__github" title="View source on GitHub" aria-label="View source on GitHub">
-        <SvgIcon>
-          <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.4 4 5 5 0 0 0 19.3.5S18.2.1 15 1.8a13.4 13.4 0 0 0-7 0C4.8.1 3.7.5 3.7.5A5 5 0 0 0 3.6 4a5.4 5.4 0 0 0-1.4 3.7c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4"></path>
-          <path d="M8 19c-3 .9-3-1.5-4-2"></path>
-        </SvgIcon>
-        <span>GitHub</span>
-      </a>
-      <a href="/rss.xml" class="header__rss" title="RSS" aria-label="RSS feed">
-        <SvgIcon><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></SvgIcon>
-      </a>
-    </div>
-  </div>
-  <p class="header__topics">On <a href="/tags/Claude">Claude</a> <a href="/tags/OpenAI">OpenAI</a> <a href="/tags/Open%20Source">open source</a> <a href="/tags/AI%20Industry">AI industry</a> <a href="/tags/AaaS">AaaS</a></p>
-  <div class="header__search"><SearchBtn client:visible /><span>Search this site</span></div>
+<header>
+  <a class="brand" href="/">
+    <svg viewBox="0 0 28 26" aria-hidden="true" width="23" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M5 22a3 3 0 0 1-3-3V7h4M5 22h17a3 3 0 0 0 3-3V3H7v16a3 3 0 0 1-2 3Z"/>
+      <path d="M10 7h12M10 17h12M17 11h5m-5 3h5"/>
+      <path fill="currentColor" stroke="none" d="M10 10h5v5h-5z"/>
+    </svg>
+    {SITE.name}
+  </a>
+  <nav aria-label="站点导航">
+    {date && <a href={`/daily/${date}`}>返回本期</a>}
+    <a class:list={[date && "archive"]} href="/blog">归档</a>
+    <ModeSwitcherBtn client:load />
+    <SearchBtn client:load />
+  </nav>
 </header>
 
 <style>
-  .header {
-    @apply py-5;
+  header, nav, .brand { display: flex; align-items: center; }
+  header {
+    justify-content: space-between;
+    min-height: 58px;
+    padding: 7px var(--gutter);
+    gap: 8px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
   }
-  .header__top, .header__identity, .header__ref-list {
-    @apply flex items-center;
+  .brand {
+    gap: 8px;
+    font: 600 18px/1.2 var(--font-display);
+    letter-spacing: -.025em;
+    color: var(--ink);
   }
-  .header__top { @apply justify-between gap-4; }
-  .header__identity { @apply min-w-0 flex-wrap gap-x-10 gap-y-2; }
-  .header__actions { @apply ml-auto flex shrink-0 items-center gap-4; }
-  .header__github {
-    @apply flex items-center gap-1.5 text-sm font-bold;
-    color: var(--link);
+  .brand svg { color: var(--accent); }
+  .brand:hover { text-decoration: none; }
+  nav { gap: 10px; }
+  nav a { padding: 10px 4px; }
+  @media (max-width: 520px) {
+    .brand { gap: 5px; font-size: 16px; }
+    nav { gap: 4px; }
+    .archive { display: none; }
   }
-  .header__github :global(svg) { width: 1.25rem; height: 1.25rem; }
-  .header__rss { @apply h-6 w-6 shrink-0; color: #ed8b22; }
-  .header__rss :global(svg) { width: 100%; height: 100%; }
-  .header__title a { color: var(--ink); text-decoration: none; }
-  .header__title a:hover { text-decoration: none; }
-  .header__topics {
-    @apply mt-2 flex flex-wrap items-center gap-2 text-sm;
-  }
-  .header__topics a {
-    @apply rounded border px-2 py-0.5 text-sm;
-    color: var(--ink); background: var(--tag); border-color: #cfc3d4;
-    text-decoration: none;
-  }
-  .header__search {
-    @apply mt-3 flex h-8 w-full items-center border;
-    border-color: var(--nav); color: var(--muted);
-  }
-  .header__search span { @apply px-2 text-sm; }
-  .header__search :global(button) {
-    @apply order-2 ml-auto h-full px-3 font-bold text-white;
-    background: var(--nav);
-  }
-  .header__search :global(svg) { display: none; }
-  .header__search :global(button)::after { content: "Search"; }
-  .header__ref-list { @apply gap-5 font-bold; }
-  .header__ref-list a { color: var(--link); }
-  .header__ref-list li:nth-last-child(-n+2) { display: none; }
-  .header__title {
-    @apply text-4xl font-bold leading-none;
-    color: var(--ink); font-family: var(--font-display); letter-spacing: -0.025em;
-  }
-  @media (max-width: 640px) {
-    .header { @apply py-4; }
-    .header__identity { @apply block; }
-    .header__title { @apply text-3xl; max-width: 16rem; }
-    .header__ref-list { @apply mt-3 gap-4; }
-    .header__github span { display: none; }
+  @media (max-width: 374px) {
+    .brand svg { display: none; }
+    nav { gap: 1px; }
   }
 </style>

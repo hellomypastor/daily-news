@@ -11,7 +11,7 @@ const sortedPosts = Object.values(allPosts).sort(
 export const GET = () =>
   rss({
     // `<title>` field in output xml
-    title: `${SITE.name} | Blog`,
+    title: `${SITE.name} | AI 与 Agent 日报`,
     // `<description>` field in output xml
     description: SITE.description,
     // base URL for RSS <item> links
@@ -27,5 +27,5 @@ export const GET = () =>
       pubDate: new Date(item.data.date),
     })),
     // (optional) inject custom xml
-    customData: `<language>en-us</language>`,
+    customData: `<language>zh-CN</language>`,
   });

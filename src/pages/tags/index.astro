@@ -1,30 +1,40 @@
 ---
-export const prerender = true
+export const prerender = true;
 
-import { getBlogPosts } from '$/lib/blog';
-import DefaultPageLayout from '$/layouts/default.astro'
+import { postsByTag } from "$/lib/editions";
+import DefaultPageLayout from "$/layouts/default.astro";
 
-let title = 'All Tags'
-let description = 'All the tags used so far...'
-
-
-const allPosts = getBlogPosts();
-const tags = [...new Set([].concat.apply([], allPosts.map(post => post.data.tags)))]
+const tags = [...postsByTag()].sort(([a, left], [b, right]) =>
+  right.length - left.length || a.localeCompare(b, "zh-CN")
+);
+const content = { title: "全部标签", description: `共 ${tags.length} 个标签，按文章数量排列。` };
 ---
 
-<DefaultPageLayout content={{ title, description }}>
-    <ul class="tag-list">
-     {tags.map((tag) => (
-        <li><a class="tag" href={`/tags/${tag}`} title={`View posts tagged under "${tag}"`} transition:animate="slide">{tag}</a></li>
+<DefaultPageLayout {content}>
+  <ul>
+    {tags.map(([tag, posts]) => (
+      <li>
+        <a href={`/tags/${encodeURIComponent(tag)}`}>{tag}<span>{posts.length}</span></a>
+      </li>
     ))}
-    </ul>
+  </ul>
 </DefaultPageLayout>
 
 <style>
-    .tag-list {
-        @apply list-none flex gap-2 flex-wrap
-    }
-    .tag {
-        @apply inline-block text-xl px-4 py-1 rounded-full text-theme-primary bg-theme-dark-primary dark:bg-theme-primary dark:text-theme-dark-primary hover:bg-theme-primary hover:text-theme-dark-primary dark:hover:bg-theme-dark-primary dark:hover:text-theme-primary
-    }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+    column-gap: 32px;
+  }
+  a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+    font: 600 17px/1.4 var(--font-display);
+    overflow-wrap: anywhere;
+  }
+  span { color: var(--muted); font: 13px var(--font-body); font-variant-numeric: tabular-nums; }
 </style>

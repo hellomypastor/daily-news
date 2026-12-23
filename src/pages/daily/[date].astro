@@ -1,38 +1,25 @@
 ---
 export const prerender = true;
 
-import { getBlogPosts } from "$/lib/blog";
+import { getEditions, formatDate } from "$/lib/editions";
 import DailyEdition from "$/components/DailyEdition.astro";
 import DefaultPageLayout from "$/layouts/default.astro";
 
 export function getStaticPaths() {
-  const topicOrder = ["claude", "openai", "open-source", "ai-industry", "aaas"];
-  const calendarDate = (date: string) => date.slice(0, 10);
-  const topicRank = (id: string) => {
-    const topic = topicOrder.find((candidate) => id.endsWith(`_${candidate}`));
-    return topic ? topicOrder.indexOf(topic) : topicOrder.length;
-  };
-  const posts = getBlogPosts().filter((post) => !post.id.endsWith("_daily-edition"));
-  const dates = [...new Set(posts.map((post) => calendarDate(post.data.date)))];
-  return dates.map((date) => ({
-    params: { date },
-    props: {
-      posts: posts
-        .filter((post) => calendarDate(post.data.date) === date)
-        .sort((a, b) => topicRank(a.id) - topicRank(b.id) || a.data.title.localeCompare(b.data.title))
-        .slice(0, 5),
-    },
+  const editions = getEditions();
+  return editions.map((edition, i) => ({
+    params: { date: edition.date },
+    props: { edition, previous: editions[i + 1]?.date, next: editions[i - 1]?.date },
   }));
 }
 
-const date = Astro.params.date!;
-const { posts } = Astro.props;
+const { edition, previous, next } = Astro.props;
 const content = {
-  title: `Daily News — ${date}`,
-  description: `${date} 的五条 AI 与 Agent 精选归档。`,
+  title: `AI 与 Agent 日报 · ${formatDate(edition.date)}`,
+  description: `${edition.date} 的每日精选与五篇专题日报。`,
 };
 ---
 
 <DefaultPageLayout {content} showPageHeader={false}>
-  <DailyEdition {date} {posts} />
+  <DailyEdition {edition} {previous} {next} />
 </DefaultPageLayout>

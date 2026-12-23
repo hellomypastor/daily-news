@@ -1,86 +1,17 @@
 ---
 export const prerender = true;
 
-import { getBlogPosts } from "$/lib/blog";
+import { getEditions } from "$/lib/editions";
 import DailyEdition from "$/components/DailyEdition.astro";
 import DefaultPageLayout from "$/layouts/default.astro";
 
-const TOPIC_ORDER = ["claude", "openai", "open-source", "ai-industry", "aaas"];
-const calendarDate = (date: string) => date.slice(0, 10);
-const topicRank = (slug: string) => {
-  const topic = TOPIC_ORDER.find((candidate) => slug.endsWith(`_${candidate}`));
-  return topic ? TOPIC_ORDER.indexOf(topic) : TOPIC_ORDER.length;
-};
-
-const posts = getBlogPosts().sort((a, b) =>
-  calendarDate(b.data.date).localeCompare(calendarDate(a.data.date)) ||
-  topicRank(a.id) - topicRank(b.id) ||
-  a.data.title.localeCompare(b.data.title)
-);
-const topicPosts = posts.filter((post) => !post.id.endsWith("_daily-edition"));
-
-const latestDate = topicPosts[0] ? calendarDate(topicPosts[0].data.date) : undefined;
-const todaysPosts = latestDate
-  ? topicPosts.filter((post) => calendarDate(post.data.date) === latestDate).slice(0, 5)
-  : [];
-const highlights = latestDate
-  ? topicPosts.filter((post) => calendarDate(post.data.date) < latestDate).slice(0, 10)
-  : [];
-
+const [latest, previous] = getEditions();
 const content = {
-  title: "Latest",
-  description: latestDate
-    ? `Five AI and Agent briefings for ${latestDate}.`
-    : "No briefings have been published yet.",
+  title: "AI 与 Agent 日报",
+  description: "每日精选与 Claude、OpenAI、开源项目、AI 行业和 AaaS 五个专题，每 3 小时更新。",
 };
 ---
 
 <DefaultPageLayout {content} showPageHeader={false}>
-  <div class:list={["home-columns", highlights.length === 0 && "home-columns--single"]}>
-    {latestDate ? <DailyEdition date={latestDate} posts={todaysPosts} dateHref={`/daily/${latestDate}`} /> : <p>No briefings have been published yet.</p>}
-    {highlights.length > 0 && (
-      <aside class="highlights" aria-labelledby="highlights-title">
-        <h2 id="highlights-title">Highlights</h2>
-        <ul>
-          {highlights.map((post) => (
-            <li>
-              <a href={`/blog/${post.id}`}>{post.data.featuredTitle || post.data.title}</a>
-              <span> — <a class="highlight-date" href={`/daily/${calendarDate(post.data.date)}`}>{calendarDate(post.data.date)}</a></span>
-            </li>
-          ))}
-        </ul>
-      </aside>
-    )}
-  </div>
+  {latest ? <DailyEdition edition={latest} previous={previous?.date} /> : <p>暂无已发布的日报。</p>}
 </DefaultPageLayout>
-
-<style>
-  .home-columns {
-    display: grid;
-    grid-template-columns: 560px minmax(240px, 1fr);
-    gap: 35px;
-    align-items: start;
-    font-family: "Helvetica Neue", Helvetica, sans-serif;
-  }
-  .home-columns--single { grid-template-columns: 560px; }
-  .highlights h2 {
-    margin: 0 0 11.52px;
-    padding: 0 0 7px;
-    border-bottom: 1px solid #ccc;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 26.1px;
-  }
-  .highlights li {
-    margin: 0 0 14.4px;
-    font-size: 14.4px;
-    line-height: 20.88px;
-  }
-  .highlights a { color: #0000ee; text-decoration: underline; }
-  .highlights span { color: #000; }
-  .highlights .highlight-date { color: #000; }
-  @media (max-width: 760px) {
-    .home-columns,
-    .home-columns--single { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  }
-</style>

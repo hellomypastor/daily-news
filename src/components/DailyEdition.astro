@@ -1,96 +1,67 @@
 ---
-import type { BlogPost } from "$/lib/blog";
+import { SITE } from "$/config";
+import { formatDate, shortDate, type Edition } from "$/lib/editions";
+import DateStamp from "./DateStamp.astro";
+import PostPreviewList from "./PostPreviewList.astro";
 
 interface Props {
-  date: string;
-  posts: BlogPost[];
-  dateHref?: string;
+  edition: Edition;
+  previous?: string;
+  next?: string;
 }
 
-const { date, posts, dateHref } = Astro.props;
-const TOPIC_ORDER = ["claude", "openai", "open-source", "ai-industry", "aaas"];
-const TOPIC_LABELS = {
-  claude: "Claude",
-  openai: "OpenAI",
-  "open-source": "Open source",
-  "ai-industry": "Industry",
-  aaas: "AaaS",
-} as const;
-const postTopic = (id: string) => TOPIC_ORDER.find((candidate) => id.endsWith(`_${candidate}`));
+const { edition: { date, posts }, previous, next } = Astro.props;
+const weekday = new Intl.DateTimeFormat("zh-CN", { weekday: "long", timeZone: "Asia/Shanghai" }).format(new Date(date));
 ---
 
-<main class="today-stream">
-  <h1 class="edition-date">
-    {dateHref ? <a href={dateHref}>{date}</a> : date}
-  </h1>
-  {posts.length > 0 ? posts.map((post) => (
-    <article class="daily-entry">
-      <p class="daily-entry__lead">
-        {postTopic(post.id) && <span class="daily-entry__category">{TOPIC_LABELS[postTopic(post.id) as keyof typeof TOPIC_LABELS]}</span>}
-        <strong><a href={post.data.featuredUrl || `/blog/${post.id}`}>{post.data.featuredTitle || post.data.title}</a></strong>. {post.data.featuredSummary || post.data.description}
-      </p>
-      {post.data.featuredImage && (
-        <figure class="daily-entry__figure">
-          <a href={post.data.featuredUrl || `/blog/${post.id}`}>
-            <img src={post.data.featuredImage} alt={post.data.featuredImageAlt || ""} loading="lazy" />
-          </a>
-          {post.data.featuredImageCaption && <figcaption>{post.data.featuredImageCaption}</figcaption>}
-        </figure>
-      )}
-      <footer class="daily-entry__footer">
-        <a href={`/blog/${post.id}`}># {post.data.featuredPublishedAt || "read briefing"}</a>
-        <span> / {(post.data.featuredTags.length ? post.data.featuredTags : post.data.tags).slice(0, 6).join(", ")}</span>
-      </footer>
-    </article>
-  )) : <p>No briefings were published for this date.</p>}
-</main>
+<header class="masthead">
+  <DateStamp {date} />
+  <div>
+    <time datetime={date}>{formatDate(date)}　{weekday}</time>
+    <h1>AI 与 Agent 日报</h1>
+    <div class="meta">
+      <a href="/about">{SITE.author}</a><span>·</span>每 3 小时更新<span>·</span>
+      <a href="/rss.xml">
+        <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true" stroke="currentColor" stroke-width="1.6" fill="none">
+          <circle cx="4" cy="16" r="1.1" fill="currentColor"/><path d="M3 9a8 8 0 0 1 8 8M3 3a14 14 0 0 1 14 14"/>
+        </svg>RSS
+      </a>
+    </div>
+  </div>
+</header>
+
+<PostPreviewList {posts} showDate={false} />
+
+<nav aria-label="按刊期浏览">
+  {previous && <a href={`/daily/${previous}`} rel="prev">← 上一期　{shortDate(previous)}</a>}
+  <a href="/blog">全部归档</a>
+  {next && <a href={`/daily/${next}`} rel="next">下一期　{shortDate(next)} →</a>}
+</nav>
 
 <style>
-  .edition-date {
-    margin: 0 0 11.52px;
-    padding: 0 0 7px;
-    font-size: 18px;
-    line-height: 26.1px;
-    font-weight: 700;
-    color: var(--ink);
-    border-bottom: 1px solid #ccc;
+  .masthead {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: clamp(28px, 4.2vw, 53px) var(--gutter) 24px;
+    border-bottom: 3px double var(--ink);
   }
-  .edition-date a { color: inherit; text-decoration: none; }
-  .edition-date a:hover { text-decoration: underline; }
-  .today-stream {
-    width: 560px;
-    max-width: 100%;
-    font-family: "Helvetica Neue", Helvetica, sans-serif;
+  time { display: block; color: var(--muted); font-size: 11.5px; font-weight: 600; letter-spacing: 1.25px; }
+  h1 {
+    font: 600 clamp(33px, 4.5vw, 52px)/1.2 var(--font-display);
+    letter-spacing: -0.025em;
+    margin: 3px 0 8px;
   }
-  .daily-entry {
-    margin: 0 0 10.8px;
-    padding: 0 0 10.8px;
-    border-bottom: 1px solid #ccc;
-    color: #000;
-    font-size: 14.4px;
-    line-height: 20.88px;
+  .meta, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13.5px; color: var(--muted); }
+  .meta a { display: inline-flex; align-items: center; gap: 5px; }
+  nav { justify-content: space-between; padding-block: 10px; font-size: 13px; }
+  nav a { padding-block: 10px; }
+  @media (max-width: 520px) {
+    .masthead { gap: 14px; padding-block: 27px 22px; }
+    h1 { font-size: clamp(24px, 7.9vw, 34px); margin-block: 5px 7px; }
+    .meta { font-size: 12px; gap: 6px; }
+    nav { font-size: 12px; gap: 4px; }
+    nav:has([rel="next"]):has([rel="prev"]) a:not([rel]) { display: none; }
   }
-  .daily-entry__lead { margin: 0 0 11.52px; }
-  .daily-entry__category {
-    display: inline-block;
-    margin-right: 6px;
-    padding: 0 5px;
-    border: 1px solid #cfc4d4;
-    border-radius: 3px;
-    background: #f2edf4;
-    color: #4e315d;
-    font-size: 11.52px;
-    font-weight: 700;
-    line-height: 18px;
-    vertical-align: 1px;
-  }
-  .daily-entry__lead strong { font-weight: 700; }
-  .daily-entry__lead a { color: #0000ee; text-decoration: underline; }
-  .daily-entry__figure { margin: 0 0 11.52px; }
-  .daily-entry__figure img { display: block; width: 100%; height: auto; }
-  .daily-entry__figure figcaption { margin-top: 2px; color: #000; font-size: 12.24px; line-height: 17.75px; }
-  .daily-entry__footer { margin: 0 0 10.88px; color: #000; font-size: 13.6px; line-height: 19.72px; }
-  .daily-entry__footer a { color: #0000ee; text-decoration: underline; }
-  .daily-entry__footer span { color: #0000ee; }
-  @media (max-width: 760px) { .today-stream { width: 100%; } }
 </style>

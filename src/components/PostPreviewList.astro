@@ -4,65 +4,23 @@ import PostPreview from "./PostPreview.astro";
 
 interface Props {
   posts: BlogPost[];
-  heading?: string;
-  mode?: "row" | "col" | "signal";
+  showDate?: boolean;
 }
 
-const { posts, heading, isWeekly, mode = "col" } = Astro.props;
-const TOPIC_ORDER = ["daily-edition", "claude", "openai", "open-source", "ai-industry", "aaas"];
-const calendarDate = (date: string) => date.slice(0, 10);
-const topicRank = (slug: string) => {
-  const topic = TOPIC_ORDER.find((candidate) => slug.endsWith(`_${candidate}`));
-  return topic ? TOPIC_ORDER.indexOf(topic) : TOPIC_ORDER.length;
-};
-const sortedPosts = [...posts].sort(
-  (a, b) =>
-    calendarDate(b.data.date).localeCompare(calendarDate(a.data.date)) ||
-    topicRank(a.id) - topicRank(b.id) ||
-    a.data.title.localeCompare(b.data.title)
-);
+const { posts, showDate = true } = Astro.props;
 ---
 
-{
-  heading ? (
-    <h5 class={`post-preview__heading post-preview__heading--${mode} ink-h`}>
-      {heading}
-    </h5>
-  ) : (
-    ""
-  )
-}
-<section class={`post-preview__list post-preview__list--${mode}`}>
-  {
-    sortedPosts.map((post) => (
-      <PostPreview
-        post={post}
-        asCard={mode === "row"}
-        isWeekly={isWeekly}
-      />
-    ))
-  }
-</section>
+<div class="briefings">
+  {posts.map((post) => <PostPreview {post} {showDate} />)}
+</div>
+
 <style>
-  .post-preview__heading {
-    @apply pl-0 sm:pl-6;
+  .briefings {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(20px, 3.3vw, 40px);
+    padding-top: 6px;
   }
-  .post-preview__heading--row {
-    @apply pl-0;
-  }
-  .post-preview__list {
-    @apply flex flex-col gap-12;
-  }
-  .post-preview__list--row {
-    @apply flex-row flex-wrap md:px-6 lg:px-0 gap-12 md:gap-8 sm:gap-10 lg:gap-12;
-  }
-  .post-preview__list--col {
-    @apply flex-col gap-0;
-  }
-  .post-preview__list--signal {
-    @apply flex flex-col gap-0;
-  }
-  .post-preview__list--signal :global(.post-preview__date-box) {
-    display: none;
-  }
+  @media (max-width: 959px) { .briefings { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .briefings { grid-template-columns: minmax(0, 1fr); } }
 </style>

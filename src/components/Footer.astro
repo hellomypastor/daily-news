@@ -1,33 +1,31 @@
 ---
 import { SITE } from "$/config";
 
-const currentYear = new Intl.DateTimeFormat("en", {
+const year = new Intl.DateTimeFormat("en", {
   timeZone: "Asia/Shanghai",
   year: "numeric",
 }).format(new Date());
 ---
 
-<footer class="footer">
-  <nav class="nav">
-    <div class="footer__inner">
-      <p>&copy; {currentYear} <a
-        href={SITE.githubUrl}
-        title={`${SITE.name}'s Github URL'`}>{SITE.name}</a
-      ></p>
-      <p>Five signals. One rolling view of AI.</p>
-    </div>
+<footer>
+  <a href="/">© {year} {SITE.name}</a>
+  <nav aria-label="更多链接">
+    <a href="/tags">标签</a>
+    <a href="/about">关于</a>
+    <a href="/rss.xml">RSS</a>
+    <a href={SITE.githubUrl}>GitHub</a>
   </nav>
 </footer>
+
 <style>
-  .footer {
-    @apply border-t py-6 text-xs;
-    border-color: var(--line-strong);
+  footer, nav { display: flex; flex-wrap: wrap; align-items: center; column-gap: 18px; }
+  footer {
+    justify-content: space-between;
     color: var(--muted);
+    padding: 10px var(--gutter);
+    margin-top: 36px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
   }
-  .footer__inner {
-    @apply flex flex-col justify-between gap-1 sm:flex-row;
-  }
-  .footer a:hover {
-    color: var(--signal-orange);
-  }
+  a { padding-block: 10px; }
 </style>

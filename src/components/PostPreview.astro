@@ -1,105 +1,83 @@
 ---
 import type { BlogPost } from "$/lib/blog";
-import { getCalendarDateParts, getMonthName } from "$/utils";
+import { previewText, topicFor, updateTime } from "$/lib/editions";
 
 interface Props {
   post: BlogPost;
-  asCard?: boolean;
+  showDate: boolean;
 }
 
-const {
-  post: { data: post, id: slug },
-  asCard = false,
-} = Astro.props;
-const { day, year } = getCalendarDateParts(post.date);
-const topics = [
-  { key: "daily-edition", label: "Daily edition", index: "01" },
-  { key: "claude", label: "Claude", index: "02" },
-  { key: "openai", label: "OpenAI", index: "03" },
-  { key: "open-source", label: "Open source", index: "04" },
-  { key: "ai-industry", label: "Industry", index: "05" },
-  { key: "aaas", label: "AaaS", index: "06" },
-];
-const topic = topics.find(({ key }) => slug.endsWith(`_${key}`));
+const { post, showDate } = Astro.props;
+const { id, data } = post;
+const topic = topicFor(id);
+const { title, summary } = previewText(post);
+const date = data.date.slice(0, 10);
+const href = `/blog/${id}`;
 ---
 
-<article class={`post-preview ${asCard && "post-preview--card"}`} data-topic={topic?.key}>
-  <div class="post-preview__date-box">
-    <div class="post-preview__date">
-      <span class="post-preview__date__day"
-        >{day}</span
-      >
-      <span class="post-preview__date__month-n-year"
-        >{
-          `${getMonthName(post.date)} ${year}`
-        }</span
-      >
-    </div>
+<article data-topic={topic.key}>
+  <div class="topic-label">
+    {topic.label}
+    {showDate && <a href={`/daily/${date}`}><time datetime={date}>{date}</time></a>}
   </div>
-  <div class="flex-1">
-    {topic && <p class="post-preview__topic">{topic.label}</p>}
-    <h4 class="post-preview__title dark:text-theme-dark-primary">
-      <a href={`/${"blog"}/${slug}`} title={post.title}>{post.title}</a>
-    </h4>
-    <p class="post-preview__desc">
-      {post.description}
-    </p>
-    <p class="post-preview__meta"><a href={`/blog/${slug}`}># read briefing</a> / {post.tags.slice(0, 4).join(", ")}</p>
-  </div>
+  <h2><a href={href}>{title}</a></h2>
+  {summary && <p>{summary}</p>}
+  <footer>
+    {data.updatedAt && <time datetime={data.updatedAt}>{updateTime(data.updatedAt)} 更新</time>}
+    {topic.key === "daily-edition" ? (
+      <a href={href}>读本期</a>
+    ) : data.featuredUrl ? (
+      <a href={data.featuredUrl} target="_blank" rel="noopener noreferrer" aria-label={`原文 · ${title}（新窗口打开）`}>原文 ↗</a>
+    ) : (
+      <a href={href}>读专题</a>
+    )}
+  </footer>
 </article>
+
 <style>
-  .post-preview {
-    @apply flex gap-6 border-b py-5;
-    border-color: var(--line);
+  article {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 21px 0 19px;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
   }
-  .post-preview--card {
-    @apply flex flex-col-reverse gap-4 sm:w-72 md:w-60 lg:w-64;
+  .topic-label a { margin-left: auto; font-weight: 500; }
+  h2 {
+    margin: 7px 0 8px;
+    font: 600 22px/1.28 var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
   }
-  .post-preview__date-box {
-    @apply sm:w-20 md:w-32;
+  p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    font: 16px/1.58 var(--font-display);
+    color: var(--text);
+    margin-bottom: 13px;
   }
-  .post-preview--card .post-preview__date-box {
-    @apply w-full;
-  }
-  .post-preview__date {
-    @apply flex flex-col w-full text-center;
-  }
-  .post-preview--card .post-preview__date {
-    @apply text-left flex flex-row gap-1;
-  }
-  .post-preview__date__day {
-    @apply text-5xl font-semibold;
-    color: var(--ink);
-    font-family: var(--font-display);
-  }
-  .post-preview--card .post-preview__date__day {
-    @apply text-4xl;
-  }
-  .post-preview__date__month-n-year {
-    @apply text-xs uppercase tracking-[0.12em];
+  footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
     color: var(--muted);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
   }
-  .post-preview__topic {
-    @apply mb-1 text-sm font-bold;
-    color: var(--muted);
+  footer a {
+    position: relative;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    font-size: 11.5px;
+    padding: 1px 6px;
   }
-  .post-preview__topic span {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    color: var(--muted);
-  }
-  .post-preview__title {
-    @apply mb-2 text-lg font-bold leading-snug;
-    color: var(--link);
-  }
-  .post-preview__title a { color: var(--link); text-decoration: underline; }
-  .post-preview__desc {
-    @apply text-sm leading-6;
-    color: var(--ink);
-  }
-  .post-preview__meta { @apply mt-2 text-xs; color: var(--muted); }
-  .post-preview__meta a { color: var(--link); text-decoration: underline; }
-  @media (max-width: 639px) {
-    .post-preview { @apply gap-4; }
-    .post-preview__date-box { @apply w-16; }
+  footer a:hover { border-color: currentColor; text-decoration: none; }
+  @media (pointer: coarse) {
+    footer { padding-block: 6px; }
+    footer a::after { content: ""; position: absolute; inset: -12px -4px; }
   }
 </style>

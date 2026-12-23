@@ -1,39 +1,23 @@
 ---
-export const prerender = true
-import type { InferGetStaticParamsType, InferGetStaticPropsType } from 'astro'
-import { getBlogPosts } from '$/lib/blog'
-import { PAGE_SIZE } from '$/config'
-import DefaultPageLayout from '$/layouts/default.astro'
-import PostPreviewList from '$/components/PostPreviewList.astro'
-import Paginator from '$/components/Paginator.astro'
+export const prerender = true;
 
-let title = 'Posts By Tags'
-let description = 'All the articles posted so far...'
+import { postsByTag } from "$/lib/editions";
+import { PAGE_SIZE } from "$/config";
+import DefaultPageLayout from "$/layouts/default.astro";
+import PostPreviewList from "$/components/PostPreviewList.astro";
+import Paginator from "$/components/Paginator.astro";
 
-export async function getStaticPaths({ paginate }) {
-  const allPosts = getBlogPosts()
-  const allTags = new Set<string>()
-  allPosts.map(post => {
-      post.data.tags && post.data.tags.map(tag => allTags.add(tag))
-  })
-
-  return Array.from(allTags).flatMap((tag) => {
-    const filteredPosts = allPosts.filter((post) => post.data.tags.includes(tag))
-    return paginate(filteredPosts, {
-      params: { tag },
-      pageSize: PAGE_SIZE
-    });
-  });
+export function getStaticPaths({ paginate }) {
+  return [...postsByTag()].flatMap(([tag, posts]) =>
+    paginate(posts, { params: { tag }, props: { tag }, pageSize: PAGE_SIZE })
+  );
 }
 
-type Params = InferGetStaticParamsType<typeof getStaticPaths>;
-type Props =  InferGetStaticPropsType<typeof getStaticPaths>;
-
-const { page } = Astro.props as Props
-const { tag } = Astro.params as Params
+const { page, tag } = Astro.props;
+const content = { title: tag, description: `标签下共有 ${page.total} 篇文章` };
 ---
 
-<DefaultPageLayout content={{ title: `Posts by Tag: ${tag}`, description: `all of the articles we have posted and linked so far under the tag: ${tag}` }}>
+<DefaultPageLayout {content}>
   <PostPreviewList posts={page.data} />
-    <Paginator page={page} />
+  <Paginator {page} />
 </DefaultPageLayout>

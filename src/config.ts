@@ -1,30 +1,10 @@
-import type { NavItems } from "./types";
-import config from "./config/config.json"
-
-export const NAV_ITEMS: NavItems = {
-	home: {
-		path: "/",
-		title: "today",
-	},
-	blog: {
-		path: "/blog",
-		title: "blog",
-	},
-	tags: {
-		path: "/tags",
-		title: "tags",
-	},
-	about: {
-		path: "/about",
-		title: "about",
-	},
-};
+import config from "./config/config.json";
 
 export const SITE = {
 	// Your site's detail?
 	name: config.name,
 	title: "anchen's daily news",
-	description: "Five focused AI briefings, curated daily by Codex",
+	description: "每天精选 Claude、OpenAI、开源项目、AI 行业和 AaaS 五个专题的动态。",
 	url: "https://ai.anchen.me",
 	githubUrl: "https://github.com/hellomypastor/daily-news",
 	listDrafts: true,

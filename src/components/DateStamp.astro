@@ -1,0 +1,31 @@
+---
+import { getMonthName } from "$/utils";
+
+interface Props {
+  date: string;
+}
+
+const { date } = Astro.props;
+const [year, , day] = date.split("-");
+---
+
+<svg viewBox="0 0 86 86" aria-hidden="true" fill="currentColor" text-anchor="middle">
+  <g transform="rotate(-6 43 43)">
+    <circle cx="43" cy="43" r="41" stroke="currentColor" stroke-width="1.8" fill="none" />
+    <circle cx="43" cy="43" r="37.5" stroke="currentColor" stroke-width=".8" fill="none" />
+    <path d="m13 39 1.1 3 3 1.1-3 1.1-1.1 3-1.1-3-3-1.1 3-1.1Zm60 0 1.1 3 3 1.1-3 1.1-1.1 3-1.1-3-3-1.1 3-1.1Z" />
+    <text x="44" y="22" font-size="12" font-weight="700" letter-spacing="2">{getMonthName(date).toUpperCase()}</text>
+    <text class="day" x="42" y="57">{day}</text>
+    <text x="44" y="71" font-size="11" font-weight="600" letter-spacing="1.6">{year}</text>
+  </g>
+</svg>
+
+<style>
+  svg { color: var(--accent); width: clamp(68px, 8vw, 80px); flex: none; }
+  .day {
+    font: 600 43px/1 Baskerville, "Times New Roman", serif;
+    letter-spacing: -1.8px;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  @media (max-width: 520px) { svg { width: 17vw; } }
+</style>

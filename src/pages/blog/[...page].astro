@@ -1,30 +1,24 @@
 ---
 export const prerender = true;
 
-import { getBlogPosts } from "$/lib/blog";
+import { getEditions } from "$/lib/editions";
 import DefaultPageLayout from "$/layouts/default.astro";
 import PostPreviewList from "$/components/PostPreviewList.astro";
 import Paginator from "$/components/Paginator.astro";
 import { PAGE_SIZE } from "$/config";
 
-let title = "Blog";
-let description = "All the articles posted so far...";
-
-export async function getStaticPaths({ paginate }) {
-  const allPosts = getBlogPosts();
-  const sortedPosts = allPosts.sort(
-    (a, b) => new Date(b.data.date) - new Date(a.data.date)
-  );
-
-  return paginate(sortedPosts, {
-    pageSize: PAGE_SIZE,
-  });
+export function getStaticPaths({ paginate }) {
+  return paginate(getEditions().flatMap(({ posts }) => posts), { pageSize: PAGE_SIZE });
 }
 
 const { page } = Astro.props;
+const content = {
+  title: "全部归档",
+  description: `共 ${getEditions().length} 期，${page.total} 篇文章。点击日期查看当期日报。`,
+};
 ---
 
-<DefaultPageLayout content={{ title, description }}>
+<DefaultPageLayout {content}>
   <PostPreviewList posts={page.data} />
-  <Paginator page={page} />
+  <Paginator {page} />
 </DefaultPageLayout>
