@@ -13,6 +13,8 @@ const topic = topicFor(id);
 const { title, summary } = previewText(post);
 const date = data.date.slice(0, 10);
 const href = `/blog/${id}`;
+// Only warm the featured article automatically on single-issue pages.
+const prefetch = !showDate && topic.key === "daily-edition" ? "load" : "hover";
 ---
 
 <article data-topic={topic.key}>
@@ -20,7 +22,7 @@ const href = `/blog/${id}`;
     {topic.label}
     {showDate && <a href={`/daily/${date}`}><time datetime={date}>{date}</time></a>}
   </div>
-  <h2><a href={href}>{title}</a></h2>
+  <h2><a href={href} data-astro-prefetch={prefetch}>{title}</a></h2>
   {summary && <p>{summary}</p>}
   <footer>
     {data.updatedAt && <time datetime={data.updatedAt}>{updateTime(data.updatedAt)} 更新</time>}

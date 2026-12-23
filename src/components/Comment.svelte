@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import "gitalk/dist/gitalk.css";
+  import gitalkStyles from "gitalk/dist/gitalk.css?url";
   import Gitalk from "gitalk";
 
   const config = {
@@ -45,6 +45,7 @@
       Comments are temporarily unavailable.
     </p>
   {:else}
+    <link rel="stylesheet" href={gitalkStyles} />
     <div id="gitalk-container"></div>
   {/if}
 </section>

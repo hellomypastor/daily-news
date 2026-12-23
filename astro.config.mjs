@@ -20,6 +20,8 @@ export default defineConfig(
   /** @type {import('astro').AstroUserConfig} */ {
     output: "server",
     site: "https://ai.anchen.me",
+    // Warm internal links on hover or focus without intercepting native navigation.
+    prefetch: { prefetchAll: true },
     server: {
       // port: 4321, // The port to run the dev server on.
     },
@@ -51,6 +53,8 @@ export default defineConfig(
       // decapCmsOauth(),
     ],
     vite: {
+      // Keep the small reading layout inline so the first article needs no extra CSS round trip.
+      build: { assetsInlineLimit: 5 * 1024 },
       plugins: [],
       resolve: {
         alias: {
