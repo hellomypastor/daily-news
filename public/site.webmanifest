@@ -1,6 +1,6 @@
 {
-    "name": "安辰‘s Daily News",
-    "short_name": "安辰‘s Daily News",
+    "name": "安辰's Daily News",
+    "short_name": "安辰's Daily News",
     "icons": [
         { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
         { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
