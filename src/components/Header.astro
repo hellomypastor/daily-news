@@ -11,14 +11,12 @@ const { date } = Astro.props;
 ---
 
 <header>
-  <a class="brand" href="/">
-    <svg viewBox="0 0 28 26" aria-hidden="true" width="23" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
-      <path d="M5 22a3 3 0 0 1-3-3V7h4M5 22h17a3 3 0 0 0 3-3V3H7v16a3 3 0 0 1-2 3Z"/>
-      <path d="M10 7h12M10 17h12M17 11h5m-5 3h5"/>
-      <path fill="currentColor" stroke="none" d="M10 10h5v5h-5z"/>
-    </svg>
-    {SITE.name}
-  </a>
+  <div class="brand">
+    <a class="avatar" href={SITE.profileUrl} target="_blank" rel="noopener noreferrer" title={`${SITE.author}的 GitHub 主页`}>
+      <img src={SITE.authorImage} width="32" height="32" alt={`${SITE.author}的 GitHub 主页（新窗口打开）`} />
+    </a>
+    <a href="/">{SITE.name}</a>
+  </div>
   <nav aria-label="站点导航">
     {date && <a href={`/daily/${date}`} data-prefetch>返回本期</a>}
     <a class:list={[date && "archive"]} href="/blog">归档</a>
@@ -46,17 +44,22 @@ const { date } = Astro.props;
     letter-spacing: -.025em;
     color: var(--ink);
   }
-  .brand svg { color: var(--accent); }
-  .brand:hover { text-decoration: none; }
+  .brand a:hover { text-decoration: none; }
+  .avatar, .avatar img { border-radius: 50%; }
+  .avatar img { display: block; width: 32px; height: 32px; }
+  .avatar:hover { outline: 1px solid var(--accent); outline-offset: 2px; }
   nav { gap: 10px; }
   nav a { padding: 10px 4px; }
   @media (max-width: 520px) {
     .brand { gap: 5px; font-size: 16px; }
+    .avatar img { width: 26px; height: 26px; }
     nav { gap: 4px; }
     .archive { display: none; }
   }
   @media (max-width: 374px) {
-    .brand svg { display: none; }
+    .brand { font-size: 14px; }
+    .avatar img { width: 24px; height: 24px; }
     nav { gap: 1px; }
+    nav a { padding-inline: 2px; }
   }
 </style>

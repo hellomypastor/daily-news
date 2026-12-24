@@ -1,13 +1,16 @@
 ---
-title: 关于 My Daily News
-description: anchen 的 AI 与 Agent 日报
+title: 关于本站
+description: 安辰的 AI 与 Agent 日报
 ---
 
 import DefaultPageLayout from "$/layouts/default.astro"
 import Prose from "$/components/Prose.astro"
+import { SITE } from "$/config"
 
 <DefaultPageLayout content={frontmatter}>
   <Prose>
+    你可以在<a href={SITE.profileUrl} target="_blank" rel="noopener noreferrer">{SITE.author}的 GitHub 主页</a>查看更多项目。
+
     ## 每天读什么
 
     [首页](/)按上海时间展示最新一期。每日精选汇集五个专题的重点，点击专题标题可以查看当天的完整记录，点击「原文」可直接阅读来源。
@@ -16,6 +19,6 @@ import Prose from "$/components/Prose.astro"
 
     Codex 定时任务每 3 小时检查 Claude、OpenAI、开源项目、AI 行业和 AaaS 的动态。有新内容时更新当期日报，待核实的信息单独标注。
 
-    你可以[浏览往期](/blog)、[按标签查找](/tags)，或通过 [RSS](/rss.xml) 订阅。项目代码与发布流程在 [GitHub](https://github.com/hellomypastor/daily-news) 上公开。
+    你可以[浏览往期](/blog)、[按标签查找](/tags)，或通过 [RSS](/rss.xml) 订阅。项目代码与发布流程在<a href={SITE.githubUrl}>日报仓库</a>公开。
   </Prose>
 </DefaultPageLayout>

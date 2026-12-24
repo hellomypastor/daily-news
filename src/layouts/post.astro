@@ -58,7 +58,9 @@ if (content.description && body.startsWith(lead)) body = body.slice(lead.length)
           <p class="topic-label">{topic.label}</p>
           <h1 id={repeated ? heading[1] : undefined}>{isEdition ? preview.title : content.title}</h1>
           <div class="byline">
-            <span>{content.author || SITE.author}</span>
+            {content.author ? <span>{content.author}</span> : (
+              <a href={SITE.profileUrl} target="_blank" rel="noopener noreferrer" title="GitHub 主页">{SITE.author} ↗</a>
+            )}
             <time datetime={date}>{formatDate(date)}</time>
             {content.updatedAt && (
               <time datetime={content.updatedAt}>{updateTime(content.updatedAt)} 更新</time>

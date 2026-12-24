@@ -3,22 +3,22 @@ import config from "./config/config.json";
 export const SITE = {
 	// Your site's detail?
 	name: config.name,
-	title: "anchen's daily news",
+	title: config.name,
 	description: "每天精选 Claude、OpenAI、开源项目、AI 行业和 AaaS 五个专题的动态。",
 	url: "https://ai.anchen.me",
 	githubUrl: "https://github.com/hellomypastor/daily-news",
+	profileUrl: "https://github.com/hellomypastor",
 	listDrafts: true,
-	image:
-		"https://cdn.zhangferry.com/Images/moyuzai_alpha.png",
+	image: "/android-chrome-512x512.png",
 	// YT video channel Id (used in media.astro)
 	ytChannelId: "",
 	// Optional, user/author settings (example)
 	// Author: name
-	author: "anchen", // Example: Fred K. Schott
+	author: "安辰",
 	// Author: Twitter handler
 	authorTwitter: "", // Example: FredKSchott
 	// Author: Image external source
-	authorImage: "https://cdn.zhangferry.com/Images/moyuzai_alpha.png", // Example: https://pbs.twimg.com/profile_images/1272979356529221632/sxvncugt_400x400.jpg, https://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png
+	authorImage: "/anchen.jpg",
 	// Author: Bio
 	authorBio: "AI and Agent intelligence, curated daily.",
 };

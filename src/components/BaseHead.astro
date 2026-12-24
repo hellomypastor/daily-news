@@ -10,7 +10,7 @@ export type Props = {
   image?: string;
 };
 
-const { title = SITE.title, description, permalink = new URL(Astro.url.pathname, SITE.url).href, image } = Astro.props;
+const { title = SITE.title, description, permalink = new URL(Astro.url.pathname, SITE.url).href, image = new URL(SITE.image, SITE.url).href } = Astro.props;
 ---
 
 <meta charset="UTF-8" />
@@ -21,7 +21,9 @@ const { title = SITE.title, description, permalink = new URL(Astro.url.pathname,
 {description && <meta name="description" content={description} />}
 <ClientRouter fallback="swap" />
 
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="alternate" type="application/rss+xml" href="/rss.xml" title={SITE.name} />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="manifest" href="/site.webmanifest" />
@@ -31,6 +33,7 @@ const { title = SITE.title, description, permalink = new URL(Astro.url.pathname,
 
 <!-- Open Graph Tags (Facebook) -->
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
 <meta property="og:title" content={title} />
 {permalink && <meta property="og:url" content={permalink} />}
 {description && <meta property="og:description" content={description} />}
