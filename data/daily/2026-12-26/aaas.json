@@ -1,0 +1,902 @@
+{
+  "slug": "aaas",
+  "order": 50,
+  "title": "AaaS（Agent-as-a-Service）行业动态日报",
+  "description": "托管 Agent、远程异步执行平台及其商业化与生态动态。",
+  "tags": [
+    "AaaS",
+    "Agent",
+    "Cloud Agent",
+    "Managed Agent"
+  ],
+  "updatedAt": "2026-12-26T11:06:01+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/04b42a27f755f7de0ef5093531d8e3642ac71457f995d5b856e6ec7a9abaef5c/vercel/eve/releases/tag/eve%401.28.0",
+    "alt": "vercel/eve eve@1.28.0 官方 GitHub Release 预览图",
+    "sourceUrl": "https://github.com/vercel/eve/releases/tag/eve%401.28.0",
+    "caption": "图片来源：GitHub Releases（vercel/eve eve@1.28.0，2026-12-26）。新增 allowEmptyStop 恢复、多渠道 sessionKey 与 continuationToken、eve/instrumentation otel()、MCP SEP-2640 Skills 发现及 SandboxNetworkRule 代理响应规则。"
+  },
+  "scan": {
+    "checkedSources": [
+      "Cognition Devin Release Notes (docs.devin.ai/release-notes/overview) — 必查，最新仍为 12/22，无新增",
+      "Cognition Devin Desktop Changelog (docs.devin.ai/desktop/changelog) — 必查，捕获 12/25 v3.18.13",
+      "Cognition Devin CLI Stable Changelog (docs.devin.ai/cli/changelog/stable) — 必查，捕获 12/25 v3000.18.13",
+      "Cognition Blog (cognition.ai/blog) — 必查，最新仍为 12/16，无新增",
+      "xAI / SpaceXSI Grok Bot Changelog (grok.com/product/bot/changelog) — 必查，最新仍为 12/20，无新增",
+      "xAI / SpaceXSI Grok Build Changelog (grok.com/product/build/changelog) — 必查，最新仍为 12/20（Desktop 12/16），无新增",
+      "xAI / SpaceXSI Agent SDK Changelog (docs.grok.com/build/agents-window/agent-sdk/changelog) — 必查，核出 12/22 0.8.6/0.8.7（补录纠正昨日停在 0.8.3）",
+      "SpaceXSI News (spacexsi.com/news) — 必查，最新仍为 9/21 Grok 4.7（公司 10/22），无新增",
+      "Google Antigravity Docs Changelog (antigravity.google/docs/changelog/) — 最新仍为 12/24 v2.43.1，无新增",
+      "Google Developers Blog & ADK (google/adk-python, google/adk-js, developers.googleblog.com) — 补录 12/22 ADK+MCP 供应链案例",
+      "Cloudflare Developers Changelog & GitHub (cloudflare/agents, cloudflare/sandbox-sdk) — 最新仍为 12/23 gRPC on Workers，无新增",
+      "AWS Security Bulletins (aws.amazon.com/security/security-bulletins/) — 最新仍为 12/22 2026-238-AWS / 12/21 2026-237-AWS，无新增",
+      "Anthropic Platform Release Notes, Claude Changelog & GitHub (claude-code, claude-agent-sdk-python/ts) — 均无 12/25–12/26 新发布（仅 chore mods 提交）",
+      "OpenAI News, ChatGPT & Codex Changelog & GitHub (openai/codex, openai-agents-python/js) — 捕获 alpha.22、SDK 提交与 12/23 0.180.0",
+      "LangChain Blog & GitHub (langchain-ai/langgraph, langchain-ai/deepagents) — Blog 最新仍为 12/23；捕获 deepagents Talon 11 条新提交",
+      "Vercel GitHub (vercel/eve, vercel/sandbox) — 捕获 eve@1.28.0、@eve/self-improvement@0.9.1、@eve/video@0.1.4 与 sandbox #590",
+      "E2B, OpenSandbox, Modal, Perplexity SPACE, OpenHands, CrewAI, Daytona, Mastra, Pydantic AI, Inngest, Temporal, Trigger.dev, GitHub gh-aw, Microsoft agent-framework, NousResearch/hermes-agent",
+      "ByteDance / Volcengine GitHub (volcengine/OpenViking, bytedance/deer-flow, bytedance/trae-agent, coze-dev/coze-studio, coze-dev/coze-loop) & 吴永辉动向（联合早报/财新）",
+      "Alibaba Qwen GitHub (QwenLM/qwen-code), Qoder Changelog (changelog.qoder.com/zh/ide) & 易方达×千问办公（证券市场周刊）",
+      "Baidu 搭子/小搭核实（上观新闻/TechNode 交叉核实 12/23 大会日期）& Tencent 混元 Hy4.1 flash/优图重组（财新/OrcaRouter/TechNode）",
+      "DeepSeek Search API（TechNode/api-docs.deepseek.com）& ChatCut 1.12.0 & Factory News (factory.com/news) & 安全公告 (google/agentmesh, IBM/mcp-context-forge)",
+      "海外二次检索 (Replit, Cursor, Factory, Sourcegraph/Amp, Lindy, Microsoft Copilot Studio, Perplexity Computer, Amazon × OpenAI/Meta FT 转引, The Daily Bot)",
+      "学术与研究信号 (arXiv 2612.41450 RSIBench, arXiv 2612.40097v1 Handoffs, BenchLM AutomationBench)",
+      "开源 Harness 边界检查 (earendil-works/pi v1.12.0 & pi-roam, MoonshotAI/kimi-code, anomalyco/opencode, ollama/ollama, cline/cline, deepseek-ai/deepseek-harness, RooCodeInc/Roo-Code, continuedev/continue, Aider-AI/aider)"
+    ],
+    "failedSources": [
+      "docs.devin.ai/cli/changelog/next（google:browse 返回无法访问）",
+      "arxiv.org/abs/2612.40097（google:browse 无法打开摘要页，已改用 arxiv.org/html/2612.40097v1 完成核验）",
+      "ft.com 付费墙报道（未直读 FT 原文，Amazon 谈判仅据 AI Weekly 与 Emergent 转引并标注为未达成协议）",
+      "非 GitHub 外站与 opengraph.githubassets.com（VM shell 无外网 DNS 解析；正文通过 google:browse 核验，配图 URL 提取自 VM 直连 HTTP 200 的 github.com Release HTML og:image 元标签）",
+      "docs.devin.ai/desktop/changelog、docs.devin.ai/cli/changelog/stable、grok.com/product/bot/changelog、docs.grok.com/build/agents-window/agent-sdk/changelog（google:browse 长页尾部截断，已核验顶部最新版本条目）",
+      "cursor.com/changelog、replit.com/blog、Microsoft Copilot Studio 官方更新页（通过定向检索核查，窗口内无 12/25–12/26 新发确认公告）",
+      "api-docs.deepseek.com（文档首页横幅确认图搜上线，但未标注具体上线时间戳）"
+    ],
+    "candidateCount": 138,
+    "secondPass": true
+  },
+  "content": "## 今日概览\n\n本报告主窗口为 **2026-12-25T11:00:00+08:00 至 2026-12-26T11:00:00+08:00**（`Asia/Shanghai`），辅以 24–72 小时观察池与漏检补录（`2026-12-23T11:00+08:00` 至 `2026-12-25T11:00+08:00`，并对前日漏检的 `12/22` 重要变更单独注明日期）、邻近 MaaS/PaaS 信号与开源 Harness 边界检查。圣诞假期余波下海外大厂博客仍较安静，但 **托管运行时发版、企业级控制面与安全补录非常密集**：\n\n- **托管运行时与沙箱层全线硬化**：**Vercel `eve@1.28.0`** 打包推出空停恢复、多渠道 `sessionKey`/`continuationToken`、原生 `otel()`、MCP SEP-2640 Skills 动态发现与 800s serverless 预算流超时；**`vercel/sandbox`** 修复 Expat `CVE-2026-154165`；**E2B `runtime`** 新增沙箱构建/分叉血缘与私有沙箱监控服务；**Modal** 将默认 Streams 切至 `modal.direct` 并推进 `Workflow.start`/`QueueV2` 租约；**OpenSandbox** 与 **Perplexity SPACE** 强化 egress 槽位与持久卷控制面一致性。\n- **中国与海外头部厂商同步加码企业托管与“本地节点并网”**：**字节跳动 `deer-flow`** 上线 **OIDC 用户组共享自定义 Agent** 与提交后返回的 `AgentRuns.wait()`，**`OpenViking`** 推进账号级目录清理与 `studio.openviking.ai`；**阿里 `qwen-code`** 合入本地 Managed Agent **Personal Worker 模式**、OpenTelemetry 逐请求观测收敛，并暂停回滚 Swarm 实验运行时；**Cognition Devin** 在圣诞节发布 Desktop `v3.18.13` 与 CLI `v3000.18.13`；观察池补录 **Factory 收购 Composite**（`12/23`）、**xAI/SpaceXSI Agent SDK `0.8.6`/`0.8.7`**（`12/22` 漏检修正）以及 **百度搭子「小搭」**（`12/23` 大会核实纠偏）。\n- **MCP / A2A 多租户安全与跨生态边界信号**：观察池补齐 **IBM ContextForge MCP Gateway 11 项 CVE 全量清单**与 **Google Agent Mesh `CVE-2026-158230`**（fail-open，`v0.3.0` 修复）；**ChatCut Agent Plugin `1.12.0`** 反其道而行，将 Claude Code 默认连接从云端托管 HTTP MCP 切回本地桌面端 stdio MCP；**腾讯混元 `Hy4.1 flash`** 将 WorkBuddy Harness 纳入 RL 后训练，验证“AaaS Harness 反哺 MaaS 模型”新范式。\n\n> **必查厂商核查摘要**：\n> - **Cognition Devin**：`docs.devin.ai/desktop/changelog` 与 `docs.devin.ai/cli/changelog/stable` 捕获 **12/25 新增版本 `v3.18.13` / `v3000.18.13`**；`docs.devin.ai/release-notes/overview`（最新仍为 12/22）与 `cognition.ai/blog`（12/16）无新增。\n> - **xAI / SpaceXSI Grok**：`grok.com/product/bot/changelog`（12/20）、`grok.com/product/build/changelog`（12/20，Desktop 12/16）、`spacexsi.com/news`（9/21 Grok 4.7）无新增；但 **`docs.grok.com/build/agents-window/agent-sdk/changelog` 核出 12/22 的 `0.8.6`/`0.8.7`**（修正昨日仍标 `0.8.3` 的漏检，已入观察池补录）。\n> - **Harness 边界检查**：`earendil-works/pi` 发 `v1.12.0` 且 `pi-roam` 明确运行在用户自有机器；`MoonshotAI/kimi-code` 与 `anomalyco/opencode` 无厂商托管证据；`ollama`、`cline`、`deepseek-harness`、`Roo-Code`、`continue`、`aider` 窗口内无新发版。\n\n---\n\n## 今日重点\n\n| 主题 | 核心进展 | AaaS 意义 | 主要来源 |\n|---|---|---|---|\n| **Vercel `eve@1.28.0` 正式发版** | 汇总 `allowEmptyStop`、多渠道 `sessionKey`/`continuationToken`、`otel()`、BYOK `marketCostUsd`、SEP-2640 MCP Skills 发现、代理响应规则与 800s 流超时 | 将托管 Agent 编排、计费透明、MCP 技能动态装载与 serverless 预算收敛为开箱原语 | [`eve@1.28.0`](https://github.com/vercel/eve/releases/tag/eve%401.28.0)、[`#8340`](https://github.com/vercel/eve/commit/c98f2df6) |\n| **阿里 `qwen-code` 落地 Personal Worker 与 OTel 收敛** | 合入本地 Managed Agent 的 Personal Worker 配对模式（`#22468`）、逐请求观测统一走 OTel（`#21874`），同时暂停并回滚 Swarm 运行时（`#22532`） | “云端 Gateway + 本地个人工作节点”成为兼顾数据驻留与统一调度的务实混合 AaaS 路线 | [`461bbfdc`](https://github.com/QwenLM/qwen-code/commit/461bbfdc)、[`f6a028ed`](https://github.com/QwenLM/qwen-code/commit/f6a028ed)、[`422bf5f8`](https://github.com/QwenLM/qwen-code/commit/422bf5f8) |\n| **字节 `deer-flow` OIDC 组共享与 `OpenViking` 账号级治理** | `deer-flow` 支持按 OIDC group 共享自定义 Agent 且隔离用户线程/凭据；`OpenViking` 新增账号级目录清理与 Studio 401 精确清密 | 字节系开源 Agent 底座加速补齐多租户 RBAC、凭据隔离与幂等等待语义 | [`951f8630`](https://github.com/bytedance/deer-flow/commit/951f8630)、[`449c46f9`](https://github.com/bytedance/deer-flow/commit/449c46f9)、[`adbda7e9`](https://github.com/volcengine/OpenViking/commit/adbda7e9) |\n| **Cognition Devin 圣诞双补丁 `3.18.13` / `3000.18.13`** | Desktop 修复 Remote SSH 连 Windows 启动 Local 会话、审查栏越界及断连流恢复；CLI 修复 `--permission-mode` 恢复覆盖 | 持续打磨本地/远程 SSH 混合执行与权限模式一致性 | [Desktop 3.18.13](https://docs.devin.ai/desktop/changelog)、[CLI 3000.18.13](https://docs.devin.ai/cli/changelog/stable) |\n| **观察池大额补录：Factory 收购 Composite 与 MCP/A2A 漏洞全量** | Factory `12/23` 收购浏览器 Agent 公司 Composite；IBM ContextForge 11 项 CVE 与 Google Agent Mesh `CVE-2026-158230` 汇总 | 编码 Agent 向整机 GUI 延伸；共享 MCP/A2A 网关的 fail-open 与跨租户越权成首要风险面 | [Factory News](https://factory.com/news)、[Agent Mesh](https://github.com/google/agentmesh/security/advisories/GHSA-g2j8-hmvc-5r3x)、[ContextForge 11 CVE](https://debono.co.jp/media/ibm-contextforge-mcp-gateway-dec-cves/) |\n| **ChatCut `1.12.0` 将 Claude Code 默认 MCP 切回本地** | 新增 DeepSeek Harness 插件，同时将 Claude Code 默认连接从云端 HTTP MCP 改为桌面端 stdio MCP | 提示部分重IO/音视频垂直工具正重新权衡“托管 HTTP MCP”与“零延迟本地 MCP”默认路径 | [ChatCut 1.12.0](https://chatcut.io/zh/docs/changelog/2026-12-25-agent-plugin-1-12-0-web-viewer-zoom-memory-default-fixes) |\n\n---\n\n## 远程 / 云端 Agent 执行与沙箱运行时\n\n- **Vercel `eve` 与 `sandbox`**：\n  - **[`eve@1.28.0`](https://github.com/vercel/eve/releases/tag/eve%401.28.0)**（`2026-12-26 01:04 +08:00`）：汇总多项托管运行时特性——`HarnessModelOptions`/`HarnessRequest` 新增 `allowEmptyStop` 支持空停重试（`#8288`）；`telegramChannel()`/`slackChannel()`/`teamsChannel()` 支持 `sessionKey` 解析，`chatSdkChannel()` 支持 `continuationToken` 覆盖并适配 Slack 255 字符 `action_id`（`#8259`）；`eve/instrumentation` 导出 `otel()` 免加载 `@vercel/otel`（`#8269`）；记录 BYOK `marketCostUsd` 与 OpenRouter 美元成本（`#8270`）；MCP 支持 SEP-2640 Skills 按需发现与 manifest 缓存（`#8254`/`#8256`）；`SandboxNetworkRule` 新增防火墙代理直接响应规则（`#8229`）；默认流超时降至首包 4 分钟/包间 6 分钟并限制停滞重试 2 次以适配 800 秒 serverless 预算（`#8288`）；升级 `@vercel/sandbox 5.4.1`、`@modelcontextprotocol/server 2.6.0`、Nitro `3.0.26122300`（`#8322`/`#8311`）。同步发布 [`@eve/self-improvement@0.9.1`](https://github.com/vercel/eve/releases/tag/%40eve/self-improvement%400.9.1) 与 [`@eve/video@0.1.4`](https://github.com/vercel/eve/releases/tag/%40eve/video%400.1.4)。\n  - [`c98f2df6`](https://github.com/vercel/eve/commit/c98f2df6)（`04:19 +08:00`，`#8340`）：压缩上下文时保留 AI Gateway 模型 ID 并补充实时 e2e 夹具。\n  - [`vercel/sandbox` `d3e48c9a`](https://github.com/vercel/sandbox/commit/d3e48c9a)（`05:07 +08:00`，`#590`）：刷新 Managed Images 的 Ubuntu 安全快照，合入 Expat `CVE-2026-154165` 修复。\n- **E2B `runtime`**：\n  - [`c7e09750`](https://github.com/e2b-dev/runtime/commit/c7e09750)（`04:22 +08:00`）：在 API 层记录沙箱构建与 fork checkpoint 血缘（lineage），配合同批 `38f3b62a` 记录模板构建血缘。\n  - [`97765509`](https://github.com/e2b-dev/runtime/commit/97765509)（`02:23 +08:00`）：经由私有沙箱服务对外提供沙箱监控指标（同批 `346eece7` 切换沙箱连接路径）。\n  - [`55a74e45`](https://github.com/e2b-dev/runtime/commit/55a74e45)（`08:38 +08:00`）：在指定集群上禁止向已删除沙箱保存或分叉快照。\n- **OpenSandbox / Modal / Perplexity SPACE**：\n  - **OpenSandbox**：[`9099b7e6`](https://github.com/opensandbox-group/OpenSandbox/commit/9099b7e6)（`08:45 +08:00`，`#4157`）防止接收器重启时未快照注册挤占在服 Fast Sandbox 的 egress 槽位；[`5b50bea5`](https://github.com/opensandbox-group/OpenSandbox/commit/5b50bea5)（`12-25 22:57 +08:00`，`#4172`）在客户端正常断开时清理 H2 客户端与上游连接。\n  - **Modal `modal-client`**：[`fba3975a`](https://github.com/modal-labs/modal-client/commit/fba3975a)（`05:45 +08:00`，`#100794`）默认 Streams URL 切换至 `modal.direct`；[`bbf6e240`](https://github.com/modal-labs/modal-client/commit/bbf6e240)（`12-25 21:04 +08:00`，`#100681`）在 `Workflow.start` 中省略未设输入；[`17da3ee5`](https://github.com/modal-labs/modal-client/commit/17da3ee5)（`12-25 19:17 +08:00`，`#100686`）在 `QueueV2` 消息上暴露剩余租约时间。\n  - **Perplexity SPACE**：[`50677724`](https://github.com/perplexityai/SPACE/commit/50677724)（`01:12 +08:00`，`#3844`）让 `node-mgr` 与控制面版本戳比对持久卷列表，同日配套 `#3817` 调用限时、`#3837` 锁截止时间与 `#3832` 卷属主校验。\n- **编排框架与托管工作空间（LangChain `deepagents` / Pydantic AI）**：\n  - **LangChain `deepagents`**：[`fef7771d`](https://github.com/langchain-ai/deepagents/commit/fef7771d)（`05:24 +08:00`，`#8877`）将 Talon 时钟从系统提示词迁入用户消息，防止每轮击穿提示词缓存；[`a37699ea`](https://github.com/langchain-ai/deepagents/commit/a37699ea)（`12-25 18:03 +08:00`，`#8873`）限制继承模型 Worker 输出上限并显式上报远程 Worker 失败。\n  - **Pydantic AI**：[`30596c69`](https://github.com/pydantic/pydantic-ai/commit/30596c69)（`10:31 +08:00`，`#20321`）为 Pax `/workspace` 新增 `agent37` 托管沙箱提供方。\n- *无新增确认*：`OpenHands`、`crewAI`、`langgraph`、`cloudflare/agents`、`cloudflare/sandbox-sdk`、`daytona`、`inngest`、`temporal`、`trigger.dev`、`google/adk-*`、`microsoft/agent-framework` 主窗口内无新发版。\n\n---\n\n## 海外厂商动态\n\n### Cognition Devin（必查）\n- **[Devin Desktop `v3.18.13`（`2026-12-25`）](https://docs.devin.ai/desktop/changelog)**：圣诞补丁修复通过 Remote SSH 连接 Windows 主机时无法启动 Devin Local 会话、回答问题所附文件/图片未传给 Agent、审查栏操作误影响其他本地会话及韩/日输入法重复输入；同时降低运行期 CPU 占用，并在标签页隐藏或断连后提升聊天重连与流恢复可靠性。\n- **[Devin CLI `v3000.18.13`（`2026-12-25`）](https://docs.devin.ai/cli/changelog/stable)**：修复 `devin --permission-mode <mode> --continue/--resume` 未按命令行新指定模式启动恢复会话的问题。\n- *其他必查页*：`docs.devin.ai/release-notes/overview`（最新仍为 12/22）与 `cognition.ai/blog`（12/16）均无新增。\n\n### xAI / SpaceXSI Grok（必查）\n- **主窗口无新增**：`grok.com/product/bot/changelog`（12/20）、`grok.com/product/build/changelog`（12/20；Desktop 12/16）与 `spacexsi.com/news`（9/21 Grok 4.7）无新增；但在核查 **`docs.grok.com/build/agents-window/agent-sdk/changelog`** 时捕获 **12/22 `0.8.6` / `0.8.7` 更新**（昨日漏检，已放「观察池」补录纠偏）。\n\n### Nous Research / ChatCut\n- **[Nous Research `hermes-agent` `canary.20261225T064627Z-v1.1.1`](https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261225T064627Z-v1.1.1)**（`12-25 15:36 +08:00`）：macOS arm64、Windows x64/arm64 原生安装与聊天冒烟均通过，后续提交改进网关 BMP→PNG 图片转换与备用模型回切。\n- **[ChatCut Agent Plugin `1.12.0`（`2026-12-25`）](https://chatcut.io/zh/docs/changelog/2026-12-25-agent-plugin-1-12-0-web-viewer-zoom-memory-default-fixes)**：新增 DeepSeek Harness 插件并默认开启跨项目 Agent 记忆，同时将 Claude Code 插件默认连接从**云端托管 HTTP MCP 切换为本地桌面端 stdio MCP**（托管网页端保留为按需选项），凸显重媒体任务在延迟与本地读写上对云端托管 MCP 的回摆。\n\n### Anthropic（详见 Claude 专题页）\n- 主窗口内 `claude-code`、`claude-agent-sdk-python/ts`、Claude Platform Release Notes 与 Claude Changelog 均无新产品发布（仅例行 `chore: Update mods/`）。详见 Claude 专题页。\n\n### OpenAI（详见 OpenAI 专题页）\n- **[`openai/codex` `rust-v0.181.0-alpha.22`](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22)**（`12-25 12:29 +08:00`）：切出 alpha.22，正式包含限制 Unix rollout 日志与会话索引仅属主可读的 `#70646`。详见 OpenAI 专题页。\n- **Agents SDK（Python / JS）双端对齐加固**：\n  - Python [`a5c9c903`](https://github.com/openai/openai-agents-python/commit/a5c9c903)（`#7023`）与 JS [`db033d90`](https://github.com/openai/openai-agents-js/commit/db033d90)（`#3157`）在存在未决同步工具调用或待响应托管 MCP 审批时推迟手动压缩（即使 `force=True`）。\n  - Python [`28adceaf`](https://github.com/openai/openai-agents-python/commit/28adceaf)（`#7020`）拒绝在取消服务端托管函数调用后执行不安全恢复；JS [`0839d429`](https://github.com/openai/openai-agents-js/commit/0839d429)（`#3155`）在清理阶段保护共享 Blaxel Drives。详见 OpenAI 专题页。\n\n*说明*：Google Antigravity 文档（最新仍为 `12/24 v2.43.1`）、Cloudflare Changelog（`12/23`）、AWS Security Bulletins（`12/22`）、Replit、Cursor、Lindy 与 Microsoft Copilot Studio 本轮均无 `12/25–12/26` 新公告。\n\n---\n\n## 中国厂商动态（重点关注字节跳动）\n\n### 字节跳动 / 火山引擎（重点）\n- **`bytedance/deer-flow` 企业多租户与可靠性提交**：\n  - [`951f8630`](https://github.com/bytedance/deer-flow/commit/951f8630)（`00:20 +08:00`，`#9705`）：**支持通过 OIDC `groups_claim` 向组织用户组共享自定义 Agent**，成员以各自独立的线程、记忆和凭据运行，无法篡改或删除共享 Agent 本体。\n  - [`40c0d6a4`](https://github.com/bytedance/deer-flow/commit/40c0d6a4)（`09:07 +08:00`，`#9804`）：仅重试缺失的部署 MCP 服务而不阻塞健康工具读请求，并发读者间共享重试。\n  - [`449c46f9`](https://github.com/bytedance/deer-flow/commit/449c46f9)（`08:58 +08:00`，`#9632`）与 [`93c3d29c`](https://github.com/bytedance/deer-flow/commit/93c3d29c)（`07:59 +08:00`，`#9648`）：确保 `AgentRuns.wait()` 在运行结果提交落盘后返回，并对齐无状态 `/wait` 的重放幂等标记。\n- **`volcengine/OpenViking` 托管 Studio 与 SuperAgent 持续打磨**：\n  - [`4b4cbd7a`](https://github.com/volcengine/OpenViking/commit/4b4cbd7a)（`11:01 +08:00`，紧贴窗口截止线，`#9919`）将文档搜索与 VikingBot 组件指向 `studio.openviking.ai`；[`f14cc08e`](https://github.com/volcengine/OpenViking/commit/f14cc08e)（`10:57 +08:00`，`#9911`）在 Studio 切换用户收到 401 时仅清理被拒密钥；[`69fc7fe4`](https://github.com/volcengine/OpenViking/commit/69fc7fe4)（`01:09 +08:00`，`#9901`）细化 SuperAgent 邮箱健康度与微信渠道卡片；[`adbda7e9`](https://github.com/volcengine/OpenViking/commit/adbda7e9)（`12-25 17:27 +08:00`，`#9870`）支持账号级目录过期清理；[`2c492899`](https://github.com/volcengine/OpenViking/commit/2c492899)（`12-25 19:08 +08:00`，`#9850`）允许 Skill 通过 `compile.okf_config` 声明 Wiki 目录分类。\n  - *注*：`trae-agent`、`coze-studio`、`coze-loop` 主窗口无新提交；Seed 负责人吴永辉离职报道归入「邻近信号观察池」。\n\n### 阿里 `QwenLM/qwen-code` / Qoder / 千问办公\n- **`qwen-code` 托管节点与可观测性重大演进**：\n  - [`461bbfdc`](https://github.com/QwenLM/qwen-code/commit/461bbfdc)（`10:29 +08:00`，`#22468`）：本地 Managed Agent 新增 **Personal Worker 模式**——用户无需放弃本地会话，即可在 Web Shell 签发一次性注册令牌配对可信 Gateway、显式授权项目目录并独立启停工作节点。\n  - [`f6a028ed`](https://github.com/QwenLM/qwen-code/commit/f6a028ed)（`10:30 +08:00`，`#21874`）：不改 Java 服务端/OpenAPI/数据库，将托管本地模式的逐请求可观测性统一收拢到 **OpenTelemetry spans**。\n  - [`422bf5f8`](https://github.com/QwenLM/qwen-code/commit/422bf5f8)（`10:45 +08:00`，`#22532`）：**回滚 Swarm 运行时与实验开关（`#22469`）**，明确标注暂停 Swarm 方向以便重新评估。\n  - [`bun-aot-preview-v0.31.1`](https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.31.1)（`00:06 +08:00`）：覆盖三平台（Linux arm64 默认 16-worker `serve`、macOS arm64 签章公证）并内置 `qwen update`/守护进程自更新。\n- **[Qoder IDE `1.46.0`（`2026-12-25`）](https://changelog.qoder.com/zh/ide)**：远端断连后自动拦截审阅与 AI 写入防误改，修复 Windows `.code-workspace` 会话从手机端续聊时的误报。\n- **[易方达基金入驻千问办公（`2026-12-25` 报道）](https://static.weeklyonstock.com/26/1225/wbf143716.html)**：披露易方达于 12 月 14 日首批上线千问办公桌面端（提供「指数画像」与「指数投资陪伴官」），并同步勾勒国内金融机构在 AaaS 多平台上的分发格局——WorkBuddy/豆包工作承接技能任务，千问 App/办公提供智能体与常驻投研入口。\n\n---\n\n## 开源 Harness 边界检查与 AaaS vs MaaS/PaaS 说明\n\n- **判定边界**：服务商托管或管理 Agent 执行生命周期、异步任务、沙箱隔离、远程接入、编排、可观测性与企业控制面的归 **AaaS**；纯模型推理 API 与权重/搜索工具 API 归 **MaaS / 邻近信号**；通用流式/存储底座归 **PaaS**；仅运行于本地或用户自托管机器的 CLI/IDE/Harness 归**开源专题页**。\n- **逐项核查**：\n  - **`earendil-works/pi` [`v1.12.0`](https://github.com/earendil-works/pi/releases/tag/v1.12.0)**（`02:51 +08:00`）：修复 `semver` ReDoS（`GHSA-rfgr-cjwv-66j6`）与 bash 超时计时；同期主干高频提交的 `pi-roam` 在其 README 中明确定位为「运行在你自己机器上的个人服务器（`a server on your machine with a worker per session`）」，**无厂商托管证据，归开源专题页**。\n  - **`MoonshotAI/kimi-code` [`desktop@1.9.0-canary.20261225211823-be117e0`](https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261225211823-be117e0)**（`05:49 +08:00`）：主干 `#7217`（`9cc07605`）加入私有 Node.js 插件后端、动态模型提供方与统一 UI 扩展运行时，但仍无厂商托管执行证据，详见开源专题页。\n  - **`anomalyco/opencode` [`e8252515`](https://github.com/anomalyco/opencode/commit/e8252515)**（`07:05 +08:00`）：修复 `ai-rs` WebSocket 连接池挂起与 fallback 竞态，无厂商托管证据，详见开源专题页。\n  - `ollama/ollama`、`cline/cline`、`deepseek-ai/deepseek-harness`、`RooCodeInc/Roo-Code`、`continuedev/continue`、`Aider-AI/aider` 本轮均无新发版（`ollama` 仅测试与 `ollama ps` 修复提交）。\n\n---\n\n## 日期未确认\n\n- 本轮未新增日期无法确认的独立 AaaS 产品发布条目（DeepSeek Search API 文档横幅无发布日期，已附 TechNode `12/26` 报道归入「邻近信号观察池」）。\n\n---\n\n## 未证实传闻\n\n- **Grok Bot 后台任务重试循环耗尽周额度 & X 连接器无法发带图帖（各 1 名用户报告 / 未获官方证实）**：据 [The Daily Bot（`2026-12-25`）](https://buttondown.com/nyfe/archive/the-daily-bot-dec-25-leave-grok-bots-full-computer/) 汇总，1 名论坛用户报告后台任务陷入数小时静默重试（称消耗周额度 68%），另有 1 名用户报告 X 连接器不支持发布带图帖；截至发稿均无官方人员回应，**不得视为已确认故障**。（同文另记录员工确认的希伯来语 Windows 全屏退出快捷键 `Esc`/双击 `Alt` 与桌面端 `1.15.1` 分发源状态。）\n- **亚马逊与 OpenAI、Meta 谈判第三方购物 Agent 接入（媒体转引谈判传闻 / 未达成协议）**：[AI Weekly（`2026-12-26`）](https://aiweekly.co/alerts/amazon-weighs-openai-meta-agent-tie-ins-wary-of-meta-terms) 与 [Emergent（`2026-12-25`）](https://emergent.sh/news/amazon-reportedly-weighs-access-openai-meta-agents) 转引《金融时报》称，亚马逊正讨论让 OpenAI 与 Meta 的购物 Agent 访问其电商平台，但在数据共享与交易抽成上对 Meta Muse 保持警惕（参考模板为仅推荐导流、结账留在亚马逊的 Instinct 合作），目前**尚无签署协议或官方条款**。\n- **Grok 4.8 发布时间表与潜在 Grok Bot 灰度（1 组转引源 / 未获 xAI 官方确认，MaaS 邻近）**：[Emergent（`2026-12-26`）](https://emergent.sh/news/grok-4-8-release-timeline-musk) 综合马斯克 X 帖文与媒体转引称 Grok 4.8 测试版将于圣诞后上线并提及既往 Grok Bot 小范围推送设想，但 SpaceXSI/xAI 官方未发任何公告、基准或定价，不作为已确认 AaaS 变动。\n\n---\n\n## 邻近信号观察池\n\n- **MaaS 反哺 AaaS —— 腾讯混元 `Hy4.1 flash` 引入 WorkBuddy Harness 做 RL 训练**：据 [财新网（`12/25`）](https://companies.caixin.com/2026-12-25/102519013.html) 与 [OrcaRouter（`12/24`）](https://www.orcarouter.ai/blog/tencent-hy4-1-flash-open-weights)，腾讯 `12/21` 先在 WorkBuddy 白名单内测、`12/24` 公开 220B（12B 激活）权重，将 **WorkBuddy Harness 纳入强化学习循环**提升 PPT/Word/表格与 Computer Use（厂商自报 OSWorld 2.1 `74.9%`，TokenHub 尚未挂出正式模型 ID 价目行）。\n- **组织架构信号（腾讯 / 字节）**：[TechNode（`12/26`）](https://technode.com/2026/12/26/tencent-restructures-pioneering-ai-research-lab-youtu-to-bring-research-closer-to-products/) 报道腾讯重组优图实验室并入 CSIG 等业务线；[联合早报（`12/25`）](https://www.zaobao.com.sg/news/china/story20261225-10204999) 援引澎湃/一财称字节 Seed 基础研究负责人吴永辉因个人家庭原因将离职（月初 CEO 梁汝波已兼任 Seed Model 负责人），字节尚未公开回应。\n- **工具 API 信号 —— DeepSeek Search API 上线图像搜索**：[TechNode（`12/26`）](https://technode.com/2026/12/26/deepseek-opens-image-search-api-to-developers-at-the-same-price-as-text-search/) 与 [DeepSeek API Docs 首页横幅](https://api-docs.deepseek.com/) 确认新增文搜图/图搜图/框选搜图，单次返回最多 50 条图文结果且与文本搜索同价（无官方独立公告日期）。\n- **研究与基准信号**：\n  - **[RSIBench（`arXiv:2612.41450`，`12/24` 提交）](https://arxiv.org/abs/2612.41450)**：冻结模型权重，让 7 款前沿模型在 5 轮递归中自行编辑 Pi harness 的 18 个模块，全部在留出集获正收益（`+0.55` 至 `+8.33 pp`，Claude Opus 5 最高），同时揭示跨领域迁移不对称与训练过拟合风险。\n  - **[Agent Handoffs 研究（`arXiv:2612.40097v1`，`12/25`）](https://arxiv.org/html/2612.40097v1)**：深圳大学预印本在 360 任务 1,440 次自然语言交接中测得 `29.0%` 决策翻转（即使全主题可召回仍翻转 `32.7%`）；结构化 JGHP 协议将受限任务联合准确率提高 `+18.8 pp`（`55.2%→74.0%`），但在已放行任务中可能因警告暗示降低通过率，提示多智能体交接并非中性容器。\n  - **[BenchLM（`12/25`）](https://benchlm.ai/blog/posts/ai-agents-for-business)**：重算 Zapier AutomationBench 1.5.3 数据指出最强模型后台（HR/财务/运营）`pass^5` 达 `81.5%`、前台（销售/营销/客服）仅 `51.4%`，且同为 `45%` 完成率下不同模型单任务成本跨越 `$0.77–$5.27`（近 7 倍）。\n\n---\n\n## 观察池（24–72 小时及漏检补录）\n\n- **Factory 收购浏览器 Agent 公司 Composite（`2026-12-23`，昨日漏检补录）**：[Factory News](https://factory.com/news) 与 [MLQ.ai（`12/24`）](https://mlq.ai/news/factory-buys-browser-agent-startup-composite-to-take-droids-beyond-code/) 确认收购此前获 NFDG 领投 560 万美元种子轮的 Composite，将 Droid 从代码库推进至无 API 的企业应用与整机操作（未披露交易金额与上线时间）。\n- **xAI / SpaceXSI Agent SDK `0.8.6` / `0.8.7`（`2026-12-22`，前日漏检纠偏补录）**：[官方文档](https://docs.grok.com/build/agents-window/agent-sdk/changelog) 显示 `0.8.6` 与 `0.8.7` 已于 `12/22` 发布（修正昨日仍标停留在 `0.8.3`）：新增 Grok Build 托管 Stop 按钮与个人级 MCP Connect 卡片、拒绝第三方 MCP 在 `cursor.com`/`grok.com`/`x.ai` 域发起登录、修复 Slack 文件令牌泄露与 OAuth 回调 XSS、支持云 Agent 追问动态跟随部署模型与 fallback，以及修复 `deployment update` 与 playground 链接跳转。\n- **Google ADK + Remote MCP 数据中心供应链平台（`2026-12-22` 发文 / `12/25` 登 Hacker News 首页热议）**：[Google Developers Blog](https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/) 披露用 ADK + Gemini 4 Hydrogen + 双层 IAM + Remote MCP 将版本化语义契约同时服务于运营对话助手与 IDE 编码 Agent，并用 `sqlglot` AST 校验与并行 Map-Reduce 合同审计落地。\n- **MCP / A2A 网关多租户安全全量补录**：\n  - **Google Agent Mesh `CVE-2026-158230`（`12/23` 公开 CVE，CVSS 4.0 `7.6` High）**：官方 [`GHSA-g2j8-hmvc-5r3x`](https://github.com/google/agentmesh/security/advisories/GHSA-g2j8-hmvc-5r3x) 与 [Crystal Method（`12/26`）](https://crystal-method.com/ja/news/agent-mesh-cve-2026-158230/) 确认 `POST /sts/token` 在存储读取 egress 策略失败时 fail-open 跳过校验，影响 `v0.1.0-rc.9` 至 `<v0.3.0`，须升级 `v0.3.0+`（暂未列入 CISA KEV）。\n  - **IBM ContextForge MCP Gateway 11 项 CVE 全量清单（`12/23 UTC` = `12/24 04:19–05:18 +08:00` 公开）**：[debono（`12/24`）](https://debono.co.jp/media/ibm-contextforge-mcp-gateway-dec-cves/) 汇总补齐昨日仅列 3 项的缺口——共 11 项（10 项 High，最高 `CVE-2026-127068` CVSS `8.5`），涵盖跨团队/租户 A2A 操控、SSO 账户接管、未签角色/期限的 HMAC 身份头与 TLS 证书文件流用，均在 `v1.1.3+`（最新 `v1.1.4`）修复。\n- **百度搭子发布「小搭」与搭子×秒哒联合版（`2026-12-23` 大会核实纠偏）**：[上观新闻（`12/24`）](https://www.jfdaily.com/news/detail?id=1235617) 与 [TechNode（`12/25`）](https://technode.com/2026/12/25/baidu-unveils-proactive-ai-assistant-as-its-enterprise-agent-platform-reaches-7000-companies/) 核实发布时间为 **12 月 23 日（周三）上海大会**（纠正部分外媒误标 `12/25`），披露服务 `7,000+` 企业、千帆外部模型调用量一年增 **30×**、云沙箱用量增超 **130×**，并计划 2027 年培训超 `10,000` 名 FDE。\n- **ChatGPT & Codex CLI `0.180.0`（`2026-12-23`）**：[官方更新日志](https://learn.chatgpt.com/docs/changelog) 汇总长时 MCP 任务进度展示、Cloud 线程断连恢复防重发、Linux 沙箱 symlink/bind-mount 修复及默认启用自动审批。详见 OpenAI 专题页。\n\n---\n\n## 趋势观察\n\n1. **“云端控制面 + 本地工作节点”成为企业级 AaaS 的务实主流**：`qwen-code` 合入 Personal Worker 模式、`Devin Desktop 3.18.13` 打磨 Remote SSH Windows Local 会话、`ChatCut 1.12.0` 将 Claude Code 默认连接切回本地 stdio MCP，与 `deer-flow` OIDC 组共享并重——企业客户既要统一身份/编排/可观测性（OTel），又希望将代码、大媒体资产与执行留在自有节点。\n2. **Agent 评估与构建正转向“Harness 层自演进 + 交接协议结构化”**：腾讯 `Hy4.1 flash` 将 WorkBuddy Harness 写入 RL 训练、`RSIBench` 证明固定权重自改 Harness 即可带来最高 `+8.33 pp` 提升，而深圳大学交接研究与 BenchLM（7 倍单任务成本差）则提醒：多智能体系统的真正瓶颈正在从单模型能力转向 **交接语义失真、失败重试账单与后台/前台可校验性差异**。\n3. **MCP / A2A 控制面漏洞进入“批量清债期”**：从 IBM ContextForge 单日 11 项 CVE 到 Google Agent Mesh fail-open `CVE-2026-158230`，共享网关正在成为多租户权限逃逸的集中爆发区，fail-closed、短期绑定令牌与默认拒绝跨队调用正成为企业采购硬门槛。\n\n---\n\n## 来源链接\n\n1. https://github.com/vercel/eve/releases/tag/eve%401.28.0\n2. https://github.com/vercel/eve/releases/tag/%40eve/self-improvement%400.9.1\n3. https://github.com/vercel/eve/releases/tag/%40eve/video%400.1.4\n4. https://github.com/vercel/eve/commit/c98f2df6\n5. https://github.com/vercel/sandbox/commit/d3e48c9a\n6. https://github.com/e2b-dev/runtime/commit/c7e09750\n7. https://github.com/e2b-dev/runtime/commit/97765509\n8. https://github.com/e2b-dev/runtime/commit/55a74e45\n9. https://github.com/opensandbox-group/OpenSandbox/commit/9099b7e6\n10. https://github.com/opensandbox-group/OpenSandbox/commit/5b50bea5\n11. https://github.com/modal-labs/modal-client/commit/fba3975a\n12. https://github.com/modal-labs/modal-client/commit/bbf6e240\n13. https://github.com/modal-labs/modal-client/commit/17da3ee5\n14. https://github.com/perplexityai/SPACE/commit/50677724\n15. https://github.com/langchain-ai/deepagents/commit/fef7771d\n16. https://github.com/langchain-ai/deepagents/commit/a37699ea\n17. https://github.com/pydantic/pydantic-ai/commit/30596c69\n18. https://docs.devin.ai/desktop/changelog\n19. https://docs.devin.ai/cli/changelog/stable\n20. https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261225T064627Z-v1.1.1\n21. https://chatcut.io/zh/docs/changelog/2026-12-25-agent-plugin-1-12-0-web-viewer-zoom-memory-default-fixes\n22. https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22\n23. https://github.com/openai/openai-agents-python/commit/a5c9c903\n24. https://github.com/openai/openai-agents-python/commit/28adceaf\n25. https://github.com/openai/openai-agents-js/commit/db033d90\n26. https://github.com/openai/openai-agents-js/commit/0839d429\n27. https://github.com/bytedance/deer-flow/commit/951f8630\n28. https://github.com/bytedance/deer-flow/commit/40c0d6a4\n29. https://github.com/bytedance/deer-flow/commit/449c46f9\n30. https://github.com/bytedance/deer-flow/commit/93c3d29c\n31. https://github.com/volcengine/OpenViking/commit/4b4cbd7a\n32. https://github.com/volcengine/OpenViking/commit/f14cc08e\n33. https://github.com/volcengine/OpenViking/commit/69fc7fe4\n34. https://github.com/volcengine/OpenViking/commit/adbda7e9\n35. https://github.com/volcengine/OpenViking/commit/2c492899\n36. https://github.com/QwenLM/qwen-code/commit/461bbfdc\n37. https://github.com/QwenLM/qwen-code/commit/f6a028ed\n38. https://github.com/QwenLM/qwen-code/commit/422bf5f8\n39. https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.31.1\n40. https://changelog.qoder.com/zh/ide\n41. https://static.weeklyonstock.com/26/1225/wbf143716.html\n42. https://github.com/earendil-works/pi/releases/tag/v1.12.0\n43. https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261225211823-be117e0\n44. https://github.com/anomalyco/opencode/commit/e8252515\n45. https://buttondown.com/nyfe/archive/the-daily-bot-dec-25-leave-grok-bots-full-computer/\n46. https://aiweekly.co/alerts/amazon-weighs-openai-meta-agent-tie-ins-wary-of-meta-terms\n47. https://emergent.sh/news/amazon-reportedly-weighs-access-openai-meta-agents\n48. https://emergent.sh/news/grok-4-8-release-timeline-musk\n49. https://companies.caixin.com/2026-12-25/102519013.html\n50. https://www.orcarouter.ai/blog/tencent-hy4-1-flash-open-weights\n51. https://technode.com/2026/12/26/tencent-restructures-pioneering-ai-research-lab-youtu-to-bring-research-closer-to-products/\n52. https://www.zaobao.com.sg/news/china/story20261225-10204999\n53. https://technode.com/2026/12/26/deepseek-opens-image-search-api-to-developers-at-the-same-price-as-text-search/\n54. https://api-docs.deepseek.com/\n55. https://arxiv.org/abs/2612.41450\n56. https://arxiv.org/html/2612.40097v1\n57. https://benchlm.ai/blog/posts/ai-agents-for-business\n58. https://factory.com/news\n59. https://mlq.ai/news/factory-buys-browser-agent-startup-composite-to-take-droids-beyond-code/\n60. https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/\n61. https://github.com/google/agentmesh/security/advisories/GHSA-g2j8-hmvc-5r3x\n62. https://crystal-method.com/ja/news/agent-mesh-cve-2026-158230/\n63. https://debono.co.jp/media/ibm-contextforge-mcp-gateway-dec-cves/\n64. https://docs.grok.com/build/agents-window/agent-sdk/changelog\n65. https://www.jfdaily.com/news/detail?id=1235617\n66. https://technode.com/2026/12/25/baidu-unveils-proactive-ai-assistant-as-its-enterprise-agent-platform-reaches-7000-companies/\n67. https://learn.chatgpt.com/docs/changelog\n\n---\n\n## 采集状态\n\n- **主窗口**：`2026-12-25T11:00:00+08:00` 至 `2026-12-26T11:00:00+08:00`（`Asia/Shanghai`）；**观察池窗口**：`2026-12-23T11:00+08:00` 至 `2026-12-25T11:00+08:00`（含前日漏检 `12/22` 纠偏补录）\n- **已检查来源**：\n  - Cognition Devin Release Notes (docs.devin.ai/release-notes/overview) — 必查，最新仍为 12/22，无新增\n  - Cognition Devin Desktop Changelog (docs.devin.ai/desktop/changelog) — 必查，捕获 12/25 v3.18.13\n  - Cognition Devin CLI Stable Changelog (docs.devin.ai/cli/changelog/stable) — 必查，捕获 12/25 v3000.18.13\n  - Cognition Blog (cognition.ai/blog) — 必查，最新仍为 12/16，无新增\n  - xAI / SpaceXSI Grok Bot Changelog (grok.com/product/bot/changelog) — 必查，最新仍为 12/20，无新增\n  - xAI / SpaceXSI Grok Build Changelog (grok.com/product/build/changelog) — 必查，最新仍为 12/20（Desktop 12/16），无新增\n  - xAI / SpaceXSI Agent SDK Changelog (docs.grok.com/build/agents-window/agent-sdk/changelog) — 必查，核出 12/22 0.8.6/0.8.7（补录纠正昨日停在 0.8.3）\n  - SpaceXSI News (spacexsi.com/news) — 必查，最新仍为 9/21 Grok 4.7（公司 10/22），无新增\n  - Google Antigravity Docs Changelog (antigravity.google/docs/changelog/) — 最新仍为 12/24 v2.43.1，无新增\n  - Google Developers Blog & ADK (google/adk-python, google/adk-js, developers.googleblog.com) — 补录 12/22 ADK+MCP 供应链案例\n  - Cloudflare Developers Changelog & GitHub (cloudflare/agents, cloudflare/sandbox-sdk) — 最新仍为 12/23 gRPC on Workers，无新增\n  - AWS Security Bulletins (aws.amazon.com/security/security-bulletins/) — 最新仍为 12/22 2026-238-AWS / 12/21 2026-237-AWS，无新增\n  - Anthropic Platform Release Notes, Claude Changelog & GitHub (claude-code, claude-agent-sdk-python/ts) — 均无 12/25–12/26 新发布（仅 chore mods 提交）\n  - OpenAI News, ChatGPT & Codex Changelog & GitHub (openai/codex, openai-agents-python/js) — 捕获 alpha.22、SDK 提交与 12/23 0.180.0\n  - LangChain Blog & GitHub (langchain-ai/langgraph, langchain-ai/deepagents) — Blog 最新仍为 12/23；捕获 deepagents Talon 11 条新提交\n  - Vercel GitHub (vercel/eve, vercel/sandbox) — 捕获 eve@1.28.0、@eve/self-improvement@0.9.1、@eve/video@0.1.4 与 sandbox #590\n  - E2B, OpenSandbox, Modal, Perplexity SPACE, OpenHands, CrewAI, Daytona, Mastra, Pydantic AI, Inngest, Temporal, Trigger.dev, GitHub gh-aw, Microsoft agent-framework, NousResearch/hermes-agent\n  - ByteDance / Volcengine GitHub (volcengine/OpenViking, bytedance/deer-flow, bytedance/trae-agent, coze-dev/coze-studio, coze-dev/coze-loop) & 吴永辉动向（联合早报/财新）\n  - Alibaba Qwen GitHub (QwenLM/qwen-code), Qoder Changelog (changelog.qoder.com/zh/ide) & 易方达×千问办公（证券市场周刊）\n  - Baidu 搭子/小搭核实（上观新闻/TechNode 交叉核实 12/23 大会日期）& Tencent 混元 Hy4.1 flash/优图重组（财新/OrcaRouter/TechNode）\n  - DeepSeek Search API（TechNode/api-docs.deepseek.com）& ChatCut 1.12.0 & Factory News (factory.com/news) & 安全公告 (google/agentmesh, IBM/mcp-context-forge)\n  - 海外二次检索 (Replit, Cursor, Factory, Sourcegraph/Amp, Lindy, Microsoft Copilot Studio, Perplexity Computer, Amazon × OpenAI/Meta FT 转引, The Daily Bot)\n  - 学术与研究信号 (arXiv 2612.41450 RSIBench, arXiv 2612.40097v1 Handoffs, BenchLM AutomationBench)\n  - 开源 Harness 边界检查 (earendil-works/pi v1.12.0 & pi-roam, MoonshotAI/kimi-code, anomalyco/opencode, ollama/ollama, cline/cline, deepseek-ai/deepseek-harness, RooCodeInc/Roo-Code, continuedev/continue, Aider-AI/aider)\n- **失败 / 局限来源**：\n  - docs.devin.ai/cli/changelog/next（google:browse 返回无法访问）\n  - arxiv.org/abs/2612.40097（google:browse 无法打开摘要页，已改用 arxiv.org/html/2612.40097v1 完成核验）\n  - ft.com 付费墙报道（未直读 FT 原文，Amazon 谈判仅据 AI Weekly 与 Emergent 转引并标注为未达成协议）\n  - 非 GitHub 外站与 opengraph.githubassets.com（VM shell 无外网 DNS 解析；正文通过 google:browse 核验，配图 URL 提取自 VM 直连 HTTP 200 的 github.com Release HTML og:image 元标签）\n  - docs.devin.ai/desktop/changelog、docs.devin.ai/cli/changelog/stable、grok.com/product/bot/changelog、docs.grok.com/build/agents-window/agent-sdk/changelog（google:browse 长页尾部截断，已核验顶部最新版本条目）\n  - cursor.com/changelog、replit.com/blog、Microsoft Copilot Studio 官方更新页（通过定向检索核查，窗口内无 12/25–12/26 新发确认公告）\n  - api-docs.deepseek.com（文档首页横幅确认图搜上线，但未标注具体上线时间戳）\n- **初始候选数量**：`138`\n- **保留来源数量**：`67`（含主窗口 AaaS/运行时/中国/海外/跨专题、开源边界检查、未证实传闻/谈判、邻近信号与观察池/漏检补录）\n- **二次补搜**：`true`（针对 Devin Desktop/CLI 圣诞更新、Grok Agent SDK 0.8.6/0.8.7 漏检纠偏、Factory 收购 Composite、百度搭子大会原始日期核实、Google Agent Mesh 与 IBM ContextForge 11 项 CVE、Amazon 谈判及 DeepSeek/腾讯 Hy4.1 flash 交叉验证完成多轮补搜）\n\n今日扫描完成，共 67 条动态，重点：Vercel eve@1.28.0 正式发版、阿里 qwen-code 落地 Personal Worker 模式并回滚 Swarm 运行时、字节 deer-flow 上线 OIDC 组共享与 OpenViking 推进账号级治理、Cognition Devin 发布 3.18.13/3000.18.13 圣诞补丁、观察池补录 Factory 收购 Composite 与 xAI Agent SDK 0.8.6/0.8.7 及 IBM/Google MCP-A2A 安全全量、ChatCut 1.12.0 将 Claude Code 默认 MCP 切回本地。",
+  "sources": [
+    {
+      "title": "vercel/eve eve@1.28.0 Release",
+      "url": "https://github.com/vercel/eve/releases/tag/eve%401.28.0",
+      "source": "GitHub / Vercel",
+      "publishedAt": "2026-12-26 01:04 +08:00",
+      "summary": "发布 eve@1.28.0：新增 allowEmptyStop 空停恢复重试、多渠道 sessionKey 与 continuationToken（兼容 Slack 255 字符 action_id）、eve/instrumentation 导出 otel()、OpenRouter/BYOK marketCostUsd、MCP 连接 SEP-2640 Skills 按需发现与缓存复用、SandboxNetworkRule 代理响应规则、4m/6m 流超时与 2 次重试上限（适配 800s serverless 预算），并升级 Nitro 3.0.26122300 / @vercel/sandbox 5.4.1 / ai 7.1.20。",
+      "tags": [
+        "Vercel",
+        "eve",
+        "Hosted Runtime",
+        "MCP",
+        "OpenTelemetry"
+      ]
+    },
+    {
+      "title": "vercel/eve @eve/self-improvement@0.9.1 Release",
+      "url": "https://github.com/vercel/eve/releases/tag/%40eve/self-improvement%400.9.1",
+      "source": "GitHub / Vercel",
+      "publishedAt": "2026-12-26 01:04 +08:00",
+      "summary": "随 eve 1.28.0 同步升级 vendored 运行时依赖（@vercel/sandbox 5.4.1、@modelcontextprotocol/server 2.6.0 等）并对齐原生 registerResource 与 Vercel Drive 快照挂载。",
+      "tags": [
+        "Vercel",
+        "eve",
+        "Runtime"
+      ]
+    },
+    {
+      "title": "vercel/eve @eve/video@0.1.4 Release",
+      "url": "https://github.com/vercel/eve/releases/tag/%40eve/video%400.1.4",
+      "source": "GitHub / Vercel",
+      "publishedAt": "2026-12-26 01:04 +08:00",
+      "summary": "随 eve 1.28.0 同步升级运行时与 MCP SDK 依赖，对齐托管包体积优化与 VercelSandboxMount。",
+      "tags": [
+        "Vercel",
+        "eve",
+        "Runtime"
+      ]
+    },
+    {
+      "title": "vercel/eve commit c98f2df6: preserve gateway model IDs on compaction",
+      "url": "https://github.com/vercel/eve/commit/c98f2df6",
+      "source": "GitHub / Vercel",
+      "publishedAt": "2026-12-26 04:19 +08:00",
+      "summary": "PR #8340：在上下文压缩（compaction）期间保留 AI Gateway 模型 ID，并新增实时压缩端到端夹具；前序 #8337 修复静态模型上下文窗口水合与排除不透明思考签名。",
+      "tags": [
+        "Vercel",
+        "eve",
+        "Compaction"
+      ]
+    },
+    {
+      "title": "vercel/sandbox commit d3e48c9a: refresh Ubuntu security snapshot",
+      "url": "https://github.com/vercel/sandbox/commit/d3e48c9a",
+      "source": "GitHub / Vercel",
+      "publishedAt": "2026-12-26 05:07 +08:00",
+      "summary": "PR #590：刷新 Managed Images 的 Ubuntu 安全快照与编码工具，修复 Expat CVE-2026-154165（libexpat1 2.7.4-1ubuntu0.5 -> 2.7.4-1ubuntu0.6）。",
+      "tags": [
+        "Vercel",
+        "Sandbox",
+        "Security"
+      ]
+    },
+    {
+      "title": "e2b-dev/runtime commit c7e09750: record sandbox build and fork checkpoint lineage",
+      "url": "https://github.com/e2b-dev/runtime/commit/c7e09750",
+      "source": "GitHub / E2B",
+      "publishedAt": "2026-12-26 04:22 +08:00",
+      "summary": "在 API 层记录沙箱构建与分叉检查点（fork checkpoints）的血缘关系（lineage），配合 38f3b62a 记录模板构建来源。",
+      "tags": [
+        "E2B",
+        "Sandbox",
+        "Checkpoint"
+      ]
+    },
+    {
+      "title": "e2b-dev/runtime commit 97765509: serve sandbox metrics through private sandbox service",
+      "url": "https://github.com/e2b-dev/runtime/commit/97765509",
+      "source": "GitHub / E2B",
+      "publishedAt": "2026-12-26 02:23 +08:00",
+      "summary": "通过私有沙箱服务暴露沙箱监控指标，同批 346eece7 将沙箱连接路由切换经由私有沙箱服务。",
+      "tags": [
+        "E2B",
+        "Sandbox",
+        "Observability"
+      ]
+    },
+    {
+      "title": "e2b-dev/runtime commit 55a74e45: refuse saves and forks into deleted sandboxes",
+      "url": "https://github.com/e2b-dev/runtime/commit/55a74e45",
+      "source": "GitHub / E2B",
+      "publishedAt": "2026-12-26 08:38 +08:00",
+      "summary": "在指定集群上拒绝向已删除沙箱执行保存与分叉操作，避免悬空状态写入。",
+      "tags": [
+        "E2B",
+        "Sandbox"
+      ]
+    },
+    {
+      "title": "opensandbox-group/OpenSandbox commit 9099b7e6: preserve Fast Sandbox subject slots",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/commit/9099b7e6",
+      "source": "GitHub / OpenSandbox",
+      "publishedAt": "2026-12-26 08:45 +08:00",
+      "summary": "PR #4157：在接收器重启后保留 Fast Sandbox 的 egress subject 槽位，避免容量满时未带快照的注册挤占在服主体。",
+      "tags": [
+        "OpenSandbox",
+        "Sandbox",
+        "Egress"
+      ]
+    },
+    {
+      "title": "opensandbox-group/OpenSandbox commit 5b50bea5: close H2 connections on disconnect",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/commit/5b50bea5",
+      "source": "GitHub / OpenSandbox",
+      "publishedAt": "2026-12-25 22:57 +08:00",
+      "summary": "PR #4172：正常客户端断开时同步关闭 egress 的 HTTP/2 客户端与上游连接，同日 #4145 使 Go SDK 在就绪鉴权失败时快速失败。",
+      "tags": [
+        "OpenSandbox",
+        "Sandbox",
+        "Egress"
+      ]
+    },
+    {
+      "title": "modal-labs/modal-client commit fba3975a: switch default Streams URL to modal.direct",
+      "url": "https://github.com/modal-labs/modal-client/commit/fba3975a",
+      "source": "GitHub / Modal",
+      "publishedAt": "2026-12-26 05:45 +08:00",
+      "summary": "PR #100794：将默认 Streams 地址切换为 modal.direct；同批 #100796/#100682 修复退出后 append 与 fork 后锁重置及 S3 超时重试。",
+      "tags": [
+        "Modal",
+        "Runtime",
+        "Streams"
+      ]
+    },
+    {
+      "title": "modal-labs/modal-client commit bbf6e240: omit unset input in Workflow.start",
+      "url": "https://github.com/modal-labs/modal-client/commit/bbf6e240",
+      "source": "GitHub / Modal",
+      "publishedAt": "2026-12-25 21:04 +08:00",
+      "summary": "PR #100681：持续演进内部持久工作流客户端，在 Workflow.start 中省略未设置的输入参数；同批 #100680 修复 DictV2 成员判断与锁序列化。",
+      "tags": [
+        "Modal",
+        "Workflow"
+      ]
+    },
+    {
+      "title": "modal-labs/modal-client commit 17da3ee5: expose remaining lease time on QueueV2",
+      "url": "https://github.com/modal-labs/modal-client/commit/17da3ee5",
+      "source": "GitHub / Modal",
+      "publishedAt": "2026-12-25 19:17 +08:00",
+      "summary": "PR #100686：在 QueueV2 消息上暴露剩余租约时间，便于长任务 Worker 续租与幂等调度；#100711 支持服务客户端读取环境认证令牌。",
+      "tags": [
+        "Modal",
+        "Queue",
+        "Worker"
+      ]
+    },
+    {
+      "title": "perplexityai/SPACE commit 50677724: compare node volume list with control plane stamp",
+      "url": "https://github.com/perplexityai/SPACE/commit/50677724",
+      "source": "GitHub / Perplexity SPACE",
+      "publishedAt": "2026-12-26 01:12 +08:00",
+      "summary": "PR #3844：node-mgr 将节点持久卷列表与控制面版本戳（stamp）比对，配套 #3817 调用超时限制、#3837 锁截止时间与 #3832 持久卷属主类型校验。",
+      "tags": [
+        "Perplexity",
+        "SPACE",
+        "Sandbox",
+        "Volume"
+      ]
+    },
+    {
+      "title": "langchain-ai/deepagents commit fef7771d: preserve prompt caching across turns",
+      "url": "https://github.com/langchain-ai/deepagents/commit/fef7771d",
+      "source": "GitHub / LangChain",
+      "publishedAt": "2026-12-26 05:24 +08:00",
+      "summary": "PR #8877：将 Talon 动态时间戳从系统提示词移至用户消息，避免每轮击穿提示词缓存。",
+      "tags": [
+        "LangChain",
+        "deepagents",
+        "Prompt Caching"
+      ]
+    },
+    {
+      "title": "langchain-ai/deepagents commit a37699ea: cap inherited worker output and report remote failures",
+      "url": "https://github.com/langchain-ai/deepagents/commit/a37699ea",
+      "source": "GitHub / LangChain",
+      "publishedAt": "2026-12-25 18:03 +08:00",
+      "summary": "PR #8873：为 Talon 继承模型 Worker 设定输出上限并显式上报远程 Worker 截断回复与异常工具调用；同日 #8872 强制校验 Worker 交接输入可用性。",
+      "tags": [
+        "LangChain",
+        "deepagents",
+        "Multi-Agent"
+      ]
+    },
+    {
+      "title": "pydantic/pydantic-ai commit 30596c69: add agent37 provider to Pax /workspace",
+      "url": "https://github.com/pydantic/pydantic-ai/commit/30596c69",
+      "source": "GitHub / Pydantic AI",
+      "publishedAt": "2026-12-26 10:31 +08:00",
+      "summary": "PR #20321：为 Pax /workspace 新增托管沙箱提供方 agent37（基于 Agent37SandboxBackend）。",
+      "tags": [
+        "Pydantic AI",
+        "Sandbox",
+        "Agent37"
+      ]
+    },
+    {
+      "title": "Devin Desktop Changelog — v3.18.13",
+      "url": "https://docs.devin.ai/desktop/changelog",
+      "source": "Cognition / Devin Docs",
+      "publishedAt": "2026-12-25",
+      "summary": "发布 Devin Desktop v3.18.13（12/25 圣诞补丁）：修复通过 Remote SSH 连接 Windows 主机无法启动 Devin Local 会话的问题，修复回复附件丢失、审查栏越界到其他本地会话及输入法重复字符问题，降低运行期 CPU 占用，并改进标签页隐藏或断连后的聊天重连与流恢复可靠性。",
+      "tags": [
+        "Cognition",
+        "Devin",
+        "Remote SSH",
+        "Desktop"
+      ]
+    },
+    {
+      "title": "Devin CLI Stable Changelog — v3000.18.13",
+      "url": "https://docs.devin.ai/cli/changelog/stable",
+      "source": "Cognition / Devin Docs",
+      "publishedAt": "2026-12-25",
+      "summary": "发布 Devin CLI v3000.18.13：修复 devin --permission-mode <mode> --continue/--resume 未覆盖会话原权限模式的问题。",
+      "tags": [
+        "Cognition",
+        "Devin",
+        "CLI",
+        "Permissions"
+      ]
+    },
+    {
+      "title": "NousResearch/hermes-agent canary.20261225T064627Z-v1.1.1",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261225T064627Z-v1.1.1",
+      "source": "GitHub / Nous Research",
+      "publishedAt": "2026-12-25 15:36 +08:00",
+      "summary": "发布 Hermes Agent canary 构建（macOS arm64、Windows x64/arm64 原生安装与聊天冒烟测试通过）；后续主干提交修复网关上传 BMP 转 PNG 与备份模型回切。",
+      "tags": [
+        "Nous Research",
+        "Hermes Agent",
+        "Gateway"
+      ]
+    },
+    {
+      "title": "ChatCut Agent Plugin 1.12.0 更新日志",
+      "url": "https://chatcut.io/zh/docs/changelog/2026-12-25-agent-plugin-1-12-0-web-viewer-zoom-memory-default-fixes",
+      "source": "ChatCut 官方文档",
+      "publishedAt": "2026-12-25",
+      "summary": "新增 DeepSeek Harness 插件并默认开启跨项目 Agent 记忆；同时将 Claude Code 插件（1.12.0）默认连接方式从云端托管 HTTP MCP 切换为本地桌面端 stdio MCP（云端保留为按需选项）。",
+      "tags": [
+        "ChatCut",
+        "MCP",
+        "Claude Code",
+        "DeepSeek Harness"
+      ]
+    },
+    {
+      "title": "openai/codex rust-v0.181.0-alpha.22 Release",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22",
+      "source": "GitHub / OpenAI",
+      "publishedAt": "2026-12-25 12:29 +08:00",
+      "summary": "正式切出 alpha.22（对比 alpha.21 包含 #70646 限制 Unix rollout 日志与会话索引仅属主可读）。详见 OpenAI 专题页。",
+      "tags": [
+        "OpenAI",
+        "Codex",
+        "Security"
+      ]
+    },
+    {
+      "title": "openai/openai-agents-python commit a5c9c903: defer manual compaction for pending calls",
+      "url": "https://github.com/openai/openai-agents-python/commit/a5c9c903",
+      "source": "GitHub / OpenAI",
+      "publishedAt": "2026-12-26 09:47 +08:00",
+      "summary": "PR #7023：历史中存在未返回输出的函数调用或未响应的托管 MCP 审批请求时推迟手动上下文压缩（即使 force=True）。详见 OpenAI 专题页。",
+      "tags": [
+        "OpenAI",
+        "Agents SDK",
+        "MCP"
+      ]
+    },
+    {
+      "title": "openai/openai-agents-python commit 28adceaf: reject unsafe resume after cancel",
+      "url": "https://github.com/openai/openai-agents-python/commit/28adceaf",
+      "source": "GitHub / OpenAI",
+      "publishedAt": "2026-12-25 15:46 +08:00",
+      "summary": "PR #7020：取消服务端托管函数调用后拒绝不安全的恢复操作；同批 #7021 补全 Responses 用量缺失 token 总计、#7019 校验 Blaxel Drive 挂载。详见 OpenAI 专题页。",
+      "tags": [
+        "OpenAI",
+        "Agents SDK",
+        "Managed Execution"
+      ]
+    },
+    {
+      "title": "openai/openai-agents-js commit db033d90: defer manual compaction for pending calls",
+      "url": "https://github.com/openai/openai-agents-js/commit/db033d90",
+      "source": "GitHub / OpenAI",
+      "publishedAt": "2026-12-26 10:34 +08:00",
+      "summary": "PR #3157：与 Python SDK 对齐，存在未完成调用或待处理托管 MCP 审批时推迟手动压缩。详见 OpenAI 专题页。",
+      "tags": [
+        "OpenAI",
+        "Agents SDK",
+        "MCP"
+      ]
+    },
+    {
+      "title": "openai/openai-agents-js commit 0839d429: protect shared Blaxel Drives during cleanup",
+      "url": "https://github.com/openai/openai-agents-js/commit/0839d429",
+      "source": "GitHub / OpenAI",
+      "publishedAt": "2026-12-26 10:32 +08:00",
+      "summary": "PR #3155：在沙箱挂载清理阶段保护共享 Blaxel Drives；前序 #3152/#3153 提示新 run 前检查工具副作用并过滤 handoff 恢复计时。详见 OpenAI 专题页。",
+      "tags": [
+        "OpenAI",
+        "Agents SDK",
+        "Sandbox"
+      ]
+    },
+    {
+      "title": "bytedance/deer-flow commit 951f8630: share custom agents with OIDC groups",
+      "url": "https://github.com/bytedance/deer-flow/commit/951f8630",
+      "source": "GitHub / ByteDance",
+      "publishedAt": "2026-12-26 00:20 +08:00",
+      "summary": "PR #9705：支持管理员通过 OIDC groups_claim 将自定义 Agent 共享给指定组织用户组；成员可使用各自线程、记忆与凭据运行，但无权修改或删除原 Agent。",
+      "tags": [
+        "ByteDance",
+        "DeerFlow",
+        "Enterprise",
+        "OIDC"
+      ]
+    },
+    {
+      "title": "bytedance/deer-flow commit 40c0d6a4: retry selected missing deployment MCP servers",
+      "url": "https://github.com/bytedance/deer-flow/commit/40c0d6a4",
+      "source": "GitHub / ByteDance",
+      "publishedAt": "2026-12-26 09:07 +08:00",
+      "summary": "PR #9804：仅重试缺失的部署 MCP 服务而不阻塞健康读请求，并在并发读者间共享重试；同批 #9670 修复 reset 取消owner 时唤醒等待者。",
+      "tags": [
+        "ByteDance",
+        "DeerFlow",
+        "MCP"
+      ]
+    },
+    {
+      "title": "bytedance/deer-flow commit 449c46f9: AgentRuns.wait returns after outcome committed",
+      "url": "https://github.com/bytedance/deer-flow/commit/449c46f9",
+      "source": "GitHub / ByteDance",
+      "publishedAt": "2026-12-26 08:58 +08:00",
+      "summary": "PR #9632：确保 AgentRuns.wait() 仅在运行结果落盘提交后返回，兼容 Worker 丢失确认回执时读取已存结果。",
+      "tags": [
+        "ByteDance",
+        "DeerFlow",
+        "Runtime"
+      ]
+    },
+    {
+      "title": "bytedance/deer-flow commit 93c3d29c: align stateless /wait replay reuse",
+      "url": "https://github.com/bytedance/deer-flow/commit/93c3d29c",
+      "source": "GitHub / ByteDance",
+      "publishedAt": "2026-12-26 07:59 +08:00",
+      "summary": "PR #9648：对齐无状态 /wait 接口的重放幂等标记（idempotency_reused）与存储后端响应；同批 #9790 让子智能体在最后一轮优先输出报告避免丢失成果。",
+      "tags": [
+        "ByteDance",
+        "DeerFlow",
+        "Idempotency"
+      ]
+    },
+    {
+      "title": "volcengine/OpenViking commit 4b4cbd7a: point VikingBot widget at studio.openviking.ai",
+      "url": "https://github.com/volcengine/OpenViking/commit/4b4cbd7a",
+      "source": "GitHub / Volcengine (ByteDance)",
+      "publishedAt": "2026-12-26 11:01 +08:00",
+      "summary": "PR #9919：将文档搜索与 VikingBot 组件指向 studio.openviking.ai（注：提交位于 11:00 截止线后 1 分钟，同步收录）。",
+      "tags": [
+        "ByteDance",
+        "Volcengine",
+        "OpenViking",
+        "VikingBot"
+      ]
+    },
+    {
+      "title": "volcengine/OpenViking commit f14cc08e: studio 401 cleanup of rejected local key",
+      "url": "https://github.com/volcengine/OpenViking/commit/f14cc08e",
+      "source": "GitHub / Volcengine (ByteDance)",
+      "publishedAt": "2026-12-26 10:57 +08:00",
+      "summary": "PR #9911：Studio 切换用户收到 401 时仅清理被拒绝的本地用户密钥，保留其余配置与工作台选择。",
+      "tags": [
+        "ByteDance",
+        "Volcengine",
+        "OpenViking",
+        "Studio"
+      ]
+    },
+    {
+      "title": "volcengine/OpenViking commit 69fc7fe4: superagent mailbox health and Weixin channel cards",
+      "url": "https://github.com/volcengine/OpenViking/commit/69fc7fe4",
+      "source": "GitHub / Volcengine (ByteDance)",
+      "publishedAt": "2026-12-26 01:09 +08:00",
+      "summary": "PR #9901：按邮箱维度上报 SuperAgent 控制台健康度与收件统计，区分邮件与微信渠道卡片；同批 #9902 修复 Windows 重启残留黑窗。",
+      "tags": [
+        "ByteDance",
+        "Volcengine",
+        "OpenViking",
+        "SuperAgent"
+      ]
+    },
+    {
+      "title": "volcengine/OpenViking commit adbda7e9: account-level directory expiry cleanup",
+      "url": "https://github.com/volcengine/OpenViking/commit/adbda7e9",
+      "source": "GitHub / Volcengine (ByteDance)",
+      "publishedAt": "2026-12-25 17:27 +08:00",
+      "summary": "PR #9870：支持账号管理员按 scope=\"account\" 分页遍历非 GLOBAL 活跃成员执行目录过期清理并汇总。",
+      "tags": [
+        "ByteDance",
+        "Volcengine",
+        "OpenViking",
+        "Multi-Tenant"
+      ]
+    },
+    {
+      "title": "volcengine/OpenViking commit 2c492899: compile taxonomy via Skill okf_config",
+      "url": "https://github.com/volcengine/OpenViking/commit/2c492899",
+      "source": "GitHub / Volcengine (ByteDance)",
+      "publishedAt": "2026-12-25 19:08 +08:00",
+      "summary": "PR #9850：允许 Skill 通过 compile.okf_config 描述 Wiki 目录结构，由 Worker 为页面标注类型并按目录组织索引。",
+      "tags": [
+        "ByteDance",
+        "Volcengine",
+        "OpenViking",
+        "Skills"
+      ]
+    },
+    {
+      "title": "QwenLM/qwen-code commit 461bbfdc: Support Personal Worker mode in local Managed Agent",
+      "url": "https://github.com/QwenLM/qwen-code/commit/461bbfdc",
+      "source": "GitHub / Alibaba Qwen",
+      "publishedAt": "2026-12-26 10:29 +08:00",
+      "summary": "PR #22468：本地 Managed Agent 新增 Personal Worker 模式，可在不放弃本地会话的情况下通过 Web Shell 签发一次性注册令牌配对可信 Gateway、显式授权项目目录并启停远程节点 Worker。",
+      "tags": [
+        "Alibaba",
+        "Qwen",
+        "Managed Agent",
+        "Personal Worker"
+      ]
+    },
+    {
+      "title": "QwenLM/qwen-code commit f6a028ed: unify managed-local per-request telemetry via OpenTelemetry",
+      "url": "https://github.com/QwenLM/qwen-code/commit/f6a028ed",
+      "source": "GitHub / Alibaba Qwen",
+      "publishedAt": "2026-12-26 10:30 +08:00",
+      "summary": "PR #21874：无需改动 Java 服务端/OpenAPI/数据库，将托管本地模式逐请求可观测性统一收敛至 OpenTelemetry spans（含执行 ID、请求来源、流生成时长与首字延迟）。",
+      "tags": [
+        "Alibaba",
+        "Qwen",
+        "Managed Agent",
+        "OpenTelemetry"
+      ]
+    },
+    {
+      "title": "QwenLM/qwen-code commit 422bf5f8: revert Swarm runtime for re-evaluation",
+      "url": "https://github.com/QwenLM/qwen-code/commit/422bf5f8",
+      "source": "GitHub / Alibaba Qwen",
+      "publishedAt": "2026-12-26 10:45 +08:00",
+      "summary": "PR #22532：回滚此前的 Swarm 运行时与实验开关（#22469），宣布暂停 Swarm 方向以便重新评估。",
+      "tags": [
+        "Alibaba",
+        "Qwen",
+        "Swarm"
+      ]
+    },
+    {
+      "title": "QwenLM/qwen-code bun-aot-preview-v0.31.1 Release",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.31.1",
+      "source": "GitHub / Alibaba Qwen",
+      "publishedAt": "2026-12-26 00:06 +08:00",
+      "summary": "发布三平台 Bun AOT 预览包（新增 Linux arm64 glibc 默认 16-worker serve 及签章公证 macOS arm64），内置 qwen update 与守护进程自更新。",
+      "tags": [
+        "Alibaba",
+        "Qwen",
+        "Serve",
+        "Daemon"
+      ]
+    },
+    {
+      "title": "Qoder IDE 更新日志 — 1.46.0",
+      "url": "https://changelog.qoder.com/zh/ide",
+      "source": "Alibaba / Qoder",
+      "publishedAt": "2026-12-25",
+      "summary": "发布 Qoder IDE 1.46.0：远端连接中断后自动拦截审阅操作与 AI 写入防误改，并修复 Windows .code-workspace 会话从手机端续聊时误报项目未打开的问题。",
+      "tags": [
+        "Alibaba",
+        "Qoder",
+        "Remote Control"
+      ]
+    },
+    {
+      "title": "易方达基金入驻千问办公，拓展AI投资陪伴服务新场景",
+      "url": "https://static.weeklyonstock.com/26/1225/wbf143716.html",
+      "source": "证券市场周刊",
+      "publishedAt": "2026-12-25 14:31 +08:00",
+      "summary": "报道易方达基金于 12 月 14 日首批入驻千问办公桌面端，上线「指数画像」与 AI 专家「指数投资陪伴官」；同时披露其跨平台布局——WorkBuddy 与豆包工作调用技能处理具体任务，千问 App 以智能体服务。",
+      "tags": [
+        "Alibaba",
+        "千问办公",
+        "WorkBuddy",
+        "豆包工作",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "earendil-works/pi v1.12.0 Release",
+      "url": "https://github.com/earendil-works/pi/releases/tag/v1.12.0",
+      "source": "GitHub / Pi Coding Agent",
+      "publishedAt": "2026-12-26 02:51 +08:00",
+      "summary": "开源边界核查：v1.12.0 修复 semver ReDoS（GHSA-rfgr-cjwv-66j6）及 bash 超时计时，并调整 Radius MCP 描述；同期主干 pi-roam README 明确其为「运行在你自己机器上的个人服务器」。无厂商托管证据，归开源专题页。",
+      "tags": [
+        "Open Source Boundary",
+        "Pi",
+        "pi-roam"
+      ]
+    },
+    {
+      "title": "MoonshotAI/kimi-code kimi-code-desktop@1.9.0-canary.20261225211823-be117e0",
+      "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261225211823-be117e0",
+      "source": "GitHub / MoonshotAI",
+      "publishedAt": "2026-12-26 05:49 +08:00",
+      "summary": "开源边界核查：继续发桌面端 canary，主干 #7217（9cc07605）新增私有 Node.js 插件后端、动态模型提供方与统一 UI 扩展运行时；无厂商托管云执行证据，详见开源专题页。",
+      "tags": [
+        "Open Source Boundary",
+        "Kimi Code",
+        "MoonshotAI"
+      ]
+    },
+    {
+      "title": "anomalyco/opencode commit e8252515: fix WebSocket pool hangs in ai-rs",
+      "url": "https://github.com/anomalyco/opencode/commit/e8252515",
+      "source": "GitHub / OpenCode",
+      "publishedAt": "2026-12-26 07:05 +08:00",
+      "summary": "开源边界核查：修复 ai-rs WebSocket 连接池挂起、空闲超时与 fallback 竞态（#76261）；无厂商托管云执行证据，详见开源专题页。",
+      "tags": [
+        "Open Source Boundary",
+        "OpenCode"
+      ]
+    },
+    {
+      "title": "The Daily Bot (Dec 25): Grok Bot Hebrew exit & single-user reports",
+      "url": "https://buttondown.com/nyfe/archive/the-daily-bot-dec-25-leave-grok-bots-full-computer/",
+      "source": "The Daily Bot (Buttondown)",
+      "publishedAt": "2026-12-25",
+      "summary": "未证实传闻与社区摘录：转引 1 名用户报告称 Grok Bot 后台任务陷入数小时重试循环（耗费周额度 68%）及 1 名用户称 X 连接器无法发带图帖（均无官方人员回复）；另汇总员工在论坛确认的希伯来语 Windows 全屏退出快捷键与桌面端 1.15.1 更新源状态。",
+      "tags": [
+        "未证实传闻",
+        "Grok Bot",
+        "xAI"
+      ]
+    },
+    {
+      "title": "Amazon weighs OpenAI, Meta agent tie-ins, wary of Meta terms",
+      "url": "https://aiweekly.co/alerts/amazon-weighs-openai-meta-agent-tie-ins-wary-of-meta-terms",
+      "source": "AI Weekly（转引 FT）",
+      "publishedAt": "2026-12-26 00:56 +08:00",
+      "summary": "未证实商业谈判：转引 Financial Times 报道称亚马逊正与 OpenAI 和 Meta 就第三方购物 Agent 接入谈判，但在数据共享与交易抽成上对 Meta Muse 存疑，且需双方 CEO 拍板，尚无签署协议。",
+      "tags": [
+        "未证实传闻",
+        "Amazon",
+        "OpenAI",
+        "Meta",
+        "Commerce Agent"
+      ]
+    },
+    {
+      "title": "Amazon reportedly weighs access for OpenAI and Meta agents",
+      "url": "https://emergent.sh/news/amazon-reportedly-weighs-access-openai-meta-agents",
+      "source": "Emergent（转引 FT / AI Weekly）",
+      "publishedAt": "2026-12-25 23:08",
+      "summary": "交叉转引 FT 报道，对比 Instinct（仅导流推荐、结账留站内）与 Meta Muse 谈判分歧，注明无确认时间表或条款。",
+      "tags": [
+        "未证实传闻",
+        "Amazon",
+        "Meta",
+        "OpenAI"
+      ]
+    },
+    {
+      "title": "Musk Says Grok 4.8 Ships Next Week, Grok 4.9 in January",
+      "url": "https://emergent.sh/news/grok-4-8-release-timeline-musk",
+      "source": "Emergent（转引 X / TeslaNorth / Digg Tech）",
+      "publishedAt": "2026-12-26 02:32",
+      "summary": "未证实时间表 / MaaS 邻近：马斯克发帖称 Grok 4.8 测试版将于圣诞后上线（曾提及先向 Grok Bot 小范围推送），xAI/SpaceXSI 官方尚未发布说明、定价或灰度计划。",
+      "tags": [
+        "未证实传闻",
+        "xAI",
+        "Grok",
+        "邻近信号"
+      ]
+    },
+    {
+      "title": "财新 GPT 周报：腾讯混元发布并开源 Hy4.1 flash（引入 WorkBuddy Harness 做 RL）",
+      "url": "https://companies.caixin.com/2026-12-25/102519013.html",
+      "source": "财新网",
+      "publishedAt": "2026-12-25 17:03 +08:00",
+      "summary": "邻近信号：12 月 24 日腾讯混元开源 Hy4.1 flash，明确将 WorkBuddy Harness 引入强化学习后训练以提升 PPT/Word/表格办公与 Computer Use 能力，体现 MaaS 与 AaaS Harness 闭环协同。",
+      "tags": [
+        "邻近信号",
+        "Tencent",
+        "WorkBuddy",
+        "Hy4.1 flash"
+      ]
+    },
+    {
+      "title": "Tencent Hy4.1 Flash Opens Weights: 220B, 12B Active, 1M Context",
+      "url": "https://www.orcarouter.ai/blog/tencent-hy4-1-flash-open-weights",
+      "source": "OrcaRouter",
+      "publishedAt": "2026-12-24",
+      "summary": "邻近信号交叉核验：Hy4.1 flash 于 12/21 先开 WorkBuddy 白名单内测、12/24 公开 220B（12B 激活）权重，厂商自报 OSWorld 2.1 74.9%（+6.8pt），TokenHub 尚未挂出正式模型 ID 价目行。",
+      "tags": [
+        "邻近信号",
+        "Tencent",
+        "WorkBuddy",
+        "MaaS"
+      ]
+    },
+    {
+      "title": "Tencent restructures pioneering AI research lab Youtu",
+      "url": "https://technode.com/2026/12/26/tencent-restructures-pioneering-ai-research-lab-youtu-to-bring-research-closer-to-products/",
+      "source": "TechNode（援引新浪科技）",
+      "publishedAt": "2026-12-26",
+      "summary": "邻近组织信号：腾讯确认重组优图实验室并并入 CSIG 等现有业务线，以提升大模型时代研发效率与商业落地贴合度。",
+      "tags": [
+        "邻近信号",
+        "Tencent",
+        "Organization"
+      ]
+    },
+    {
+      "title": "字节大模型原负责人吴永辉据报将离职返回硅谷",
+      "url": "https://www.zaobao.com.sg/news/china/story20261225-10204999",
+      "source": "联合早报（综合澎湃/第一财经）",
+      "publishedAt": "2026-12-25 15:07 +08:00",
+      "summary": "邻近组织信号：据多家媒体援引知情人士，字节 Seed 基础研究负责人吴永辉因个人与家庭原因即将离职（月初 CEO 梁汝波已兼任 Seed Model 负责人），字节尚未公开回应。",
+      "tags": [
+        "邻近信号",
+        "ByteDance",
+        "Seed",
+        "Organization"
+      ]
+    },
+    {
+      "title": "DeepSeek opens image search API to developers at the same price as text search",
+      "url": "https://technode.com/2026/12/26/deepseek-opens-image-search-api-to-developers-at-the-same-price-as-text-search/",
+      "source": "TechNode",
+      "publishedAt": "2026-12-26",
+      "summary": "邻近工具 API 信号：DeepSeek Search API 新增文搜图/图搜图/局部框选搜图能力，单次最多返回 50 条图文结果，价格与文本搜索一致。",
+      "tags": [
+        "邻近信号",
+        "DeepSeek",
+        "Search API"
+      ]
+    },
+    {
+      "title": "DeepSeek API Docs（Search API 图像搜索上线横幅核实）",
+      "url": "https://api-docs.deepseek.com/",
+      "source": "DeepSeek 官方文档",
+      "publishedAt": "",
+      "summary": "邻近信号官方核验：首页横幅确认 Search API 已支持以文搜图与以图搜图；未见官方公告页面发布时间。",
+      "tags": [
+        "邻近信号",
+        "DeepSeek",
+        "Search API"
+      ]
+    },
+    {
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses? (arXiv:2612.41450)",
+      "url": "https://arxiv.org/abs/2612.41450",
+      "source": "arXiv",
+      "publishedAt": "2026-12-24 18:59 UTC",
+      "summary": "邻近研究信号：固定模型权重、让 7 款前沿模型在 5 轮递归中自行改写 Pi harness 的 18 个模块，全部取得留出集正收益（+0.55 至 +8.33 pp，Claude Opus 5 最高），同时发现跨领域迁移高度不对称与训练过拟合风险。",
+      "tags": [
+        "邻近信号",
+        "RSIBench",
+        "Harness Engineering",
+        "Research"
+      ]
+    },
+    {
+      "title": "How Language Reshapes Work Across LLM Agent Handoffs (arXiv:2612.40097v1)",
+      "url": "https://arxiv.org/html/2612.40097v1",
+      "source": "arXiv",
+      "publishedAt": "2026-12-25",
+      "summary": "邻近研究信号：深圳大学团队在 360 任务 1,440 次交接中测得自然语言转交导致 29.0% 决策翻转（即使全主题可召回仍翻转 32.7%）；结构化 JGHP 协议在受限任务提高 18.8pp 联合准确率，但在已放行任务中可能反而降低准确率。",
+      "tags": [
+        "邻近信号",
+        "Multi-Agent",
+        "Handoff",
+        "Research"
+      ]
+    },
+    {
+      "title": "AI agents finish back-office work first. The record line is why",
+      "url": "https://benchlm.ai/blog/posts/ai-agents-for-business",
+      "source": "BenchLM",
+      "publishedAt": "2026-12-25",
+      "summary": "邻近商业分析：拆解 Zapier AutomationBench 1.5.3 数据指出最强模型后台（HR/财务/运营）pass^5 达 81.5%、前台（销售/营销/客服）仅 51.4%；同等 45% 完成率下不同模型单任务成本跨越 $0.77–$5.27（约 7 倍）。",
+      "tags": [
+        "邻近信号",
+        "Benchmark",
+        "Enterprise",
+        "Pricing"
+      ]
+    },
+    {
+      "title": "Factory News — Factory Acquires Composite (2026-12-23)",
+      "url": "https://factory.com/news",
+      "source": "Factory",
+      "publishedAt": "2026-12-23",
+      "summary": "观察池补录（昨日漏检）：Factory 宣布收购浏览器自动化与 Computer Use 创业公司 Composite，将 Droid Agent 从代码仓库扩展至整机应用操作。",
+      "tags": [
+        "观察池",
+        "Factory",
+        "M&A",
+        "Computer Use"
+      ]
+    },
+    {
+      "title": "Factory buys browser-agent startup Composite to take Droids beyond code",
+      "url": "https://mlq.ai/news/factory-buys-browser-agent-startup-composite-to-take-droids-beyond-code/",
+      "source": "MLQ.ai",
+      "publishedAt": "2026-12-24",
+      "summary": "观察池交叉核验：Composite 此前获 NFDG 领投 560 万美元种子轮，未披露交易条款与集成上线时间表。",
+      "tags": [
+        "观察池",
+        "Factory",
+        "M&A"
+      ]
+    },
+    {
+      "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+      "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+      "source": "Google Developers Blog",
+      "publishedAt": "2026-12-22",
+      "summary": "观察池补录（12/25 登 Hacker News 首页热议）：介绍 Google 用 ADK + Gemini 4 Hydrogen + Remote MCP + 双层 IAM 构建企业供应链 Agent 平台，将语义契约暴露给运维助手与 IDE 编码 Agent。",
+      "tags": [
+        "观察池",
+        "Google",
+        "ADK",
+        "MCP",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "google/agentmesh Security Advisory GHSA-g2j8-hmvc-5r3x",
+      "url": "https://github.com/google/agentmesh/security/advisories/GHSA-g2j8-hmvc-5r3x",
+      "source": "GitHub / Google Agent Mesh",
+      "publishedAt": "2026-11-27",
+      "summary": "观察池安全关联（12/23 对应 CVE-2026-158230 正式公布）：POST /sts/token 在读取 egress 策略出错时跳过 served_by 与 audience 校验（fail-open），影响 v0.1.0-rc.9 至 <v0.3.0，须升至 v0.3.0+。",
+      "tags": [
+        "观察池",
+        "Google",
+        "Agent Mesh",
+        "Security"
+      ]
+    },
+    {
+      "title": "Agent Mesh 脆弱性 CVE-2026-158230——影響版と今やること",
+      "url": "https://crystal-method.com/ja/news/agent-mesh-cve-2026-158230/",
+      "source": "Crystal Method",
+      "publishedAt": "2026-12-26",
+      "summary": "观察池核验：确认 Google 于 2026-12-23 公布 Agent Mesh CVE-2026-158230（CVSS 4.0 7.6 High，CWE-636），截至 12/26 未列入 CISA KEV。",
+      "tags": [
+        "观察池",
+        "Google",
+        "Agent Mesh",
+        "CVE"
+      ]
+    },
+    {
+      "title": "ContextForgeで他チームのA2A改変｜IBMがCVE11件公表",
+      "url": "https://debono.co.jp/media/ibm-contextforge-mcp-gateway-dec-cves/",
+      "source": "debono（汇总 IBM 公告与 NVD）",
+      "publishedAt": "2026-12-24",
+      "summary": "观察池补录（补齐昨日仅列 3 项的缺口）：IBM 于 UTC 12/23 20:19–21:18（北京时间 12/24 04:19–05:18）集中公布 ContextForge MCP Gateway 11 项 CVE（10 项 High，最高 CVE-2026-127068 CVSS 8.5），涉及跨团队/租户 A2A 与凭据越权，均在 v1.1.3+（最新 v1.1.4）修复。",
+      "tags": [
+        "观察池",
+        "IBM",
+        "ContextForge",
+        "MCP",
+        "A2A",
+        "Security"
+      ]
+    },
+    {
+      "title": "SpaceXSI / Grok Agent SDK Changelog (0.8.6 / 0.8.7)",
+      "url": "https://docs.grok.com/build/agents-window/agent-sdk/changelog",
+      "source": "xAI / SpaceXSI Docs",
+      "publishedAt": "2026-12-22",
+      "summary": "观察池补录（纠正昨日停在 0.8.3 的漏检）：0.8.6/0.8.7（12/22）上线 Grok Build 托管 Stop 按钮、个人级 MCP Connect 卡、屏蔽第三方 MCP 伪造官方域名 OAuth 登录页、修复 Slack 文件令牌泄露与 OAuth 回调 XSS，并支持云 Agent 追问动态跟随配置模型与 fallback。",
+      "tags": [
+        "观察池",
+        "xAI",
+        "SpaceXSI",
+        "Agent SDK",
+        "Grok Build"
+      ]
+    },
+    {
+      "title": "百度搭子已覆盖70多个行业场景，发布国内首个企业级主动服务助理“小搭”",
+      "url": "https://www.jfdaily.com/news/detail?id=1235617",
+      "source": "上观新闻 / 新民晚报",
+      "publishedAt": "2026-12-24 17:57 +08:00",
+      "summary": "观察池核实（纠正部分外媒误标 12/25）：百度搭子于 12 月 23 日上海大会发布主动服务助理「小搭」（PC 内测）及搭子×秒哒联合版，覆盖 70+ 场景与 7,000 余家企业。",
+      "tags": [
+        "观察池",
+        "Baidu",
+        "百度搭子",
+        "小搭"
+      ]
+    },
+    {
+      "title": "Baidu unveils proactive AI assistant as its enterprise agent platform reaches 7,000 companies",
+      "url": "https://technode.com/2026/12/25/baidu-unveils-proactive-ai-assistant-as-its-enterprise-agent-platform-reaches-7000-companies/",
+      "source": "TechNode",
+      "publishedAt": "2026-12-25",
+      "summary": "观察池补充数据：确认大会举办于周三（12/23），并补充千帆平台外部客户模型调用量一年增长 30 倍、云沙箱使用量增长超 130 倍，2027 年计划培训超 1 万名 FDE。",
+      "tags": [
+        "观察池",
+        "Baidu",
+        "千帆",
+        "Cloud Sandbox"
+      ]
+    },
+    {
+      "title": "ChatGPT & Codex changelog — Codex CLI 0.180.0",
+      "url": "https://learn.chatgpt.com/docs/changelog",
+      "source": "OpenAI / ChatGPT Learn",
+      "publishedAt": "2026-12-23",
+      "summary": "观察池补录：Codex CLI 0.180.0（12/23）支持长时 MCP 任务进度展示、修复 Cloud 线程重连防重发与 Linux 沙箱 symlink/bind-mount 权限隔离，以及默认启用 workspace-write 自动审批。详见 OpenAI 专题页。",
+      "tags": [
+        "观察池",
+        "OpenAI",
+        "Codex",
+        "MCP"
+      ]
+    }
+  ]
+}
