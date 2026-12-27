@@ -16,11 +16,13 @@ Use one local-project task to refresh five topics every three hours, accumulate 
 在当前 daily-news 仓库执行每 3 小时一次的当天累积新闻更新。使用 Asia/Shanghai 时区计算运行日期 YYYY-MM-DD、当前时间和每个主题的采集窗口。当天维护 5 篇主题页，并由发布器自动生成 1 篇独立的每日精选文章，共 6 篇；不为每轮运行新增页面，跨日后创建新日期目录，历史日期不再改写。
 
 开始前：
-1. 阅读 AGENTS.md、data/daily/README.md、automation/topics/README.md，以及 automation/topics/ 下 01 到 05 的全部主题规范。
+1. 阅读 AGENTS.md、data/daily/README.md、automation/sources.md、automation/topics/README.md，以及 automation/topics/ 下 01 到 05 的全部主题规范。
 2. 确认当前分支为 main，工作区干净，没有未提交或未跟踪的用户文件。
 3. 执行 git pull --ff-only origin main。若存在本地改动、分支分叉或同步失败，立即停止；不得覆盖、删除或清理用户修改。
 
-并行采集 01 到 05 五个主题（按可用并发槽分批并行），最后由主任务统一合并、校验和提交。每个主题优先打开原始来源、核实发布时间和关键事实；日期或原文暂时无法确认的相关候选不得直接丢弃，应进入“日期未确认”或“观察池”并标明限制。禁止编造产品、版本、日期、指标、互动量、引文或趋势。
+每轮独立执行 X 和 Y Combinator 两路采集，按 automation/sources.md 分别检索 X 公开原帖（配合 yarn news:scan x）和 Launch YC、YC Blog（yarn news:scan yc）。两路分别返回候选、核实结果和访问限制。X 不能只用 Claude、OpenAI 的口碑抽样代替，YC 不能只查 Hacker News。某个入口受限时按规范补查，继续其余采集。
+
+并行采集 01 到 05 五个主题（按可用并发槽分批并行），每个主题写入前先合并两路采集的相关结果、标明出处并按事件去重，最后由主任务统一校验和提交。每个主题优先打开原始来源、核实发布时间和关键事实；日期或原文暂时无法确认的相关候选不得直接丢弃，应进入“日期未确认”或“观察池”并标明限制。禁止编造产品、版本、日期、指标、互动量、引文或趋势。
 
 每轮必须显式检查 xAI/Grok 与 Cognition Devin，不得只依赖顺带发现：04 行业主题检查 Grok 模型、API、DeepSearch、语音、编码、工具调用和 Agent 官方动态；05 AaaS 主题检查 Devin 的托管异步执行、环境、并发、定价、企业接入与集成，同时检查 Grok 是否出现符合 AaaS 定义的托管 Agent、异步任务、工具或远程执行能力。普通 Grok 模型/API 更新只进入行业主题，不得误写成 AaaS。两项检查均写入对应 `scan.checkedSources`；无动态时不硬凑条目。
 
@@ -56,7 +58,7 @@ Today 首页会像 weblog 一样显示当天五条紧凑精选：每个主题取
 
 构建会为每个日期生成 `/daily/YYYY-MM-DD` 精选展示页，内容与当天 Today 五条精选一致；发布器同时生成第六篇正式 Markdown 文章 `dailyNews_YYYY-MM-DD_daily-edition.md`。两者都由五份主题 JSON 派生，不新增第六份 JSON；Today 日期标题和 Highlights 日期均链接到精选展示页。
 
-五个主题检查完后，先运行 `git status --porcelain -- data/daily/YYYY-MM-DD`。如果当天五份 JSON 均已存在且没有实质变化，停止后续发布，不运行 publish/build，不创建空提交；最终明确报告“本轮无实质更新”。
+五个主题检查完后，先运行 `git status --porcelain -- data/daily/YYYY-MM-DD`。如果当天五份 JSON 均已存在且没有实质变化，停止后续发布，不运行 publish/build，不创建空提交；最终明确报告“本轮无实质更新”。无论是否发布，分别报告 X 和 YC 的候选数、去重后收录数、归入专题及访问限制。
 
 五份数据完成后执行：
 yarn news:publish YYYY-MM-DD

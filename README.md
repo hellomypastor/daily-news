@@ -7,6 +7,7 @@
 ```text
 Codex Scheduled Task（每 3 小时）
   ├─ 研究 5 个主题
+  ├─ 分别搜集 X 原帖和 Y Combinator 新品及博客，核实并按事件去重
   ├─ 合并更新 5 个 data/daily/YYYY-MM-DD/*.json
   ├─ 生成 5 个 src/content/blog/*.md
   ├─ 校验并构建
@@ -43,7 +44,7 @@ yarn build
 
 ## Scheduled Task
 
-可直接粘贴的任务提示词见 [Codex Scheduled Task 配置](docs/scheduled-task.md)，五个主题的详细规范保存在 [`automation/topics`](automation/topics/README.md)。
+可直接粘贴的任务提示词见 [Codex Scheduled Task 配置](docs/scheduled-task.md)。每轮按[独立来源采集规范](automation/sources.md)单独搜集 X 和 Y Combinator，核实后归入[五个专题](automation/topics/README.md)。可用 `yarn news:scan x` 和 `yarn news:scan yc` 预览候选，命令只读，不会发布。
 
 根据 OpenAI 官方说明，本地项目 Scheduled Task 依赖电脑开机且桌面应用运行。项目使用本地项目模式，以便五个主题在同一次运行中统一提交；任务执行前应避免在此 checkout 留下未提交改动。
 
