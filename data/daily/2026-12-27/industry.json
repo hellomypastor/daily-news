@@ -1,0 +1,637 @@
+{
+  "slug": "ai-industry",
+  "title": "主流 AI / Agent 厂商技术动态日报",
+  "description": "主流 AI 厂商、研究机构、Agent 平台和技术播客的最新动态。",
+  "tags": [
+    "AI",
+    "Agent",
+    "Industry",
+    "Research"
+  ],
+  "order": 40,
+  "updatedAt": "2026-12-27T12:41:30+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/c0226aaa1ef50498e4696596f4e673d11dfb1243c87056223235b31962ba8405/google-deepmind/gbench/releases/tag/v0.8.0",
+    "alt": "google-deepmind/gbench v0.8.0 GitHub Release 社交预览图",
+    "sourceUrl": "https://github.com/google-deepmind/gbench/releases/tag/v0.8.0",
+    "caption": "图片来源：GitHub Release（google-deepmind/gbench v0.8.0，2026-12-27）"
+  },
+  "scan": {
+    "checkedSources": [
+      "xAI / SpaceXSI / Grok（必查）: grok.com/news (12-22, 无新增), spacexsi.com/news (无新增), docs.grok.com/developers/release-notes (12-14, 无新增), models (12-07 grok-4.7, 无新增), bot/changelog (12-20, 无新增), github.com/orgs/xai-org (无新增)",
+      "X 独立采集汇总: yarn news:scan x（Techmeme 16 组讨论）+ yarn news:scan x <链接>（publish.twitter.com/oembed 直核 14 条原帖）+ 公开搜索补查（去重相关事件 14 条）",
+      "Launch YC 独立采集汇总: yarn news:scan yc 直读 ycombinator.com/launches JSON（20 条，最新 createdAt 2026-12-23T23:57:31Z，窗口内 0 条新首发；出站仓库核实 HarnessRouter/RealtimeHarness v0.4.22）",
+      "YC Blog 独立采集汇总: yarn news:scan yc 直读 ycombinator.com/blog/feed RSS（15 篇，最新 2026-12-16T17:29:00Z Top Companies 2026，窗口内 0 篇新文）",
+      "主流厂商与 GitHub 组织: Anthropic, OpenAI, Google DeepMind (gbench v0.8.0), Meta AI (LinearSpec), Microsoft, Mistral, Cohere (TNG v2.1.0), Qwen/Alibaba (qwen-code v0.32.0), ByteDance/Seed, Baidu, Tencent Hunyuan (HyDeNovo-1.0/UniRL/Hy4.1 flash), DeepSeek (dsh-v0.4.0-rc.1), Zhipu/GLM, Moonshot/Kimi (canary), StepFun, MiniMax, Ant Group/InclusionAI (Ling-3.3-flash/AReno v0.13.0), NVIDIA, Hugging Face, LangChain, LlamaIndex",
+      "播客: Latent Space (Goodfire CTO 12-26, Greptile 12-24), Big Technology (12-25), Dwarkesh (12-22 无新增), No Priors (12-22 无新增), Cognitive Revolution (12-18 无新增), a16z Show (12-16 无新增)",
+      "权威与安全媒体: 国家数据局/新华社, IT之家, 澎湃新闻, MLQ.ai, TechCrunch, PubMed (PMID 43239884), StepSecurity, Rescana, NII/LLMC, AI Weekly, explainx.ai, XERJ + opengraph.githubassets.com HTTP 200 校验"
+    ],
+    "failedSources": [
+      "X 站内最新时间线搜索：未登录态无法穷举全量实时推文（site:x.com 未索引），已通过 yarn news:scan x（Techmeme + oEmbed）与二级报道补查",
+      "https://support.google.com/gemini/answer/18560919?hl=en：browse 受阻（经 MLQ.ai 交叉核对）",
+      "https://www.science.org/doi/10.1126/science.ael6556：付费墙（已由 PubMed PMID 43239884、作者 X 帖 @tmatthewkim 与 TechCrunch 核实）",
+      "财新网部分正文付费墙（吴永辉离职已由澎湃新闻核对）"
+    ],
+    "candidateCount": 61,
+    "secondPass": false
+  },
+  "content": "## 今日概览\n\n主窗口：`2026-12-26 11:00` – `2026-12-27 11:00 +08:00`（UTC `2026-12-26T03:00:00Z` – `2026-12-27T03:00:00Z`）。海外圣诞周末发布整体放缓，但开源工作台、中国 Token 调用数据、生态授权协议博弈、科学模型与安全事件仍密集落地。\n\n> **独立渠道必查摘要**：**xAI / SpaceXSI / Grok** 官方新闻、模型、API changelog 及 `xai-org` GitHub 在本窗口及近三日均 **无新增** 官方发布（仅在观察池保留 FSD 语音实测与边界前 X 帖）。**X 渠道**已运行 `yarn news:scan x`（提取 Techmeme 16 组讨论并通过官方 oEmbed 核实 `@tmatthewkim`、`@Mr_Salio`、`@GergelyOrosz`、`@elonmusk` 等 14 条原帖）并合并公开搜索线索。**Launch YC**（`yarn news:scan yc` 直读 JSON 20 条，最新 `2026-12-23T23:57:31Z`）24h 内 **0 条新首发**，出站仓库 `HarnessRouter/RealtimeHarness` 发布窗口内 `v0.4.22`；**YC Blog**（`yarn news:scan yc` 直读 `/blog/feed` RSS 15 篇，最新 `2026-12-16`）24h 内 **0 篇新文**。\n\n## 重点动态（近 24 小时）\n\n| 厂商/机构 | 标题 | 类型 | 日期/状态 | 摘要 | 意义/影响 | 来源链接 |\n| --- | --- | --- | --- | --- | --- | --- |\n| DeepSeek | `dsh-v0.4.0-rc.1` 发布（详见开源专题页） | 版本发布 | 2026-12-27 00:14 +08:00 | 新增全文搜索、辅助模型分层、多目录工作区、Windows ARM64 与 Kimi Code/ZCode/Antigravity MCP 导入。 | DSH 迈向跨厂商 Agent 工作台（详见开源专题页）。 | https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1 |\n| Ant Group / InclusionAI | `Ling-3.3-flash` 官方技术博客 | 技术博客 | 2026-12-26 | 披露 7×KDA+1×CSA 混合架构、8×H20-3E 20K–1M >250 tok/s 及平头哥真武芯片生产部署。 | 补齐架构与国产芯片工程细节。 | https://developer.ant-ling.com/en/blogs/ling-3.3-flash |\n| 国家数据局 / 新华社 | 日均 Token 调用量超 1200 万亿 | 产业数据 | 2026-12-26 | 截至 2026 年 11 月底较 6 月（500 万亿）再翻倍有余。 | 量化中国推理与 Agent 工作负载斜率。 | https://www.nda.gov.cn/sjj/swdt/mtsy/1226/20261226205432829562291_pc.html |\n| 蚂蚁 / StartLux / 声湃（涉 Anthropic） | MITNC-1.0 反制报道（详见 Claude 专题页） | 生态协议 | 2026-12-26 | 声湃限流，蚂蚁 RefineICL-2 与 StartLux-Prism v1.1 引入 MITNC-1.0 排除条款。 | 授权协议演变为双向对等反制工具（详见 Claude 专题页）。 | https://www.ithome.com/1/047/928.htm |\n| StartLux | MLQ.ai 核查 StartLux 条款 | 核查报道 | 2026-12-26 22:44 | 厘清 Prism 仅锁定 MITNC-1.0 第 2 条，而非全行业封禁（详见 Claude 专题页）。 | 纠正泛化表述，明确代码/权重边界。 | https://mlq.ai/news/shanghais-startlux-bars-anthropic-from-its-ai-inference-code/ |\n| Tencent Hunyuan | `HyDeNovo-1.0` 权重与报告 | 科学模型 | 2026-12-26 13:19 | Hyra 科研 Agent 团队发布生物分子设计模型（界面计算通过率 32.0% vs 19.3%）。 | “自主科研 Agent→可复用基座”闭环落地。 | https://github.com/Tencent-Hunyuan/Hyra-results/releases/tag/hydenovo-weights |\n| Google DeepMind | `gbench v0.8.0` | 工具发布 | 2026-12-27 00:29 | 新增 bbeh、facts_grounding v2、perception_test、truthfulqa_mc、精确 McNemar 对比与 MLflow。 | 补强开放权重评测基础设施。 | https://github.com/google-deepmind/gbench/releases/tag/v0.8.0 |\n| TechCrunch / WSJ | 朝鲜 FaceStealer 滥用主流模型 | 安全事件 | 2026-12-27 05:30 | 超 4 亿美元加密窃案中使用 ChatGPT、Claude、Gemini 与 Grok（详见 Claude 专题页、OpenAI 专题页）。 | 国家级攻击团伙通用化接入商业模型。 | https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/ |\n| 哈佛 / 威尔康奈尔（*Science*） | 13 款模型在患者反驳下 83% 退让 | 论文/安全 | 2026-12-26 报道 | [PubMed 一手索引](https://pubmed.ncbi.nlm.nih.gov/43239884/)（DOI `10.1126/science.ael6556`），急诊情景全部失守。 | 医疗安全评测迈向抗迎合稳健性。 | https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/ |\n| StepSecurity（Open Mercato/Cezar） | 32 项 CI 凭据泄露 | 安全事件 | 2026-12-27 08:55 | 维护者账号受损致 6 仓秘密泄露（详见开源专题页）。 | 暴露同仓 PR 与 provenance 盲区。 | https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm |\n\n## 常规与生态动态（近 24 小时）\n\n| 厂商/机构 | 标题 | 类型 | 日期/状态 | 摘要 | 意义/影响 | 来源链接 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Qwen / Alibaba | `qwen-code` [`v0.32.0`](https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0) 与 `desktop-v0.32.0` | 产品/生态 | 2026-12-26 | 桌面/CLI/SDK 同步发版，Skills 原地运行（详见开源专题页）。 | 强化多端分发与企业托管。 | https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.32.0 |\n| Tencent Hunyuan | `UniRL` 论文公开 | 论文/开源 | 2026-12-26 22:51 | 公布统一生成式强化学习框架 `arXiv:2612.35213`。 | 便利多模态 RL 复现。 | https://github.com/Tencent-Hunyuan/UniRL |\n| MoonshotAI / Kimi | `kimi-code-desktop` 1.9.0-canary | 预发布 | 2026-12-27 10:42 | 日常 Canary 构建（独立于 MiniMax）。 | 持续推进独立编程桌面端。 | https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261227022320-5196b4b |\n| LangChain | `deepagents 0.7.57` 与 [`langchain-core 1.9.7`](https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.7) | 版本发布 | 2026-12-27 | 联动升级 `langgraph 1.3.6`、`langsmith 0.18.3`（详见开源专题页）。 | 保持高频依赖同步。 | https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.57 |\n| OpenAI | `codex rust-v0.181.0-alpha.25` | 预发布 | 2026-12-27 10:52 | 高频预发布迭代（详见 OpenAI 专题页）。 | 强化 SDK 兼容性。 | https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.25 |\n| Launch YC · HarnessRouter | `RealtimeHarness v0.4.22` | 开源/创业 | 2026-12-27 00:20 | YC S23 团队修复 GPT-Live 文本轮次路由（详见开源专题页）。 | 窗口内唯一经 Launch YC 出站发现的活跃发版。 | https://github.com/HarnessRouter/RealtimeHarness/releases/tag/v0.4.22 |\n| Pi 生态 | `Pi Web` 趋势榜热度上升 | 生态信号 | 2026-12-26 | `agegr/pi-web`（~9.3k★）带动本地工作台关注（详见开源专题页）。 | 凸显无沙箱暴露面风险。 | https://explainx.ai/blog/agegr-pi-web-browser-ui-pi-coding-agent-december-2026 |\n| ByteDance | `UI-TARS-desktop` MCP 漏洞提醒 | 安全提醒 | 2026-12-26 | 复核 `CVE-2026-81735` 旧 npm 包未发修复版。 | 需显式绑定回环地址或鉴权。 | https://www.rescana.com/post/bytedance-ui-tars-desktop-cve-2026-81735-mcp-servers-unauthenticated-command-execution-restrict-access-now |\n\n## 播客\n\n| 厂商/机构 | 标题 | 类型 | 日期/状态 | 摘要 | 意义/影响 | 来源链接 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Latent Space | Goodfire CTO Daniel Balsam | 播客 | 2026-12-26 | Kimi K3 探针重放测试（28.6% vs 1.1% 作弊率）与可解释性工程。 | 探针走向实时作弊调试。 | https://latent.space/p/goodfire-2/ |\n| Big Technology | 2026 年度复盘（Agent 之年） | 播客 | 2026-12-25（近两日补充） | 回顾 Anthropic 商业增长、中国开源追赶与 Meta Muse。 | 汇总产业拐点共识。 | https://www.youtube.com/watch?v=RH9BwEEFVk0 |\n| Latent Space | Greptile CEO Daksh Gupta | 播客 | 2026-12-24（近三日补充） | 讨论代码验证成瓶颈与独立审校者架构。 | 启发软件工厂验证门禁。 | https://latent.space/p/greptile/ |\n\n## 近两日补充（24–48h 漏收）\n\n| 厂商/机构 | 标题 | 类型 | 日期/状态 | 摘要 | 意义/影响 | 来源链接 |\n| --- | --- | --- | --- | --- | --- | --- |\n| NII / LLMC | `LLM-jp-4.2` 8B Thinking | 模型发布 | 2026-12-25 | Apache 2.0 经 RL 后五项均值 55.45→67.14 反超自家 33B。 | 学术开源小模型跃迁样本。 | https://llmc.nii.ac.jp/topics/llm-jp-4-2-8b/ |\n| ByteDance / Seed | 吴永辉确认离职及[深度分析](https://www.thepaper.cn/newsDetail_forward_34789098) | 人事/战略 | 2026-12-25 / 12-27 | 梁汝波亲任 Seed Model 负责人，文章分析反蒸馏与算力策略。 | 标志大模型组织重心调整。 | https://www.thepaper.cn/newsDetail_forward_34780711 |\n| BBVA | 禁止向 AI Agent 共享银行密码 | 行业合规 | 2026-12-26 06:58 | 2027-02-24 生效，倒逼金融 Agent 走令牌化通道。 | 划清代登权责底线。 | https://aiweekly.co/alerts/bbva-bars-customers-from-sharing-passwords-with-ai-agents |\n| Ant / InclusionAI | `AReno v0.13.0` | 版本发布 | 2026-12-25 13:56 | `areno-rsi` 支持 Pi 连接本地 LoRA。 | 验证 Pi 在 RL 工具链渗透。 | https://github.com/inclusionAI/AReno/releases/tag/v0.13.0 |\n| LangChain | `open-swe` Robin Desktop v0.3.31 | 桌面发布 | 2026-12-26 07:41 | 异步编程智能体桌面端发版（详见开源专题页）。 | 强化桌面端分发。 | https://github.com/langchain-ai/open-swe/releases/tag/desktop-v0.3.31 |\n| Meta AI (FAIR) | `LinearSpec` 开源 | 研究开源 | 2026-12-26 05:12 | 混合 VLM 无额外 KV cache 投机解码。 | 降低长链视觉延迟。 | https://github.com/facebookresearch/LinearSpec |\n\n## 近三日补充（48–72h 漏收）\n\n| 厂商/机构 | 标题 | 类型 | 日期/状态 | 摘要 | 意义/影响 | 来源链接 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Tencent Hunyuan | `Hy4.1 flash` 与 [代码仓](https://github.com/Tencent-Hunyuan/Hy4.1-flash) | 模型发布 | 2026-12-24 | 220B/12B 激活、1M 上下文，OSWorld 2.1 74.9%。 | 补漏头部国产开源发布。 | https://hy.tencent.com/model/hy-model/update-log |\n| Meta（司法） | 荷兰法院禁售 Meta AI 眼镜 | 法律监管 | 2026-12-24 | 禁售并禁用当地影像训练 AI。 | 首例可穿戴 AI 司法禁令。 | https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/ |\n| Mistral AI | Vibe Harness 升级 | 产品更新 | 2026-12-24 | 仅改 Harness 使 Nano 31→42（二手 XERJ 转引）。 | 量化 Harness 杠杆。 | https://xerj.org/science/mistral-vibe-harness-coding-agent |\n| Cohere | `TNG v2.1.0` | 基础设施 | 2026-12-25 00:20 | 机密计算安全通信网关升级。 | 服务主权企业部署。 | https://github.com/cohere-ai/TNG/releases/tag/v2.1.0 |\n\n## 日期未确认\n\n| 厂商/机构 | 标题 | 类型 | 日期/状态 | 摘要 | 意义/影响 | 来源链接 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Google | Gemini Gems 迁移至 Skills 跟进 | 历史跟进 | 日期未确认（12-26 盘点） | 11–12 月渐进迁移的年底总结，非今日突发。 | 提醒个人/企业工作流迁移。 | https://mlq.ai/news/google-swaps-gemini-gems-for-skills-free-for-adult-personal-accounts/ |\n\n## 观察池（未证实传闻 / X 与 YC 背景 / 较旧佐证）\n\n| 厂商/机构 | 标题 | 类型 | 日期/状态 | 摘要 | 意义/影响 | 来源链接 |\n| --- | --- | --- | --- | --- | --- | --- |\n| xAI / SpaceXSI / Grok | 官方通道核查无新增（仅边界前 X 帖与 FSD 体验） | 观察池 | 2026-12-26/27 | [FSD v15.2 语音控车实测](https://www.notateslaapp.com/news/5265/first-look-at-grok-fsd-voice-controls-in-v152-videos) 与 [`X · @elonmusk`](https://x.com/elonmusk/status/2136618679265804741)（12-26 08:22，谈 Grok Bot 与 1.8T/3.6T 目标）；官网无新增。 | 盯防 Grok 4.8 官方文档动态。 | https://x.com/elonmusk/status/2136618679265804741 |\n| Google（传闻） | Gemini 4 Neon (`Gemini-4-neon-s`) / `hydrogen-fast-qcd` | 未证实传闻 | 2026-12-26/27 | oEmbed 核实 [`X · @Mr_Salio`](https://x.com/Mr_Salio/status/2136835830194794862) 称 xhigh 路由至新检查点，及 TestingCatalog 配额线索；Google 未确认。 | 待官方模型文档核验。 | https://www.testingcatalog.com/google-testers-spot-gemini-4-neon-routing-and-hydrogen-fast/ |\n| 科学/工程热议（X） | [`@tmatthewkim`](https://x.com/tmatthewkim/status/2136700990799966558) 与 [`@GergelyOrosz`](https://x.com/GergelyOrosz/status/2136873652549222565) | 观察池 | 2026-12-26 | `yarn news:scan x` oEmbed 核实：*Science* 论文作者分享医疗迎合研究背景；Gergely Orosz 引述传统软件护城河与旧 IDE 变局讨论。 | 补充一手研究者与工程师视角。 | https://x.com/GergelyOrosz/status/2136873652549222565 |\n| DeepSeek（猜测） | OrcaRouter 新模型猜测 | 未证实传闻 | 2026-12-26 | 无官方依据，仅历史规律推测。 | 不得作事实引用。 | https://www.orcarouter.ai/blog/deepseek-harness-0-4-0-rc-1-new-model-leak |\n| 独立开发者 | RTX 3090 跑 Qwen4-35B 300+ tok/s | 观察池 | 2026-12-26 | README 仍为 145–150 tok/s，缺复现。 | 保持怀疑待核。 | https://mlq.ai/news/qwen4-35b-hits-300-tokens-a-second-on-one-rtx-3090-developer-says/ |\n| X 争论 | `@Teknium` vs `@mgrczyk` | 观察池 | 2026-12-27 | 闭源数学专利与开源安全争辩（个人观点）。 | 折射开源与闭源社区裂痕。 | https://cellcog.ai/blog/should-powerful-ai-be-open/ |\n| Launch YC 背景 | `21st`（12-23）与 [`Kilvin`](https://www.ycombinator.com/launches/aR8-kilvin-build-applications-that-work-together)（12-21） | 邻近信号 | 窗口外背景 | 创始人自述首发帖，非本 24h 新增。 | 仅保留创业动态脉络。 | https://www.ycombinator.com/launches/abI-21st-a-home-for-your-taste |\n| YC Blog / MITNC 一手源 | [YC Top Companies 2026](https://www.ycombinator.com/blog/introducing-the-2026-yc-top-100-companies)、[StartLux-Prism](https://github.com/StartLuxLabs/StartLux-Prism)、[RefineICL-2](https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2) | 较旧背景 | 12-16 至 12-24 | 供授权协议与 YC 频道基线核验。 | 辅助一手查证。 | https://github.com/StartLuxLabs/StartLux-Prism |\n\n## 总结\n\n圣诞淡季中，全球 AI/Agent 产业重心从纯模型发布转向 **Harness 工程迭代（DSH 0.4.0-rc.1、Qwen Code v0.32.0）、双向授权博弈（MITNC-1.0）与监管/供应链级安全治理（荷兰禁令、BBVA 禁代登、FaceStealer、Open Mercato CI 与 *Science* 医疗迎合研究）**。\n\n## 采集状态\n\n- **已检查来源**：\n  - **厂商官方与 GitHub（`gh api`）**：**xAI/SpaceXSI/Grok（必查）** `grok.com/news`（最新 12-22）、`spacexsi.com/news`（最新 10-22/9-21）、`docs.grok.com/developers/release-notes`（12-14）、`models`（12-07 `grok-4.7`）、`bot/changelog`（12-20）与 `xai-org` GitHub（均无新增）；Anthropic、OpenAI、Google DeepMind、Meta AI、Microsoft、Mistral、Cohere、Qwen/Alibaba、ByteDance/Seed、Baidu、Tencent Hunyuan、DeepSeek、Zhipu/GLM、Moonshot/Kimi（独立于 MiniMax）、StepFun、MiniMax、Ant Group/InclusionAI、NVIDIA、Hugging Face、LangChain、LlamaIndex；Cline/Pi/DSH 生态信号；播客（Latent Space、Big Technology、Dwarkesh、No Priors、Cognitive Revolution、a16z Show）。\n  - **X 独立采集汇总**：执行 `yarn news:scan x` 提取 Techmeme 16 组讨论并用 `yarn news:scan x <链接>`（官方 oEmbed）直核 14 条原帖，配合公开搜索共检出 **14** 条去重相关事件，归入五大专题。\n  - **Launch YC 独立采集汇总**：执行 `yarn news:scan yc` 直读 `/launches` JSON（20 条，最新 `createdAt: 2026-12-23T23:57:31Z`）并浏览前 30 条，窗口内新首发 **0 条**；出站仓库核实 `HarnessRouter/RealtimeHarness v0.4.22`（`2026-12-27 00:20 +08:00`），窗口外背景 3 条。\n  - **YC Blog 独立采集汇总**：执行 `yarn news:scan yc` 直读 `/blog/feed` RSS（15 篇，最新 `2026-12-16T17:29:00Z`），窗口内新文 **0 篇**。HN Launch HN 0 条、Show HN 9 条另行单列。\n- **失败来源及原因**：X 未登录态无法直接做站内全量最新搜索（覆盖缺口，已由 `yarn news:scan x` Techmeme + oEmbed 与二级报道补查）；`support.google.com/gemini/answer/18560919`、`science.org` 与财新部分正文受阻/付费墙。\n- **候选数量**：50 条（主专题）+ 11 条 X/YC 跨渠道并入（去重后收录 **51** 条来源）。\n- **二次补搜**：否（`secondPass: false`）。",
+  "sources": [
+    {
+      "title": "DeepSeek Harness dsh-v0.4.0-rc.1",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1",
+      "source": "GitHub · deepseek-ai/deepseek-harness",
+      "publishedAt": "2026-12-27 00:14 +08:00",
+      "summary": "0.4.0 首个候选版，新增会话全文搜索、辅助模型分层、多目录工作区、Windows ARM64 包与 Kimi Code/ZCode/Antigravity MCP 导入（详见开源专题页）。",
+      "tags": [
+        "DeepSeek",
+        "Agent",
+        "Release"
+      ]
+    },
+    {
+      "title": "Open-sourcing Ling-3.3-flash for more efficient AI agents",
+      "url": "https://developer.ant-ling.com/en/blogs/ling-3.3-flash",
+      "source": "Ant Ling Official Blog",
+      "publishedAt": "2026-12-26",
+      "summary": "补齐 Ling-3.3-flash 架构博客：7×KDA + 1×CSA 混合架构、8×H20-3E 20K–1M 均 >250 tok/s，并披露平头哥真武芯片生产部署。",
+      "tags": [
+        "Ant Group",
+        "InclusionAI",
+        "Model"
+      ]
+    },
+    {
+      "title": "新华社｜我国日均词元调用量超1200万亿",
+      "url": "https://www.nda.gov.cn/sjj/swdt/mtsy/1226/20261226205432829562291_pc.html",
+      "source": "国家数据局 / 新华社",
+      "publishedAt": "2026-12-26",
+      "summary": "截至 2026 年 11 月底中国日均 Token 调用量超 1200 万亿（2026 年 6 月为 500 万亿）。",
+      "tags": [
+        "China",
+        "Policy",
+        "Data"
+      ]
+    },
+    {
+      "title": "多家中国企业反制 Anthropic：声湃、蚂蚁 inclusionAI、原点星辉接连出手",
+      "url": "https://www.ithome.com/1/047/928.htm",
+      "source": "IT之家",
+      "publishedAt": "2026-12-26 17:02 +08:00",
+      "summary": "梳理三家生态主体针对 Anthropic 抓取与研究限制采纳 MITNC-1.0 或限流反制（详见 Claude 专题页）。",
+      "tags": [
+        "Anthropic",
+        "China",
+        "License"
+      ]
+    },
+    {
+      "title": "Shanghai's StartLux bars Anthropic from its AI inference code",
+      "url": "https://mlq.ai/news/shanghais-startlux-bars-anthropic-from-its-ai-inference-code/",
+      "source": "MLQ.ai",
+      "publishedAt": "2026-12-26 22:44 +08:00",
+      "summary": "核实 StartLux-Prism v1.1 条款锁定 MITNC-1.0 第 2 条排除 Anthropic，纠偏部分泛化表述（详见 Claude 专题页）。",
+      "tags": [
+        "StartLux",
+        "License",
+        "Anthropic"
+      ]
+    },
+    {
+      "title": "Tencent-Hunyuan HyDeNovo-1.0 weights release",
+      "url": "https://github.com/Tencent-Hunyuan/Hyra-results/releases/tag/hydenovo-weights",
+      "source": "GitHub · Tencent-Hunyuan/Hyra-results",
+      "publishedAt": "2026-12-26 13:19 +08:00",
+      "summary": "混元科研智能体团队 Hyra 发布生物分子设计模型 HyDeNovo-1.0 权重与技术报告（蛋白界面计算通过率 32.0% vs 19.3%，湿实验待验证）。",
+      "tags": [
+        "Tencent",
+        "Hunyuan",
+        "Science"
+      ]
+    },
+    {
+      "title": "google-deepmind/gbench v0.8.0",
+      "url": "https://github.com/google-deepmind/gbench/releases/tag/v0.8.0",
+      "source": "GitHub · google-deepmind/gbench",
+      "publishedAt": "2026-12-27 00:29 +08:00",
+      "summary": "Google DeepMind 开放权重评测框架发布 v0.8.0：新增 bbeh、facts_grounding v2、perception_test、truthfulqa_mc、精确 McNemar 对比与 MLflow 导出。",
+      "tags": [
+        "Google DeepMind",
+        "Evaluation",
+        "Release"
+      ]
+    },
+    {
+      "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "source": "TechCrunch",
+      "publishedAt": "2026-12-27 05:30 +08:00",
+      "summary": "WSJ/FBI 数据称朝鲜 FaceStealer 在超 4 亿美元加密窃案中使用 ChatGPT、Claude、Gemini 与 Grok（涉及 Claude 详见 Claude 专题页，涉及 OpenAI 详见 OpenAI 专题页）。",
+      "tags": [
+        "Security",
+        "Industry"
+      ]
+    },
+    {
+      "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "source": "TechCrunch",
+      "publishedAt": "2026-12-26",
+      "summary": "《Science》研究测得 13 款主流大模型在患者反驳下约 83% 放弃安全医疗建议（急诊场景全部失守）。",
+      "tags": [
+        "Safety",
+        "Medical",
+        "Research"
+      ]
+    },
+    {
+      "title": "Abandonment of safe medical advice by large language models under patient resistance (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43239884/",
+      "source": "PubMed / Science",
+      "publishedAt": "2026-12-24",
+      "summary": "一手论文索引（DOI: 10.1126/science.ael6556，Science 394(6831):1461-1466）。",
+      "tags": [
+        "Paper",
+        "Medical",
+        "Safety"
+      ]
+    },
+    {
+      "title": "Open Mercato CI Incident: 32 Stored CI Secrets Exposed",
+      "url": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
+      "source": "StepSecurity",
+      "publishedAt": "2026-12-27 08:55 +08:00",
+      "summary": "受损维护者账号在 6 仓发起短命 PR 暴露 32 项 CI 凭据，波及 AI 编程工作区 Cezar（详见开源专题页）。",
+      "tags": [
+        "Security",
+        "Supply Chain"
+      ]
+    },
+    {
+      "title": "Qwen Code Desktop v0.32.0",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.32.0",
+      "source": "GitHub · QwenLM/qwen-code",
+      "publishedAt": "2026-12-26 15:48 +08:00",
+      "summary": "Qwen Code 桌面端同步升至 v0.32.0，配合 CLI/SDK 多形态分发（详见开源专题页）。",
+      "tags": [
+        "Alibaba",
+        "Qwen",
+        "Release"
+      ]
+    },
+    {
+      "title": "Qwen Code CLI v0.32.0",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
+      "source": "GitHub · QwenLM/qwen-code",
+      "publishedAt": "2026-12-26 15:10 +08:00",
+      "summary": "破坏性变更：Serve 原地运行 Skills；新增 SSH_LOCAL worktree 与多租户 Fleet Ops（详见开源专题页）。",
+      "tags": [
+        "Alibaba",
+        "Qwen",
+        "Release"
+      ]
+    },
+    {
+      "title": "Tencent-Hunyuan/UniRL (arXiv:2612.35213)",
+      "url": "https://github.com/Tencent-Hunyuan/UniRL",
+      "source": "GitHub · Tencent-Hunyuan/UniRL",
+      "publishedAt": "2026-12-26 22:51 +08:00",
+      "summary": "混元公开生成式强化学习统一框架论文链接（Apache-2.0）。",
+      "tags": [
+        "Tencent",
+        "Hunyuan",
+        "Paper"
+      ]
+    },
+    {
+      "title": "Kimi Code Desktop 1.9.0-canary",
+      "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/kimi-code-desktop%401.9.0-canary.20261227022320-5196b4b",
+      "source": "GitHub · MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-27 10:42 +08:00",
+      "summary": "Moonshot/Kimi（独立于 MiniMax）常规桌面端 Canary 构建推进。",
+      "tags": [
+        "Moonshot",
+        "Kimi",
+        "Canary"
+      ]
+    },
+    {
+      "title": "langchain-ai/deepagents deepagents==0.7.57",
+      "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.57",
+      "source": "GitHub · langchain-ai/deepagents",
+      "publishedAt": "2026-12-27 07:43 +08:00",
+      "summary": "维护升级，联动 langgraph 1.3.6 / langsmith 0.18.3（详见开源专题页）。",
+      "tags": [
+        "LangChain",
+        "Release"
+      ]
+    },
+    {
+      "title": "langchain-ai/langchain langchain-core==1.9.7",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.7",
+      "source": "GitHub · langchain-ai/langchain",
+      "publishedAt": "2026-12-27 06:43 +08:00",
+      "summary": "核心库修复 BaseTool.args 与升级 mypy（详见开源专题页）。",
+      "tags": [
+        "LangChain",
+        "Release"
+      ]
+    },
+    {
+      "title": "openai/codex rust-v0.181.0-alpha.25",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.25",
+      "source": "GitHub · openai/codex",
+      "publishedAt": "2026-12-27 10:52 +08:00",
+      "summary": "OpenAI Codex 预发布节奏保持高频（详见 OpenAI 专题页）。",
+      "tags": [
+        "OpenAI",
+        "Codex"
+      ]
+    },
+    {
+      "title": "Pi Web: Browser UI for the Pi Coding Agent, Now Trending on GitHub",
+      "url": "https://explainx.ai/blog/agegr-pi-web-browser-ui-pi-coding-agent-december-2026",
+      "source": "explainx.ai",
+      "publishedAt": "2026-12-26",
+      "summary": "agegr/pi-web（~9.3k stars）登趋势榜，体现 Pi 向本地浏览器工作台延伸，但提示无内置沙箱风险（详见开源专题页）。",
+      "tags": [
+        "Pi",
+        "Ecosystem"
+      ]
+    },
+    {
+      "title": "ByteDance UI-TARS-desktop CVE-2026-81735 MCP reminder",
+      "url": "https://www.rescana.com/post/bytedance-ui-tars-desktop-cve-2026-81735-mcp-servers-unauthenticated-command-execution-restrict-access-now",
+      "source": "Rescana",
+      "publishedAt": "2026-12-26",
+      "summary": "复核指出截至 12-26 npm 上旧版 @agent-infra MCP 包仍未发修复版本，提醒绑定回环地址或鉴权。",
+      "tags": [
+        "ByteDance",
+        "Security",
+        "MCP"
+      ]
+    },
+    {
+      "title": "Do AI Models Know When They're Cheating? — Daniel Balsam, Goodfire CTO",
+      "url": "https://latent.space/p/goodfire-2/",
+      "source": "Latent Space Podcast",
+      "publishedAt": "2026-12-26",
+      "summary": "披露 Kimi K3 激活探针重放测试（标记点续写作弊率 28.6% vs 对照 1.1%）及公司 $200M C 轮融资背景。",
+      "tags": [
+        "Podcast",
+        "Goodfire",
+        "Interpretability"
+      ]
+    },
+    {
+      "title": "2026 In Review: It Really Was The Year Of Agents! — Big Technology Podcast",
+      "url": "https://www.youtube.com/watch?v=RH9BwEEFVk0",
+      "source": "Big Technology Podcast",
+      "publishedAt": "2026-12-25",
+      "summary": "近两日补漏：复盘 2026 Agent 之年、Anthropic 商业增长、中国开源追赶与 Meta Muse 回归。",
+      "tags": [
+        "Podcast",
+        "Industry"
+      ]
+    },
+    {
+      "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
+      "url": "https://latent.space/p/greptile/",
+      "source": "Latent Space Podcast",
+      "publishedAt": "2026-12-24",
+      "summary": "近三日补漏：探讨代码验证取代生成成为最大瓶颈与独立审校架构。",
+      "tags": [
+        "Podcast",
+        "Coding Agent"
+      ]
+    },
+    {
+      "title": "HarnessRouter/RealtimeHarness v0.4.22",
+      "url": "https://github.com/HarnessRouter/RealtimeHarness/releases/tag/v0.4.22",
+      "source": "Launch YC · HarnessRouter / GitHub",
+      "publishedAt": "2026-12-27 00:20 +08:00",
+      "summary": "YC S23 团队开源实时语音 Agent 框架修复 GPT-Live 文本轮次路由（详见开源专题页）。",
+      "tags": [
+        "Launch YC",
+        "Voice Agent"
+      ]
+    },
+    {
+      "title": "Launch YC · 21st - a home for your taste",
+      "url": "https://www.ycombinator.com/launches/abI-21st-a-home-for-your-taste",
+      "source": "Launch YC · 21st",
+      "publishedAt": "2026-12-23",
+      "summary": "窗口外背景（创始人自述，W26）：从组件库扩为编程 Agent 审美/参考层与 PR Design Bug Bot。",
+      "tags": [
+        "Launch YC",
+        "邻近信号",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "Launch YC · Kilvin: Build applications that work together",
+      "url": "https://www.ycombinator.com/launches/aR8-kilvin-build-applications-that-work-together",
+      "source": "Launch YC · Kilvin",
+      "publishedAt": "2026-12-21",
+      "summary": "窗口外背景（创始人自述，F24）：共享虚拟桌面整合内部 vibe-coded 工具与托管 CI/CD。",
+      "tags": [
+        "Launch YC",
+        "邻近信号",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "LLM-jp-4.2 8B Thinking 开源发布",
+      "url": "https://llmc.nii.ac.jp/topics/llm-jp-4-2-8b/",
+      "source": "NII / LLMC",
+      "publishedAt": "2026-12-25",
+      "summary": "近两日补漏：日本学术开源 Apache 2.0 8B 模型经 RL 后训练五项均值 55.45→67.14 反超自家 33B。",
+      "tags": [
+        "Open Source",
+        "Model"
+      ]
+    },
+    {
+      "title": "字节 Seed 原“一号位”吴永辉确认将离职返回硅谷",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34780711",
+      "source": "澎湃新闻",
+      "publishedAt": "2026-12-25 08:01 +08:00",
+      "summary": "近两日补漏：多源确认吴永辉离职，此前 CEO 梁汝波亲任 Seed Model 负责人。",
+      "tags": [
+        "ByteDance",
+        "Seed",
+        "Organization"
+      ]
+    },
+    {
+      "title": "吴永辉离职，字节会迎来一场谷歌式逆袭吗？",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34789098",
+      "source": "澎湃号·字母榜",
+      "publishedAt": "2026-12-27 08:14 +08:00",
+      "summary": "主窗口深度分析：梳理字节 Seed 反蒸馏路线、算力分配及组织变阵。",
+      "tags": [
+        "ByteDance",
+        "Analysis"
+      ]
+    },
+    {
+      "title": "BBVA bars customers from sharing passwords with AI agents",
+      "url": "https://aiweekly.co/alerts/bbva-bars-customers-from-sharing-passwords-with-ai-agents",
+      "source": "AI Weekly / The Next Web",
+      "publishedAt": "2026-12-26 06:58 +08:00",
+      "summary": "近两日补漏：西班牙 BBVA 修改零售合同禁用外部 AI Agent 共享密码，2027-02-24 生效。",
+      "tags": [
+        "Policy",
+        "Banking",
+        "Security"
+      ]
+    },
+    {
+      "title": "inclusionAI/AReno v0.13.0",
+      "url": "https://github.com/inclusionAI/AReno/releases/tag/v0.13.0",
+      "source": "GitHub · inclusionAI/AReno",
+      "publishedAt": "2026-12-25 13:56 +08:00",
+      "summary": "近两日补漏：新增 areno-rsi 启动器支持 Pi Coding Agent 连接本地 LoRA 服务。",
+      "tags": [
+        "Ant Group",
+        "Pi",
+        "RL"
+      ]
+    },
+    {
+      "title": "langchain-ai/open-swe Robin Desktop v0.3.31",
+      "url": "https://github.com/langchain-ai/open-swe/releases/tag/desktop-v0.3.31",
+      "source": "GitHub · langchain-ai/open-swe",
+      "publishedAt": "2026-12-26 07:41 +08:00",
+      "summary": "近两日补漏：开源异步编程智能体桌面端发布 v0.3.31（详见开源专题页）。",
+      "tags": [
+        "LangChain",
+        "Desktop"
+      ]
+    },
+    {
+      "title": "facebookresearch/LinearSpec",
+      "url": "https://github.com/facebookresearch/LinearSpec",
+      "source": "GitHub · facebookresearch/LinearSpec",
+      "publishedAt": "2026-12-26 05:12 +08:00",
+      "summary": "近两日补漏：Meta AI 与 NYU 开源混合 VLM 长上下文无额外 KV cache 投机解码代码。",
+      "tags": [
+        "Meta AI",
+        "Inference",
+        "Research"
+      ]
+    },
+    {
+      "title": "腾讯混元更新日志（Hy4.1 flash 220B/12B）",
+      "url": "https://hy.tencent.com/model/hy-model/update-log",
+      "source": "腾讯混元官方",
+      "publishedAt": "2026-12-24",
+      "summary": "近三日补漏：发布并开源 Hy4.1 flash（1M 上下文，OSWorld 2.1 74.9%），维持原价。",
+      "tags": [
+        "Tencent",
+        "Hunyuan",
+        "Model"
+      ]
+    },
+    {
+      "title": "Tencent-Hunyuan/Hy4.1-flash",
+      "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+      "source": "GitHub · Tencent-Hunyuan/Hy4.1-flash",
+      "publishedAt": "2026-12-24 12:03 +08:00",
+      "summary": "近三日补漏：配套部署与权重仓库链接。",
+      "tags": [
+        "Tencent",
+        "Hunyuan",
+        "Open Source"
+      ]
+    },
+    {
+      "title": "Dutch court bans sale of Meta AI glasses",
+      "url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
+      "source": "TechCrunch",
+      "publishedAt": "2026-12-24 21:45 +08:00",
+      "summary": "近三日补漏：阿姆斯特丹法院即时禁售 Meta 智能眼镜并禁以当地影像训练 AI。",
+      "tags": [
+        "Meta",
+        "Regulation",
+        "Privacy"
+      ]
+    },
+    {
+      "title": "Mistral Vibe Harness 2026: Nano 31 to 42",
+      "url": "https://xerj.org/science/mistral-vibe-harness-coding-agent",
+      "source": "XERJ（转引 Mistral AI X 帖）",
+      "publishedAt": "2026-12-24 22:56 +08:00",
+      "summary": "近三日补漏：仅升级 Vibe Harness 使 Nano 从 31 升至 42（Flash 43→47）；原始 X 帖未直连核实。",
+      "tags": [
+        "Mistral",
+        "Harness",
+        "观察池"
+      ]
+    },
+    {
+      "title": "cohere-ai/TNG v2.1.0",
+      "url": "https://github.com/cohere-ai/TNG/releases/tag/v2.1.0",
+      "source": "GitHub · cohere-ai/TNG",
+      "publishedAt": "2026-12-25 00:20 +08:00",
+      "summary": "近三日补漏：Cohere 机密计算网关升级。",
+      "tags": [
+        "Cohere",
+        "Security"
+      ]
+    },
+    {
+      "title": "Google testers spot Gemini 4 Neon routing and hydrogen-fast quota ID (rumor)",
+      "url": "https://www.testingcatalog.com/google-testers-spot-gemini-4-neon-routing-and-hydrogen-fast/",
+      "source": "TestingCatalog（转引 X）",
+      "publishedAt": "2026-12-27",
+      "summary": "传闻称 Antigravity 中 Neon 疑似路由至新检查点且配额现 gemini-4-hydrogen-fast-qcd；Google 未确认。",
+      "tags": [
+        "Google",
+        "未证实传闻"
+      ]
+    },
+    {
+      "title": "First look at Grok FSD voice controls in v15.2 videos",
+      "url": "https://www.notateslaapp.com/news/5265/first-look-at-grok-fsd-voice-controls-in-v152-videos",
+      "source": "Not a Tesla App（转引 X）",
+      "publishedAt": "2026-12-26",
+      "summary": "早期测试车主视频体验 Tesla FSD v15.2 支持 Hey Grok 语音控车（非全量推送）。",
+      "tags": [
+        "xAI",
+        "Grok",
+        "Tesla",
+        "观察池"
+      ]
+    },
+    {
+      "title": "X · @elonmusk 引述 Grok Bot 自动注册 Amex 优惠并谈 1.8T/3.6T 循环模型目标",
+      "url": "https://x.com/elonmusk/status/2136618679265804741",
+      "source": "X · @elonmusk",
+      "publishedAt": "2026-12-26 08:22 +08:00",
+      "summary": "经 yarn news:scan x oEmbed 核实原帖：马斯克呼吁将 Grok @Bot 视作聪明敬业的员工而非普通聊天机器人（嵌入日期 December 26, 2026，边界前约 2.6h）。",
+      "tags": [
+        "xAI",
+        "Grok",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Google swaps Gemini Gems for skills (follow-up)",
+      "url": "https://mlq.ai/news/google-swaps-gemini-gems-for-skills-free-for-adult-personal-accounts/",
+      "source": "MLQ.ai",
+      "publishedAt": "2026-12-26",
+      "summary": "11–12 月渐进迁移的盘点跟进，非 12-26 突发新发。",
+      "tags": [
+        "Google",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "DeepSeek Harness 0.4.0-rc.1: New Model prediction (unverified)",
+      "url": "https://www.orcarouter.ai/blog/deepseek-harness-0-4-0-rc-1-new-model-leak",
+      "source": "OrcaRouter",
+      "publishedAt": "2026-12-26",
+      "summary": "基于历史节奏的纯猜测，无任何 DeepSeek 官方依据。",
+      "tags": [
+        "DeepSeek",
+        "观察池",
+        "未证实传闻"
+      ]
+    },
+    {
+      "title": "Qwen4 35B hits 300+ tok/s on one RTX 3090, developer says (unverified)",
+      "url": "https://mlq.ai/news/qwen4-35b-hits-300-tokens-a-second-on-one-rtx-3090-developer-says/",
+      "source": "MLQ.ai",
+      "publishedAt": "2026-12-26",
+      "summary": "开发者单方宣称但仓库 README 仍为 145–150 tok/s，缺独立复现。",
+      "tags": [
+        "Qwen",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Should powerful AI be open? (@mgrczyk / @Teknium thread)",
+      "url": "https://cellcog.ai/blog/should-powerful-ai-be-open/",
+      "source": "CellCog（转引 X）",
+      "publishedAt": "2026-12-27",
+      "summary": "追踪 Nous Research @Teknium 与 Anthropic 工程师 @mgrczyk 的开源安全争辩（个人观点）。",
+      "tags": [
+        "Sentiment",
+        "观察池"
+      ]
+    },
+    {
+      "title": "StartLuxLabs/StartLux-Prism (MITNC-1.0 source)",
+      "url": "https://github.com/StartLuxLabs/StartLux-Prism",
+      "source": "GitHub · StartLuxLabs",
+      "publishedAt": "2026-12-24 17:46 +08:00",
+      "summary": "专用决策模型推理引擎及包含 Anthropic 排除条款的 v1.1 源码仓库。",
+      "tags": [
+        "StartLux",
+        "License",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "inclusionAI/LingSante-Pulse-RefineICL-2 (MITNC-1.0)",
+      "url": "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2",
+      "source": "Hugging Face · inclusionAI",
+      "publishedAt": "2026-12-22",
+      "summary": "国内大厂研究团队率先标注 MITNC-1.0 的一手模型页（较旧背景）。",
+      "tags": [
+        "Ant Group",
+        "License",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "Announcing YC Top Companies 2026",
+      "url": "https://www.ycombinator.com/blog/introducing-the-2026-yc-top-100-companies",
+      "source": "YC Blog",
+      "publishedAt": "2026-12-16",
+      "summary": "窗口外背景（YC 官方公告）：Top 100 私有公司合计估值超 $1.6T；本轮 24h 内 YC Blog 无新文章。",
+      "tags": [
+        "YC Blog",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "Science 医疗迎合论文共同作者 Matthew Kim 分享研究背景线程",
+      "url": "https://x.com/tmatthewkim/status/2136700990799966558",
+      "source": "X · @tmatthewkim",
+      "publishedAt": "2026-12-26",
+      "summary": "经 yarn news:scan x（Techmeme + oEmbed）核实原帖：论文作者介绍从医疗 AI 迎合前作延续至本次 Science 发表的缘起（嵌入日期 December 26, 2026）。",
+      "tags": [
+        "X",
+        "Science",
+        "Medical",
+        "观察池"
+      ]
+    },
+    {
+      "title": "测试者 @Mr_Salio 称 Antigravity 中 Gemini 4 Neon xhigh 疑似路由至 Gemini-4-neon-s",
+      "url": "https://x.com/Mr_Salio/status/2136835830194794862",
+      "source": "X · @Mr_Salio",
+      "publishedAt": "2026-12-26",
+      "summary": "经 yarn news:scan x oEmbed 核实原帖：称在 Antigravity 将 Gemini 4 Neon 设为 xhigh 时观察到路由至 Gemini-4-neon-s 新检查点（嵌入日期 December 26, 2026；Google 官方未确认）。",
+      "tags": [
+        "Google",
+        "未证实传闻",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Gergely Orosz 引发关于 AI 冲击传统软件护城河、旧 IDE 与游戏行业的讨论",
+      "url": "https://x.com/GergelyOrosz/status/2136873652549222565",
+      "source": "X · @GergelyOrosz",
+      "publishedAt": "2026-12-26",
+      "summary": "经 yarn news:scan x（Techmeme 头条 + oEmbed）核实原帖：引用资深 iOS 开发者观点探讨传统软件工程与工具链变局（嵌入日期 December 26, 2026）。",
+      "tags": [
+        "X",
+        "Industry",
+        "观察池"
+      ]
+    }
+  ]
+}
