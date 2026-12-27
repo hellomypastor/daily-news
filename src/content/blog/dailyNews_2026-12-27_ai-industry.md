@@ -1,7 +1,7 @@
 ---
 title: "主流 AI / Agent 厂商技术动态日报"
 date: "2026-12-27T00:00:00+08:00"
-updatedAt: "2026-12-27T12:41:30+08:00"
+updatedAt: "2026-12-27T13:45:45+08:00"
 description: "主流 AI 厂商、研究机构、Agent 平台和技术播客的最新动态。"
 featuredTitle: "google-deepmind/gbench v0.8.0"
 featuredUrl: "https://github.com/google-deepmind/gbench/releases/tag/v0.8.0"
@@ -12,12 +12,18 @@ featuredImage: "https://opengraph.githubassets.com/c0226aaa1ef50498e4696596f4e67
 featuredImageAlt: "google-deepmind/gbench v0.8.0 GitHub Release 社交预览图"
 featuredImageCaption: "图片来源：GitHub Release（google-deepmind/gbench v0.8.0，2026-12-27）"
 tags:
+  - "存算分离"
+  - "多 Agent"
+  - "工程观点"
+  - "工程实践"
   - "观察池"
   - "较旧背景"
+  - "可观测性"
   - "邻近信号"
   - "日期未确认"
   - "未证实传闻"
   - "Agent"
+  - "Agent Sandbox"
   - "AI"
   - "Alibaba"
   - "Analysis"
@@ -88,7 +94,7 @@ tags:
 
 主窗口：`2026-12-26 11:00` – `2026-12-27 11:00 +08:00`（UTC `2026-12-26T03:00:00Z` – `2026-12-27T03:00:00Z`）。海外圣诞周末发布整体放缓，但开源工作台、中国 Token 调用数据、生态授权协议博弈、科学模型与安全事件仍密集落地。
 
-> **独立渠道必查摘要**：**xAI / SpaceXSI / Grok** 官方新闻、模型、API changelog 及 `xai-org` GitHub 在本窗口及近三日均 **无新增** 官方发布（仅在观察池保留 FSD 语音实测与边界前 X 帖）。**X 渠道**已运行 `yarn news:scan x`（提取 Techmeme 16 组讨论并通过官方 oEmbed 核实 `@tmatthewkim`、`@Mr_Salio`、`@GergelyOrosz`、`@elonmusk` 等 14 条原帖）并合并公开搜索线索。**Launch YC**（`yarn news:scan yc` 直读 JSON 20 条，最新 `2026-12-23T23:57:31Z`）24h 内 **0 条新首发**，出站仓库 `HarnessRouter/RealtimeHarness` 发布窗口内 `v0.4.22`；**YC Blog**（`yarn news:scan yc` 直读 `/blog/feed` RSS 15 篇，最新 `2026-12-16`）24h 内 **0 篇新文**。
+> **独立渠道必查摘要**：**xAI / SpaceXSI / Grok** 官方新闻、模型、API changelog 及 `xai-org` GitHub 在本窗口及近三日均 **无新增** 官方发布（仅在观察池保留 FSD 语音实测与边界前 X 帖）。**X 渠道**首轮已运行 `yarn news:scan x`（提取 Techmeme 16 组讨论并通过官方 oEmbed 核实 `@tmatthewkim`、`@Mr_Salio`、`@GergelyOrosz`、`@elonmusk` 等 14 条原帖）并合并公开搜索线索。**Launch YC**（`yarn news:scan yc` 直读 JSON 20 条，最新 `2026-12-23T23:57:31Z`）24h 内 **0 条新首发**，出站仓库 `HarnessRouter/RealtimeHarness` 发布窗口内 `v0.4.22`；**YC Blog**（`yarn news:scan yc` 直读 `/blog/feed` RSS 15 篇，最新 `2026-12-16`）24h 内 **0 篇新文**。
 
 ## 重点动态（近 24 小时）
 
@@ -122,6 +128,16 @@ tags:
 | Launch YC · HarnessRouter | `RealtimeHarness v0.4.22` | 开源/创业 | 2026-12-27 00:20 | YC S23 团队修复 GPT-Live 文本轮次路由（详见开源专题页）。 | 窗口内唯一经 Launch YC 出站发现的活跃发版。 | https://github.com/HarnessRouter/RealtimeHarness/releases/tag/v0.4.22 |
 | Pi 生态 | `Pi Web` 趋势榜热度上升 | 生态信号 | 2026-12-26 | `agegr/pi-web`（~9.3k★）带动本地工作台关注（详见开源专题页）。 | 凸显无沙箱暴露面风险。 | https://explainx.ai/blog/agegr-pi-web-browser-ui-pi-coding-agent-december-2026 |
 | ByteDance | `UI-TARS-desktop` MCP 漏洞提醒 | 安全提醒 | 2026-12-26 | 复核 `CVE-2026-81735` 旧 npm 包未发修复版。 | 需显式绑定回环地址或鉴权。 | https://www.rescana.com/post/bytedance-ui-tars-desktop-cve-2026-81735-mcp-servers-unauthenticated-command-execution-restrict-access-now |
+
+## X 开发者精选
+
+**[Max Xu 的沙箱存算分离方案](https://x.com/maxxu33/status/2136766146883752244)**　如果 Agent 隔天只想读一份任务进度，为什么要唤醒整台虚拟机？Max Xu 提议让工作区文件和对话记录一样长期保存，普通读写直接访问存储，执行命令时再挂载工作区、启动计算环境。这样能减少空转，但恢复进程前还得处理文件已被改写的情况。
+
+**[Agent 从哪一步开始跑偏？](https://x.com/CobusGreylingZA/status/2136769684821115020)**　Cobus Greyling 把排查过程拆成两个问题。执行追踪记录每一次调用，行为轨迹则把决策、动作和结果按顺序串起来。即使每次调用都成功，沿着轨迹回看，仍有机会发现 Agent 从哪一步开始偏离目标。
+
+**[多个 Agent 并行写代码，先拆开共享任务清单](https://x.com/AYi_AInotes/status/2136739935466180894)**　多个工作区同时更新一份 TODO，互相覆盖的可能性会随并行任务增加。AYi 分享的做法是把任务拆成独立记录，再由持续集成检查代码中的占位标记能否对应到具体任务。这样每个 Agent 都能单独提交自己的进度。
+
+以上为开发者分享的设计和工程经验。另见 [X 精选](/blog/dailynews_2026-12-27_x) 和 [YC 创业动态](/blog/dailynews_2026-12-27_yc)。
 
 ## 播客
 
@@ -167,7 +183,7 @@ tags:
 | DeepSeek（猜测） | OrcaRouter 新模型猜测 | 未证实传闻 | 2026-12-26 | 无官方依据，仅历史规律推测。 | 不得作事实引用。 | https://www.orcarouter.ai/blog/deepseek-harness-0-4-0-rc-1-new-model-leak |
 | 独立开发者 | RTX 3090 跑 Qwen4-35B 300+ tok/s | 观察池 | 2026-12-26 | README 仍为 145–150 tok/s，缺复现。 | 保持怀疑待核。 | https://mlq.ai/news/qwen4-35b-hits-300-tokens-a-second-on-one-rtx-3090-developer-says/ |
 | X 争论 | `@Teknium` vs `@mgrczyk` | 观察池 | 2026-12-27 | 闭源数学专利与开源安全争辩（个人观点）。 | 折射开源与闭源社区裂痕。 | https://cellcog.ai/blog/should-powerful-ai-be-open/ |
-| Launch YC 背景 | `21st`（12-23）与 [`Kilvin`](https://www.ycombinator.com/launches/aR8-kilvin-build-applications-that-work-together)（12-21） | 邻近信号 | 窗口外背景 | 创始人自述首发帖，非本 24h 新增。 | 仅保留创业动态脉络。 | https://www.ycombinator.com/launches/abI-21st-a-home-for-your-taste |
+| Launch YC 背景 | `21st`（12-24）与 [`Kilvin`](https://www.ycombinator.com/launches/aR8-kilvin-build-applications-that-work-together)（12-22） | 邻近信号 | 窗口外背景 | 创始人自述首发帖，非本 24h 新增。 | 仅保留创业动态脉络。 | https://www.ycombinator.com/launches/abI-21st-a-home-for-your-taste |
 | YC Blog / MITNC 一手源 | [YC Top Companies 2026](https://www.ycombinator.com/blog/introducing-the-2026-yc-top-100-companies)、[StartLux-Prism](https://github.com/StartLuxLabs/StartLux-Prism)、[RefineICL-2](https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2) | 较旧背景 | 12-16 至 12-24 | 供授权协议与 YC 频道基线核验。 | 辅助一手查证。 | https://github.com/StartLuxLabs/StartLux-Prism |
 
 ## 总结
@@ -178,9 +194,9 @@ tags:
 
 - **已检查来源**：
   - **厂商官方与 GitHub（`gh api`）**：**xAI/SpaceXSI/Grok（必查）** `grok.com/news`（最新 12-22）、`spacexsi.com/news`（最新 10-22/9-21）、`docs.grok.com/developers/release-notes`（12-14）、`models`（12-07 `grok-4.7`）、`bot/changelog`（12-20）与 `xai-org` GitHub（均无新增）；Anthropic、OpenAI、Google DeepMind、Meta AI、Microsoft、Mistral、Cohere、Qwen/Alibaba、ByteDance/Seed、Baidu、Tencent Hunyuan、DeepSeek、Zhipu/GLM、Moonshot/Kimi（独立于 MiniMax）、StepFun、MiniMax、Ant Group/InclusionAI、NVIDIA、Hugging Face、LangChain、LlamaIndex；Cline/Pi/DSH 生态信号；播客（Latent Space、Big Technology、Dwarkesh、No Priors、Cognitive Revolution、a16z Show）。
-  - **X 独立采集汇总**：执行 `yarn news:scan x` 提取 Techmeme 16 组讨论并用 `yarn news:scan x <链接>`（官方 oEmbed）直核 14 条原帖，配合公开搜索共检出 **14** 条去重相关事件，归入五大专题。
+  - **X 首轮采集汇总**：执行 `yarn news:scan x` 提取 Techmeme 16 组讨论并用 `yarn news:scan x <链接>`（官方 oEmbed）直核 14 条原帖，配合公开搜索共检出 **14** 条去重相关事件，归入五大专题。
   - **Launch YC 独立采集汇总**：执行 `yarn news:scan yc` 直读 `/launches` JSON（20 条，最新 `createdAt: 2026-12-23T23:57:31Z`）并浏览前 30 条，窗口内新首发 **0 条**；出站仓库核实 `HarnessRouter/RealtimeHarness v0.4.22`（`2026-12-27 00:20 +08:00`），窗口外背景 3 条。
   - **YC Blog 独立采集汇总**：执行 `yarn news:scan yc` 直读 `/blog/feed` RSS（15 篇，最新 `2026-12-16T17:29:00Z`），窗口内新文 **0 篇**。HN Launch HN 0 条、Show HN 9 条另行单列。
 - **失败来源及原因**：X 未登录态无法直接做站内全量最新搜索（覆盖缺口，已由 `yarn news:scan x` Techmeme + oEmbed 与二级报道补查）；`support.google.com/gemini/answer/18560919`、`science.org` 与财新部分正文受阻/付费墙。
-- **候选数量**：50 条（主专题）+ 11 条 X/YC 跨渠道并入（去重后收录 **51** 条来源）。
-- **二次补搜**：否（`secondPass: false`）。
+- **候选数量**：首轮 61 条，补查 X 原帖 4 条，其中 1 条已收录。合计检查 65 条候选，去重后保留 **54** 条来源。
+- **二次补搜**：通过 Digest 文摘、XSI News 和原帖补查中文及英文开发者分享，新增 3 条。复核 Launch YC 与 YC Blog，另选 2 个近七天项目供回顾。
