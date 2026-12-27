@@ -23,8 +23,8 @@ if (process.env.ALLOW_DAILY_SOURCE_REMOVAL !== "1") {
 		} catch {
 			continue;
 		}
-		if (previous.channels && !source.channels) {
-			throw new Error(`${relativeSource}: 当天更新不能删除已发布的 X 和 YC 专题`);
+		for (const key of Object.keys(previous.channels ?? {})) {
+			if (!source.channels?.[key]) throw new Error(`${relativeSource}: 当天更新不能删除已发布的专题 ${key}`);
 		}
 		const currentUrls = new Set(source.sources.map((item) => item.url));
 		const removedUrls = (previous.sources ?? [])
@@ -83,7 +83,7 @@ const editionContent = fs.readFileSync(editionTarget, "utf8");
 const channels = channelPosts(sources, date);
 if (channels.length || /^channels:/m.test(editionContent)) {
 	if (!channels.length || !editionContent.includes(`\nchannels: ${JSON.stringify(channels)}\n`)) {
-		throw new Error(`${date} 的 X 或 YC 专题与来源不一致`);
+		throw new Error(`${date} 的专题与来源不一致`);
 	}
 	for (const channel of channels) {
 		if (!editionContent.includes(`](/blog/${channel.id})`)) throw new Error(`缺少专题链接：${channel.title}`);

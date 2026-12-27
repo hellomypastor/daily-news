@@ -66,6 +66,17 @@
       "description": "区分当天进展与近七天回顾。",
       "sections": [{ "heading": "近七天回顾", "urls": ["https://www.ycombinator.com/launches/example"] }],
       "status": "分别说明新品和博客的检索结果。"
+    },
+    "engineering": {
+      "headline": "Agent 在任务中断后如何继续执行？",
+      "description": "本期工程问题和解决思路。",
+      "sections": [{
+        "heading": "进程退出后，哪些状态需要保留？",
+        "insight": "概括原文方案、技术价值与适用条件。",
+        "practice": "给出读者可以验证的一条具体建议。",
+        "urls": ["https://example.com/engineering-note"]
+      }],
+      "status": "说明采集窗口、原文核验和限制。"
     }
   }
 }
@@ -73,7 +84,8 @@
 
 - 当天新增链接先写进所属主题的 `sources` 并在其正文引用。专题读取这些来源的标题、摘要、署名、时间和标签。跨主题重复链接优先采用 `industry.json` 中的版本。
 - X 专题使用原帖永久链接，按帖子 ID 去重。YC 可以收录团队发布的版本记录或官方原文。近七天回顾单独成节并标注日期。观察池和背景条目不做首页头条。
-- 发布器把两篇专题存入每日精选的元数据，构建出独立的 `/blog/dailynews_YYYY-MM-DD_x` 和 `/blog/dailynews_YYYY-MM-DD_yc`。同日更新保留已选来源，不额外创建 JSON 或手写 Markdown。
+- Agent 工程实践每天选 3 到 5 篇，证据不足时允许少选。每个案例单独一节，必填 `heading`、`insight`、`practice` 和已在五个主题中引用的 `urls`。按[选稿规范](../../automation/sources.md#agent-工程实践)分别撰写原文要点和实践建议。
+- 发布器把三篇专题存入每日精选的元数据，构建出独立的 `/blog/dailynews_YYYY-MM-DD_x`、`/blog/dailynews_YYYY-MM-DD_yc` 和 `/blog/dailynews_YYYY-MM-DD_engineering`。同日更新保留已选来源，不额外创建 JSON 或手写 Markdown。
 
 ## Rules
 

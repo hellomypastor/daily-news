@@ -1,6 +1,6 @@
 # Topic ownership and shared rules
 
-Run all five topic scans and the two [independent source scans](../sources.md) for X and Y Combinator each round. Share the two candidate lists across topics before finalizing the five JSON files. The source scans never write files.
+Run all five topic scans and the two [independent source scans](../sources.md) for X and Y Combinator each round. Share the candidate lists and review the original engineering articles, design notes, tests and incident reports for [Agent 工程实践](../sources.md#agent-工程实践) before finalizing the five JSON files. The source scans never write files.
 
 ## Ownership and cross-topic coverage
 

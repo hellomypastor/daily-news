@@ -1,6 +1,6 @@
 # Daily News
 
-由 Codex Scheduled Task 研究五个主题，并独立采集 X 和 Y Combinator。读者可以浏览七篇专题与一篇每日精选。站点使用 Astro 构建，通过 Vercel Git 集成部署。
+由 Codex Scheduled Task 研究五个主题，独立采集 X 和 Y Combinator，并选编 Agent 工程实践。读者可以浏览八篇专题与一篇每日精选。站点使用 Astro 构建，通过 Vercel Git 集成部署。
 
 ## 工作流
 
@@ -9,7 +9,7 @@ Codex Scheduled Task（每 3 小时）
   ├─ 研究 5 个主题
   ├─ 分别搜集 X 原帖和 Y Combinator 新品及博客，核实并按事件去重
   ├─ 合并更新 5 个 data/daily/YYYY-MM-DD/*.json
-  ├─ 生成 6 份 Markdown，构建时从每日精选派生 X、YC 两个独立页面
+  ├─ 生成 6 份 Markdown，构建时从每日精选派生 X、YC 和 Agent 工程实践页面
   ├─ 校验并构建
   └─ 有变化时单次 commit + push main
              ↓
@@ -40,7 +40,7 @@ yarn news:check 2026-08-17
 yarn build
 ```
 
-五份 JSON 各对应一篇 `src/content/blog/dailyNews_YYYY-MM-DD_<slug>.md`。第六份 Markdown 为每日精选，其中的 `channels` 生成 `/blog/dailynews_YYYY-MM-DD_x` 和 `/blog/dailynews_YYYY-MM-DD_yc`。没有这一字段的往期日报仍显示六篇。
+五份 JSON 各对应一篇 `src/content/blog/dailyNews_YYYY-MM-DD_<slug>.md`。第六份 Markdown 为每日精选，其中的 `channels` 生成独立的 `/blog/dailynews_YYYY-MM-DD_x`、`/blog/dailynews_YYYY-MM-DD_yc` 和 `/blog/dailynews_YYYY-MM-DD_engineering`。往期日报保留原有页面。
 
 ## Scheduled Task
 

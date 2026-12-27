@@ -231,10 +231,10 @@ export function readSources(date) {
 // truth for each link and the same five input files / six Markdown artifacts.
 export function channelPosts(sources, date) {
 	const owner = sources.find((topic) => topic.name === "industry.json");
-	// The first edition of Dec 27 was published before the two channels went live.
+	// Dec 27 was first published without channels, then with just X and YC.
 	if (!owner?.channels) {
 		if (date <= "2026-12-27") return [];
-		throw new Error(`${date} 的 industry.json 缺少 channels.x 和 channels.yc`);
+		throw new Error(`${date} 的 industry.json 缺少 channels.x、channels.yc 和 channels.engineering`);
 	}
 	// When several beats cite a URL, use the channel editor's copy first.
 	const references = new Map();
@@ -243,13 +243,20 @@ export function channelPosts(sources, date) {
 			if (!references.has(item.url)) references.set(item.url, item);
 		}
 	}
-	return [["x", "X 精选"], ["yc", "YC 创业动态"]].map(([key, label]) => {
+	const channels = [["x", "X 精选", "X"], ["yc", "YC 创业动态", "Y Combinator"]];
+	if (date > "2026-12-27" || owner.channels.engineering) {
+		channels.push(["engineering", "Agent 工程实践", "Agent Engineering"]);
+	}
+	return channels.map(([key, label, tag]) => {
 		const channel = owner.channels[key];
 		const field = `channels.${key}`;
 		const headline = requiredString(channel?.headline, `${field}.headline`, owner.name);
 		const description = requiredString(channel.description, `${field}.description`, owner.name);
 		const status = requiredString(channel.status, `${field}.status`, owner.name);
 		if (!Array.isArray(channel.sections)) throw new Error(`${field}.sections 必须是数组`);
+		if (key === "engineering" && channel.sections.length > 5) {
+			throw new Error("Agent 工程实践每期最多选 5 篇");
+		}
 		const seen = new Set();
 		const sections = channel.sections.map((section) => {
 			const heading = requiredString(section.heading, `${field}.heading`, owner.name);
@@ -263,6 +270,11 @@ export function channelPosts(sources, date) {
 				seen.add(id ?? url);
 				return item;
 			});
+			if (key === "engineering") {
+				const insight = requiredString(section.insight, `${field}.insight`, owner.name);
+				const practice = requiredString(section.practice, `${field}.practice`, owner.name);
+				return { heading, items, insight, practice };
+			}
 			return { heading, items };
 		});
 		const lead = sections[0]?.items[0];
@@ -272,7 +284,7 @@ export function channelPosts(sources, date) {
 			description,
 			featuredTitle: headline,
 			...(lead && isFeaturedCandidate(lead, date) ? { featuredUrl: lead.url } : {}),
-			tags: [label, key === "x" ? "X" : "Y Combinator", "Agent"],
+			tags: [label, tag, "Agent"],
 			sections,
 			status,
 		};

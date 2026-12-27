@@ -30,6 +30,8 @@ interface Channel {
 	status: string;
 	sections: {
 		heading: string;
+		insight?: string;
+		practice?: string;
 		items: { title: string; url: string; source: string; summary: string; publishedAt: string; tags: string[] }[];
 	}[];
 }
@@ -41,7 +43,7 @@ export interface BlogPost {
 	data: BlogData;
 	Content?: BlogModule["Content"];
 	channel?: Channel;
-	hasChannels?: boolean;
+	channelCount?: number;
 }
 
 const blogModules = import.meta.glob<BlogModule>(
@@ -57,7 +59,7 @@ export function getBlogPosts(): BlogPost[] {
 			id,
 			data: { ...data, tags: data.tags ?? [], featuredTags: data.featuredTags ?? [] },
 			Content: module.Content,
-			hasChannels: channels.length > 0,
+			channelCount: channels.length,
 		}];
 		for (const channel of channels) {
 			const { id, sections, status, ...meta } = channel;

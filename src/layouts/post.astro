@@ -44,7 +44,7 @@ if (content.description && body.startsWith(lead)) body = body.slice(lead.length)
   </head>
   <MainLayout {date}>
     <div class="reading">
-      <nav class:list={["issue", { expanded: ids.length > 6 }]} aria-label="本期目录">
+      <nav class:list={["issue", { expanded: ids.length === 8, nine: ids.length === 9 }]} aria-label="本期目录">
         <h2>本期目录</h2>
         {ids.map((slug, index) => (
           <a href={`/blog/${slug}`} aria-current={slug === id ? "page" : undefined}>
@@ -194,6 +194,7 @@ if (content.description && body.startsWith(lead)) body = body.slice(lead.length)
     }
     .issue h2, .issue span { display: none; }
     .issue.expanded { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .issue.nine { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .issue a { justify-content: center; min-height: 44px; }
     .issue [aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
   }
@@ -204,6 +205,6 @@ if (content.description && body.startsWith(lead)) body = body.slice(lead.length)
     .lead { font-size: 17px; margin-block: 18px; }
   }
   @media (max-width: 369px) {
-    .issue.expanded { font-size: 12px; }
+    .issue.expanded, .issue.nine { font-size: 12px; }
   }
 </style>

@@ -4,7 +4,7 @@ export const SITE = {
 	// Your site's detail?
 	name: config.name,
 	title: config.name,
-	description: "每天精选 Claude、OpenAI、开源项目、AI 行业、AaaS、X 开发者观点和 YC 创业动态。",
+	description: "每天精选 Claude、OpenAI、开源项目、AI 行业、AaaS、X 开发者观点、YC 创业动态和 Agent 工程实践。",
 	url: "https://ai.anchen.me",
 	githubUrl: "https://github.com/hellomypastor/daily-news",
 	profileUrl: "https://github.com/hellomypastor",
@@ -24,7 +24,7 @@ export const SITE = {
 };
 
 // Ink - Theme configuration
-export const PAGE_SIZE = 8;
+export const PAGE_SIZE = 9;
 export const USE_POST_IMG_OVERLAY = false;
 export const USE_MEDIA_THUMBNAIL = false;
 

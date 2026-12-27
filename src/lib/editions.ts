@@ -10,6 +10,7 @@ const topics = [
 	{ key: "aaas", label: "AaaS" },
 	{ key: "x", label: "X 精选" },
 	{ key: "yc", label: "YC 创业动态" },
+	{ key: "engineering", label: "Agent 工程实践" },
 ];
 
 export const topicFor = (id: string) =>
@@ -75,12 +76,12 @@ const clock = new Intl.DateTimeFormat("zh-CN", {
 
 export const updateTime = (iso: string) => clock.format(new Date(iso));
 
-export function previewText({ id, data, hasChannels }: BlogPost) {
+export function previewText({ id, data, channelCount }: BlogPost) {
 	if (topicFor(id).key === "daily-edition") {
 		return {
 			title: `${shortDate(data.date)}要闻速览`,
-			summary: hasChannels
-				? "一页读完七个专题的重点更新，涵盖模型、开源、行业、AaaS、X 精选和 YC 创业动态。"
+			summary: channelCount
+				? `一页读完 ${5 + channelCount} 个专题的重点更新，从模型发布、开源项目到开发者的一线经验。`
 				: "一页读完 Claude、OpenAI、开源项目、AI 行业和 AaaS 五个专题的重点更新。",
 		};
 	}

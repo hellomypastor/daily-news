@@ -29,10 +29,21 @@ const { Content, channel } = post;
 <PostLayout {date} {ids} {post}>
   {Content && <Content components={{ code: Code }} />}
   {channel && <>
-    {channel.sections.map(({ heading, items }) => (
+    {channel.sections.map(({ heading, items, insight, practice }) => (
       <section>
         <h2>{heading}</h2>
-        {items.map((item) => (
+        {insight && practice ? <>
+          <p>{insight}</p>
+          <p class="practice"><strong>实践建议</strong>{practice}</p>
+          {items.map((item) => (
+            <div class="source">
+              <a href={item.url} target="_blank" rel="noopener noreferrer" title={item.title}>
+                {item.source} · 原文 ↗
+              </a>
+              {item.publishedAt && <span>{item.publishedAt}</span>}
+            </div>
+          ))}
+        </> : items.map((item) => (
           <div class="dispatch">
             <h3><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title} ↗</a></h3>
             <div class="source">
@@ -53,6 +64,15 @@ const { Content, channel } = post;
 <style>
   .dispatch + .dispatch { border-top: 1px solid var(--line); }
   .dispatch h3 { margin-top: 1em; }
+  .practice {
+    border-left: 2px solid var(--spot);
+    padding-left: 14px;
+  }
+  .practice strong {
+    margin-right: .75em;
+    font: 650 14px/1.5 var(--font-body);
+    color: var(--spot);
+  }
   .source {
     display: flex;
     flex-wrap: wrap;

@@ -52,13 +52,13 @@ Use one local-project task to refresh five topics every three hours, accumulate 
 
 每个主题都应主动检查本页已引用的官方原文、论文或项目页面是否有公开可访问的配图/OpenGraph 图，并按 data/daily/README.md 填写 image.url、alt、sourceUrl 和 caption，确保 sourceUrl 出现在正文对应新闻条目中。图片会紧跟该条目的说明段落或表格展示；不要把图片当作页面题图，也不要放到首页列表右侧。优先官方发布配图、项目截图和视频封面；禁止生成图片、使用搜索结果缩略图、头像、图库水印图或无法确认出处的图片。单个主题没有可靠图片可以省略，但当天五篇不得全部无图；提交前必须检查至少一篇配置了可访问且来源明确的 image，目标是有可靠素材的主题都配置。
 
-在 industry.json 中按 data/daily/README.md 填写 channels.x 和 channels.yc，分别编排 X 精选和 YC 创业动态。X 优先一线工程观点与实测；YC 无新帖时核对项目进展，并把近七天回顾单列。同一事件不重复写，分组 URL 必须来自当天五份 sources。两个专题由构建自动生成，首页与归档共展示七个专题和一篇每日精选，仍只提交五份 JSON 和六份 Markdown。
+在 industry.json 中按 data/daily/README.md 填写 channels.x、channels.yc 和 channels.engineering，分别编排 X 精选、YC 创业动态和 Agent 工程实践。X 优先一线工程观点与实测。YC 无新帖时核对项目进展，并把近七天回顾单列。Agent 工程实践按 automation/sources.md 补查技术博客、开源仓库、HN 和厂商工程文章，每日精选 3 到 5 篇，逐篇写明原文核心做法与技术价值（insight）、可验证的实践建议（practice）及原始链接。可靠材料不足时如实少选。同一事件不重复写，分组 URL 必须来自当天五份 sources。构建自动生成三个专题，首页与归档共展示八个专题和一篇每日精选，仍只提交五份 JSON 和六份 Markdown。
 
 当仓库中存在早于当天的日报时，Today 右侧自动显示 `Highlights`，按日期倒序列出最多 10 条历史精选；仅有当天内容时隐藏右栏并保持单栏。
 
-构建会为每个日期生成 `/daily/YYYY-MM-DD` 精选展示页，内容与当天首页一致。第六篇 Markdown 文章 `dailyNews_YYYY-MM-DD_daily-edition.md` 的元数据同时生成 X 和 YC 的独立永久链接。
+构建会为每个日期生成 `/daily/YYYY-MM-DD` 精选展示页，内容与当天首页一致。第六篇 Markdown 文章 `dailyNews_YYYY-MM-DD_daily-edition.md` 的元数据同时生成 X、YC 和 Agent 工程实践的独立永久链接。
 
-五个主题检查完后，先运行 `git status --porcelain -- data/daily/YYYY-MM-DD`。如果当天五份 JSON 均已存在且没有实质变化，停止后续发布，不运行 publish/build，不创建空提交；最终明确报告“本轮无实质更新”。无论是否发布，分别报告 X 和 YC 的候选数、去重后收录数、归入专题及访问限制。
+五个主题检查完后，先运行 `git status --porcelain -- data/daily/YYYY-MM-DD`。如果当天五份 JSON 均已存在且没有实质变化，停止后续发布，不运行 publish/build，不创建空提交；最终明确报告“本轮无实质更新”。无论是否发布，分别报告 X、YC 和 Agent 工程实践的候选数、去重后收录数、归入专题及访问限制。
 
 五份数据完成后执行：
 yarn news:publish YYYY-MM-DD

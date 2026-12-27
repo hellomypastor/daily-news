@@ -74,7 +74,7 @@ for (const source of sources) {
 
 const editionTitle = `Daily News 精选日报 · ${date}`;
 const editionDescription = channels.length
-	? `${date} 的 Claude、OpenAI、开源、AI 行业、AaaS、X 精选与 YC 创业动态。`
+	? `${date} 的 Claude、OpenAI、开源、AI 行业、AaaS、X 精选、YC 创业动态${channels.length === 3 ? "与 Agent 工程实践" : ""}。`
 	: `${date} 的 Claude、OpenAI、开源、AI 行业与 AaaS 五大主题精选。`;
 const editionTags = ["Daily Edition", "AI", "Agent", "每日精选"];
 const editionSections = sources.map((source) => {

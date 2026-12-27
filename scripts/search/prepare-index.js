@@ -53,8 +53,9 @@ import grayMatter from "gray-matter";
           title: channel.title,
           description: channel.description,
           tags: channel.tags,
-          body: channel.sections.flatMap(({ heading, items }) => [
-            heading, ...items.map(({ title, source, summary }) => [title, source, summary].join(" ")),
+          body: channel.sections.flatMap(({ heading, items, insight, practice }) => [
+            heading, ...(insight ? [insight, practice] : []),
+            ...items.map(({ title, source, summary }) => [title, source, summary].join(" ")),
           ]).join("\n"),
         });
       }
