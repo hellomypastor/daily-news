@@ -1,7 +1,7 @@
 ---
 title: "主流 AI / Agent 厂商技术动态日报"
 date: "2026-12-27T00:00:00+08:00"
-updatedAt: "2026-12-27T13:45:45+08:00"
+updatedAt: "2026-12-27T14:06:01+08:00"
 description: "主流 AI 厂商、研究机构、Agent 平台和技术播客的最新动态。"
 featuredTitle: "google-deepmind/gbench v0.8.0"
 featuredUrl: "https://github.com/google-deepmind/gbench/releases/tag/v0.8.0"
@@ -12,6 +12,7 @@ featuredImage: "https://opengraph.githubassets.com/c0226aaa1ef50498e4696596f4e67
 featuredImageAlt: "google-deepmind/gbench v0.8.0 GitHub Release 社交预览图"
 featuredImageCaption: "图片来源：GitHub Release（google-deepmind/gbench v0.8.0，2026-12-27）"
 tags:
+  - "参考设计"
   - "存算分离"
   - "多 Agent"
   - "工程观点"
@@ -23,6 +24,8 @@ tags:
   - "日期未确认"
   - "未证实传闻"
   - "Agent"
+  - "Agent Engineering"
+  - "Agent Memory"
   - "Agent Sandbox"
   - "AI"
   - "Alibaba"
@@ -33,6 +36,7 @@ tags:
   - "ByteDance"
   - "Canary"
   - "China"
+  - "Claude Code"
   - "Codex"
   - "Coding Agent"
   - "Cohere"
@@ -80,6 +84,7 @@ tags:
   - "Security"
   - "Seed"
   - "Sentiment"
+  - "Skills"
   - "StartLux"
   - "Supply Chain"
   - "Tencent"
@@ -138,6 +143,14 @@ tags:
 **[多个 Agent 并行写代码，先拆开共享任务清单](https://x.com/AYi_AInotes/status/2136739935466180894)**　多个工作区同时更新一份 TODO，互相覆盖的可能性会随并行任务增加。AYi 分享的做法是把任务拆成独立记录，再由持续集成检查代码中的占位标记能否对应到具体任务。这样每个 Agent 都能单独提交自己的进度。
 
 以上为开发者分享的设计和工程经验。另见 [X 精选](/blog/dailynews_2026-12-27_x) 和 [YC 创业动态](/blog/dailynews_2026-12-27_yc)。
+
+## Agent 工程实践
+
+**[Le Don 谈持久化 Agent 的状态恢复](https://x.com/LeDonTizi/status/2136875705434530143)**　Le Don 的参考设计让消息和定时器共用一份持久化状态。每次唤醒时，程序先检查未完成的操作，再决定下一步，避免把恢复任务全交给模型猜测。
+
+**[Addy Osmani 谈如何把更大的改动交给 Claude Code](https://x.com/addyosmani/status/2136723307953262903)**　Addy Osmani 建议把应用启动命令、依赖和验收步骤整理成团队共享的技能。修复缺陷时，先让 Claude Code 复现问题，再用相同路径验证修复，并留下回归测试。
+
+本期的 [Agent 工程实践](/blog/dailynews_2026-12-27_engineering) 还整理了 MCP 调用重试、沙箱快照与评测费用统计的实现细节，每篇都附有验证建议。
 
 ## 播客
 
@@ -198,5 +211,6 @@ tags:
   - **Launch YC 独立采集汇总**：执行 `yarn news:scan yc` 直读 `/launches` JSON（20 条，最新 `createdAt: 2026-12-23T23:57:31Z`）并浏览前 30 条，窗口内新首发 **0 条**；出站仓库核实 `HarnessRouter/RealtimeHarness v0.4.22`（`2026-12-27 00:20 +08:00`），窗口外背景 3 条。
   - **YC Blog 独立采集汇总**：执行 `yarn news:scan yc` 直读 `/blog/feed` RSS（15 篇，最新 `2026-12-16T17:29:00Z`），窗口内新文 **0 篇**。HN Launch HN 0 条、Show HN 9 条另行单列。
 - **失败来源及原因**：X 未登录态无法直接做站内全量最新搜索（覆盖缺口，已由 `yarn news:scan x` Techmeme + oEmbed 与二级报道补查）；`support.google.com/gemini/answer/18560919`、`science.org` 与财新部分正文受阻/付费墙。
-- **候选数量**：首轮 61 条，补查 X 原帖 4 条，其中 1 条已收录。合计检查 65 条候选，去重后保留 **54** 条来源。
+- **Agent 工程实践** 复核 7 个案例，选录 5 个。3 个案例沿用 OpenAI 和 AaaS 专题的原文，另补 2 篇 X 长文。课程页面访问受限，参考设计通过作者帖子和公开文摘核对。
+- **候选数量**：首轮 61 条，补查 X 原帖 4 条，其中 1 条已收录。Agent 工程实践另补 2 篇长文。合计检查 67 条候选，去重后保留 **56** 条来源。
 - **二次补搜**：通过 Digest 文摘、XSI News 和原帖补查中文及英文开发者分享，新增 3 条。复核 Launch YC 与 YC Blog，另选 2 个近七天项目供回顾。
