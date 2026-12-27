@@ -16,7 +16,7 @@ export function getStaticPaths() {
 const { edition, previous, next } = Astro.props;
 const content = {
   title: `AI 与 Agent 日报 · ${formatDate(edition.date)}`,
-  description: `${edition.date} 的每日精选与五篇专题日报。`,
+  description: `${edition.date} 的每日精选与 ${edition.posts.length - 1} 篇专题日报。`,
 };
 ---
 

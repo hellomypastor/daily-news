@@ -1,9 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
-import { outputFiles, outputPath, readSources, ROOT, selectFeaturedSource, shanghaiDate } from "./lib.mjs";
+import { channelPosts, outputFiles, outputPath, readSources, ROOT, selectFeaturedSource, shanghaiDate } from "./lib.mjs";
 
 const date = process.argv[2] ?? shanghaiDate();
 const sources = readSources(date);
+const channels = channelPosts(sources, date);
 const editionSlug = "daily-edition";
 const expectedFiles = [
 	...sources.map((source) => path.basename(outputPath(date, source.slug))),
@@ -72,7 +73,9 @@ for (const source of sources) {
 }
 
 const editionTitle = `Daily News 精选日报 · ${date}`;
-const editionDescription = `${date} 的 Claude、OpenAI、开源、AI 行业与 AaaS 五大主题精选。`;
+const editionDescription = channels.length
+	? `${date} 的 Claude、OpenAI、开源、AI 行业、AaaS、X 精选与 YC 创业动态。`
+	: `${date} 的 Claude、OpenAI、开源、AI 行业与 AaaS 五大主题精选。`;
 const editionTags = ["Daily Edition", "AI", "Agent", "每日精选"];
 const editionSections = sources.map((source) => {
 	const featured = selectFeaturedSource(source, date);
@@ -94,6 +97,9 @@ const editionSections = sources.map((source) => {
 	lines.push("", `[阅读完整专题日报](/blog/dailynews_${date}_${source.slug})`);
 	return lines.join("\n");
 });
+for (const channel of channels) {
+	editionSections.push(`## ${channel.title}\n\n${channel.description}\n\n[阅读完整专题](/blog/${channel.id})`);
+}
 const editionFrontmatter = [
 	"---",
 	`title: ${JSON.stringify(editionTitle)}`,
@@ -104,6 +110,7 @@ const editionFrontmatter = [
 	`featuredUrl: ${JSON.stringify(sources.flatMap((source) => source.sources)[0]?.url ?? "https://github.com/hellomypastor/daily-news")}`,
 	`featuredSummary: ${JSON.stringify(editionDescription)}`,
 	`featuredTags: ${JSON.stringify(editionTags)}`,
+	...(channels.length ? [`channels: ${JSON.stringify(channels)}`] : []),
 	"tags:",
 	...editionTags.map((tag) => `  - ${quote(tag)}`),
 	"---",
@@ -112,4 +119,4 @@ const editionTarget = outputPath(date, editionSlug);
 fs.writeFileSync(editionTarget, `${editionFrontmatter}\n\n# ${editionTitle}\n\n${editionDescription}\n\n${editionSections.join("\n\n")}\n`);
 console.log(`已生成 ${path.relative(ROOT, editionTarget)}（每日精选归档）`);
 
-console.log(`发布完成：${date} 共 6 篇页面`);
+console.log(`发布完成：${date} 共 6 份 Markdown，${6 + channels.length} 篇页面`);

@@ -48,6 +48,33 @@
 }
 ```
 
+## 来源专题
+
+每天在 `industry.json` 顶层填写以下 `channels`。每篇专题的 `headline` 是当天的具体标题，`description` 用一两句话概括本期，`status` 说明时间范围、核验方式和访问限制。用 `sections` 编排小节，按阅读顺序引用当天五份 JSON 中已收录的原文 URL。无合格内容时可用空数组，如实写出原因。以下是格式示例，示例链接需换成当天真实来源。
+
+```json
+{
+  "channels": {
+    "x": {
+      "headline": "本期开发者讨论的关键问题",
+      "description": "本期观点摘要。",
+      "sections": [{ "heading": "工程实践", "urls": ["https://x.com/example/status/123"] }],
+      "status": "说明检索范围和核验限制。"
+    },
+    "yc": {
+      "headline": "本期创业团队的产品进展",
+      "description": "区分当天进展与近七天回顾。",
+      "sections": [{ "heading": "近七天回顾", "urls": ["https://www.ycombinator.com/launches/example"] }],
+      "status": "分别说明新品和博客的检索结果。"
+    }
+  }
+}
+```
+
+- 当天新增链接先写进所属主题的 `sources` 并在其正文引用。专题读取这些来源的标题、摘要、署名、时间和标签。跨主题重复链接优先采用 `industry.json` 中的版本。
+- X 专题使用原帖永久链接，按帖子 ID 去重。YC 可以收录团队发布的版本记录或官方原文。近七天回顾单独成节并标注日期。观察池和背景条目不做首页头条。
+- 发布器把两篇专题存入每日精选的元数据，构建出独立的 `/blog/dailynews_YYYY-MM-DD_x` 和 `/blog/dailynews_YYYY-MM-DD_yc`。同日更新保留已选来源，不额外创建 JSON 或手写 Markdown。
+
 ## Rules
 
 - `content` 是最终页面正文，不包含 YAML frontmatter；可以使用 Markdown 表格和小节。

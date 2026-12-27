@@ -20,7 +20,7 @@ Use one local-project task to refresh five topics every three hours, accumulate 
 2. 确认当前分支为 main，工作区干净，没有未提交或未跟踪的用户文件。
 3. 执行 git pull --ff-only origin main。若存在本地改动、分支分叉或同步失败，立即停止；不得覆盖、删除或清理用户修改。
 
-每轮独立执行 X 和 Y Combinator 两路采集，按 automation/sources.md 分别检索 X 公开原帖（配合 yarn news:scan x）和 Launch YC、YC Blog（yarn news:scan yc）。两路分别返回候选、核实结果和访问限制。X 不能只用 Claude、OpenAI 的口碑抽样代替，YC 不能只查 Hacker News。某个入口受限时按规范补查，继续其余采集。
+每轮独立执行 X 和 Y Combinator 两路采集，按 automation/sources.md 逐一搜寻 automation/x-accounts.json 中的重点账号，分别补查中英文技术文章、X 公开原帖（配合 yarn news:scan x）和 Launch YC、YC Blog（yarn news:scan yc）。两路分别返回候选、核实结果和访问限制。某个入口受限时按规范补查，继续其余采集。
 
 并行采集 01 到 05 五个主题（按可用并发槽分批并行），每个主题写入前先合并两路采集的相关结果、标明出处并按事件去重，最后由主任务统一校验和提交。每个主题优先打开原始来源、核实发布时间和关键事实；日期或原文暂时无法确认的相关候选不得直接丢弃，应进入“日期未确认”或“观察池”并标明限制。禁止编造产品、版本、日期、指标、互动量、引文或趋势。
 
@@ -52,11 +52,11 @@ Use one local-project task to refresh five topics every three hours, accumulate 
 
 每个主题都应主动检查本页已引用的官方原文、论文或项目页面是否有公开可访问的配图/OpenGraph 图，并按 data/daily/README.md 填写 image.url、alt、sourceUrl 和 caption，确保 sourceUrl 出现在正文对应新闻条目中。图片会紧跟该条目的说明段落或表格展示；不要把图片当作页面题图，也不要放到首页列表右侧。优先官方发布配图、项目截图和视频封面；禁止生成图片、使用搜索结果缩略图、头像、图库水印图或无法确认出处的图片。单个主题没有可靠图片可以省略，但当天五篇不得全部无图；提交前必须检查至少一篇配置了可访问且来源明确的 image，目标是有可靠素材的主题都配置。
 
-Today 首页会像 weblog 一样显示当天五条紧凑精选：每个主题取 `image.sourceUrl` 对应来源（无图时取第一条来源）的标题、2–3 句摘要、配图、时间和标签；不得展开完整日报。五篇专题详情页以及由发布器生成的第六篇 `dailyNews_YYYY-MM-DD_daily-edition.md` 均需保留独立永久链接。
+在 industry.json 中按 data/daily/README.md 填写 channels.x 和 channels.yc，分别编排 X 精选和 YC 创业动态。X 优先一线工程观点与实测；YC 无新帖时核对项目进展，并把近七天回顾单列。同一事件不重复写，分组 URL 必须来自当天五份 sources。两个专题由构建自动生成，首页与归档共展示七个专题和一篇每日精选，仍只提交五份 JSON 和六份 Markdown。
 
 当仓库中存在早于当天的日报时，Today 右侧自动显示 `Highlights`，按日期倒序列出最多 10 条历史精选；仅有当天内容时隐藏右栏并保持单栏。
 
-构建会为每个日期生成 `/daily/YYYY-MM-DD` 精选展示页，内容与当天 Today 五条精选一致；发布器同时生成第六篇正式 Markdown 文章 `dailyNews_YYYY-MM-DD_daily-edition.md`。两者都由五份主题 JSON 派生，不新增第六份 JSON；Today 日期标题和 Highlights 日期均链接到精选展示页。
+构建会为每个日期生成 `/daily/YYYY-MM-DD` 精选展示页，内容与当天首页一致。第六篇 Markdown 文章 `dailyNews_YYYY-MM-DD_daily-edition.md` 的元数据同时生成 X 和 YC 的独立永久链接。
 
 五个主题检查完后，先运行 `git status --porcelain -- data/daily/YYYY-MM-DD`。如果当天五份 JSON 均已存在且没有实质变化，停止后续发布，不运行 publish/build，不创建空提交；最终明确报告“本轮无实质更新”。无论是否发布，分别报告 X 和 YC 的候选数、去重后收录数、归入专题及访问限制。
 
@@ -74,7 +74,7 @@ yarn build
 
 全部通过且确有变更后执行一次统一提交：
 git add data/daily/YYYY-MM-DD src/content/blog public/search-index.json
-git commit -m "Update daily news YYYY-MM-DD HH:mm"
+git commit -m "Publish daily news YYYY-MM-DD"
 git push origin main
 
 禁止 force push，禁止输出凭据、Token 或环境变量。

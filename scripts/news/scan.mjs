@@ -1,4 +1,5 @@
 import { DomUtils, parseDocument, parseFeed } from "htmlparser2";
+import { digest, digestUrl, postLink, prioritize, uniquePosts, watchAccounts } from "./x.mjs";
 
 // Discovery only. The scheduled researcher verifies dates and relevance before publishing.
 const [channel, ...links] = process.argv.slice(2);
@@ -8,7 +9,7 @@ async function collect(url, parse, source = url) {
 	try {
 		const response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
 		if (!response.ok) throw new Error(`HTTP ${response.status}`);
-		const result = parse(await response.text());
+		const result = await parse(await response.text());
 		results.push({ source, ...result });
 		return true;
 	} catch (error) {
@@ -48,35 +49,16 @@ function blog(body) {
 	return ycCandidates(feed.items.map(({ title, link, pubDate }) => ({ title, url: link, publishedAt: pubDate })));
 }
 
-// Use the post ID for deduplication across usernames, mobile links and tracking URLs.
-function postLink(link) {
-	const match = /^https?:\/\/(?:(?:www|mobile)\.)?(?:x|twitter)\.com\/(\w+|i\/web)\/status\/(\d+)(?:[/?#]|$)/i.exec(link);
-	if (!match) return null;
-	return { id: match[2], url: `https://x.com/${match[1]}/status/${match[2]}` };
-}
-
-function uniquePosts(links, seen = new Set()) {
-	const posts = [];
-	for (const link of links) {
-		const post = postLink(link);
-		if (!post || seen.has(post.id)) continue;
-		seen.add(post.id);
-		posts.push(post);
-	}
-	return posts;
-}
-
 // Techmeme provides public links for discovery. Its headlines are not the posts' contents.
 function discussions(body) {
-	const seen = new Set();
 	const items = DomUtils.findAll((el) => el.attribs.class?.split(/\s+/).includes("item"), parseDocument(body).children);
 	const groups = [];
 	for (const item of items) {
 		const links = DomUtils.getElementsByTagName("a", item).map((a) => a.attribs.href);
-		const posts = uniquePosts(links.filter((link) => !/\/techmeme\/status\//i.test(link)), seen);
+		const posts = links.filter((link) => !/\/techmeme\/status\//i.test(link) && postLink(link));
 		if (!posts.length) continue;
 		const headline = DomUtils.getElementsByTagName("strong", item)[0];
-		groups.push({ topic: headline && DomUtils.textContent(headline).trim(), links: posts.map((p) => p.url) });
+		groups.push({ topic: headline && DomUtils.textContent(headline).trim(), links: posts });
 	}
 	if (!groups.length) throw new Error("未提取到 X 原帖链接，请用公开搜索补查");
 	return { candidates: groups };
@@ -97,6 +79,7 @@ async function readPost({ id, url }) {
 			author: embed.author_name,
 			text: DomUtils.textContent(paragraph),
 			dateLabel: date && DomUtils.textContent(date),
+			estimatedCreatedAtFromId: post.estimatedCreatedAtFromId,
 		};
 		return { candidates: [candidate] };
 	}, url);
@@ -108,9 +91,13 @@ if (channel === "yc" && !links.length) {
 		collect("https://www.ycombinator.com/blog/feed", blog),
 	]);
 } else if (channel === "x" && !links.length) {
+	const chinese = collect(digestUrl, digest);
 	if (!await collect("https://techmeme.com/", discussions)) {
 		await collect("https://www.techmeme.com/", discussions);
 	}
+	await chinese;
+	results.sort((a, b) => Number(b.source === digestUrl) - Number(a.source === digestUrl));
+	prioritize(results);
 } else if (channel === "x" && links.every(postLink)) {
 	for (const post of uniquePosts(links)) await readPost(post);
 } else {
@@ -118,5 +105,5 @@ if (channel === "yc" && !links.length) {
 	process.exit(1);
 }
 
-console.log(JSON.stringify({ channel, results }, null, 2));
+console.log(JSON.stringify({ channel, watchAccounts: channel === "x" && !links.length ? watchAccounts : undefined, results }, null, 2));
 if (results.every((result) => result.error)) process.exitCode = 1;

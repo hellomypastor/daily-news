@@ -11,7 +11,7 @@
     "news:scan": "node ./scripts/news/scan.mjs",
     "news:publish": "node ./scripts/news/publish.mjs",
     "news:check": "node ./scripts/news/check.mjs",
-    "news:check:all": "node ./scripts/news/check-all.mjs",
+    "news:check:all": "node --test scripts/news/*.test.mjs && node ./scripts/news/check-all.mjs",
     "postbuild": "node ./scripts/search/prepare-index.js",
     "preview": "astro preview",
     "check:type": "tsc --project tsconfig.json --pretty --noEmit",

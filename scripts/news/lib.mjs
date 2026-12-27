@@ -213,6 +213,7 @@ export function readSources(date) {
 			content,
 			order,
 			name,
+			channels: value.channels,
 			sources,
 			scan: {
 				checkedSources: checkedSources.map((item) => item.trim()).filter(Boolean),
@@ -224,6 +225,58 @@ export function readSources(date) {
 	});
 
 	return sources.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+}
+
+// Channel pages are curated views of existing references. Keep one source of
+// truth for each link and the same five input files / six Markdown artifacts.
+export function channelPosts(sources, date) {
+	const owner = sources.find((topic) => topic.name === "industry.json");
+	// The first edition of Dec 27 was published before the two channels went live.
+	if (!owner?.channels) {
+		if (date <= "2026-12-27") return [];
+		throw new Error(`${date} 的 industry.json 缺少 channels.x 和 channels.yc`);
+	}
+	// When several beats cite a URL, use the channel editor's copy first.
+	const references = new Map();
+	for (const topic of [owner, ...sources]) {
+		for (const item of topic.sources) {
+			if (!references.has(item.url)) references.set(item.url, item);
+		}
+	}
+	return [["x", "X 精选"], ["yc", "YC 创业动态"]].map(([key, label]) => {
+		const channel = owner.channels[key];
+		const field = `channels.${key}`;
+		const headline = requiredString(channel?.headline, `${field}.headline`, owner.name);
+		const description = requiredString(channel.description, `${field}.description`, owner.name);
+		const status = requiredString(channel.status, `${field}.status`, owner.name);
+		if (!Array.isArray(channel.sections)) throw new Error(`${field}.sections 必须是数组`);
+		const seen = new Set();
+		const sections = channel.sections.map((section) => {
+			const heading = requiredString(section.heading, `${field}.heading`, owner.name);
+			if (!Array.isArray(section.urls) || !section.urls.length) throw new Error(`${field} 栏目缺少链接`);
+			const items = section.urls.map((url) => {
+				const item = references.get(url);
+				if (!item) throw new Error(`${field} 引用未收录的来源：${url}`);
+				const id = url.match(/^https:\/\/(?:x|twitter)\.com\/\w+\/status\/(\d+)$/i)?.[1];
+				if (key === "x" && !id) throw new Error(`${field} 需要 X 原帖链接：${url}`);
+				if (seen.has(id ?? url)) throw new Error(`${field} 重复来源：${url}`);
+				seen.add(id ?? url);
+				return item;
+			});
+			return { heading, items };
+		});
+		const lead = sections[0]?.items[0];
+		return {
+			id: `dailynews_${date}_${key}`,
+			title: `${label} · ${headline}`,
+			description,
+			featuredTitle: headline,
+			...(lead && isFeaturedCandidate(lead, date) ? { featuredUrl: lead.url } : {}),
+			tags: [label, key === "x" ? "X" : "Y Combinator", "Agent"],
+			sections,
+			status,
+		};
+	});
 }
 
 export function outputPath(date, slug) {

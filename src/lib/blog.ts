@@ -20,12 +20,28 @@ export interface BlogData {
 	featuredImageCaption?: string;
 }
 
-type BlogModule = MarkdownInstance<BlogData>;
+interface Channel {
+	id: string;
+	title: string;
+	description: string;
+	featuredTitle: string;
+	featuredUrl?: string;
+	tags: string[];
+	status: string;
+	sections: {
+		heading: string;
+		items: { title: string; url: string; source: string; summary: string; publishedAt: string; tags: string[] }[];
+	}[];
+}
+
+type BlogModule = MarkdownInstance<BlogData & { channels?: Channel[] }>;
 
 export interface BlogPost {
 	id: string;
 	data: BlogData;
-	Content: BlogModule["Content"];
+	Content?: BlogModule["Content"];
+	channel?: Channel;
+	hasChannels?: boolean;
 }
 
 const blogModules = import.meta.glob<BlogModule>(
@@ -34,17 +50,22 @@ const blogModules = import.meta.glob<BlogModule>(
 );
 
 export function getBlogPosts(): BlogPost[] {
-	return Object.entries(blogModules).map(([path, module]) => ({
-		id: path
-			.split("/")
-			.pop()!
-			.replace(/\.(md|mdx)$/i, "")
-			.toLowerCase(),
-		data: {
-			...module.frontmatter,
-			tags: module.frontmatter.tags ?? [],
-			featuredTags: module.frontmatter.featuredTags ?? [],
-		},
-		Content: module.Content,
-	}));
+	return Object.entries(blogModules).flatMap(([path, module]) => {
+		const { channels = [], ...data } = module.frontmatter;
+		const id = path.split("/").pop()!.replace(/\.(md|mdx)$/i, "").toLowerCase();
+		const posts: BlogPost[] = [{
+			id,
+			data: { ...data, tags: data.tags ?? [], featuredTags: data.featuredTags ?? [] },
+			Content: module.Content,
+			hasChannels: channels.length > 0,
+		}];
+		for (const channel of channels) {
+			const { id, sections, status, ...meta } = channel;
+			posts.push({
+				id, channel,
+				data: { ...meta, date: data.date, updatedAt: data.updatedAt, featuredTags: [] },
+			});
+		}
+		return posts;
+	});
 }

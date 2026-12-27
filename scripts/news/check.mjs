@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { outputFiles, outputPath, readSources, ROOT, selectFeaturedSource, shanghaiDate } from "./lib.mjs";
+import { channelPosts, outputFiles, outputPath, readSources, ROOT, selectFeaturedSource, shanghaiDate } from "./lib.mjs";
 
 const date = process.argv[2] ?? shanghaiDate();
 const sources = readSources(date);
@@ -22,6 +22,9 @@ if (process.env.ALLOW_DAILY_SOURCE_REMOVAL !== "1") {
 			}));
 		} catch {
 			continue;
+		}
+		if (previous.channels && !source.channels) {
+			throw new Error(`${relativeSource}: 当天更新不能删除已发布的 X 和 YC 专题`);
 		}
 		const currentUrls = new Set(source.sources.map((item) => item.url));
 		const removedUrls = (previous.sources ?? [])
@@ -77,10 +80,19 @@ for (const { slug, title, updatedAt, sources: references } of sources) {
 
 const editionTarget = outputPath(date, editionSlug);
 const editionContent = fs.readFileSync(editionTarget, "utf8");
+const channels = channelPosts(sources, date);
+if (channels.length || /^channels:/m.test(editionContent)) {
+	if (!channels.length || !editionContent.includes(`\nchannels: ${JSON.stringify(channels)}\n`)) {
+		throw new Error(`${date} 的 X 或 YC 专题与来源不一致`);
+	}
+	for (const channel of channels) {
+		if (!editionContent.includes(`](/blog/${channel.id})`)) throw new Error(`缺少专题链接：${channel.title}`);
+	}
+}
 for (const { slug, title } of sources) {
 	if (!editionContent.includes(title) || !editionContent.includes(`/blog/dailynews_${date}_${slug}`)) {
 		throw new Error(`${path.relative(ROOT, editionTarget)} 缺少主题精选或详情链接：${title}`);
 	}
 }
 console.log(`校验通过：${path.relative(ROOT, editionTarget)}`);
-console.log(`校验通过：${date} 共 6 篇页面`);
+console.log(`校验通过：${date} 共 ${6 + channels.length} 篇页面`);

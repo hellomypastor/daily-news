@@ -20,7 +20,7 @@ const next = ids[(ids.indexOf(id) + 1) % ids.length];
 const isEdition = topic.key === "daily-edition";
 const title = isEdition ? content.title : `${content.title} · ${date}`;
 const preview = previewText(post);
-const hasSource = !isEdition && content.featuredTitle && content.featuredUrl;
+const hasSource = !isEdition && !post.channel && content.featuredTitle && content.featuredUrl;
 
 // Some published Markdown repeats the title (occasionally with the date) and lead.
 // Keep its fragment identifier on the one visible title without changing the source.
@@ -44,7 +44,7 @@ if (content.description && body.startsWith(lead)) body = body.slice(lead.length)
   </head>
   <MainLayout {date}>
     <div class="reading">
-      <nav class="issue" aria-label="本期目录">
+      <nav class:list={["issue", { expanded: ids.length > 6 }]} aria-label="本期目录">
         <h2>本期目录</h2>
         {ids.map((slug, index) => (
           <a href={`/blog/${slug}`} aria-current={slug === id ? "page" : undefined}>
@@ -56,7 +56,7 @@ if (content.description && body.startsWith(lead)) body = body.slice(lead.length)
       <article data-topic={topic.key}>
         <header>
           <p class="topic-label">{topic.label}</p>
-          <h1 id={repeated ? heading[1] : undefined}>{isEdition ? preview.title : content.title}</h1>
+          <h1 id={repeated ? heading[1] : undefined}>{isEdition || post.channel ? preview.title : content.title}</h1>
           <div class="byline">
             {content.author ? <span>{content.author}</span> : (
               <a href={SITE.profileUrl} target="_blank" rel="noopener noreferrer" title="GitHub 主页">{SITE.author} ↗</a>
@@ -193,6 +193,7 @@ if (content.description && body.startsWith(lead)) body = body.slice(lead.length)
       font-size: 13px;
     }
     .issue h2, .issue span { display: none; }
+    .issue.expanded { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .issue a { justify-content: center; min-height: 44px; }
     .issue [aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
   }
@@ -201,5 +202,8 @@ if (content.description && body.startsWith(lead)) body = body.slice(lead.length)
     .byline { font-size: 12.5px; column-gap: 7px; }
     .byline time::before { margin-right: 7px; }
     .lead { font-size: 17px; margin-block: 18px; }
+  }
+  @media (max-width: 369px) {
+    .issue.expanded { font-size: 12px; }
   }
 </style>

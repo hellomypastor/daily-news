@@ -10,7 +10,7 @@ interface Props {
 const { posts, showDate = true } = Astro.props;
 ---
 
-<div class="briefings">
+<div class:list={["briefings", { expanded: posts.length === 8 && posts[6].channel && posts[7].channel }]}>
   {posts.map((post) => <PostPreview {post} {showDate} />)}
 </div>
 
@@ -20,6 +20,11 @@ const { posts, showDate = true } = Astro.props;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: clamp(20px, 3.3vw, 40px);
     padding-top: 6px;
+  }
+  @media (min-width: 960px) {
+    .expanded { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .expanded > :global(article) { grid-column: span 2; }
+    .expanded > :global(article:nth-last-child(-n+2)) { grid-column: span 3; }
   }
   @media (max-width: 959px) { .briefings { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 639px) { .briefings { grid-template-columns: minmax(0, 1fr); } }

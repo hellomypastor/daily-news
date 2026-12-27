@@ -35,7 +35,7 @@ import grayMatter from "gray-matter";
     let i = 0;
     for await (let file of files) {
       const {
-        data: { title, description, tags },
+        data: { title, description, tags, channels = [] },
         content,
       } = grayMatter(file);
       index.push({
@@ -46,6 +46,18 @@ import grayMatter from "gray-matter";
         tags,
         body: content,
       });
+      for (const channel of channels) {
+        index.push({
+          slug: channel.id,
+          category: "blog",
+          title: channel.title,
+          description: channel.description,
+          tags: channel.tags,
+          body: channel.sections.flatMap(({ heading, items }) => [
+            heading, ...items.map(({ title, source, summary }) => [title, source, summary].join(" ")),
+          ]).join("\n"),
+        });
+      }
       i++;
     }
     await fs.writeFile(indexFile, JSON.stringify(index));

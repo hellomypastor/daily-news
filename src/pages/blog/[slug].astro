@@ -23,9 +23,42 @@ interface Props {
 }
 
 const { date, ids, post } = Astro.props;
-const { Content } = post;
+const { Content, channel } = post;
 ---
 
 <PostLayout {date} {ids} {post}>
-  <Content components={{ code: Code }} />
+  {Content && <Content components={{ code: Code }} />}
+  {channel && <>
+    {channel.sections.map(({ heading, items }) => (
+      <section>
+        <h2>{heading}</h2>
+        {items.map((item) => (
+          <div class="dispatch">
+            <h3><a href={item.url} target="_blank" rel="noopener noreferrer">{item.title} ↗</a></h3>
+            <div class="source">
+              {item.source}
+              {item.publishedAt && <span>{item.publishedAt}</span>}
+              {item.tags.filter((tag) => ["日期未确认", "观察池", "未证实传闻", "较旧背景"].includes(tag)).map((tag) => <span>{tag}</span>)}
+            </div>
+            <p>{item.summary}</p>
+          </div>
+        ))}
+      </section>
+    ))}
+    <h2>采集状态</h2>
+    <p>{channel.status}</p>
+  </>}
 </PostLayout>
+
+<style>
+  .dispatch + .dispatch { border-top: 1px solid var(--line); }
+  .dispatch h3 { margin-top: 1em; }
+  .source {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font: 13px/1.5 var(--font-body);
+  }
+</style>

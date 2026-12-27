@@ -33,6 +33,8 @@ html.dark {
 [data-topic="open-source"] { --spot: #506fbd; }
 [data-topic="ai-industry"] { --spot: #985895; }
 [data-topic="aaas"] { --spot: #008397; }
+[data-topic="x"] { --spot: var(--ink); }
+[data-topic="yc"] { --spot: #e3651b; }
 .dark [data-topic="claude"] { --spot: #e89976; }
 .dark [data-topic="openai"] { --spot: #57c69e; }
 .dark [data-topic="open-source"] { --spot: #91acf1; }

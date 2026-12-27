@@ -4,18 +4,21 @@
 
 ## X
 
-1. 分别搜索官方发布和一线使用反馈。查厂商、研究团队、项目维护者和创业者的公开原帖，也查独立开发者的实测、故障和对比。用中英文组合搜索 AI Agent、编程助手、开源模型、推理、开发工具、托管执行及具体产品名。可用 X 的最新搜索或 `site:x.com inurl:status`，不能局限在两个厂商的账号内。
-2. 运行 `yarn news:scan x`，从 [Techmeme](https://www.techmeme.com/) 公开讨论链接补充原帖线索。按相关话题筛选，打开具体原帖。可将检索和补查得到的链接一起交给 `yarn news:scan x <原帖链接> ...`，用 X 公开嵌入内容核对作者和可见正文。即使辅助入口失败，也能直接核对已有链接。
+1. 逐个搜索 [重点账号](x-accounts.json) 的公开原帖和技术长文，含 @maxxu33。另用中文、英文分别查找厂商发布和开发者实测，关注 Agent Sandbox、存算分离、Memory、Harness、多 Agent、开源模型、推理与开发工具。可用 X 的最新搜索或 `site:x.com inurl:status`。记录检查过的账号、未覆盖的入口及原因。
+2. 运行 `yarn news:scan x`，从 [Digest 文摘](https://digest.hustwj.com/?src=articles&sort=published) 和 [Techmeme](https://www.techmeme.com/) 发现原帖链接。文摘优先读取重点作者及相关技术文章，数量有限。用作者名、关键词组合补查 `site:digest.hustwj.com`、`site:xsinews.com/articles`。逐条打开原帖或运行 `yarn news:scan x <原帖链接> ...` 核对作者和可见正文。`estimatedCreatedAtFromId` 是由 X 帖子 ID 推算的创建时间，须换算为上海时间并注明推算依据，不能作为帖子所述产品的发布日期。
 3. 引用 `https://x.com/<账号>/status/<数字ID>`，同一 ID 的不同域名、跟踪参数和转发只计一次。区分官方声明和个人体验，产品发布、指标和价格回查官网、版本记录或原始评测。仅有嵌入日期、被截断的长文或搜索摘要时，不推断具体时间、全文或互动量。
-4. 登录受限或原帖不可读时，记录失败，查作者博客、项目仓库及可信引用。能独立核实的事实引用可读原文，未核实的原帖只作标注限制的线索。
+4. 检查输出中的 `failed` 列表，优先用网页搜索补查其中 `watched` 为真的文章标题、文摘链接和作者。登录受限或原帖不可读时，记录失败，查作者博客、项目仓库及可信引用。能独立核实的事实引用可读原文，未核实的原帖只作标注限制的线索。
 
 ## Y Combinator
 
 1. 运行 `yarn news:scan yc`，分别检查 [Launch YC](https://www.ycombinator.com/launches) 和 [YC Blog](https://www.ycombinator.com/blog) 的[订阅源](https://www.ycombinator.com/blog/feed)。优先找 AI 产品首发、开源工具、Agent 基础设施、技术文章和创业团队动态。
 2. 打开具体发布页或博文，沿链接核对公司公告、文档或仓库。区分创始人自述和 YC 官方公告。Launch YC 的 `createdAt` 仅作发现线索，不能据此推断产品上线时间或融资日期。[公司目录](https://www.ycombinator.com/companies)用于核对身份和批次。
 3. 列表未覆盖整个窗口时继续翻页。某个入口无内容、返回错误或结构变化时，分别补查官网页面和 `site:ycombinator.com/launches/`、`site:ycombinator.com/blog/`。Hacker News 的 Launch HN、Show HN 只补充讨论，单独统计。
+4. 当天没有新帖时，沿项目官网和仓库检查实质进展。可单列“近七天回顾”，用上海时间标明发布页创建日期，避免同一项目在本页重复。七天内仍没有合适内容时如实说明。
 
 ## 合并和报告
+
+- 两路都要独立成篇。主任务将专题标题、导语、分组链接和采集状态写入 [industry.json 的 channels](../data/daily/README.md#来源专题)。首页、每日精选、归档、RSS 和搜索均使用这两个独立页面。若无合格候选，保留空分组列表并如实说明覆盖情况。
 
 - 每路按事件整理候选，交给对应[专题](topics/README.md)。例如，开源 SDK 归开源，创业团队产品发布归行业，具有托管执行证据的产品可进入 AaaS。作者在 X 转发同一篇 YC 发布时，合并成一条，保留有独立信息的原始链接。遵守当日已有来源保留规则。
 - 正文标明发现渠道和实际出处。直接引用的 `sources[].source` 写作 `X · @账号`、`Launch YC · 公司名` 或 `YC Blog`。每个引用链接都要出现在正文。缺乏时间或事实依据的候选按[数据规范](../data/daily/README.md)标注“日期未确认”或“观察池”，在 `tags` 中保留同名标签，不进入首页精选。
