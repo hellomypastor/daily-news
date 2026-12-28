@@ -1,0 +1,449 @@
+{
+  "slug": "open-source",
+  "title": "今日 AI / Agent 开源项目与技术博客精选",
+  "description": "经过时效验证的 AI、Agent、LLM 开源项目、技术博客与研究精选。",
+  "tags": [
+    "AI",
+    "Agent",
+    "Open Source",
+    "LLM"
+  ],
+  "order": 30,
+  "updatedAt": "2026-12-28T11:06:46+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/3f7657ac2eb9ee5df8d74b27da20d1ac9b552f5580419a124e7b31176e247c59/NousResearch/hermes-agent/releases/tag/v1.1.2",
+    "alt": "NousResearch/hermes-agent v1.1.2 GitHub Release 预览图",
+    "sourceUrl": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2",
+    "caption": "图片来源：GitHub Release（NousResearch/hermes-agent v1.1.2，2026-12-28）"
+  },
+  "scan": {
+    "checkedSources": [
+      "Tier 1 必查 Harness: cline/cline (v4.1.30 12-17, 无新增), badlogic/pi-mono -> earendil-works/pi (v1.12.0 12-26 + 24h 新提交 7b169fb/4595411), agegr/pi-web (v0.26.0/v0.26.1), deepseek-ai/deepseek-harness (dsh-v0.4.0-rc.1 12-27 00:14, 24h 0 新提交), ccch1mneyyy/dsh-TUI (v0.22.1)",
+      "Tier 2 必查 Harness: anomalyco/opencode (PR #76688/#76744/#76663, cli-rs preview.10 12-26), Aider-AI/aider (v0.86.0 2025-08, 无新增), continuedev/continue (main 停于 2026-07, 无新增), RooCodeInc/Roo-Code (归档 v3.54.0, 无新增)",
+      "相关 Agent/Runtime 仓: QwenLM/qwen-code (v0.32.0 + PR #22801), MoonshotAI/kimi-code (2.11.1/1.8.1), langchain-ai/deepagents (0.7.58 + PR #8979), langchain-ai/langchain, vercel/ai (PR #26848), vercel/eve (1.29.0), e2b-dev/runtime, e2b-dev/E2B, pingdotgg/t3code (v0.1.18 + nightlies), HarnessRouter/harnessrouter (v0.46.16/v0.46.17), HarnessRouter/RealtimeHarness (v0.4.23), opensandbox-group/OpenSandbox (release-1.3.2-rc.3), opensandbox-group/fast-sandbox, NousResearch/hermes-agent (v1.1.2), context-dot-dev/blood-browser (v0.1.10), anomalyco/blood (v0.0.25), anomalyco/blood-web, badlogic/pi-roam-*",
+      "榜单与社区: GitHub Trending (overall / python / typescript), Hacker News front/best, arXiv (cs.AI/cs.SE/cs.CL 12-25 最新批), Hugging Face Papers/Models (ETA-RL-27B, Ling-3.3-flash), Armin Ronacher, Josh Strange, Epoch AI, Secure.com",
+      "X 与 YC 线索整合: @badlogicgames (pi-roam 三件套), @thdxr (blood-web), @antirez (Mistral 5 Nano 评价), HarnessRouter (YC S23)"
+    ],
+    "failedSources": [
+      "news.ycombinator.com 首页：google:browse 返回安全拦截（改用 /front 与 google_search）",
+      "arxiv.org/abs/2612.41368 与 runtimenotes.com / kerrick.blog：browse 受限或无直链（arXiv:2612.41368 改用 HTML 全文核验）",
+      "Hugging Face API JSON：browse 受限且 Shell 外网仅限 github.com（模型卡精确发布时间戳未确认）",
+      "github.com/trending/typescript：browse 结果在第 16 项后截断",
+      "Shell 无法直连 opengraph.githubassets.com（图片 URL 取自 github.com HTML 原样 og:image）"
+    ],
+    "candidateCount": 52,
+    "secondPass": false
+  },
+  "content": "## 今日概览\n\n统计窗口：主窗口 `2026-12-27 11:00` – `2026-12-28 11:00 +08:00`（近 48 小时核验窗口 `2026-12-26 11:00` – `2026-12-28 11:00 +08:00`）。过去 24 小时开源 Agent 与 Harness 生态的焦点从“抢发大版本”转向**可靠性、安全与本地化执行**：`NousResearch/hermes-agent v1.1.2` 打包 1,128 次提交落地审批差异与记忆审查；`pi`、`vercel/ai`、`deepagents`、`Qwen Code`、`RealtimeHarness` 与 `OpenSandbox` 在同一窗口密集修复取消写入截断、steering 越权 fail-open、冷启动 SDK 膨胀、Broker 重启回填与无状态 HMAC 令牌问题。\n\n## Coding Agent / Harness 雷达\n\n*(无报告级新增：`cline/cline` 停于 `v4.1.30`、`Aider-AI/aider` 停于 `v0.86.0`、`continuedev/continue` 主干停于 `2026-07`、`RooCodeInc/Roo-Code` 已归档。)*\n\n| 工具/伴生仓 | 时效 | 变化 | 核心技术细节 | 原文链接 |\n| --- | --- | --- | --- | --- |\n| Hermes Agent (`NousResearch/hermes-agent`) | 近 24h | `v1.1.2` | 打包 1,128 次提交：桌面端文件版本历史、待审记忆差异弹窗、受保护写入审批卡片 diff、Windows SSH 保存与重复任务试点。 | https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2 |\n| Pi (`earendil-works/pi`，原 `badlogic/pi-mono`) | 近 24h | 提交 `7b169fb9` 等 | `NodeExecutionEnv.writeFile` 停止向 Node `writeFile` 直传 `AbortSignal`，消除取消写入时先 truncate 留下的空/截断文件；另有 Windows socket 取消修复。 | https://github.com/earendil-works/pi/commit/7b169fb99184f0e89157807742ed3c215f0daa44 |\n| Pi Web (`agegr/pi-web`) | 近 24h | `v0.26.1` | 紧随 `v0.26.0`（移动远程访问 beta），修复只读 Docker/NAS 安装目录拒启问题（`#2381`）并增加 Markdown 目录预览。 | https://github.com/agegr/pi-web/releases/tag/v0.26.1 |\n| dsh-TUI (`ccch1mneyyy/dsh-TUI`) | 近 24h | `v0.22.1` | 对齐 DSH 0.4.0：工作区级全文会话搜索、辅助/回顾模型路由、有序多目录工作区与 `/team` 默认持久化。 | https://github.com/ccch1mneyyy/dsh-TUI/releases/tag/v0.22.1 |\n| DeepSeek Harness (`deepseek-ai/deepseek-harness`) | 近 48h（24h 0 提交） | `dsh-v0.4.0-rc.1` | 首个 0.4.0 RC：全文会话搜索、辅助模型分层、多目录工作区、相对移动 CUA 与跨仓 MCP 导入。 | https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1 |\n| OpenSandbox (`opensandbox-group/OpenSandbox`) | 近 24h | `release-1.3.2-rc.3` | Fast Sandbox 端到端 `secureAccess`、`f2.` 过期签名端点、无状态 HMAC-SHA256 派生令牌与 `ROX` `virtio-blk` 并行恢复。 | https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.2-rc.3 |\n| DeepAgents (`langchain-ai/deepagents`) | 近 24h | `0.7.58` / PR `#8979` | 升级 `wcmatch>=13.0` 修复 `CVE-2026-141598`（[Release](https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.58)），并延迟加载 OpenAI/Bedrock/Fireworks 缓存中间件消除约 5.5s 冷启动（PR `#8979`）。 | https://github.com/langchain-ai/deepagents/pull/8979 |\n| Vercel AI SDK (`vercel/ai`) | 近 24h | PR `#26848` | 修复纯 steering 轮次丢弃前置 prompt 上下文致内置工具门禁 fail-open（`undefined`）并跳过 `prepareCall` 的缺陷，默认收紧为 `[]`。 | https://github.com/vercel/ai/pull/26848 |\n| Vercel Eve (`vercel/eve`) | 近 24h | `eve@1.29.0` | 在调度根轮次 `turn.settled` 补入 `scheduleOccurrenceId`，修复 AI Gateway 重复前缀与非拉丁字符搜索。 | https://github.com/vercel/eve/releases/tag/eve%401.29.0 |\n| OpenCode (`anomalyco/opencode`) | 近 24h | PR `#76688` | 移除特性开关，默认启用 Code Mode `fetch(\"opencode:///api/...\")`（紧随 12-26 Rust 预览版 `preview.10`）。 | https://github.com/anomalyco/opencode/pull/76688 |\n| Kimi Code (`MoonshotAI/kimi-code`) | 近 24h | `cli 2.11.1` | 推送提示词优化补丁（`#7334`），同步桌面端 `1.8.1` 并简化 `agent-core-v2` 循环映射。 | https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.1 |\n| Qwen Code (`QwenLM/qwen-code`) | 近 48h / 近 24h | `v0.32.0` / PR `#22801` | 稳定版 `v0.32.0`（[Release](https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0)）原地执行 Skills；24h 合入 PR `#22801` 真实 MySQL 故障门禁，覆盖 Runtime Broker 空内存重启回填。 | https://github.com/QwenLM/qwen-code/pull/22801 |\n| HarnessRouter（Launch YC S23） | 近 24h | `v0.46.17` / `v0.46.16` / `RealtimeHarness v0.4.23` | [`v0.46.17`](https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.46.17) 修记忆时区与续租竞态，[`v0.46.16`](https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.46.16) 强化断线续流与无网转换；[`RealtimeHarness v0.4.23`](https://github.com/HarnessRouter/RealtimeHarness/releases/tag/v0.4.23) 对超时/502/504 写工具引入“不确定是否执行”语义。 | https://github.com/HarnessRouter/RealtimeHarness/releases/tag/v0.4.23 |\n\n## 已核验精选（24–48h 核心技术动态）\n\n1. **Hermes Agent `v1.1.2`（2026-12-28 10:40 +08:00）**：面向桌面/CLI Agent 的大型累积版，将记忆写入、受保护文件修改与重复定时调度全面转向可视化审校卡片（详见上表链接）。\n2. **Blood Browser `v0.1.10`（2026-12-28 01:25 +08:00）与 Blood `v0.0.25`（2026-12-27 14:47 +08:00）**：免 Chromium 的 26 MB MIT 无头浏览器，支持 CDP/WebDriver/MCP；`v0.1.10` 拦截混合内容与加强 CSP。*注：作者内存对比基准未独立复现，且 [Blood](https://github.com/anomalyco/blood/releases/tag/v0.0.25) 明确警示加密/TLS 未审计，仅宜隔离测试。* 链接：https://github.com/context-dot-dev/blood-browser/releases/tag/v0.1.10\n3. **OpenSandbox `release-1.3.2-rc.3`（2026-12-27 12:22 +08:00）**：消除 K8s CR/Pod 明文令牌注解，为多租户快启沙箱提供过期签名入站路由。\n4. **Harness 可靠性四重奏（`pi@7b169fb9`、`vercel/ai#26848`、`deepagents#8979`、`qwen-code#22801`）**：分别覆盖取消写入原子性、steering fail-closed 权限门禁、SDK 延迟导入冷启动优化（-5.5s）及 Broker 重启对账。\n5. **Pi Roam 本地三件套（[X · @badlogicgames](https://x.com/badlogicgames/status/2137266977248878616)，按 ID 推算 `2026-12-28 03:18 +08:00`；仓库核验）**：Mario Zechner 开源免 GPU 本地语音 `badlogic/pi-roam-voice`（Parakeet STT + Supertonic TTS，支持 barge-in）及 `pi-roam-computer-use` / `pi-roam-browser`（仓库：https://github.com/badlogic/pi-roam-voice）。\n6. **`blood-web` 实测与迁移（[X · @thdxr](https://x.com/thdxr/status/2137189531661344925)，按 ID 推算 `2026-12-27 22:11 +08:00`；仓库核验）**：Dax Raad 用手机语音将 blood 官网迁至 `anomalyco/blood-web`（实验性 0 B JS 静态层 + ~25 KB WASM 岛屿）。\n7. **Armin Ronacher 长文《Endings and Beginnings》（2026-12-27）**：反思 Agent 时代开源规范演变与验证瓶颈，呼吁资深维护者积极参与而非退出。https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/\n8. **Secure.com 工具链安全综述（2026-12-27）**：汇总 12 月四起 Agent 供应链事件（`skills.sh` 虚假技能、`zotero-mcp-server`、`postmark-mcp` 后门与 Gemini CLI fork-PR 测试密钥泄露；系较早事件汇总）。https://www.secure.com/blog/cybersecurity/securing-your-ai-coding-agents-toolchain\n\n## GitHub Trending（页面实时展示星标）\n\n- **综合榜**：`Panniantong/Agent-Reach`（126,768★，+1,913 today）、`Thysrael/Horizon`（21,079★，+1,579 today）、`opendatalab/MinerU`（87,208★，+963 today）、`0x0funky/agent-sprite-forge`（9,041★，+770 today）、`sergebulaev/linkedin-skills`（8,089★，+675 today）、`agegr/pi-web`（9,532★，+200 today）。\n- **Python / TypeScript**：`kalil0321/reverse-api-engineer`（13,763★，+1,396 today）、`nextlevelbuilder/ui-ux-pro-max-skill`（173,737★，+1,274 today）、`future-agi/future-agi`（6,996★，+674 today）、`thesysdev/openui`（27,267★，+791 today）、`cheaper-inference/OmniRoute`（96,955★，+321 today）、`ccch1mneyyy/dsh-TUI`（9,818★，+38 today）。\n\n## Hacker News 讨论\n\n- **Josh Strange — 《Pulling Up the Ladder, Locking Down the Future》**（2026-12-27，1,069 points / 489 评论）：讨论前沿厂商安全限制与开源权重模型的重要性。https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/\n- 其他前排讨论：`Tell HN: Everyone is building something and no one is using anything`（1,830+ pts / 1,317 评论）、`JSON Huang` GPU JSON 解析（466 pts）、`Nvidia EUV capacity 6–9%`（355 pts）、`Dedicated Cryptanalysis Safeguards for Gemini`（167 pts，详见行业专题页）。\n\n## 论文与研究（arXiv 最新 12-25 批）\n\n*(周末无 12-26–28 新批次，以下为最新 `Fri, 25 Dec 2026` 批高价值 Harness 论文，明确标注为较旧背景。)*\n\n- **`RSIBench: Can AI Agents Improve Their Own Harnesses?`**（`2026-12-25 02:59 +08:00`）：固定权重下迭代改进 Pi Harness；Opus 5 留出集 `+8.33 pp`，GPT-5.5 仅 `+0.55 pp` 且 Science 留出集倒退。https://arxiv.org/abs/2612.41450\n- **`RSI-Galaxy`**（KlingAI Research，`2026-12-24 UTC`）：在 1,000+ MCP / 10,000+ 任务上联合演化 5 模块并 SFT 内化至 `Qwen3.6-27B`。https://arxiv.org/html/2612.41368v1\n- **`What You Don't See Is What You Run`**（`2026-12-25 00:31 +08:00`）：发现约 40% 的 12,646 次 GitHub Agentic Workflows 运行执行了未提交的临时程序，建议容器外记录流量。https://arxiv.org/abs/2612.41217\n\n## 旧文回热\n\n- **Epoch AI：《Frontier AI performance arrives in laptop-sized open models ~11 months later》**（原文 **`2026-12-22`**，近 2 日登 HN `1,171 points / 465 评论`）：`<40B` 开源模型平均落后前沿 11.2 个月（编码/STEM 5–7 个月，离线事实约 28 个月）。https://epoch.ai/data-insights/laptop-open-models-eci-gap\n- **GB10 单机推理 DeepSeek-V4.1-Flash-1214**（原文 `2026-12-18/19`，HN `51079145` 回热）：因网页浏览受阻，仅作线索提示未列为正源。\n\n## 日期未确认\n\n- **`OpenMOSS-Team/ETA-RL-27B`**（Apache-2.0，27B 多模态具身 RLVR 智能体，经 Clean MCP 驱动 `pi`/`codex`/`dsh` 等 harness）：HF 精确创建时间戳未在接口核验（伴生仓 `OpenETA-RL` 于 12-27 14:23 +08:00 合入安全提交），指标为自报。https://huggingface.co/OpenMOSS-Team/ETA-RL-27B\n\n## 观察池\n\n- **X 二手观点**：[X · @antirez](https://x.com/antirez/status/2137111277562478987)（按 ID 推算 `2026-12-27 17:00 +08:00`，仅二手摘录）个人评价 Mistral 5 Nano preview 为测过最强 `<100B` 模型。\n- **较早背景发版**：[T3 Code `v0.1.18`](https://github.com/pingdotgg/t3code/releases/tag/v0.1.18)（`2026-12-26 08:39 +08:00`，原生 GitHub Copilot 与按需 MCP，24h 持续有 nightly 修复）。\n\n## 来源链接\n\n- https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2\n- https://github.com/context-dot-dev/blood-browser/releases/tag/v0.1.10\n- https://github.com/anomalyco/blood/releases/tag/v0.0.25\n- https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.2-rc.3\n- https://github.com/agegr/pi-web/releases/tag/v0.26.1\n- https://github.com/ccch1mneyyy/dsh-TUI/releases/tag/v0.22.1\n- https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1\n- https://github.com/earendil-works/pi/commit/7b169fb99184f0e89157807742ed3c215f0daa44\n- https://github.com/vercel/ai/pull/26848\n- https://github.com/HarnessRouter/RealtimeHarness/releases/tag/v0.4.23\n- https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.46.17\n- https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.46.16\n- https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.58\n- https://github.com/langchain-ai/deepagents/pull/8979\n- https://github.com/vercel/eve/releases/tag/eve%401.29.0\n- https://github.com/anomalyco/opencode/pull/76688\n- https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.1\n- https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0\n- https://github.com/QwenLM/qwen-code/pull/22801\n- https://github.com/pingdotgg/t3code/releases/tag/v0.1.18\n- https://huggingface.co/OpenMOSS-Team/ETA-RL-27B\n- https://github.com/badlogic/pi-roam-voice\n- https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/\n- https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/\n- https://www.secure.com/blog/cybersecurity/securing-your-ai-coding-agents-toolchain\n- https://arxiv.org/abs/2612.41450\n- https://arxiv.org/html/2612.41368v1\n- https://arxiv.org/abs/2612.41217\n- https://epoch.ai/data-insights/laptop-open-models-eci-gap\n- https://x.com/badlogicgames/status/2137266977248878616\n- https://x.com/thdxr/status/2137189531661344925\n- https://x.com/antirez/status/2137111277562478987\n\n## 采集状态\n\n- **已检查来源**：Tier 1 必查（Cline、Pi、`dsh`）、Tier 2 必查（OpenCode、Aider、Continue、Roo Code）、20+ 活跃开源 Agent/Sandbox/Runtime 仓库、GitHub Trending（综合/Python/TypeScript）、HN `/front`、arXiv 12-25 最新批、HF Papers/Models、工程博客及 X/YC 关联线索。\n- **失败来源及原因**：HN 根页被拦截（改用 `/front`）；部分外站（`runtimenotes.com`、`kerrick.blog`、HF API）无法直连；`trending/typescript` 在第 16 项后截断；X 原帖未直连 oEmbed（关键仓库均经 `gh api` 一手核验）；Shell 无法直连 `opengraph.githubassets.com`（图片 URL 提取自 `github.com` HTML）。\n- **候选与保留**：初筛候选 **52** 条，去重后保留 **32** 条来源。\n- **二次补搜**：未触发（主搜索已获充分一手来源）。",
+  "sources": [
+    {
+      "title": "Hermes Agent v1.1.2",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2",
+      "source": "GitHub · NousResearch/hermes-agent",
+      "publishedAt": "2026-12-28 10:40 +08:00",
+      "summary": "打包 1,128 次提交与 343 个 PR，新增桌面端文件版本历史、待审记忆差异弹窗、受保护写入审批卡片 diff、Windows SSH 保存与实验性重复任务卡片。",
+      "tags": [
+        "Agent",
+        "Open Source",
+        "Hermes Agent",
+        "Release"
+      ]
+    },
+    {
+      "title": "Blood Browser v0.1.10",
+      "url": "https://github.com/context-dot-dev/blood-browser/releases/tag/v0.1.10",
+      "source": "GitHub · context-dot-dev/blood-browser",
+      "publishedAt": "2026-12-28 01:25 +08:00",
+      "summary": "免 Chromium 的 26 MB MIT 无头浏览器（CDP/WebDriver/MCP）；v0.1.10 拦截混合内容并强化 CSP。属未审计 pre-alpha，厂商基准未独立复现。",
+      "tags": [
+        "Browser Agent",
+        "MCP",
+        "Open Source",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Blood v0.0.25",
+      "url": "https://github.com/anomalyco/blood/releases/tag/v0.0.25",
+      "source": "GitHub · anomalyco/blood",
+      "publishedAt": "2026-12-27 14:47 +08:00",
+      "summary": "Blood 编程语言早期补丁版，修复所有权与冷检查性能，明确提示加密/TLS 尚未审计。",
+      "tags": [
+        "Open Source",
+        "Programming Language",
+        "Release"
+      ]
+    },
+    {
+      "title": "OpenSandbox 1.3.2-rc.3",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.2-rc.3",
+      "source": "GitHub · opensandbox-group/OpenSandbox",
+      "publishedAt": "2026-12-27 12:22 +08:00",
+      "summary": "整合 Fast Sandbox 入站 secureAccess、f2 过期签名端点与 WakeWithAuth，迁至无状态 HMAC-SHA256 令牌并并行化 ROX virtio-blk 卷恢复。",
+      "tags": [
+        "Sandbox",
+        "Security",
+        "Open Source",
+        "Release"
+      ]
+    },
+    {
+      "title": "pi-web v0.26.1",
+      "url": "https://github.com/agegr/pi-web/releases/tag/v0.26.1",
+      "source": "GitHub · agegr/pi-web",
+      "publishedAt": "2026-12-28 00:00 +08:00",
+      "summary": "修复只读 Docker/NAS 安装目录拒启问题（#2381），增加 Markdown 预览目录与移动端手势，紧随 v0.26.0 远程移动访问 beta。",
+      "tags": [
+        "Pi",
+        "Coding Agent",
+        "Open Source",
+        "Release"
+      ]
+    },
+    {
+      "title": "dsh-TUI v0.22.1",
+      "url": "https://github.com/ccch1mneyyy/dsh-TUI/releases/tag/v0.22.1",
+      "source": "GitHub · ccch1mneyyy/dsh-TUI",
+      "publishedAt": "2026-12-27 20:51 +08:00",
+      "summary": "对齐 DSH 0.4.0：工作区级全文会话搜索、辅助/回顾模型路由、有序多目录工作区与 /team 默认值持久化。",
+      "tags": [
+        "DeepSeek Harness",
+        "TUI",
+        "Coding Agent",
+        "Release"
+      ]
+    },
+    {
+      "title": "DeepSeek Harness dsh-v0.4.0-rc.1",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1",
+      "source": "GitHub · deepseek-ai/deepseek-harness",
+      "publishedAt": "2026-12-27 00:14 +08:00",
+      "summary": "近 48h 预发布（24h 内 0 新提交）：引入全文会话搜索、辅助模型分层、多目录工作区、相对移动 CUA 与跨仓 MCP 导入。",
+      "tags": [
+        "DeepSeek Harness",
+        "Coding Agent",
+        "Harness",
+        "MCP"
+      ]
+    },
+    {
+      "title": "pi commit 7b169fb9：取消写入或编辑文件时不再留下空文件或截断内容",
+      "url": "https://github.com/earendil-works/pi/commit/7b169fb99184f0e89157807742ed3c215f0daa44",
+      "source": "GitHub · earendil-works/pi",
+      "publishedAt": "2026-12-28 08:48 +08:00",
+      "summary": "NodeExecutionEnv.writeFile 移除直传给 Node writeFile 的 AbortSignal，避免 open 清空文件后被中途取消；仅在开写前响应取消并附 32 MiB 回归测试。",
+      "tags": [
+        "Pi",
+        "Harness",
+        "Engineering"
+      ]
+    },
+    {
+      "title": "vercel/ai PR #26848：跨纯 steering 轮次保留 prompt 上下文并将工具门禁改为 fail-closed",
+      "url": "https://github.com/vercel/ai/pull/26848",
+      "source": "GitHub · vercel/ai",
+      "publishedAt": "2026-12-28 04:44 +08:00",
+      "summary": "修复纯 steering 轮次找不到当轮 prompt 提交导致内置工具权限 fail-open（undefined）并跳过 prepareCall 的问题，改为回溯上一轮提交且无提交时收紧为 []。",
+      "tags": [
+        "Vercel AI SDK",
+        "Harness",
+        "Security",
+        "Engineering"
+      ]
+    },
+    {
+      "title": "Realtime Harness v0.4.23：工具未返回确切响应时提示模型“不确定是否已执行”",
+      "url": "https://github.com/HarnessRouter/RealtimeHarness/releases/tag/v0.4.23",
+      "source": "Launch YC · HarnessRouter",
+      "publishedAt": "2026-12-27 17:09 +08:00",
+      "summary": "YC S23 团队 HarnessRouter 在 PR #51 修复语音调用超时/502/504 场景下的工具结果措辞：写操作改报不确定是否执行，防止重复副作用。",
+      "tags": [
+        "Launch YC",
+        "Harness",
+        "Tool Use",
+        "Release"
+      ]
+    },
+    {
+      "title": "HarnessRouter v0.46.17：修复记忆时区排序与续租竞态，并集成 Realtime Harness 0.4.23",
+      "url": "https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.46.17",
+      "source": "Launch YC · HarnessRouter",
+      "publishedAt": "2026-12-28 08:31 +08:00",
+      "summary": "无时区记忆时间按 UTC 排序（#1012），修复续租与清理竞态（#1013），拦截非有限视频时长并收窄回复文件链接范围。",
+      "tags": [
+        "Launch YC",
+        "Harness",
+        "Release"
+      ]
+    },
+    {
+      "title": "HarnessRouter v0.46.16：强化断线续流、服务端登出与无网隔离转换",
+      "url": "https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.46.16",
+      "source": "Launch YC · HarnessRouter",
+      "publishedAt": "2026-12-27 11:45 +08:00",
+      "summary": "支持刷新或服务端接管后无缺口续流、独立浏览器登出会话、独立 UID 无网文档/视频转换，并新增 Kimi K3.2 Flash 与 Hunyuan Hy4.1 Flash。",
+      "tags": [
+        "Launch YC",
+        "Harness",
+        "Release"
+      ]
+    },
+    {
+      "title": "deepagents==0.7.58",
+      "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.58",
+      "source": "GitHub · langchain-ai/deepagents",
+      "publishedAt": "2026-12-28 07:09 +08:00",
+      "summary": "升级 wcmatch>=13.0 修复 CVE-2026-141598 并纳入多厂商 prompt-caching 中间件延迟导入。",
+      "tags": [
+        "LangChain",
+        "DeepAgents",
+        "Security",
+        "Release"
+      ]
+    },
+    {
+      "title": "langchain-ai/deepagents PR #8979：延迟导入 OpenAI/Bedrock/Fireworks prompt-caching 中间件",
+      "url": "https://github.com/langchain-ai/deepagents/pull/8979",
+      "source": "GitHub · langchain-ai/deepagents",
+      "publishedAt": "2026-12-28 06:50 +08:00",
+      "summary": "消除 create_deep_agent() 预先导入 openai.types（约 700 模块，冷构造 +5.5s）与 boto3/botocore 的开销，按实际模型实例按需加载。",
+      "tags": [
+        "LangChain",
+        "Performance",
+        "Prompt Caching",
+        "Engineering"
+      ]
+    },
+    {
+      "title": "Vercel Eve eve@1.29.0",
+      "url": "https://github.com/vercel/eve/releases/tag/eve%401.29.0",
+      "source": "GitHub · vercel/eve",
+      "publishedAt": "2026-12-27 21:37 +08:00",
+      "summary": "在调度根轮次 turn.settled 事件中新增 scheduleOccurrenceId，修复 AI Gateway 重复前缀与非拉丁字符搜索。",
+      "tags": [
+        "Vercel",
+        "Harness",
+        "Release"
+      ]
+    },
+    {
+      "title": "OpenCode PR #76688: ship opencode:// API fetch by default",
+      "url": "https://github.com/anomalyco/opencode/pull/76688",
+      "source": "GitHub · anomalyco/opencode",
+      "publishedAt": "2026-12-28 03:18 +08:00",
+      "summary": "移除特性开关，默认启用 Code Mode fetch(\"opencode:///api/...\")（紧随 12-26 Rust 预览版）。",
+      "tags": [
+        "OpenCode",
+        "Coding Agent",
+        "Harness"
+      ]
+    },
+    {
+      "title": "Kimi Code CLI 2.11.1",
+      "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai%2Fkimi-code%402.11.1",
+      "source": "GitHub · MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-27 16:00 +08:00",
+      "summary": "推送提示词优化补丁（#7334），同步桌面端 1.8.1 并简化 agent-core-v2 循环映射。",
+      "tags": [
+        "Kimi Code",
+        "Coding Agent",
+        "Release"
+      ]
+    },
+    {
+      "title": "Qwen Code v0.32.0",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
+      "source": "GitHub · QwenLM/qwen-code",
+      "publishedAt": "2026-12-26 15:10 +08:00",
+      "summary": "近 48h 稳定版：破坏性变更使 Serve 原地执行 Skills 而非每轮拷贝；后续跟进 12-28 nightly。",
+      "tags": [
+        "Qwen Code",
+        "Coding Agent",
+        "Skills"
+      ]
+    },
+    {
+      "title": "Qwen Code PR #22801：新增跨 Runtime Broker 重启的 held-Runtime 回填故障门禁",
+      "url": "https://github.com/QwenLM/qwen-code/pull/22801",
+      "source": "GitHub · QwenLM/qwen-code",
+      "publishedAt": "2026-12-28 10:18 +08:00",
+      "summary": "在真实 MySQL 上强杀 Harness 并重启空内存注册表 Broker，验证 409/503 拒绝不伪造释放且会话关闭不卡死。",
+      "tags": [
+        "Qwen Code",
+        "Recovery",
+        "Testing",
+        "Engineering"
+      ]
+    },
+    {
+      "title": "T3 Code v0.1.18",
+      "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.18",
+      "source": "GitHub · pingdotgg/t3code",
+      "publishedAt": "2026-12-26 08:39 +08:00",
+      "summary": "较旧稳定版（2,398 项变更，24h 持续有 nightly 修复）：新增原生 GitHub Copilot、桌面托盘 beta、/secret 与按需 MCP。",
+      "tags": [
+        "T3 Code",
+        "Coding Agent",
+        "MCP",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "OpenMOSS-Team/ETA-RL-27B",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+      "source": "Hugging Face · OpenMOSS-Team",
+      "publishedAt": "",
+      "summary": "Apache-2.0 27B 多模态具身 RLVR 智能体，经 Clean MCP 驱动 pi/codex/dsh 等；指标为自报，HF 精确时间戳未确认。",
+      "tags": [
+        "Open Weights",
+        "Robotics",
+        "MCP",
+        "观察池",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "badlogic/pi-roam-voice",
+      "url": "https://github.com/badlogic/pi-roam-voice",
+      "source": "GitHub · badlogic/pi-roam-voice",
+      "publishedAt": "2026-12-28 04:35 +08:00",
+      "summary": "免 GPU 本地语音组件（Parakeet STT + Supertonic TTS，支持 barge-in），适配 Pi Roam 1.12+（仓库 44★，12-27 20:35 UTC 推送）。",
+      "tags": [
+        "Pi",
+        "Voice",
+        "Open Source"
+      ]
+    },
+    {
+      "title": "Endings and Beginnings",
+      "url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
+      "source": "Armin Ronacher",
+      "publishedAt": "2026-12-27",
+      "summary": "年终随笔探讨 Agentic 工程跨越拐点、验证取代人工成为瓶颈，呼吁资深开源维护者积极参与。",
+      "tags": [
+        "Essay",
+        "Open Source",
+        "Coding Agent"
+      ]
+    },
+    {
+      "title": "Pulling Up the Ladder, Locking Down the Future",
+      "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+      "source": "Josh Strange (via Hacker News)",
+      "publishedAt": "2026-12-27",
+      "summary": "HN 12-27 前排长文（1,069 pts / 489 评论），论证前沿厂商安全限制使开源权重模型更为关键。",
+      "tags": [
+        "Hacker News",
+        "Open Weights",
+        "Essay"
+      ]
+    },
+    {
+      "title": "Securing Your AI Coding Agent's Toolchain",
+      "url": "https://www.secure.com/blog/cybersecurity/securing-your-ai-coding-agents-toolchain",
+      "source": "Secure.com",
+      "publishedAt": "2026-12-27",
+      "summary": "汇总 12 月四起 Agent 供应链事件：skills.sh 虚假技能、zotero-mcp-server、postmark-mcp 与 Gemini CLI fork-PR 密钥泄露。",
+      "tags": [
+        "Security",
+        "MCP",
+        "Skills",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "url": "https://arxiv.org/abs/2612.41450",
+      "source": "arXiv",
+      "publishedAt": "2026-12-25 02:59 +08:00",
+      "summary": "固定权重下迭代改进 Pi Harness；Opus 5 留出集 +8.33 pp，GPT-5.5 仅 +0.55 pp 且 Science 留出集回落（周末最新一批）。",
+      "tags": [
+        "Paper",
+        "Harness",
+        "Pi",
+        "Evaluation",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+      "url": "https://arxiv.org/html/2612.41368v1",
+      "source": "arXiv · KlingAI Research",
+      "publishedAt": "2026-12-24",
+      "summary": "在 1,000+ MCP / 10,000+ 任务上联合演化 5 个策略模块并 SFT 内化至 Qwen3.6-27B（周末最新一批）。",
+      "tags": [
+        "Paper",
+        "Harness",
+        "MCP",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "What You Don't See Is What You Run: Ephemeral Software in AI Coding Agents",
+      "url": "https://arxiv.org/abs/2612.41217",
+      "source": "arXiv",
+      "publishedAt": "2026-12-25 00:31 +08:00",
+      "summary": "12,646 次 GitHub Agentic Workflows 中约 40% 执行了未提交临时程序，建议在容器外记录网络流量（周末最新一批）。",
+      "tags": [
+        "Paper",
+        "Security",
+        "CI",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "Frontier AI arrives in laptop-sized open models ~11 months later",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "source": "Epoch AI (via Hacker News)",
+      "publishedAt": "2026-12-22",
+      "summary": "HN 旧文回热（1,171 pts / 465 评论）：<40B 开源模型平均落后前沿 11.2 个月（编码/STEM 落后 5–7 个月）。",
+      "tags": [
+        "Open Weights",
+        "Benchmark",
+        "Hacker News",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "Mario Zechner 发布 Pi Roam 免 GPU 本地语音/电脑/浏览器三件套",
+      "url": "https://x.com/badlogicgames/status/2137266977248878616",
+      "source": "X · @badlogicgames",
+      "publishedAt": "",
+      "summary": "按帖子 ID 推算发帖时间为 2026-12-28 03:18 +08:00（未直连 oEmbed，经二手摘录及 badlogic/pi-roam-* 三仓库一手核验）。",
+      "tags": [
+        "X",
+        "Pi",
+        "Open Source",
+        "日期未确认",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Dax Raad 展示用手机语音迁移官网至 blood-web",
+      "url": "https://x.com/thdxr/status/2137189531661344925",
+      "source": "X · @thdxr",
+      "publishedAt": "",
+      "summary": "按帖子 ID 推算发帖时间为 2026-12-27 22:11 +08:00（未直连 oEmbed，经二手摘录及 anomalyco/blood-web 仓库核验：85★，实验性 0 B JS 静态层 + WASM 岛屿）。",
+      "tags": [
+        "X",
+        "OpenCode",
+        "Web",
+        "日期未确认",
+        "观察池"
+      ]
+    },
+    {
+      "title": "antirez 分享 Mistral 5 Nano preview 个人实测观感",
+      "url": "https://x.com/antirez/status/2137111277562478987",
+      "source": "X · @antirez",
+      "publishedAt": "",
+      "summary": "按帖子 ID 推算发帖时间为 2026-12-27 17:00 +08:00（仅二手摘录，未直连 oEmbed）：个人观感称其为测过最强 <100B 模型。",
+      "tags": [
+        "X",
+        "Mistral",
+        "日期未确认",
+        "观察池"
+      ]
+    }
+  ]
+}
