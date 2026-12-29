@@ -1,0 +1,312 @@
+{
+  "slug": "claude",
+  "title": "Claude 全家桶过去 24 小时动态与口碑日报",
+  "description": "Claude 编码、Agent、模型、桌面与企业生态的每日动态和社区口碑。",
+  "tags": [
+    "Claude",
+    "Claude Code",
+    "Anthropic",
+    "Agent"
+  ],
+  "order": 10,
+  "updatedAt": "2026-12-29T11:06:32+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/b0df614456134b98ac121b8f7ea067ac6887131368cdc80661e28404b57fd701/anthropics/claude-code/commit/eef0ea50ba15195df025f50daacd2101719483bf",
+    "alt": "GitHub commit card for anthropics/claude-code eef0ea50 (Check flag values in gh.sh #116004)",
+    "sourceUrl": "https://github.com/anthropics/claude-code/commit/eef0ea50ba15195df025f50daacd2101719483bf",
+    "caption": "图片来源：GitHub（anthropics/claude-code 提交 eef0ea50，Check flag values in gh.sh #116004，2026-12-29）"
+  },
+  "scan": {
+    "checkedSources": [
+      "Anthropic News (最新 2026-12-21，无新增)",
+      "Anthropic Engineering (最新 2026-11-25，无新增)",
+      "Claude Developer Platform Release Notes (最新 2026-12-22，无新增)",
+      "Claude Status (status.claude.com，12-28 无新事故，全线 Operational)",
+      "Claude Help Center (新增 2026-12-29 Removing a fraud prevention test from Claude)",
+      "VS Code Marketplace (anthropic.claude-code v2.1.358，33,055,630 installs)",
+      "JetBrains Marketplace (Claude Code [Beta] 0.1.17-beta，2.3★，6,623,281 downloads) & JetBrains Blog (ReSharper 2026.3.2.1)",
+      "GitHub API: anthropics/claude-code (3 commits, 227 new issues), anthropic-sdk-python/typescript/rust, claude-agent-sdk-python/typescript, claude-plugins-official, skills, oss-scanner, claude-code-action, claude-cookbooks, claude-code-security-review, claude-quickstarts, k12-teacher-skills, buffa",
+      "外部对照与调查仓: LiteLoaderCC/claude-risk-control-report, LayoutXML/Umber-Finch-check, pydantic/pydantic-ai (#20705), the-shop/mitnc, openai/codex, earendil-works/pi, deepseek-ai/deepseek-harness, cline/cline",
+      "安全与云公告: PaperCut Security Bulletin (29 Dec 2026), CVE.org (CVE-2026-160620), AWS ML Blog (Bedrock Managed Agents for OpenAI)",
+      "社区与媒体: Hacker News (51080837, 51093837, 51086611, 51097445), Reddit r/ClaudeAI (1yvfv1d, 1yvha19, 1yvu5bo), Tom's Hardware, SiliconANGLE, CASRAI, MACCUS, explainx.ai, 安全内参/secrss",
+      "X 独立采集并入: @addyosmani 二次表态 (2137628884996886744) 与官方 FAQ 转发 (2137720601049469171)"
+    ],
+    "failedSources": [
+      "x.com 原帖与 publish.twitter.com/oembed 无法直连核验（0 条完成 oEmbed 全文校验；@addyosmani 等经 secrss/SteamDB/LiteLoaderCC 交叉核验）",
+      "anthropics/claude-code-plugins GitHub API：HTTP 404（无对应公开仓）",
+      "thezvi.substack.com/p/claude-opus-56-is-capable-but-troubled：browse 受限，未纳入确认事实",
+      "site:claude.com/marketplace/plugins 12-28/29 无索引结果",
+      "Shell 外网仅允许 github.com，未能对 opengraph.githubassets.com 做 HEAD 校验（og:image 由 github.com HTML 原样提取）",
+      "Reddit r/ClaudeAI 涉 Umber Finch 三大热帖均已锁定/归档，无法获取后续追加评论"
+    ],
+    "candidateCount": 71,
+    "secondPass": true
+  },
+  "content": "## 今日概览\n\n采集窗口：`2026-12-28 11:00` – `2026-12-29 11:00 +08:00`（UTC `2026-12-28T03:00:00Z` – `2026-12-29T03:00:00Z`）。过去 24 小时 Claude 生态由**隐私信任危机与防御性安全披露**主导：\n\n1. **Anthropic 官方正式撤回 `Umber Finch` 反欺诈设备检测测试**：发布帮助中心说明，确认 12-15 至 12-27 在 `<10%` 个人桌面账号运行检测、承认代码“超出测试所需”、承诺删除所收集数据，并**首次披露 iOS / Android 应用也包含类似测试代码**（已关停待更新移除）；干净桌面版为 `20.3155.2`（stable）、`20.9373.0+`（latest）与 `19.39161.8+`（staggered）。\n2. **PaperCut NG/MF 高危提权漏洞 `CVE-2026-160620`（CVSS 4.0 9.2）署名 Anthropic Threats 团队与 Claude 协助发现与复现**。\n3. **生态与竞品动态**：JetBrains `ReSharper 2026.3.2.1` 新增 Claude/Codex/Junie 自带 API Key（BYOK）；AWS 发布 **Bedrock Managed Agents for OpenAI (BMA)** 官方架构详文（延续 9-29/12-01 预览），直接对标 Claude Managed Agents on Bedrock；开源侧 `pydantic/pydantic-ai#20705` 将 `ClaudeAgentModel` 单行结果缓冲区上限从 1 MiB 提至 256 MiB 以缓解双倍 base64 崩溃。\n4. `anthropics/claude-code` 窗口内 3 条提交（含 `gh.sh` 参数校验）与 227 条新 Issue，`claude-code-action` 合入 PR `#2253`；无新模型、CLI、SDK 或 Cowork 版本发布。\n\n## Tier 1 监测矩阵\n\n| 监测项 | 状态 | 过去 24 小时核验进展 / 基线 |\n| --- | --- | --- |\n| Claude Code CLI | 无正式发版（3 条提交 + 227 新 Issue） | 最新正式版仍为 `v2.1.358`（`2026-12-24`）。主干合入 [`eef0ea50`](https://github.com/anthropics/claude-code/commit/eef0ea50ba15195df025f50daacd2101719483bf)（`gh.sh` 参数值校验 `#116004`）、[`12dbc9f8`](https://github.com/anthropics/claude-code/commit/12dbc9f800729ae3a7abff9066b2093f37cad645) 与 [`08bd28b3`](https://github.com/anthropics/claude-code/commit/08bd28b3ed83384be527538d2451e99cdc5db250)（`mods/easel` 更新）。终端 CLI 未含 Umber Finch 模块。 |\n| VS Code / JetBrains 集成 | 第三方 IDE 集成新增（官方扩展无新版） | JetBrains 发布 [ReSharper 2026.3.2.1](https://blog.jetbrains.com/dotnet/2026/12/28/resharper-2026-3-2-1/) 支持 Claude/Codex/Junie BYOK。官方 VS Code 扩展 [`anthropic.claude-code`](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code) 仍为 `2.1.358`（`33,055,630` 安装量，较前日 `+54,594`）；JetBrains 官方插件 [`Claude Code [Beta]`](https://plugins.jetbrains.com/plugin/27310-claude-code-beta-) 仍为 `0.1.17-beta`（`2026-12-18`，`2.3` 分 / `492` 评价 / `6,623,281` 下载）。新报 [VS Code 动画抢占 ~40% GPU 时间](https://github.com/anthropics/claude-code/issues/121094)。 |\n| Managed Agents (sessions/webhooks/environments/memory) | 无新增（竞品对标更新） | `platform.claude.com` 变更日志仍停于 `2026-12-22`。AWS 发布 [BMA 预览架构详文](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/)（托管 OpenAI Codex harness），直接对标 Claude Managed Agents on Bedrock。 |\n| Skills 与市场 | 无新增官方规范发布（PR 活跃） | `anthropics/skills` 0 新提交（仅新开 PR `#2515`–`#2517`）；`claude.com/marketplace/plugins` 未检出 12-28/29 新上架插件；`claude-code#121222` 报 `/plugin` schema 错误。 |\n| Claude Developer Platform | 无新增 | `platform.claude.com` 停于 `2026-12-22`；`status.claude.com` 12-28 全天无新事故（Operational）；Python/TS/Rust SDK 均 0 新提交。 |\n| Agent SDK | 无新增官方发版（社区封装大修） | `claude-agent-sdk-python`（`v0.2.205`）与 `typescript`（`v0.3.358`）均 0 新提交；开源封装 [`pydantic/pydantic-ai#20705`](https://github.com/pydantic/pydantic-ai/pull/20705) 将 `ClaudeAgentModel` 单行缓冲上限从 1 MiB 提至 256 MiB。 |\n| Cowork | 无新增功能发布 | 无功能更新，12-28 无新事故；随桌面端 `20.3155.2`/`19.39161.8` 更新移除 Umber Finch。 |\n| Design | 无新增 | 独立版已于 `2026-12-14` 关闭，现整合于 Claude 主应用，24h 无新增。 |\n| Tag / @Claude sessions | 无新增（CI Action 小更新） | Tag API 停于 `2026-12-22`；[`anthropics/claude-code-action`](https://github.com/anthropics/claude-code-action/commit/b4703608000d30d6a111cd21abd87d051ab75da9) 合并 PR `#2253`（Agent mode prompt 注入仓库上下文）。 |\n| 当前官方 Sonnet / Opus / Haiku 编码模型 | 无新增发布 | 现行矩阵为 `Claude Opus 5.6` / `Sonnet 5.6` / `Haiku 5.5`；社区讨论聚焦 Opus 5.6 规则遵循争议与调试能力。 |\n\n## Tier 2 监测矩阵\n\n| 监测项 | 状态 | 备注 |\n| --- | --- | --- |\n| Desktop / Preview（含 Mobile 披露） | **重大官方隐私/安全回滚** | [Anthropic Help Center 公告](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)确认移除 12-15 至 12-27 运行的 `Umber Finch` 设备检测测试，并首次披露 iOS / Android 应用含类似测试代码（已关停、删除数据、待更新移除）。[LiteLoaderCC 报告](https://github.com/LiteLoaderCC/claude-risk-control-report)字节级确认 `20.3155.2` macOS/Windows 包均已移除。 |\n| Chrome / 浏览器代理、Marketplace / Connectors / Plugins、创意/视频模型、Voice Mode、Microsoft 365 集成 | 无新增官方发布 | 均未见 12-28/29 官方更新或新发版。零星观察：`claude-plugins-official` 新增 `#7461`/`#7462`（安全扫描轮询与重复告警）；未见独立官方视频模型。 |\n\n## Tier 3 垂直领域动态与观察\n\n- **Security（已核验）**：[PaperCut NG/MF 安全公告](https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/)发布 `26.0.8` / `25.0.15` 修复高危提权漏洞 [`CVE-2026-160620`](https://www.cve.org/CVERecord?id=CVE-2026-160620)（CVSS 4.0 `9.2 CRITICAL`，Unicode 规范化缺陷），官方致谢 **`Anthropic Threats team, assisted by Claude`**（[MACCUS 详解](https://maccus.fr/en/papercut-ai-attacks-claude/)）。`anthropics/oss-scanner` 新建 13 个 PR、0 合并、批量关闭多条未合并 PR。\n- **Education / Government**：`support.claude.com` 明确 `Claude for Government` 未参与 Umber Finch 测试，但高校/企业员工若在办公设备登录个人计划则可能被纳入（[CASRAI 解析](https://casrai.org/news/anthropic-claude-device-test-phone-apps-data-deleted-2026)）。\n- **Science / Healthcare / Life Sciences（舆论观察）**：首尔大学学者 Martin Steinegger 因邮件“显著重叠”停用 Claude 的报道在 HN 发酵（[`#51086611`](https://news.ycombinator.com/item?id=51086611)），[explainx.ai 事实核查](https://explainx.ai/blog/anthropic-claude-unpublished-research-emails-steinegger-claim-claimed-vs-verified-december-2026)指出“全球窃密/封号”无证据且本人未证因果（列观察池）。\n- **Financial Services / Legal / Nonprofits / Customer Support**：无新增官方发布；客服自动回复模板被用户质疑未覆盖 Umber Finch（[Reddit `1yvu5bo`](https://www.reddit.com/r/ClaudeAI/comments/1yvu5bo/umber_finch_anthropic_response/)）。\n\n## 官方与权威更新（按时间倒序）\n\n1. **`2026-12-29`｜Anthropic Help Center**：[`Removing a fraud prevention test from Claude`](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) — 确认移除 Umber Finch 测试（`<10%` 个人桌面账号，不含 Team/Enterprise/API/CLI/Gov），首次披露 iOS/Android 含类似测试代码并承诺删除所收集数据；给出干净桌面版 `20.3155.2` / `20.9373.0+` / `19.39161.8+`。\n2. **`2026-12-29 09:25 +08:00`｜`anthropics/claude-code` commit `08bd28b3`**：[`chore: Update mods/`](https://github.com/anthropics/claude-code/commit/08bd28b3ed83384be527538d2451e99cdc5db250)（24 个 `mods/easel` 文件，+375/-35）。\n3. **`2026-12-29 08:04 +08:00`｜`anthropics/claude-code-action` PR `#2253`**：[`b4703608`](https://github.com/anthropics/claude-code-action/commit/b4703608000d30d6a111cd21abd87d051ab75da9) — Agent mode prompts 增加仓库上下文（+34/-7）。\n4. **`2026-12-29 07:08 +08:00`｜`pydantic/pydantic-ai` PR `#20705`**：[`ClaudeAgentModel` 单行缓冲上限提升至 256 MiB](https://github.com/pydantic/pydantic-ai/pull/20705) — 解决 Claude Code 同行双写 base64 截图撞破 1 MiB 限制崩溃，同时提示离线实测 `3x`（ASCII）/ `5x`（非拉丁）峰值内存放大（详见 Agent 工程实践专题）。\n5. **`2026-12-29 07:00 +08:00`｜PaperCut 安全公告 & `CVE-2026-160620`**：[`PaperCut NG/MF 26.0.8 / 25.0.15`](https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/) 与 [`CVE-2026-160620`](https://www.cve.org/CVERecord?id=CVE-2026-160620)（`2026-12-28` 发布），署名 `Anthropic Threats team, assisted by Claude`。\n6. **`2026-12-29 02:44 +08:00`｜`anthropics/claude-code` commit `eef0ea50`**：[`Check flag values in gh.sh #116004`](https://github.com/anthropics/claude-code/commit/eef0ea50ba15195df025f50daacd2101719483bf) — 校验 `search issues` 参数值（+25/-0）。\n7. **`2026-12-29 01:45 +08:00`｜`anthropics/claude-code` commit `12dbc9f8`**：[`chore: Update mods/`](https://github.com/anthropics/claude-code/commit/12dbc9f800729ae3a7abff9066b2093f37cad645)（`mods/easel` JSON 跨行值解析）。\n8. **`2026-12-28`｜JetBrains Blog**：[`ReSharper 2026.3.2.1 Is Here!`](https://blog.jetbrains.com/dotnet/2026/12/28/resharper-2026-3-2-1/) — AI Chat 开放 Claude/Codex/Junie 自带 API Key（BYOK）。\n\n*（官方公告、维护提交与安全通告不计入社区正面口碑。）*\n\n## 社区口碑：Love / Hate\n\n### Love（正面反馈，样本极少）\n- 在 HN [`Time to DeClaude`（`#51093837`）](https://news.ycombinator.com/item?id=51093837) 中，个别开发者反馈 `Opus 5.6` 在复杂本地 TTS 幻觉 Bug 上两次尝试即稳定修复，而对比模型各自消耗约 200 加元仍未解决；亦有评论肯定 Claude Code harness 黏性。\n\n### Hate / 问题与隐私反弹\n- **Umber Finch 引发全网信任危机**：\n  - HN [`#51080837`](https://news.ycombinator.com/item?id=51080837)（`2,838–2,936 pts` / `751–767 comments`；注意原标题 \"trojan\" 属社区定性，Addy 原帖未用该词）。\n  - HN [`#51093837`](https://news.ycombinator.com/item?id=51093837)（*Time to DeClaude*，`1,302 pts` / `287 comments`）。\n  - HN [`#51097445`](https://news.ycombinator.com/item?id=51097445)（`2026-12-29` 对官方移除公告的追问，质疑未单独通知受影响用户）。\n  - Reddit `r/ClaudeAI` 三条热帖合计超 `10.8K` upvotes：[`1yvfv1d`](https://www.reddit.com/r/ClaudeAI/comments/1yvfv1d/umber_finch_claude_desktop_literally_installs/)（`7.6K` upvotes）、[`1yvha19`](https://www.reddit.com/r/ClaudeAI/comments/1yvha19/the_claude_desktop_trojan_thread_what_the/)（`2.4K` upvotes，传播 EU GDPR 模板）、[`1yvu5bo`](https://www.reddit.com/r/ClaudeAI/comments/1yvu5bo/umber_finch_anthropic_response/)（`826` upvotes，质疑客服自动回复敷衍）。\n  - 科技与安全媒体集中跟进：[Tom's Hardware](https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse)、[SiliconANGLE](https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/)、[CASRAI](https://casrai.org/news/anthropic-claude-device-test-phone-apps-data-deleted-2026)；社区开源只读自检脚本 [`LayoutXML/Umber-Finch-check`](https://github.com/LayoutXML/Umber-Finch-check)（`163★`）。\n- **GitHub 高影响 Bug（227 新 Issue 精选）**：[`#121066`](https://github.com/anthropics/claude-code/issues/121066)（要求公开 Umber Finch 字段/覆盖量/留存期）、[`#121042`](https://github.com/anthropics/claude-code/issues/121042)（Windows Git Bash 共享 `/tmp` 通配符 `rm` 误删文件）、[`#121094`](https://github.com/anthropics/claude-code/issues/121094)（VS Code 面板圆点动画抢占 ~40% GPU 时间）。\n\n## 总体情绪与置信度\n\n- **总体判断**：**强烈偏负（Strongly Negative）**（较昨日“明显偏负”进一步恶化）。\n- **置信度**：**高**（HN 前排 4 帖 + Reddit 超万赞 + 多家权威媒体 + 官方撤回公告一致印证）。须严格区分已证实事实（加密模块、无个人开关、移动端亦含代码、官方关停并删数据）与社区夸大说法（无证据表明读取聊天内容或“全球窃密封号”）。\n\n## 竞品横向对比\n\n- **AWS BMA vs Claude Managed Agents on Bedrock**：[AWS ML Blog](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/) 详解托管 OpenAI Codex harness 的 BMA 架构（IAM/SigV4、`codex exec-server` 出站连接、4 区域、预览无附加费），与 Claude Managed Agents 正面竞争。\n- **OpenAI Codex**：24h 内连发 `alpha.33` 与 [`alpha.34`](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34)（`140,464★`）；HN 讨论出现订阅额度与 Opus 5.6 调试能力双向对比。\n- **JetBrains / Cline / Pi / DSH**：ReSharper 开放多厂商 BYOK；HN [`#51093837`](https://news.ycombinator.com/item?id=51093837) 多名开发者提及迁往 Pi 或 OpenCode 降低厂商绑定。完整仓库雷达见开源专题页。\n\n## 日期未确认\n\n- **X 二次表态与官方 FAQ 转发（`oEmbed` 受阻，时间按帖子 ID 估算，非产品发布日期）**：\n  - [`X · @addyosmani`](https://x.com/addyosmani/status/2137628884996886744)（按 ID 估算 `2026-12-29 03:16:56 +08:00`）：称未参与设备检测改动，得知后立即推动关停。另注意 SteamDB JA 对其二次回复的日本时间标注与 Snowflake 估算存在出入，以交叉核验的[安全内参](https://www.secrss.com/articles/97057)和官方 FAQ 为准。\n  - [`X · @dummerspast39`](https://x.com/dummerspast39/status/2137720601049469171)（按 ID 估算 `2026-12-29 09:21:22 +08:00`）：社区转发并扩散 Anthropic 官方帮助中心 FAQ。\n- **移动端检测移除发版日与桌面精确推送时刻**：Anthropic 官方文档未列 iOS/Android 类似测试代码的具体字段与移除更新时间，亦未列 `20.3155.2`/`19.39161.8` 的精确 UTC 时刻。\n\n## 观察池\n\n- **首尔大学 Martin Steinegger 研究重叠争议**：[`HN #51086611`](https://news.ycombinator.com/item?id=51086611)（`1,842–1,870 pts`）热议 X 病毒帖，但 [explainx.ai 核查](https://explainx.ai/blog/anthropic-claude-unpublished-research-emails-steinegger-claim-claimed-vs-verified-december-2026)确认本人未证因果，无“全球窃密/封号”多源实锤。\n- **EU GDPR / CFAA 投诉进展**：Reddit/HN 多名用户称已向隐私邮箱与监管机构申诉，尚待监管侧回应。\n\n## 来源链接\n\n- [Removing a fraud prevention test from Claude](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)\n- [LiteLoaderCC/claude-risk-control-report](https://github.com/LiteLoaderCC/claude-risk-control-report)\n- [LayoutXML/Umber-Finch-check](https://github.com/LayoutXML/Umber-Finch-check)\n- [PaperCut NG/MF Security Bulletin (29 Dec 2026)](https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/)\n- [CVE-2026-160620](https://www.cve.org/CVERecord?id=CVE-2026-160620)\n- [MACCUS: PaperCut flaw & Claude](https://maccus.fr/en/papercut-ai-attacks-claude/)\n- [anthropics/claude-code commit eef0ea50](https://github.com/anthropics/claude-code/commit/eef0ea50ba15195df025f50daacd2101719483bf)\n- [anthropics/claude-code commit 08bd28b3](https://github.com/anthropics/claude-code/commit/08bd28b3ed83384be527538d2451e99cdc5db250)\n- [anthropics/claude-code commit 12dbc9f8](https://github.com/anthropics/claude-code/commit/12dbc9f800729ae3a7abff9066b2093f37cad645)\n- [anthropics/claude-code-action PR #2253](https://github.com/anthropics/claude-code-action/commit/b4703608000d30d6a111cd21abd87d051ab75da9)\n- [pydantic/pydantic-ai PR #20705](https://github.com/pydantic/pydantic-ai/pull/20705)\n- [ReSharper 2026.3.2.1](https://blog.jetbrains.com/dotnet/2026/12/28/resharper-2026-3-2-1/)\n- [Claude Code [Beta] JetBrains](https://plugins.jetbrains.com/plugin/27310-claude-code-beta-)\n- [Claude Code for VS Code](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)\n- [AWS BMA Preview Architecture Blog](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/)\n- [openai/codex rust-v0.181.0-alpha.34](https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34)\n- [Tom's Hardware: Umber Finch](https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse)\n- [SiliconANGLE: Umber Finch](https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/)\n- [CASRAI: Phone apps & data deletion](https://casrai.org/news/anthropic-claude-device-test-phone-apps-data-deleted-2026)\n- [安全内参：Umber Finch 复盘与回应](https://www.secrss.com/articles/97057)\n- [HN #51080837](https://news.ycombinator.com/item?id=51080837)\n- [HN #51093837](https://news.ycombinator.com/item?id=51093837)\n- [HN #51097445](https://news.ycombinator.com/item?id=51097445)\n- [HN #51086611](https://news.ycombinator.com/item?id=51086611)\n- [explainx.ai: Steinegger 核查](https://explainx.ai/blog/anthropic-claude-unpublished-research-emails-steinegger-claim-claimed-vs-verified-december-2026)\n- [Reddit r/ClaudeAI 1yvfv1d](https://www.reddit.com/r/ClaudeAI/comments/1yvfv1d/umber_finch_claude_desktop_literally_installs/)\n- [Reddit r/ClaudeAI 1yvha19](https://www.reddit.com/r/ClaudeAI/comments/1yvha19/the_claude_desktop_trojan_thread_what_the/)\n- [Reddit r/ClaudeAI 1yvu5bo](https://www.reddit.com/r/ClaudeAI/comments/1yvu5bo/umber_finch_anthropic_response/)\n- [claude-code Issue #121066](https://github.com/anthropics/claude-code/issues/121066)\n- [claude-code Issue #121042](https://github.com/anthropics/claude-code/issues/121042)\n- [claude-code Issue #121094](https://github.com/anthropics/claude-code/issues/121094)\n- [X · @addyosmani/2137628884996886744](https://x.com/addyosmani/status/2137628884996886744)\n- [X · @dummerspast39/2137720601049469171](https://x.com/dummerspast39/status/2137720601049469171)\n\n## 采集状态\n\n- **已检查来源**：Anthropic News/Engineering/Platform Release Notes/Status/Help Center、VS Code & JetBrains Marketplace、15+ Anthropic 官方 GitHub 仓库、外部对照与调查仓（LiteLoaderCC、Umber-Finch-check、pydantic-ai、mitnc、codex、pi、dsh、cline）、PaperCut/CVE.org/AWS ML Blog、HN、Reddit `r/ClaudeAI`、Tom's Hardware、SiliconANGLE、CASRAI、MACCUS、explainx.ai、安全内参及 X 独立采集结果。\n- **失败来源及原因**：`x.com` 原帖与 `oEmbed` 无法直连；`anthropics/claude-code-plugins` API 404；`thezvi.substack.com` browse 受限；`claude.com/marketplace/plugins` 无 12-28/29 索引；Shell 仅连 `github.com` 未校验 `opengraph.githubassets.com`；Reddit 三热帖已锁定。\n- **候选与保留**：初筛 **71** 条候选，去重保留 **33** 条来源。\n- **二次补搜**：已执行（`secondPass: true`），完成官方 FAQ、X 交叉报道与 `pydantic-ai#20705` 工程细节核验。",
+  "sources": [
+    {
+      "title": "Removing a fraud prevention test from Claude | Claude Help Center",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "source": "Anthropic Help Center",
+      "publishedAt": "2026-12-29",
+      "summary": "官方承认 12-15 至 12-27 在 <10% 个人桌面账号运行 Umber Finch 反欺诈设备检测（不含 Team/Enterprise/API/CLI/Gov），称代码超出测试所需并删除数据，首次披露 iOS/Android 亦含类似代码（已关停待更新移除），给出干净桌面版 20.3155.2 / 20.9373.0+ / 19.39161.8+。",
+      "tags": ["Official", "Privacy", "Desktop", "Mobile", "Umber Finch"]
+    },
+    {
+      "title": "LiteLoaderCC/claude-risk-control-report (What Does Claude Actually See?)",
+      "url": "https://github.com/LiteLoaderCC/claude-risk-control-report",
+      "source": "GitHub (LiteLoaderCC)",
+      "publishedAt": "2026-12-28 20:53 +08:00",
+      "summary": "逆向分析报告仓（197–198★）字节级复核官方 20.3155.2 macOS arm64 与 Windows x64 安装包，确认 umber-finch.bin 及 remote gate 4002574122 均已移除；区分离线 153 查询/136 字段能力与单次抓包 26 项检查。",
+      "tags": ["Umber Finch", "Security", "Desktop", "Verification"]
+    },
+    {
+      "title": "LayoutXML/Umber-Finch-check",
+      "url": "https://github.com/LayoutXML/Umber-Finch-check",
+      "source": "GitHub",
+      "publishedAt": "2026-12-29 04:20 +08:00",
+      "summary": "社区开源本地自检脚本（163★），用于检查本机是否安装或运行过 Claude Desktop 的 Umber Finch 设备检测模块，登上 HN 首页。",
+      "tags": ["Umber Finch", "Tool", "Community"]
+    },
+    {
+      "title": "PaperCut NG/MF Security Bulletin (29 Dec 2026)",
+      "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+      "source": "PaperCut",
+      "publishedAt": "2026-12-29 07:00 +08:00",
+      "summary": "PaperCut 发布 NG/MF 26.0.8 与 25.0.15 安全修复，致谢 Anthropic Threats team 及 Claude 协助发现与复现漏洞。",
+      "tags": ["Security", "Official Advisory", "Claude"]
+    },
+    {
+      "title": "CVE-2026-160620 Record (Privilege escalation via improper Unicode handling)",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-160620",
+      "source": "CVE.org",
+      "publishedAt": "2026-12-28",
+      "summary": "PaperCut NG/MF 严重漏洞（CVSS 4.0 9.2 CRITICAL，CWE-176），受影响版本 <26.0.8 / <25.0.15，官方 Credits 署名：Anthropic Threats team, assisted by Claude。",
+      "tags": ["Security", "CVE", "Claude"]
+    },
+    {
+      "title": "Claude helped find a PaperCut flaw that turns copycat usernames into admins",
+      "url": "https://maccus.fr/en/papercut-ai-attacks-claude/",
+      "source": "MACCUS",
+      "publishedAt": "2026-12-29",
+      "summary": "详解 CVE-2026-160620 Unicode 规范化提权与另一起 7.1 敏感设置漏洞，指出 Anthropic 安全团队借助 Claude 在实验室复现利用并协助修补。",
+      "tags": ["Security", "Analysis", "PaperCut"]
+    },
+    {
+      "title": "anthropics/claude-code commit eef0ea50 (Check flag values in gh.sh #116004)",
+      "url": "https://github.com/anthropics/claude-code/commit/eef0ea50ba15195df025f50daacd2101719483bf",
+      "source": "GitHub (Anthropic)",
+      "publishedAt": "2026-12-29 02:44 +08:00",
+      "summary": "向 scripts/gh.sh 添加参数值校验逻辑（+25/-0），补充 search issues 的 --comments 选项处理。",
+      "tags": ["Claude Code", "Official", "Commit"]
+    },
+    {
+      "title": "anthropics/claude-code commit 08bd28b3 (chore: Update mods/)",
+      "url": "https://github.com/anthropics/claude-code/commit/08bd28b3ed83384be527538d2451e99cdc5db250",
+      "source": "GitHub (Anthropic)",
+      "publishedAt": "2026-12-29 09:25 +08:00",
+      "summary": "更新 mods/easel 下 24 个文件（+375/-35），完善图表列读取、JSON 记录解析与文档说明。",
+      "tags": ["Claude Code", "Official", "Commit"]
+    },
+    {
+      "title": "anthropics/claude-code commit 12dbc9f8 (chore: Update mods/)",
+      "url": "https://github.com/anthropics/claude-code/commit/12dbc9f800729ae3a7abff9066b2093f37cad645",
+      "source": "GitHub (Anthropic)",
+      "publishedAt": "2026-12-29 01:45 +08:00",
+      "summary": "更新 mods/easel（+57/-13），支持跨行 JSON 值解析。",
+      "tags": ["Claude Code", "Official", "Commit"]
+    },
+    {
+      "title": "anthropics/claude-code-action commit b4703608 (#2253)",
+      "url": "https://github.com/anthropics/claude-code-action/commit/b4703608000d30d6a111cd21abd87d051ab75da9",
+      "source": "GitHub (Anthropic)",
+      "publishedAt": "2026-12-29 08:04 +08:00",
+      "summary": "合并 PR #2253：在 Agent mode prompts 中注入仓库上下文（+34/-7），slash commands 不变。",
+      "tags": ["Claude Code Action", "Official", "Commit"]
+    },
+    {
+      "title": "pydantic/pydantic-ai PR #20705: Raise ClaudeAgentModel max_buffer_size to 256 MiB",
+      "url": "https://github.com/pydantic/pydantic-ai/pull/20705",
+      "source": "GitHub · pydantic/pydantic-ai",
+      "publishedAt": "2026-12-29 07:08 +08:00",
+      "summary": "因 Claude Code 在同一行 JSON 双写工具结果导致截图撞破 1 MiB 上限崩溃，将 max_buffer_size 提至 256 MiB；作者离线实测行解析峰值内存达行长的 3x（ASCII）至 5x（非拉丁），需配合容器内存限额。",
+      "tags": ["Claude Agent SDK", "Engineering", "Memory", "Reliability"]
+    },
+    {
+      "title": "ReSharper 2026.3.2.1 Is Here!",
+      "url": "https://blog.jetbrains.com/dotnet/2026/12/28/resharper-2026-3-2-1/",
+      "source": "The JetBrains Blog",
+      "publishedAt": "2026-12-28",
+      "summary": "JetBrains 发布 ReSharper 2026.3.2.1，AI Chat 支持 Claude、Codex、Junie 自带 API Key（BYOK）并新增 Search skill。",
+      "tags": ["JetBrains", "IDE", "Claude", "Comparison"]
+    },
+    {
+      "title": "Claude Code [Beta] Plugin for JetBrains IDEs",
+      "url": "https://plugins.jetbrains.com/plugin/27310-claude-code-beta-",
+      "source": "JetBrains Marketplace",
+      "publishedAt": "2026-12-18",
+      "summary": "核验基线（无 24h 新版）：最新为 0.1.17-beta，评分 2.3（492 Ratings，6,623,281 Downloads）。",
+      "tags": ["JetBrains", "IDE", "较旧背景"]
+    },
+    {
+      "title": "Claude Code for VS Code - Visual Studio Marketplace",
+      "url": "https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code",
+      "source": "VS Code Marketplace",
+      "publishedAt": "2026-12-24",
+      "summary": "核验基线（无新版）：仍为 v2.1.358，安装量升至 33,055,630（较前日 +54,594）。",
+      "tags": ["VS Code", "IDE", "较旧背景"]
+    },
+    {
+      "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+      "source": "AWS Machine Learning Blog",
+      "publishedAt": "2026-12-28",
+      "summary": "AWS 详述 Bedrock Managed Agents for OpenAI（BMA）预览架构（延续 9-29/12-01 预览）：托管 OpenAI Codex harness，IAM SigV4 鉴权，直接对标 Claude Managed Agents on Bedrock。",
+      "tags": ["Comparison", "Managed Agents", "AWS", "OpenAI"]
+    },
+    {
+      "title": "openai/codex release rust-v0.181.0-alpha.34",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34",
+      "source": "GitHub (OpenAI)",
+      "publishedAt": "2026-12-29 01:39 +08:00",
+      "summary": "OpenAI Codex 在窗口内连发 alpha.33 与 alpha.34（仓库达 140,464★）。",
+      "tags": ["Comparison", "Codex", "Release"]
+    },
+    {
+      "title": "Anthropic disables hidden Claude Desktop device-inspection test — Tom's Hardware",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse",
+      "source": "Tom's Hardware",
+      "publishedAt": "2026-12-28",
+      "summary": "综述 Umber Finch 逆向细节、Addy Osmani 回应及桌面端回滚移除情况。",
+      "tags": ["Umber Finch", "Media", "Privacy"]
+    },
+    {
+      "title": "Anthropic removes Claude Desktop module that collected user device data",
+      "url": "https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/",
+      "source": "SiliconANGLE",
+      "publishedAt": "2026-12-28",
+      "summary": "跟进 Anthropic 在 Windows/macOS/Linux 桌面端移除加密模块 Umber Finch。",
+      "tags": ["Umber Finch", "Media", "Security"]
+    },
+    {
+      "title": "Anthropic says Claude phone apps also had device check code, deletes data from test",
+      "url": "https://casrai.org/news/anthropic-claude-device-test-phone-apps-data-deleted-2026",
+      "source": "CASRAI",
+      "publishedAt": "2026-12-29",
+      "summary": "剖析 Anthropic 官方公告中关于个人账号办公设备、移动端同类检测代码及按键计数未获明确说明等要点。",
+      "tags": ["Umber Finch", "Privacy", "Education", "Mobile"]
+    },
+    {
+      "title": "Claude Desktop 隐藏设备检测模块 Umber Finch 事件复盘与 Addy Osmani 回应",
+      "url": "https://www.secrss.com/articles/97057",
+      "source": "安全内参",
+      "publishedAt": "2026-12-29",
+      "summary": "中文安全媒体交叉核实 Addy Osmani 12 月 29 日凌晨二次回应（未参与改动、得知后推动关停）及移除进展。",
+      "tags": ["Umber Finch", "Security", "China Media"]
+    },
+    {
+      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop (HN #51080837)",
+      "url": "https://news.ycombinator.com/item?id=51080837",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-28",
+      "summary": "HN 12-28 头条（2,838–2,936 pts，751–767 comments），讨论围绕加密二进制下发机制与 GDPR 合规风险（原标题 trojan 属社区定性）。",
+      "tags": ["HN", "Umber Finch", "Sentiment"]
+    },
+    {
+      "title": "Time to DeClaude (HN #51093837)",
+      "url": "https://news.ycombinator.com/item?id=51093837",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-28",
+      "summary": "HN 12-28 第二热帖（1,302 pts，287 comments），兼有迁移批评与 Opus 5.6 解决复杂调试难题的少数正面反馈。",
+      "tags": ["HN", "Sentiment", "Comparison", "Love", "Hate"]
+    },
+    {
+      "title": "Removing a fraud prevention test from Claude (HN #51097445)",
+      "url": "https://news.ycombinator.com/item?id=51097445",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29",
+      "summary": "对 Anthropic 官方移除公告的即时社区反馈（30 pts，11 comments），质疑未单独通知受影响用户。",
+      "tags": ["HN", "Umber Finch", "Sentiment"]
+    },
+    {
+      "title": "Anthropic is stealing researchers' work and banning their accounts? (HN #51086611)",
+      "url": "https://news.ycombinator.com/item?id=51086611",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-28",
+      "summary": "HN 12-28 第三热帖（1,842–1,870 pts，538–544 comments），聚焦病毒推文指控，多条高赞评论质疑缺乏多源实锤。",
+      "tags": ["HN", "Science", "观察池"]
+    },
+    {
+      "title": "Did Anthropic Use Researchers' Claude Chats? The Steinegger Claim: What Is Verified",
+      "url": "https://explainx.ai/blog/anthropic-claude-unpublished-research-emails-steinegger-claim-claimed-vs-verified-december-2026",
+      "source": "explainx.ai",
+      "publishedAt": "2026-12-28",
+      "summary": "事实核查对照 Yonhap 原报与 X 病毒帖：仅确认教授报告邮件重叠并自愿停用（无法证因果），无“全球窃密/封号”证据。",
+      "tags": ["Fact Check", "Science", "观察池"]
+    },
+    {
+      "title": "Umber Finch: Claude Desktop literally INSTALLS MALWARE (r/ClaudeAI)",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yvfv1d/umber_finch_claude_desktop_literally_installs/",
+      "source": "Reddit (r/ClaudeAI)",
+      "publishedAt": "2026-12-28",
+      "summary": "高热度争议帖（7.6K upvotes / 570 downvotes，已锁定），评论涌现退订、GDPR 与 Apple 举报讨论。",
+      "tags": ["Reddit", "Umber Finch", "Sentiment"]
+    },
+    {
+      "title": "The Claude Desktop 'trojan' thread: what the analysis reported (r/ClaudeAI)",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yvha19/the_claude_desktop_trojan_thread_what_the/",
+      "source": "Reddit (r/ClaudeAI)",
+      "publishedAt": "2026-12-28",
+      "summary": "事实核查帖（2.4K upvotes / 265 downvotes，已锁定），厘清离线 153 查询 vs 抓包 26 检查的差别并传播 EU GDPR 模板。",
+      "tags": ["Reddit", "Umber Finch", "Sentiment", "Privacy"]
+    },
+    {
+      "title": "Umber Finch- Anthropic Response (r/ClaudeAI)",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yvu5bo/umber_finch_anthropic_response/",
+      "source": "Reddit (r/ClaudeAI)",
+      "publishedAt": "2026-12-28",
+      "summary": "用户晒出客服/隐私渠道回复称现有资料不含该模块（826 upvotes / 128 downvotes，已锁定），被批为模板敷衍。",
+      "tags": ["Reddit", "Umber Finch", "Support", "Sentiment"]
+    },
+    {
+      "title": "anthropics/claude-code Issue #121066: Umber Finch device check transparency",
+      "url": "https://github.com/anthropics/claude-code/issues/121066",
+      "source": "GitHub (Anthropic)",
+      "publishedAt": "2026-12-28 20:19 +08:00",
+      "summary": "用户要求官方公开 Umber Finch 收集字段、覆盖人数、留存期限与用户开关。",
+      "tags": ["Claude Code", "Desktop", "Umber Finch", "Issue"]
+    },
+    {
+      "title": "anthropics/claude-code Issue #121042: wildcard rm in shared /tmp on Windows",
+      "url": "https://github.com/anthropics/claude-code/issues/121042",
+      "source": "GitHub (Anthropic)",
+      "publishedAt": "2026-12-28 18:31 +08:00",
+      "summary": "报告模型在 Windows Git Bash 共享 /tmp 目录执行通配符 rm 误删无关文件。",
+      "tags": ["Claude Code", "Safety", "Issue"]
+    },
+    {
+      "title": "anthropics/claude-code Issue #121094: VS Code panel animation takes ~40% GPU time",
+      "url": "https://github.com/anthropics/claude-code/issues/121094",
+      "source": "GitHub (Anthropic)",
+      "publishedAt": "2026-12-28 22:42 +08:00",
+      "summary": "报告 VS Code 面板运行圆点逐帧动画在 Windows 下抢占 CUDA 任务约 40% GPU 时间。",
+      "tags": ["Claude Code", "VS Code", "Performance", "Issue"]
+    },
+    {
+      "title": "Addy Osmani 就 Claude Desktop Umber Finch 二次表态：未参与改动，得知后立即推动关停",
+      "url": "https://x.com/addyosmani/status/2137628884996886744",
+      "source": "X · @addyosmani",
+      "publishedAt": "",
+      "summary": "按帖子 ID 估算 2026-12-29 03:16:56 +08:00（oEmbed 受阻，未经直核，经安全内参/SteamDB 等交叉引用；SteamDB JA 所标时间与 ID 估算有出入）：称未参与设备检测上线并在得知后推动关闭测试。",
+      "tags": ["X", "Umber Finch", "Anthropic", "日期未确认"]
+    },
+    {
+      "title": "X 社区转发 Anthropic 官方 FAQ：确认欺诈防范测试覆盖不到 10% 个人桌面端并删除数据",
+      "url": "https://x.com/dummerspast39/status/2137720601049469171",
+      "source": "X · @dummerspast39",
+      "publishedAt": "",
+      "summary": "按帖子 ID 估算 2026-12-29 09:21:22 +08:00（oEmbed 受阻，核心内容已通过 Anthropic Help Center 一手原文核实）：在 X 扩散官方移除说明并引发多板块讨论。",
+      "tags": ["X", "Umber Finch", "官方FAQ", "日期未确认"]
+    }
+  ]
+}

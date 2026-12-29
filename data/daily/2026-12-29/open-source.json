@@ -1,0 +1,334 @@
+{
+  "slug": "open-source",
+  "title": "今日 AI / Agent 开源项目与技术博客精选",
+  "description": "经过时效验证的 AI、Agent、LLM 开源项目、技术博客与研究精选。",
+  "tags": [
+    "AI",
+    "Agent",
+    "Open Source",
+    "LLM"
+  ],
+  "order": 30,
+  "updatedAt": "2026-12-29T11:06:32+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/7c067c0e949b314edc6e2197bf5acc112b29a626e0f6dc4cd36087c29b16d15f/PrefectHQ/fastmcp/releases/tag/v4.2.12",
+    "alt": "PrefectHQ/fastmcp v4.2.12 GitHub Release 社交预览图",
+    "sourceUrl": "https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.12",
+    "caption": "图片来源：GitHub Release（PrefectHQ/fastmcp v4.2.12，2026-12-29）"
+  },
+  "scan": {
+    "checkedSources": [
+      "Tier 1 必查 Harness: cline/cline (v4.1.30, 无新增), badlogic/pi-mono -> earendil-works/pi (v1.12.0, 主窗口 0 新提交), deepseek-ai/deepseek-harness (dsh-v0.4.0-rc.1, 无新增)",
+      "Tier 2 必查 Harness: anomalyco/opencode (活跃, #75987/#77044/#76980), Aider-AI/aider (v0.86.0, 无新增), continuedev/continue (main 无新增), RooCodeInc/Roo-Code (已归档, v3.54.0)",
+      "高信号 Agent/MCP/Sandbox 仓 (30+): QwenLM/qwen-code, MoonshotAI/kimi-code, vercel/ai, vercel/eve, bytedance/deer-flow, opensandbox-group/OpenSandbox, pydantic/pydantic-ai, fastapi/fastapi, PrefectHQ/fastmcp, NousResearch/hermes-agent, pingdotgg/t3code, agegr/pi-web, ccch1mneyyy/dsh-TUI, unslothai/unsloth, trycua/cua, magnitudedev/magnitude, hatchet-dev/hatchet, HarnessRouter/{harnessrouter,RealtimeHarness}, sokrypton/colabfold-agents, facebookresearch/stem-fission, context-dot-dev/blood-browser",
+      "榜单与社区: github.com/trending (overall/python/typescript), Hacker News (front/best/Show HN), Hugging Face Daily Papers (2026-12-28 批), arXiv cs.AI/recent (2026-12-25 批), Permit.io, Minitap, obryant.dev, fredgao.com, Unsloth Docs",
+      "X 独立采集并入: @dummerspast39 转发 sokrypton/colabfold-agents (2137590819666169974)"
+    ],
+    "failedSources": [
+      "huggingface.co/papers/date/2026-12-29：browse 拒绝访问（可能尚未生成）",
+      "x.com 原帖与 oEmbed 受阻（2137590819666169974 已用 GitHub README 交叉核验实测数字）",
+      "Shell 外网仅允许 github.com，未能校验 opengraph.githubassets.com HEAD"
+    ],
+    "candidateCount": 68,
+    "secondPass": true
+  },
+  "content": "## 今日概览\n\n主窗口：`2026-12-28 11:00` – `2026-12-29 11:00 +08:00`（精选兼顾近 48h 未重复验证项）。过去 24 小时开源 Agent 与 Harness 主轴迎来**安全性与冷启动性能双线突破**：**FastAPI 原生集成 `app.mcp()` 后 FastMCP 紧急修复 FastAPI `Depends()` 越权暴露与 OAuth refresh token 绑定**；**Vercel Eve `1.30.0`、AI SDK `7.1.22`、`Qwen Code v0.34.0` 与 `Kimi Code` canary 集中攻关异步惰性快照、O(n²) 回放扫描、单跳冷启动与无损压缩**；**DeerFlow `#9883` 修复 LangGraph 中断压缩静默覆盖 HITL 暂停**；YC 团队 **Unsloth 发布 Dynamic v3.5 GGUFs 与 `v0.1.943-beta`**，**Cua / Magnitude / Hatchet** 亦同步发版。\n\n## Coding Agent / Harness 雷达\n\n| 分级 / 工具 | 仓库 | 主窗口状态 | 最新动态与时间（+08:00） | 核心技术变化 | 链接 |\n| --- | --- | --- | --- | --- | --- |\n| **Tier 1** Cline | `cline/cline` | 无新增 | `v4.1.30`（`12-17`） | 0 新提交 | https://github.com/cline/cline/releases/tag/v4.1.30 |\n| **Tier 1** Pi | `earendil-works/pi` | 无新增 | `v1.12.0`（`12-26`） | 主干 pushed `12-28 10:37`，11:00 后 0 新提交 | https://github.com/earendil-works/pi |\n| **Tier 1** DSH | `deepseek-ai/deepseek-harness` | 无新增 | `dsh-v0.4.0-rc.1`（`12-27`） | 0 新提交 | https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1 |\n| **Tier 2** OpenCode | `anomalyco/opencode` | **有新增** | `dev` 活跃（`12-29 10:33`） | `#75987` 先原子认领 pending permission 再广播 reply；`#77044`/`#76980` 加固权限门禁 | https://github.com/anomalyco/opencode/pull/75987 |\n| **Tier 2** Aider | `Aider-AI/aider` | 无新增 | `v0.86.0`（`2025-08`） | 无变化 | https://github.com/Aider-AI/aider |\n| **Tier 2** Continue | `continuedev/continue` | 无新增 | `main` 停于 `2026-07-21` | 无主干新提交 | https://github.com/continuedev/continue |\n| **Tier 2** Roo Code | `RooCodeInc/Roo-Code` | 无新增（已归档） | `v3.54.0`（`2026-05`） | `archived=True` | https://github.com/RooCodeInc/Roo-Code |\n\n## 已核验精选（24–48h）\n\n1. **FastAPI 原生集成 MCP 与 FastMCP `v4.2.12` / `v3.4.18` 紧急安全修复**：[FastAPI `0.169.0`](https://github.com/fastapi/fastapi/releases/tag/0.169.0)（`12-27 20:53 +08:00`）新增 `app.mcp()`（后续 `12-29` 发 `0.170.0`/`0.170.1`）；[FastMCP `v4.2.12`](https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.12) 与 [`v3.4.18`](https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.18)（`12-29 06:05 +08:00`）禁止 FastMCP 组件仅声明 FastAPI `Depends()`（防认证参数暴露给客户端伪造）并绑定 OAuth refresh token 至签发方端点。\n2. **Vercel Eve [`eve@1.30.0`](https://github.com/vercel/eve/releases/tag/eve%401.30.0) & [`#8336`](https://github.com/vercel/eve/pull/8336)**（`12-28 23:52` / `12-29 02:26 +08:00`）：将实验性 Harness 上下文快照转为惰性 async getter，消除串行屏障；`#8336` 将自改进循环升级为 Sentry 式 Top-10 多桶分诊与调查记忆。\n3. **Qwen Code [`v0.34.0`](https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0)、[`#22627`](https://github.com/QwenLM/qwen-code/pull/22627) 与 [`#22931`](https://github.com/QwenLM/qwen-code/pull/22931)**（`12-29 09:00–10:06 +08:00`）：合入子会话推理强度、单文件构建（`v0.33.1`）、单跳 `bootstrap-and-prompt` 与扩展包异步预热。\n4. **Vercel AI SDK [`ai@7.1.22`](https://github.com/vercel/ai/releases/tag/ai%407.1.22) & [`#26855`](https://github.com/vercel/ai/pull/26855)**（`12-29 10:12` / `12-28 13:22 +08:00`）：在 `processUIMessageStream` 建立工具部件索引消除审批回放 O(n²) 扫描；修复 `HarnessAgent` V2 忽略更新的外部轮换 OAuth 凭证。\n5. **Kimi Code [`2.12.0-canary`](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai/kimi-code%402.12.0-canary.20261229020126-ad911e3) & [`#6843`](https://github.com/MoonshotAI/kimi-code/pull/6843)**（`12-29 10:18` / `12-28 20:56 +08:00`）：不改持久化格式，在读取/请求层投影 `K=1` 切点原样保留最新闭合一步与工具输出。\n6. **DeerFlow [`#9883`](https://github.com/bytedance/deer-flow/pull/9883)、[`#9971`](https://github.com/bytedance/deer-flow/pull/9971)、[`#9834`](https://github.com/bytedance/deer-flow/pull/9834)、[`#9404`](https://github.com/bytedance/deer-flow/pull/9404)**（`12-28 21:53` – `12-29 10:19 +08:00`）：`#9883` 按任务追踪 LangGraph 中断结算防手动压缩静默覆盖 HITL 暂停（详见 Agent 工程实践专题）；`#9971` 按文件版本做循环检测；`#9404` 复用单锁快照。\n7. **Pydantic AI [`v2.85.0`](https://github.com/pydantic/pydantic-ai/releases/tag/v2.85.0)**（`12-29 01:07 +08:00`）：引入 `DurableTraits.deferred_replay_patches` 与 `RunContext.run_error`。\n8. **Unsloth（YC S24）[`Dynamic 3.5 GGUFs`](https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs) & [`v0.1.943-beta`](https://github.com/unslothai/unsloth/releases/tag/v0.1.943-beta)**（`12-28 23:48 +08:00`）：首发 Qwen4-35B-A3B UD3.5 量化并披露 `preserve_thinking=False` 导致跳过 `<think>` 飙升至 42% 及限时评测偏差；桌面版新增统一音视频创作页、token 上限与外网防火墙。\n9. **YC 开源团队批量加固**：**Cua** [`lume-v0.11.17`](https://github.com/trycua/cua/releases/tag/lume-v0.11.17)（`12-29 06:40 +08:00`，24h 共发 29 版完成 bearer auth / loopback VNC / 密码不落盘加固）；**Magnitude** [`@magnitudedev/cli@0.3.58`](https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.3.58)（`12-29 09:06 +08:00`，Pure Elastic `EQ1`–`EQ8` 与 CUDA prefill 修复）；**Hatchet** [`py/2.3.1`](https://github.com/hatchet-dev/hatchet/releases/tag/py/2.3.1)（`12-29 06:22 +08:00`，修 durable wait 卡死）。\n10. **OpenSandbox [`#4170`](https://github.com/opensandbox-group/OpenSandbox/pull/4170) & [`#4294`](https://github.com/opensandbox-group/OpenSandbox/pull/4294)**（`12-28 19:59` / `19:13 +08:00`）：发布 JuiceFS 共享卷基准报告（详见 Agent 工程实践与 AaaS 专题页）及 `memfd` 会话级 `/etc/passwd` 合成隔离。\n11. **Permit.io [`MCP Server CVEs Dec 2026`](https://www.permit.io/blog/mcp-server-cves-december-2026)**（`12-28` 更新）：补充分析 Apache IoTDB MCP、Google Agent Mesh、HKUDS DeepTutor 与 OpenCOOP `opencode-plugin` 四个安全漏洞（均为已有洞汇总更新）。\n\n## GitHub Trending 亮点（页面实时显示星标与当日增长）\n\n- `Panniantong/Agent-Reach`（Python）：128,820★（`+2,232 stars today`）— 跨多平台零 API 费搜索 CLI\n- `Thysrael/Horizon`（Python）：22,799★（`+1,853 today`）— 个人 AI 新闻雷达\n- `BitterSecurity/Decepticon`（Python）：28,448★（`+1,546 today`）— 红队自主渗透测试 Agent\n- `0x0funky/agent-sprite-forge`（Python）：11,058★（`+1,492 today`）— Agent 2D 游戏美术/整游生成 Skills\n- `opendatalab/MinerU`（Python）：88,445★（`+1,071 today`）— PDF/Office 转 LLM Markdown/JSON\n- `lusor-ai/lusor`（TS）：2,685★（`+920 today`）— 云端真机移动 Agent 基础设施\n- `thisnick/agent-wechat`（Rust）：3,857★（`+841 today`）— 开源微信桌面/CLI/API 客户端\n- `yushui2022/Moltskin-Browser`（Python）：1,767★（`+532 today`）— 反指纹隔离浏览器\n\n## HN 讨论与工程博客\n\n- **FastAPI now supports MCP**（HN `198 pts / 45 评论`）：[`#51086720`](https://news.ycombinator.com/item?id=51086720) — 聚焦默认鉴权依赖心智模型风险。\n- **My Little Software Factory**（HN `144 pts / 69 评论`）：[`obryant.dev`](https://obryant.dev/p/little-software-factory/) — 单节点 k3s + 只读 Forgejo + Incus + ArgoCD 个人软件工厂。\n- **Inside the Mind of a DeepSeek Engineer**（HN `320 pts / 180 评论`）：[`fredgao.com`](https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer) — 刘圣宇年终随笔英译。\n- **Show HN: [`facebookresearch/stem-fission`](https://github.com/facebookresearch/stem-fission)**（HN `48 pts / 11 评论`）：Meta 开源 4 轨音乐分离模型。\n- **[`Minitap: Sandboxes for AI agent evals`](https://www.minitap.ai/magazine/sandboxes-for-ai-agent-evals)**（`12-28` 更新）：对比评测沙箱快照重置、并发与出站隔离。\n- **开放 CUDA 挑战 [`sokrypton/colabfold-agents`](https://github.com/sokrypton/colabfold-agents)**（核验纠偏）：GitHub README 实测 H100 SXM `WARP C343` 实现 **8-bit `3.316×` / 16-bit `2.440×`**（通过 6-seed DockQ 校验）；Reddit 标题所称“Anthropic 加速 3.25×”未经仓库证实。\n- **旧文回热（>7 天）**：本期 HN 首页未见 >7 天 AI/Agent 强相关开源旧文回热。\n\n## 论文与研究（HF Daily Papers `2026-12-28` 批）\n\n- **[`Obs2Act`（arXiv:2612.40783）](https://huggingface.co/papers/2612.40783)**（`2026-12-23`）：共享 Blackboard 协同演化文本策略记忆与自校验感知工具（作者自报成功率 +40 pp、上下文 token 降 >80%）。\n- **[`SteerGen`（arXiv:2612.39241）](https://huggingface.co/papers/2612.39241)**（`2026-12-22`）：UIUC 提出 WO-TDL 时序策略前瞻监控与可修正步骤（作者自报 τ²-bench 最高 +18.4 pp）。\n- **[`BenchSage`（arXiv:2612.40707）](https://arxiv.org/abs/2612.40707)**（`2026-12-24`）：HKUST 蒸馏 269 个构建 Skills 自动生成 30 套可执行 Agent 基准，指出编码 Agent 常在旧测试通过后过早停机。\n\n## 日期未确认\n\n- **[`X · @dummerspast39`](https://x.com/dummerspast39/status/2137590819666169974)**（按帖子 ID 估算 `2026-12-29 00:45:40 +08:00`，`oEmbed` 受阻）：热议 `sokrypton/colabfold-agents` 挑战；仓库实测数字已通过 GitHub API 核验，但“Anthropic 3.25×”归因未证实。\n\n## 观察池\n\n- **`context-dot-dev/blood-browser` [`v0.1.12`](https://github.com/context-dot-dev/blood-browser/releases/tag/v0.1.12)**（`2026-12-28 13:07 +08:00`）：早期未审计 pre-alpha（新增有界 CDP virtual time），仅供隔离环境跟进。\n- **`LayoutXML/Umber-Finch-check`**：社区应急检测脚本（详见 Claude 专题页）。\n\n## 来源链接\n\n- [FastAPI 0.169.0](https://github.com/fastapi/fastapi/releases/tag/0.169.0)\n- [FastMCP v4.2.12](https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.12)\n- [FastMCP v3.4.18](https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.18)\n- [vercel/eve eve@1.30.0](https://github.com/vercel/eve/releases/tag/eve%401.30.0)\n- [vercel/eve PR #8336](https://github.com/vercel/eve/pull/8336)\n- [Qwen Code v0.34.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0)\n- [qwen-code PR #22627](https://github.com/QwenLM/qwen-code/pull/22627)\n- [qwen-code PR #22931](https://github.com/QwenLM/qwen-code/pull/22931)\n- [vercel/ai ai@7.1.22](https://github.com/vercel/ai/releases/tag/ai%407.1.22)\n- [vercel/ai PR #26855](https://github.com/vercel/ai/pull/26855)\n- [Kimi Code 2.12.0-canary](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai/kimi-code%402.12.0-canary.20261229020126-ad911e3)\n- [kimi-code PR #6843](https://github.com/MoonshotAI/kimi-code/pull/6843)\n- [Pydantic AI v2.85.0](https://github.com/pydantic/pydantic-ai/releases/tag/v2.85.0)\n- [DeerFlow PR #9883](https://github.com/bytedance/deer-flow/pull/9883)\n- [DeerFlow PR #9971](https://github.com/bytedance/deer-flow/pull/9971)\n- [DeerFlow PR #9834](https://github.com/bytedance/deer-flow/pull/9834)\n- [DeerFlow PR #9404](https://github.com/bytedance/deer-flow/pull/9404)\n- [OpenSandbox PR #4170](https://github.com/opensandbox-group/OpenSandbox/pull/4170)\n- [OpenSandbox PR #4294](https://github.com/opensandbox-group/OpenSandbox/pull/4294)\n- [OpenCode PR #75987](https://github.com/anomalyco/opencode/pull/75987)\n- [Unsloth Dynamic 3.5 GGUFs](https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs)\n- [unslothai/unsloth v0.1.943-beta](https://github.com/unslothai/unsloth/releases/tag/v0.1.943-beta)\n- [trycua/cua lume-v0.11.17](https://github.com/trycua/cua/releases/tag/lume-v0.11.17)\n- [magnitudedev/magnitude @0.3.58](https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.3.58)\n- [hatchet-dev/hatchet py/2.3.1](https://github.com/hatchet-dev/hatchet/releases/tag/py/2.3.1)\n- [Permit.io MCP Server CVEs Dec 2026](https://www.permit.io/blog/mcp-server-cves-december-2026)\n- [HN #51086720](https://news.ycombinator.com/item?id=51086720)\n- [obryant.dev: My little software factory](https://obryant.dev/p/little-software-factory/)\n- [Minitap: Sandboxes for AI agent evals](https://www.minitap.ai/magazine/sandboxes-for-ai-agent-evals)\n- [fredgao.com: DeepSeek Engineer](https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer)\n- [facebookresearch/stem-fission](https://github.com/facebookresearch/stem-fission)\n- [sokrypton/colabfold-agents](https://github.com/sokrypton/colabfold-agents)\n- [Obs2Act (HF Papers)](https://huggingface.co/papers/2612.40783)\n- [SteerGen (HF Papers)](https://huggingface.co/papers/2612.39241)\n- [BenchSage (arXiv)](https://arxiv.org/abs/2612.40707)\n- [blood-browser v0.1.12](https://github.com/context-dot-dev/blood-browser/releases/tag/v0.1.12)\n- [X · @dummerspast39/2137590819666169974](https://x.com/dummerspast39/status/2137590819666169974)\n\n## 采集状态\n\n- **已检查来源**：Tier 1/2 全部 7 款必查 Coding Agent/Harness 仓库、30+ 高信号 AI/Agent/MCP/Sandbox 开源仓、YC 活跃开源团队仓库、`github.com/trending`（overall/python/typescript）、Hacker News、HF Daily Papers（12-28 批）、arXiv `cs.AI/recent`、Permit.io、Minitap 与 X 独立采集结果。\n- **失败来源及原因**：`huggingface.co/papers/date/2026-12-29` browse 受拒；`x.com`/`oEmbed` 无法直连；Shell 仅连 `github.com` 未校验 `opengraph.githubassets.com`。\n- **候选与保留**：初筛 **68** 条候选，去重保留 **37** 条来源。\n- **二次补搜**：已执行（`secondPass: true`），完成 FastMCP 安全修复、DeerFlow/Qwen/Eve/Kimi/OpenCode 合并 PR 与 `colabfold-agents` 实测数字二次核验。",
+  "sources": [
+    {
+      "title": "FastAPI 0.169.0：原生集成 MCP（app.mcp()）",
+      "url": "https://github.com/fastapi/fastapi/releases/tag/0.169.0",
+      "source": "GitHub · fastapi/fastapi",
+      "publishedAt": "2026-12-27 20:53 +08:00",
+      "summary": "FastAPI 0.169.0（PR #17036）新增基于 FastMCP 的 app.mcp()；12-29 凌晨续发 0.170.0 与 0.170.1。",
+      "tags": ["MCP", "FastAPI", "Python", "Release"]
+    },
+    {
+      "title": "FastMCP v4.2.12：修复 OAuth 刷新令牌绑定与 FastAPI Depends 越权暴露",
+      "url": "https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.12",
+      "source": "GitHub · PrefectHQ/fastmcp",
+      "publishedAt": "2026-12-29 06:05 +08:00",
+      "summary": "禁止 FastMCP 组件仅声明 FastAPI Depends()，防止认证依赖被暴露为客户端可传参数，并绑定 refresh token 至签发端点。",
+      "tags": ["MCP", "Security", "FastMCP", "Release"]
+    },
+    {
+      "title": "FastMCP v3.4.18：Return to Issuer",
+      "url": "https://github.com/PrefectHQ/fastmcp/releases/tag/v3.4.18",
+      "source": "GitHub · PrefectHQ/fastmcp",
+      "publishedAt": "2026-12-29 06:05 +08:00",
+      "summary": "3.x 分支同步回移植：已保存 OAuth refresh token 仅发送回签发它的 token endpoint。",
+      "tags": ["MCP", "Security", "Release"]
+    },
+    {
+      "title": "Vercel Eve eve@1.30.0：异步惰性上下文与并行步评估",
+      "url": "https://github.com/vercel/eve/releases/tag/eve%401.30.0",
+      "source": "GitHub · vercel/eve",
+      "publishedAt": "2026-12-28 23:52 +08:00",
+      "summary": "将实验性 defineHarness 快照切换为惰性 async getter 并最小化 Turn/Request 上下文，解除串行屏障。",
+      "tags": ["Harness", "Vercel", "Performance", "Release"]
+    },
+    {
+      "title": "vercel/eve PR #8336：Sentry 式 Top-10 自我改进分诊与调查记忆",
+      "url": "https://github.com/vercel/eve/pull/8336",
+      "source": "GitHub · vercel/eve",
+      "publishedAt": "2026-12-29 02:26 +08:00",
+      "summary": "将自我改进周期升级为按签名聚合的 Top-10 分诊、归因与调查记忆循环。",
+      "tags": ["Harness", "Self-Improvement", "Engineering"]
+    },
+    {
+      "title": "Qwen Code v0.34.0",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
+      "source": "GitHub · QwenLM/qwen-code",
+      "publishedAt": "2026-12-29 09:00 +08:00",
+      "summary": "支持子会话指定推理强度、缓存并重验证 PR 列表及独立子会话运行已批准计划。",
+      "tags": ["Qwen Code", "Coding Agent", "Release"]
+    },
+    {
+      "title": "qwen-code PR #22627：单跳 bootstrap-and-prompt 与真实 LLM 派发计时",
+      "url": "https://github.com/QwenLM/qwen-code/pull/22627",
+      "source": "GitHub · QwenLM/qwen-code",
+      "publishedAt": "2026-12-29 10:06 +08:00",
+      "summary": "合并建会话与首条 prompt，抑制入队前启动事件以保证 SSE 从游标 0 严格回放。",
+      "tags": ["Qwen Code", "Performance", "Engineering"]
+    },
+    {
+      "title": "qwen-code PR #22931：预热扩展包并提前重叠 worker 准备",
+      "url": "https://github.com/QwenLM/qwen-code/pull/22931",
+      "source": "GitHub · QwenLM/qwen-code",
+      "publishedAt": "2026-12-29 09:45 +08:00",
+      "summary": "将冷扩展包投递、解压与元数据编译移出首条 prompt 同步关键路径。",
+      "tags": ["Qwen Code", "Performance", "Engineering"]
+    },
+    {
+      "title": "Vercel AI SDK ai@7.1.22：消除审批回放平方级扫描",
+      "url": "https://github.com/vercel/ai/releases/tag/ai%407.1.22",
+      "source": "GitHub · vercel/ai",
+      "publishedAt": "2026-12-29 10:12 +08:00",
+      "summary": "在 processUIMessageStream 索引工具部件以避免审批回放反复线性扫描；同步发布 ai@6.0.355。",
+      "tags": ["Vercel AI SDK", "Performance", "Release"]
+    },
+    {
+      "title": "vercel/ai PR #26855：采用更新的外部轮换登录凭证",
+      "url": "https://github.com/vercel/ai/pull/26855",
+      "source": "GitHub · vercel/ai",
+      "publishedAt": "2026-12-28 13:22 +08:00",
+      "summary": "修复 HarnessAgent V2 无条件返回缓存 token 而跳过外部轮换 OAuth 凭证的问题。",
+      "tags": ["Vercel AI SDK", "Harness", "Security"]
+    },
+    {
+      "title": "Kimi Code CLI 2.12.0-canary",
+      "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai/kimi-code%402.12.0-canary.20261229020126-ad911e3",
+      "source": "GitHub · MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-29 10:18 +08:00",
+      "summary": "含 MCP 授权与同名覆盖修复、journal 内存诊断、压缩期间禁 steer 改排队（#7427）及 #6843。",
+      "tags": ["Kimi Code", "Coding Agent", "Compaction"]
+    },
+    {
+      "title": "kimi-code PR #6843：跨 compaction 原样保留最新闭合一步",
+      "url": "https://github.com/MoonshotAI/kimi-code/pull/6843",
+      "source": "GitHub · MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-28 20:56 +08:00",
+      "summary": "不改持久化格式，在读取/请求层投影 K=1 切点使压缩后模型仍可见最新工具输出。",
+      "tags": ["Kimi Code", "Compaction", "Harness", "Engineering"]
+    },
+    {
+      "title": "Pydantic AI v2.85.0",
+      "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.85.0",
+      "source": "GitHub · pydantic/pydantic-ai",
+      "publishedAt": "2026-12-29 01:07 +08:00",
+      "summary": "引入 DurableTraits.deferred_replay_patches、RunContext.run_error 与术语感知截断 hook。",
+      "tags": ["Pydantic AI", "Agent", "Release"]
+    },
+    {
+      "title": "DeerFlow PR #9883：手动压缩门禁按任务追踪 LangGraph 中断结算",
+      "url": "https://github.com/bytedance/deer-flow/pull/9883",
+      "source": "GitHub · bytedance/deer-flow",
+      "publishedAt": "2026-12-28 21:53 +08:00",
+      "summary": "修复压缩遍历见单个 __resume__ 即中止导致并行多任务、连续两次 interrupt 及跨 checkpoint 局部恢复时静默覆盖 HITL 暂停的缺陷。",
+      "tags": ["DeerFlow", "LangGraph", "HITL", "Compaction", "Engineering"]
+    },
+    {
+      "title": "DeerFlow PR #9971：str_replace 循环检测纳入文件版本",
+      "url": "https://github.com/bytedance/deer-flow/pull/9971",
+      "source": "GitHub · bytedance/deer-flow",
+      "publishedAt": "2026-12-29 09:54 +08:00",
+      "summary": "基于上次 read_file 携带的全文摘要对比版本，避免合法连续编辑误触发 loop_capped。",
+      "tags": ["DeerFlow", "Harness", "Engineering"]
+    },
+    {
+      "title": "DeerFlow PR #9834：图入口前 resume 失败时恢复待审 HITL",
+      "url": "https://github.com/bytedance/deer-flow/pull/9834",
+      "source": "GitHub · bytedance/deer-flow",
+      "publishedAt": "2026-12-29 09:10 +08:00",
+      "summary": "修复审批回复在进入 LangGraph 图前失败或重启回收时被误判 superseded。",
+      "tags": ["DeerFlow", "HITL", "Engineering"]
+    },
+    {
+      "title": "DeerFlow PR #9404：单次 str_replace 复用加锁快照",
+      "url": "https://github.com/bytedance/deer-flow/pull/9404",
+      "source": "GitHub · bytedance/deer-flow",
+      "publishedAt": "2026-12-29 10:19 +08:00",
+      "summary": "消除重复全量读盘/下载并避免锁间版本漂移。",
+      "tags": ["DeerFlow", "Sandbox", "Performance"]
+    },
+    {
+      "title": "OpenSandbox PR #4170：Fast Sandbox virtio-blk JuiceFS 共享卷基准报告",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/pull/4170",
+      "source": "GitHub · opensandbox-group/OpenSandbox",
+      "publishedAt": "2026-12-28 19:59 +08:00",
+      "summary": "双节点裸金属实测：1 GiB 新卷冷启 Ready P50 67.44→255.59 ms，SQLite WAL 6,201.5 vs 32.8 TPS（强刷），1,000 VM 在线混压与 SIGHUP 热升级。",
+      "tags": ["Sandbox", "Benchmark", "Engineering"]
+    },
+    {
+      "title": "OpenSandbox PR #4294：memfd 只读合成会话级 /etc/passwd 与 /etc/group",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/pull/4294",
+      "source": "GitHub · opensandbox-group/OpenSandbox",
+      "publishedAt": "2026-12-28 19:13 +08:00",
+      "summary": "针对 dynamic UID/GID >= 100000 通过匿名 memfd 与 bwrap --ro-bind-data 注入只读映射。",
+      "tags": ["Sandbox", "Isolation", "Security"]
+    },
+    {
+      "title": "OpenCode PR #75987：先原子认领 pending permission 再广播 reply",
+      "url": "https://github.com/anomalyco/opencode/pull/75987",
+      "source": "GitHub · anomalyco/opencode",
+      "publishedAt": "2026-12-29 10:33 +08:00",
+      "summary": "消除并发 reply/close 与监听器延迟时的双答竞态与挂死风险。",
+      "tags": ["OpenCode", "Permissions", "Harness", "Engineering"]
+    },
+    {
+      "title": "Unsloth Dynamic 3.5 GGUFs",
+      "url": "https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs",
+      "source": "Unsloth Docs",
+      "publishedAt": "2026-12-28",
+      "summary": "YC S24 团队 Unsloth 首发 UD3.5 量化算法（首批 Qwen4-35B-A3B），披露 preserve_thinking=False 与限时评测偏差。",
+      "tags": ["YC", "Unsloth", "Quantization", "Benchmark"]
+    },
+    {
+      "title": "unslothai/unsloth v0.1.943-beta",
+      "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.943-beta",
+      "source": "GitHub · unslothai/unsloth",
+      "publishedAt": "2026-12-28 23:48 +08:00",
+      "summary": "整合 Audio 与 Images/Video 创作页面，Qwen4 长 prompt 最高提速 1.7x，新增备份恢复、token 限额与防火墙。",
+      "tags": ["YC", "Unsloth", "Release"]
+    },
+    {
+      "title": "trycua/cua lume-v0.11.17",
+      "url": "https://github.com/trycua/cua/releases/tag/lume-v0.11.17",
+      "source": "GitHub · trycua/cua",
+      "publishedAt": "2026-12-29 06:40 +08:00",
+      "summary": "YC P25 团队 Cua 连续发布 v0.11.9–v0.11.17 完成 HTTP bearer auth、loopback VNC、manifest 校验与 SSH 密码不落盘加固。",
+      "tags": ["YC", "Cua", "Lume", "Security", "Release"]
+    },
+    {
+      "title": "magnitudedev/magnitude @magnitudedev/cli@0.3.58",
+      "url": "https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.3.58",
+      "source": "GitHub · magnitudedev/magnitude",
+      "publishedAt": "2026-12-29 09:06 +08:00",
+      "summary": "YC S25 团队新增 Pure Elastic EQ1–EQ8 原生 token_embd 并修复 CUDA prefill 队列满卡死。",
+      "tags": ["YC", "Magnitude", "Inference", "Release"]
+    },
+    {
+      "title": "hatchet-dev/hatchet py/2.3.1",
+      "url": "https://github.com/hatchet-dev/hatchet/releases/tag/py/2.3.1",
+      "source": "GitHub · hatchet-dev/hatchet",
+      "publishedAt": "2026-12-29 06:22 +08:00",
+      "summary": "YC W24 团队修复 wait_for_result=False 子任务提前完成后导致后续 durable wait 卡死。",
+      "tags": ["YC", "Hatchet", "Durable Execution", "Release"]
+    },
+    {
+      "title": "Permit.io：2026 年 12 月 MCP Server CVE 汇总（12-28 更新）",
+      "url": "https://www.permit.io/blog/mcp-server-cves-december-2026",
+      "source": "Permit.io Blog",
+      "publishedAt": "2026-12-28",
+      "summary": "汇总 Apache IoTDB、Google Agent Mesh、HKUDS DeepTutor 与 OpenCOOP opencode-plugin 四个 MCP 漏洞。",
+      "tags": ["MCP", "Security", "CVE"]
+    },
+    {
+      "title": "HN #51086720: FastAPI now supports MCP",
+      "url": "https://news.ycombinator.com/item?id=51086720",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-28",
+      "summary": "198 pts / 45 评论，聚焦 FastAPI 全局鉴权依赖不作用于 MCP 工具的心智模型风险。",
+      "tags": ["HN", "MCP", "FastAPI"]
+    },
+    {
+      "title": "Jacob O'Bryant：My little software factory",
+      "url": "https://obryant.dev/p/little-software-factory/",
+      "source": "obryant.dev / HN",
+      "publishedAt": "2026-12-28",
+      "summary": "HN 144 pts / 69 评论：单节点 k3s + Forgejo 只读账号 + Incus 容器 + ArgoCD 个人软件工厂。",
+      "tags": ["Engineering", "Coding Agent", "HN"]
+    },
+    {
+      "title": "Minitap：Sandboxes for AI agent evals",
+      "url": "https://www.minitap.ai/magazine/sandboxes-for-ai-agent-evals",
+      "source": "Minitap Magazine",
+      "publishedAt": "2026-12-28",
+      "summary": "对比 E2B、Vercel Sandbox、Daytona、Minitap 在快照重置、并发与出站白名单上的工程实践。",
+      "tags": ["Sandbox", "Eval", "Engineering"]
+    },
+    {
+      "title": "Fred Gao 译：Inside the Mind of a DeepSeek Engineer",
+      "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+      "source": "fredgao.com / HN",
+      "publishedAt": "2026-12-28",
+      "summary": "HN 320 pts / 180 评论：DeepSeek 算子工程师刘圣宇年终随笔英译。",
+      "tags": ["DeepSeek", "Essay", "HN"]
+    },
+    {
+      "title": "Show HN: Stem Fission（Meta 开源 4 轨音乐分离模型）",
+      "url": "https://github.com/facebookresearch/stem-fission",
+      "source": "GitHub · facebookresearch/stem-fission",
+      "publishedAt": "2026-12-29",
+      "summary": "HN 48 pts / 11 评论：将歌曲分离为人声、贝斯、鼓与其他乐器四轨。",
+      "tags": ["Audio", "Open Source", "Show HN"]
+    },
+    {
+      "title": "sokrypton/colabfold-agents：开放 CUDA 优化挑战",
+      "url": "https://github.com/sokrypton/colabfold-agents",
+      "source": "GitHub · sokrypton/colabfold-agents",
+      "publishedAt": "2026-12-29 11:02 +08:00",
+      "summary": "H100 SXM 实测 WARP C343 较 12-08 基线达 8-bit 3.316× / 16-bit 2.440×（通过 6-seed DockQ；未证实社区所称 Anthropic 3.25× 归因）。",
+      "tags": ["CUDA", "AI4Science", "Benchmark"]
+    },
+    {
+      "title": "Obs2Act（arXiv:2612.40783）",
+      "url": "https://huggingface.co/papers/2612.40783",
+      "source": "Hugging Face Daily Papers / arXiv",
+      "publishedAt": "2026-12-23",
+      "summary": "12-28 入选 HF Daily Papers：共享 Blackboard 协同演化文本策略记忆与自校验感知工具（作者自报）。",
+      "tags": ["Paper", "Agent", "Memory", "较旧背景"]
+    },
+    {
+      "title": "SteerGen（arXiv:2612.39241）",
+      "url": "https://huggingface.co/papers/2612.39241",
+      "source": "Hugging Face Daily Papers / arXiv",
+      "publishedAt": "2026-12-22",
+      "summary": "12-28 入选 HF Daily Papers：WO-TDL 时序策略前瞻监控与可修正步骤（作者自报）。",
+      "tags": ["Paper", "Agent", "Safety", "较旧背景"]
+    },
+    {
+      "title": "BenchSage（arXiv:2612.40707）",
+      "url": "https://arxiv.org/abs/2612.40707",
+      "source": "arXiv / HKUST",
+      "publishedAt": "2026-12-24",
+      "summary": "12-28 入选 HF Daily Papers：蒸馏 269 个构建 Skills 自动生成 30 套可执行基准。",
+      "tags": ["Paper", "Benchmark", "Agent", "较旧背景"]
+    },
+    {
+      "title": "context-dot-dev/blood-browser v0.1.12",
+      "url": "https://github.com/context-dot-dev/blood-browser/releases/tag/v0.1.12",
+      "source": "GitHub · context-dot-dev/blood-browser",
+      "publishedAt": "2026-12-28 13:07 +08:00",
+      "summary": "观察池：早期未审计 pre-alpha，新增有界 CDP virtual time 与慢 worker 让步。",
+      "tags": ["Browser", "Prerelease", "观察池"]
+    },
+    {
+      "title": "X 热议 ColabFold CUDA 开放 GPU 优化挑战 sokrypton/colabfold-agents",
+      "url": "https://x.com/dummerspast39/status/2137590819666169974",
+      "source": "X · @dummerspast39",
+      "publishedAt": "",
+      "summary": "按帖子 ID 估算 2026-12-29 00:45:40 +08:00（oEmbed 受阻；仓库实测数字已通过 GitHub API 核验，“Anthropic 3.25×”归因未证实）。",
+      "tags": ["X", "CUDA", "AI4Science", "日期未确认"]
+    }
+  ]
+}

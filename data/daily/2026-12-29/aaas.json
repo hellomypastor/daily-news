@@ -1,0 +1,441 @@
+{
+  "slug": "aaas",
+  "title": "AaaS（Agent-as-a-Service）行业动态日报",
+  "description": "托管 Agent、远程异步执行平台及其商业化与生态动态。",
+  "tags": [
+    "AaaS",
+    "Agent",
+    "Cloud Agent",
+    "Managed Agent"
+  ],
+  "order": 50,
+  "updatedAt": "2026-12-29T11:06:32+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/a6c7477ab7a5842eff9a299deba26d5bb31a770d4b72097b17ebb0e330cc1adc/QwenLM/qwen-code/releases/tag/v0.34.0",
+    "alt": "QwenLM/qwen-code v0.34.0 GitHub Release 社交预览图",
+    "sourceUrl": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
+    "caption": "图片来源：GitHub Release（QwenLM/qwen-code v0.34.0，2026-12-29）"
+  },
+  "scan": {
+    "checkedSources": [
+      "Cognition Devin（必查）: docs.devin.ai/release-notes/overview (12-23, 无新增), desktop/changelog-next (v3.18.1013 12-25, 无新增), cli/changelog/stable (v3000.18.13 12-25, 无新增), cognition.com/blog & devin.ai/blog (无新增), GitHub orgs/CognitionAI (12-25, 无新增)",
+      "xAI / SpaceXSI / Grok（必查）: grok.com/product/{bot,build}/changelog (12-20, 无新增), status.x.ai (12-25, 无活跃故障), GitHub orgs/xai-org (12-25, 无新增), forum.cursor.com (#181509, #181488, #181475, #180119)",
+      "海外 AaaS 与沙箱生态: AWS (ML Blog BMA & WEX AgentCore, What's New GovCloud Quick), OpenAI (Codex Cloud iOS 预览, openai-agents-python/js), Anthropic (platform.claude.com 停于 12-21/22), Google (Vertex/Antigravity/Jules 无新增), Microsoft (Copilot Cowork 清单, Copilot Studio GCC 路线图), Mistral Vibe (BleepingComputer & THN 跟进), opensandbox-group/OpenSandbox, perplexityai/SPACE (#3911/#3933/#3929), vercel/eve, modal-labs/modal-client, HarnessRouter/{harnessrouter,RealtimeHarness}, trycua/cua, Infisical/infisical, lobehub/lobehub, e2b, daytona, cloudflare, crewAI, deepagents, Minitap",
+      "中国厂商（重点字节跳动）: bytedance/deer-flow, volcengine/OpenViking, coze-dev/coze-studio, Pluto Security (UI-TARS CVE 边界核查), QwenLM/qwen-code (v0.34.0/v0.33.1/bun-aot), langgenius/dify, TMC Insight, IT之家 (国家计算机病毒协同分析平台智能体技能包, 英国 FCA), Zeniteq (DeepSeek Harness 传闻)",
+      "Harness AaaS 边界核查: cline/cline, earendil-works/pi, deepseek-ai/deepseek-harness, anomalyco/opencode, Aider-AI/aider, continuedev/continue, RooCodeInc/Roo-Code (均无托管控制面新增)"
+    ],
+    "failedSources": [
+      "docs.aws.amazon.com/bedrock/latest/userguide/managed-agents-openai.html：browse 无法访问（已通过 AWS ML 博客全文、MLQ.ai 与搜索片段交叉核实）",
+      "learn.microsoft.com/en-us/copilot/microsoft-365/copilot-cowork/models：browse 无法访问（已通过 Windows Latest、IT之家与 WindowsForum 交叉核实）",
+      "awslabs/bedrock-agentcore-sdk-python、aws-samples/sample-amazon-bedrock-managed-agents-for-openai：GitHub 404",
+      "reuters.com / pymnts.com：browse 受限（经 GBAF 转载核验）",
+      "X 站内直连受限：@OpenAIDevs 与 @superalesha 均经官方论坛/媒体交叉核实",
+      "Shell 外网仅允许 github.com，未能校验 opengraph.githubassets.com HEAD"
+    ],
+    "candidateCount": 79,
+    "secondPass": true
+  },
+  "content": "## 今日重点（近 24 小时）\n\n采集窗口：`2026-12-28 11:00` – `2026-12-29 11:00 +08:00`（观察池 24–72h 仅收昨日未覆盖新发现）。**必查项**：**Cognition Devin** 官方更新日志与 `CognitionAI` GitHub 均 **无新增**；**xAI / Grok** 官方发布通道 **无新增**，但官方论坛新出现 Grok Bot 云电脑不可达（员工已恢复）与 Grok Build `/goal` 暂停后继续执行失控扣费讨论。\n\n1. **OpenAI Codex Cloud 上线 iPhone/iPad 应用浏览器实时预览**（详见 OpenAI 专题页）：免 Xcode 实时交互预览 SwiftUI 子集原型，签名与真机安装仍需 Mac + Xcode。\n2. **AWS 发布 BMA 预览架构详文与 WEX AgentCore 生产案例**：[AWS ML Blog](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/) 纠偏口径——BMA 并非 12-28 首发（9-29 DevDay 限量预览、12-01 re:Invent 扩面），本次详述托管 Codex harness、IAM/SigV4 与出站 `codex exec-server`；同日联合 WEX 披露生产 **AgentCore MCP Gateway** 90 天处理约 **1,420 万次 MCP 请求 / 99.4 万次工具调用**、零系统错误。\n3. **阿里云 `QwenLM/qwen-code` 发布 `v0.34.0`**：密集落地外部 Worker 丢失替换、`user_shell_outcome_unknown` 不确定状态语义、OSS 离线备份、独立 Managed Git 引擎与单跳 `bootstrap-and-prompt` 冷启动优化。\n4. **Mistral Vibe 云端沙箱入侵后续披露**：确认波及 **Vibe Code 与 Vibe Work**，且 GitHub 组织审计日志 Git 事件仅保留 7 天，11-03/04 记录在通知前已过期。\n5. **AWS Quick GovCloud（US-West）上线后台协作 Agent** 与 **微软 Copilot Cowork 多模型清单**（5 款 Claude、零 MAI 模型）。\n\n## 远程 / 云端 Agent 执行与沙箱运行时\n\n| 平台 / 项目 | 核心动态 | 日期/状态 | AaaS 意义 | 来源链接 |\n| --- | --- | --- | --- | --- |\n| OpenAI Codex Cloud | 新增 iPhone/iPad 应用浏览器实时预览（详见 OpenAI 专题页） | `2026-12-29 04:16 +08:00` | 云端编码延伸至移动原型实时验证（[9to5Mac](https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/)、[IT之家](https://www.ithome.com/1/048/818.htm)）。 | https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446 |\n| AWS BMA | 托管 OpenAI Codex harness 预览架构详文（详见 OpenAI 专题页） | `2026-12-28` | 三重 IAM 隔离、零入站端口出站连接、4 区域零附加费（[MLQ.ai](https://mlq.ai/news/aws-launches-bedrock-managed-agents-for-openai-in-4-regions/)、[TNW](https://thenextweb.com/news/aws-bedrock-managed-agents-openai-codex-preview)）。 | https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/ |\n| OpenSandbox | `virtio-blk` JuiceFS 共享卷基准（`#4170`）、OSEP-0040 凭证加密（`#3773`）等 | `2026-12-28 16:07–19:59 +08:00` | 补齐块存储延迟/强刷权衡（详见 Agent 工程实践专题）、[控制台历史 `#4053`](https://github.com/opensandbox-group/OpenSandbox/pull/4053)、[`memfd` 隔离 `#4294`](https://github.com/opensandbox-group/OpenSandbox/pull/4294) 与 [OSSFS 防穿越 `#4271`](https://github.com/opensandbox-group/OpenSandbox/pull/4271)。 | https://github.com/opensandbox-group/OpenSandbox/pull/4170 |\n| Perplexity SPACE | Landlock ABI 3 隔离（`#3911`）、Firecracker 准入（`#3933`）与端口出口白名单（`#3929`） | `2026-12-29 02:49–07:31 +08:00` | 内核级约束子进程树与 file worker（详见 Agent 工程实践专题），[按端口 `egress.allow` `#3929`](https://github.com/perplexityai/SPACE/pull/3929) 与 [`#3933`](https://github.com/perplexityai/SPACE/pull/3933) 缩小攻击面。 | https://github.com/perplexityai/SPACE/pull/3911 |\n| HarnessRouter (YC S23) | `RealtimeHarness v0.4.24`（孤儿流截断）与 `harnessrouter v0.47.7`（代理安全修复） | `2026-12-28 13:14` / `12-29 09:04 +08:00` | 无读者流 2 分钟截断保留用量回执；[`v0.47.7`](https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.47.7) 强制 Dassi 浏览器仅走任务代理。 | https://github.com/HarnessRouter/RealtimeHarness/releases/tag/v0.4.24 |\n| Cua (YC P25) | `cua-spacesd-v0.27.6` 修复端口泄漏、origin 缺口并加固 microVM init | `2026-12-29 09:39 +08:00` | 24h 内 29 个 release 全面加固远程桌面与沙箱守护进程（详见 YC 专题页）。 | https://github.com/trycua/cua/releases/tag/cua-spacesd-v0.27.6 |\n| Modal | `modal-client` 准备客户 VM RDMA（`#101341`） | `2026-12-29 00:20 +08:00` | 为高带宽多节点 VM 算力做服务端铺垫。 | https://github.com/modal-labs/modal-client/commit/83b5205 |\n| Vercel Eve | `#8336` Sentry 式 Top-10 自我改进分诊与调查记忆（详见开源专题页） | `2026-12-29 02:26 +08:00` | 提升长程托管 Agent 可观测性与回归闭环。 | https://github.com/vercel/eve/pull/8336 |\n\n## 海外厂商\n\n- **AWS WEX 生产案例**：[`AgentCore MCP Gateway`](https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/)（`2026-12-28`）服务近 6,500 员工与内部 Agent，90 天 1,420 万次 MCP 请求零系统错误（Okta OIDC + Cedar + 每用户令牌库）。\n- **AWS Quick GovCloud（US-West）**：[`Flows 与升级后台协作 Agent`](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/)（`2026-12-28`），数据驻留美国政府云并支持 M365 GCC High。\n- **Mistral Vibe**：[BleepingComputer](https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/) 证实波及 Vibe Code 与 Vibe Work；[The Hacker News](https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html) 提示 GitHub Git 审计日志 7 天到期已丢失。\n- **Microsoft**：[IT之家 / Windows Latest](https://m.ithome.com/html/1048844.htm) 梳理 Copilot Cowork 含 5 款 Claude、零 MAI 模型；[WindowsForum](https://windowsforum.com/news/copilot-studio-gcc-service-principal-ownership-targets-january-2027-but-user-connections-may-remain.458918/) 追踪 Copilot Studio GCC 目标 `2027-01` 支持服务主体所有权。\n- **Infisical (YC W23)**：[`v0.167.32`](https://github.com/Infisical/infisical/releases/tag/v0.167.32)（`12-28 22:12 +08:00`）随版上线 Agent Vault Home 页与机器身份启停。\n- **LobeHub**：[`#26036`](https://github.com/lobehub/lobehub/pull/26036)（`12-29 09:26 +08:00`）统一上报 `lobehub_agent_*` 指标对比 Go 引擎与原引擎，并支持调用用户设备本地模型。\n- **OpenAI SDK（交叉引用）**：[`openai-agents-python#7007`](https://github.com/openai/openai-agents-python/pull/7007) 与 [`openai-agents-js#3148`](https://github.com/openai/openai-agents-js/pull/3148) 同步合入原生 Skills & Plugins（详见 OpenAI 专题页）。\n- **xAI / Grok 论坛运行态（员工回复）**：[`#181509`](https://forum.cursor.com/t/grok-bot-cloud-computer-unreachable-and-couldnt-load-computer-update-status-ticket-t-o40365/181509)（Grok Bot 云电脑不可达，员工已恢复）；[`#181488`](https://forum.cursor.com/t/goal-continues-execution-after-pause-background-task-reactivation-missing-termination-controls-and-excessive-token-consumption/181488)（员工确认 3.36.4 暂缺暂停/结束与硬上限，正排查 `/goal` 暂停后继续执行）。\n- **沙箱对比博客**：[Minitap](https://www.minitap.ai/magazine/sandboxes-for-ai-agent-evals) 对比 E2B、Vercel Sandbox、Daytona 与 Minitap 的快照/并发/出口隔离（注意厂商利益相关）。\n\n## 中国厂商（重点：字节跳动）\n\n- **字节跳动 / 火山引擎（重点）**：\n  - **`bytedance/deer-flow`**：[`#9834`](https://github.com/bytedance/deer-flow/pull/9834)（托管协调 Worker 在 `resume` 进入图前失败时恢复待审 HITL）、[`#9932`](https://github.com/bytedance/deer-flow/pull/9932)（跨多 Gateway Worker 尊重通知重试退避）、[`#9404`](https://github.com/bytedance/deer-flow/pull/9404)（复用单锁快照消除 AIO 沙箱重复下载）。\n  - **`volcengine/OpenViking`**：[`#10083`](https://github.com/volcengine/OpenViking/pull/10083)（SuperAgent 每日定时任务按目标分钟第 `0` 秒排程，防继承创建/补跑秒数）。\n- **阿里云 / `QwenLM/qwen-code`（大版）**：发布 [`v0.34.0`](https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0)（外部 Worker 丢失替换、`user_shell_outcome_unknown`、OSS 离线备份、独立 Managed Git 与单槽 standby）、[`v0.33.1`](https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1) 与 [`bun-aot-preview-v0.32.0`](https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.32.0)；后续冷启动系列合入 [`#22931`](https://github.com/QwenLM/qwen-code/pull/22931)、[`#22627`](https://github.com/QwenLM/qwen-code/pull/22627)、[`#22628`](https://github.com/QwenLM/qwen-code/pull/22628) 与 [`#22964`](https://github.com/QwenLM/qwen-code/pull/22964)（CAS 指针派生扩展元数据）。\n- **Dify**：[`#49822`](https://github.com/langgenius/dify/pull/49822)（`12-29 10:52 +08:00`）支持共享子网 K8s 下 HMAC-SHA256 校验网关 `X-Request-ID`。\n- **国家安全生态**：[国家计算机病毒协同分析平台上线智能体技能包](https://www.ithome.com/1/048/850.htm)（`12-29 09:30 +08:00`），支持对话内样本上传与多引擎并行检测。\n\n## AaaS vs MaaS / PaaS 边界说明\n\n- 本页聚焦**托管执行、会话持久化、调度、隔离、凭证与控制面**；Cline/Pi/DSH/OpenCode/Aider/Continue/Roo Code 本窗口均无新增托管控制面（归开源专题页）。\n- 字节跳动已归档桌面开源仓 `UI-TARS-desktop` 的 `CVE-2026-81735`、独立平台收缩综述与英国 FCA 警告均属安全/监管/战略邻近信号，置于下方观察池。\n\n## 日期未确认\n\n- BleepingComputer `10:45 AM` 未标明时区缩写（仅记 `2026-12-28`）；微软 Copilot Cowork 文档页受限，清单经多源交叉核实。\n\n## 未证实传闻\n\n- **DeepSeek Harness（DSH）“本地模型仍外传敏感对话”争议（来源数：1）**：[Zeniteq](https://www.zeniteq.com/news/deepseek-harness-faces-unverified-data-sharing-claims-m4zd4j) 引述单一开发者 X 帖；文档证实默认启用面向 `deepseek.com` 的会话日志插件，但“选本地/其他模型仍外传敏感内容”尚无独立验证与官方回应，严禁作为确认事实。\n\n## 邻近信号观察池（监管 / 战略 / 24–72h 新发现）\n\n- **监管信号**：[英国 FCA 警告消费者勿向 ChatGPT Dots / Meta Muse 等 AI Agent 交出银行密码](https://www.globalbankingandfinance.com/uk-watchdog-tells-consumers-share-bank-details-ai-agents/)（`2026-12-29`，汇丰等已禁用 Agent 访问账户）。\n- **国内平台收缩梳理**：[TMC Insight](https://insight.tmcnet.com/insight/chinas-tech-giants-scale-back-standalone-ai-agent-apps-9a1f85)（`12-28`）汇总腾讯/百度/阿里/字节退场独立平台并入工作流（含字节 Coze 中国版更名 TRAE Lite，SSO/SDK 配置截止 `2027-01-07`）。\n- **开源 MCP 安全警示（非托管 AaaS）**：[Pluto Security](https://pluto.security/blog/cvss-10-in-bytedance/)（`12-28`）披露字节已归档 `UI-TARS-desktop` 的 `mcp-http-server` 存在在野利用 `CVE-2026-81735`（CVSS 10.0）与未修复 DNS rebinding。\n- **24–72h 新发现**：[Grok Build Remote Control 标题缺失 `#181475`](https://forum.cursor.com/t/remote-control-lists-local-agents-window-chats-as-untitled-because-daemon-session-titles-are-never-written/181475)（`12-28 08:29 +08:00`，员工已复现确认）。\n\n## 趋势观察\n\n1. **云厂商全面接管模型无关 Harness 控制面**：AWS 同日以 BMA 与 WEX AgentCore MCP Gateway 确立“会话与身份驻留云端 + 工具出站执行”企业范式。\n2. **沙箱与 MCP 隔离向深水区推进**：凭证保险库静态加密（OSEP-0040）、Landlock ABI 3 进程树隔离与按端口级出口白名单成为标配。\n3. **长程异步执行迈向确定性终止与结果显式化**：`user_shell_outcome_unknown`、孤儿流 2 分钟截断回执与 `/goal` 缺硬上限的扣费争议共同指向硬预算与可审计取消。\n\n## 来源链接\n\n- [AWS BMA Preview Architecture Blog](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/)\n- [MLQ.ai: AWS BMA 4 regions](https://mlq.ai/news/aws-launches-bedrock-managed-agents-for-openai-in-4-regions/)\n- [TNW: AWS BMA timeline](https://thenextweb.com/news/aws-bedrock-managed-agents-openai-codex-preview)\n- [AWS WEX AgentCore MCP Gateway](https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/)\n- [AWS Quick GovCloud US-West](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/)\n- [OpenAI 论坛 #1450446](https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446)\n- [9to5Mac: Codex Cloud iPhone previews](https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/)\n- [IT之家：Codex Cloud 预览](https://www.ithome.com/1/048/818.htm)\n- [BleepingComputer: Mistral Vibe](https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/)\n- [The Hacker News: Mistral Vibe](https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html)\n- [Qwen Code v0.34.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0)\n- [Qwen Code v0.33.1](https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1)\n- [Qwen Code bun-aot-preview-v0.32.0](https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.32.0)\n- [qwen-code PR #22931](https://github.com/QwenLM/qwen-code/pull/22931)\n- [qwen-code PR #22627](https://github.com/QwenLM/qwen-code/pull/22627)\n- [qwen-code PR #22628](https://github.com/QwenLM/qwen-code/pull/22628)\n- [qwen-code PR #22964](https://github.com/QwenLM/qwen-code/pull/22964)\n- [OpenSandbox PR #3773](https://github.com/opensandbox-group/OpenSandbox/pull/3773)\n- [OpenSandbox PR #4053](https://github.com/opensandbox-group/OpenSandbox/pull/4053)\n- [OpenSandbox PR #4170](https://github.com/opensandbox-group/OpenSandbox/pull/4170)\n- [OpenSandbox PR #4294](https://github.com/opensandbox-group/OpenSandbox/pull/4294)\n- [OpenSandbox PR #4271](https://github.com/opensandbox-group/OpenSandbox/pull/4271)\n- [perplexityai/SPACE PR #3911](https://github.com/perplexityai/SPACE/pull/3911)\n- [perplexityai/SPACE PR #3933](https://github.com/perplexityai/SPACE/pull/3933)\n- [perplexityai/SPACE PR #3929](https://github.com/perplexityai/SPACE/pull/3929)\n- [HarnessRouter/harnessrouter v0.47.7](https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.47.7)\n- [HarnessRouter/RealtimeHarness v0.4.24](https://github.com/HarnessRouter/RealtimeHarness/releases/tag/v0.4.24)\n- [trycua/cua cua-spacesd-v0.27.6](https://github.com/trycua/cua/releases/tag/cua-spacesd-v0.27.6)\n- [Infisical v0.167.32](https://github.com/Infisical/infisical/releases/tag/v0.167.32)\n- [vercel/eve PR #8336](https://github.com/vercel/eve/pull/8336)\n- [modal-client commit 83b5205](https://github.com/modal-labs/modal-client/commit/83b5205)\n- [openai-agents-python PR #7007](https://github.com/openai/openai-agents-python/pull/7007)\n- [openai-agents-js PR #3148](https://github.com/openai/openai-agents-js/pull/3148)\n- [bytedance/deer-flow PR #9834](https://github.com/bytedance/deer-flow/pull/9834)\n- [bytedance/deer-flow PR #9932](https://github.com/bytedance/deer-flow/pull/9932)\n- [bytedance/deer-flow PR #9404](https://github.com/bytedance/deer-flow/pull/9404)\n- [volcengine/OpenViking PR #10083](https://github.com/volcengine/OpenViking/pull/10083)\n- [langgenius/dify PR #49822](https://github.com/langgenius/dify/pull/49822)\n- [lobehub/lobehub PR #26036](https://github.com/lobehub/lobehub/pull/26036)\n- [Grok 论坛 #181509](https://forum.cursor.com/t/grok-bot-cloud-computer-unreachable-and-couldnt-load-computer-update-status-ticket-t-o40365/181509)\n- [Grok 论坛 #181488](https://forum.cursor.com/t/goal-continues-execution-after-pause-background-task-reactivation-missing-termination-controls-and-excessive-token-consumption/181488)\n- [Grok 论坛 #181475](https://forum.cursor.com/t/remote-control-lists-local-agents-window-chats-as-untitled-because-daemon-session-titles-are-never-written/181475)\n- [IT之家：Copilot Cowork 清单](https://m.ithome.com/html/1048844.htm)\n- [WindowsForum: Copilot Studio GCC](https://windowsforum.com/news/copilot-studio-gcc-service-principal-ownership-targets-january-2027-but-user-connections-may-remain.458918/)\n- [IT之家：国家病毒协同分析平台智能体技能包](https://www.ithome.com/1/048/850.htm)\n- [GBAF / Reuters: UK FCA warning](https://www.globalbankingandfinance.com/uk-watchdog-tells-consumers-share-bank-details-ai-agents/)\n- [TMC Insight: China standalone agent pullback](https://insight.tmcnet.com/insight/chinas-tech-giants-scale-back-standalone-ai-agent-apps-9a1f85)\n- [Pluto Security: UI-TARS CVE-2026-81735](https://pluto.security/blog/cvss-10-in-bytedance/)\n- [Zeniteq: DSH unverified claim](https://www.zeniteq.com/news/deepseek-harness-faces-unverified-data-sharing-claims-m4zd4j)\n- [Minitap: Sandboxes for AI agent evals](https://www.minitap.ai/magazine/sandboxes-for-ai-agent-evals)\n\n## 采集状态\n\n- **已检查来源**：**Cognition Devin（必查）**（官方更新日志/博客/`CognitionAI` GitHub 均无新增）；**xAI/Grok（必查）**（官方发布通道无新增，论坛新增 #181509/#181488/#181475）；AWS、OpenAI、Anthropic、Google、Microsoft、Mistral、OpenSandbox、SPACE、Vercel、Modal、HarnessRouter、Cua、Infisical、LobeHub、ByteDance/火山引擎、阿里 Qwen Code、Dify、国家安全生态及 7 款本地 Harness AaaS 边界核查。\n- **失败来源及原因**：`docs.aws.amazon.com`、`learn.microsoft.com` 与 `reuters.com`/`pymnts.com` browse 受限；`awslabs` 两仓库 404；`x.com` 直连受限；Shell 未校验 `opengraph.githubassets.com`。\n- **候选与保留**：初筛候选 **79** 条，去重后保留 **50** 条来源。\n- **二次补搜**：已执行（`secondPass: true`），核实 BMA 预览时间线、WEX 一手博客及 DeepSeek Harness 官方文档与未证实传闻边界。\n\n今日扫描完成，共 50 条动态，重点：OpenAI Codex Cloud 上线 iPhone/iPad 应用实时预览、AWS 详解托管 Codex harness 的 BMA 架构并披露 WEX AgentCore 90 天 1,420 万次 MCP 生产案例、Qwen Code v0.34.0 密集落地托管扩展与恢复门禁、Mistral Vibe 入侵确认波及 Vibe Code/Work 且面临 GitHub 7 天日志盲区、英国 FCA 警示勿向 AI Agent 交出银行密码。",
+  "sources": [
+    {
+      "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+      "source": "AWS Machine Learning Blog",
+      "publishedAt": "2026-12-28",
+      "summary": "官方深挖 BMA 预览架构（此前 9-29 DevDay 限量预览、12-01 re:Invent 扩面）：托管 OpenAI Codex harness、IAM SigV4 三角色隔离与 CloudTrail 审计（详见 OpenAI 专题页）。",
+      "tags": ["AaaS", "AWS", "OpenAI", "Codex", "Managed Agent"]
+    },
+    {
+      "title": "AWS launches Bedrock Managed Agents for OpenAI in 4 regions",
+      "url": "https://mlq.ai/news/aws-launches-bedrock-managed-agents-for-openai-in-4-regions/",
+      "source": "MLQ.ai",
+      "publishedAt": "2026-12-28",
+      "summary": "梳理 BMA 开放 4 个区域（us-east-1/2、us-west-2、ap-south-1）与预览计费说明。",
+      "tags": ["AaaS", "AWS", "OpenAI", "Pricing"]
+    },
+    {
+      "title": "AWS details its Codex-powered OpenAI agents, free during preview",
+      "url": "https://thenextweb.com/news/aws-bedrock-managed-agents-openai-codex-preview",
+      "source": "The Next Web",
+      "publishedAt": "2026-12-28",
+      "summary": "核对 BMA 自 9 月 DevDay 延续至今的时间线及与 Claude Managed Agents 的竞对格局。",
+      "tags": ["AaaS", "AWS", "OpenAI"]
+    },
+    {
+      "title": "How WEX built a shared, identity-aware MCP Gateway with AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+      "source": "AWS Machine Learning Blog",
+      "publishedAt": "2026-12-28",
+      "summary": "WEX 生产案例：近 6,500 员工与内部 Agent 经 20+ AgentCore MCP 网关在 90 天处理约 1,420 万次请求、99.4 万次工具调用，零系统错误。",
+      "tags": ["AaaS", "AWS", "AgentCore", "MCP", "Enterprise"]
+    },
+    {
+      "title": "AWS Quick brings Flows automation and upgraded agents to GovCloud (US-West)",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/",
+      "source": "AWS What's New",
+      "publishedAt": "2026-12-28",
+      "summary": "GovCloud（US-West）上线 Flows 自动化、可关闭浏览器后持续运行的协作 Chat Agent 与 M365 GCC High 接入。",
+      "tags": ["AaaS", "AWS", "GovCloud", "Automation"]
+    },
+    {
+      "title": "Build and preview iPhone apps from your iPhone - Codex",
+      "url": "https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-29 04:16 +08:00",
+      "summary": "官方公告 Codex Cloud 新增 iPhone/iPad 应用实时预览（详见 OpenAI 专题页）。",
+      "tags": ["AaaS", "OpenAI", "Codex Cloud", "iOS"]
+    },
+    {
+      "title": "ChatGPT now lets you prototype iPhone apps right on your iPhone",
+      "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
+      "source": "9to5Mac",
+      "publishedAt": "2026-12-29 02:52 +08:00",
+      "summary": "核实预览运行于浏览器并仅支持 SwiftUI 子集，原生签名仍需 Mac + Xcode。",
+      "tags": ["AaaS", "OpenAI", "Codex Cloud", "iOS"]
+    },
+    {
+      "title": "OpenAI 为 Codex Cloud 新增 iPhone 应用实时预览：无需电脑",
+      "url": "https://www.ithome.com/1/048/818.htm",
+      "source": "IT之家",
+      "publishedAt": "2026-12-29 07:07 +08:00",
+      "summary": "中文交叉核实 Codex Cloud iPhone/iPad 浏览器预览及订阅门槛。",
+      "tags": ["AaaS", "OpenAI", "Codex Cloud"]
+    },
+    {
+      "title": "Mistral AI discloses breach, asks users to rotate credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "source": "BleepingComputer",
+      "publishedAt": "2026-12-28",
+      "summary": "Mistral 发言人证实 11-03/04 入侵波及 Vibe Code 与 Vibe Work 临时沙箱。",
+      "tags": ["AaaS", "Mistral", "Sandbox", "Security"]
+    },
+    {
+      "title": "Intruder Breached Mistral AI's Vibe Sandboxes",
+      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+      "source": "The Hacker News",
+      "publishedAt": "2026-12-28",
+      "summary": "指出 GitHub 组织审计日志 Git 事件仅保留 7 天，11-03/04 记录已过期。",
+      "tags": ["AaaS", "Mistral", "Sandbox", "Security", "Audit"]
+    },
+    {
+      "title": "QwenLM/qwen-code v0.34.0 Release",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
+      "source": "GitHub · QwenLM/qwen-code",
+      "publishedAt": "2026-12-29 09:00 +08:00",
+      "summary": "落地外部 Worker 丢失替换、user_shell_outcome_unknown、OSS 离线备份、独立 Managed Git 与单槽 standby。",
+      "tags": ["AaaS", "Alibaba", "Qwen", "Release"]
+    },
+    {
+      "title": "QwenLM/qwen-code v0.33.1 Release",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1",
+      "source": "GitHub · QwenLM/qwen-code",
+      "publishedAt": "2026-12-28 11:28 +08:00",
+      "summary": "模型 ID 原子编辑迁移、单文件构建脚本及 managed-agent 待审批展示。",
+      "tags": ["AaaS", "Alibaba", "Qwen", "Release"]
+    },
+    {
+      "title": "QwenLM/qwen-code bun-aot-preview-v0.32.0 Release",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/bun-aot-preview-v0.32.0",
+      "source": "GitHub · QwenLM/qwen-code",
+      "publishedAt": "2026-12-28 16:51 +08:00",
+      "summary": "发布面向 Linux 与 macOS arm64 的可选 Bun AOT 预览包。",
+      "tags": ["AaaS", "Alibaba", "Qwen", "Release"]
+    },
+    {
+      "title": "qwen-code PR #22931: prewarm extension packages",
+      "url": "https://github.com/QwenLM/qwen-code/pull/22931",
+      "source": "GitHub · QwenLM/qwen-code",
+      "publishedAt": "2026-12-29 09:45 +08:00",
+      "summary": "将扩展包投递、解压与元数据编译移出首轮提示同步关键路径。",
+      "tags": ["AaaS", "Alibaba", "Qwen", "Performance"]
+    },
+    {
+      "title": "qwen-code PR #22627: single-hop bootstrap-and-prompt endpoint",
+      "url": "https://github.com/QwenLM/qwen-code/pull/22627",
+      "source": "GitHub · QwenLM/qwen-code",
+      "publishedAt": "2026-12-29 10:06 +08:00",
+      "summary": "新增单跳 POST /workspaces/:workspace/bootstrap-and-prompt 融合端点与真实 LLM 派发计时。",
+      "tags": ["AaaS", "Alibaba", "Qwen", "ColdStart"]
+    },
+    {
+      "title": "qwen-code PR #22628: first-turn yield gate & async JSONL init",
+      "url": "https://github.com/QwenLM/qwen-code/pull/22628",
+      "source": "GitHub · QwenLM/qwen-code",
+      "publishedAt": "2026-12-29 10:06 +08:00",
+      "summary": "事件驱动 MCP 就绪协调、首轮 CPU yield gate 与异步 JSONL 初始化。",
+      "tags": ["AaaS", "Alibaba", "Qwen", "ColdStart"]
+    },
+    {
+      "title": "qwen-code PR #22964: derive extension metadata from CAS pointers",
+      "url": "https://github.com/QwenLM/qwen-code/pull/22964",
+      "source": "GitHub · QwenLM/qwen-code",
+      "publishedAt": "2026-12-29 09:53 +08:00",
+      "summary": "预编译扩展目录仅保存纯 CAS 内容寻址指针，按需水合 skills/hooks/MCP 元数据。",
+      "tags": ["AaaS", "Alibaba", "Qwen", "CAS"]
+    },
+    {
+      "title": "OpenSandbox PR #3773: propose OSEP-0040 credential vault at-rest encryption",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/pull/3773",
+      "source": "GitHub · OpenSandbox",
+      "publishedAt": "2026-12-28 17:04 +08:00",
+      "summary": "提出 OSEP-0040 草案，为快照与出口持久化设计 Credential Vault 静态加密方案。",
+      "tags": ["AaaS", "OpenSandbox", "Sandbox", "Security"]
+    },
+    {
+      "title": "OpenSandbox PR #4053: Console history, usage, and resource recommendations",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/pull/4053",
+      "source": "GitHub · OpenSandbox",
+      "publishedAt": "2026-12-28 19:07 +08:00",
+      "summary": "接入 PostgreSQL sandbox_lifecycle_history，新增租户用量分配与 CPU/内存资源推荐。",
+      "tags": ["AaaS", "OpenSandbox", "Observability", "FinOps"]
+    },
+    {
+      "title": "OpenSandbox PR #4170: Fast Sandbox virtio-blk JuiceFS shared-volume report",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/pull/4170",
+      "source": "GitHub · OpenSandbox",
+      "publishedAt": "2026-12-28 19:59 +08:00",
+      "summary": "双节点裸金属实测 virtio-blk × JuiceFS 共享卷冷建延迟、SQLite WAL 强刷折损与故障演练。",
+      "tags": ["AaaS", "OpenSandbox", "Sandbox", "Benchmark"]
+    },
+    {
+      "title": "OpenSandbox PR #4294: synthesize session-scoped /etc/passwd and /etc/group via memfd",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/pull/4294",
+      "source": "GitHub · OpenSandbox",
+      "publishedAt": "2026-12-28 19:13 +08:00",
+      "summary": "通过匿名 memfd 为高位未映射 UID/GID 动态合成会话级只读 passwd/group。",
+      "tags": ["AaaS", "OpenSandbox", "Sandbox", "Isolation"]
+    },
+    {
+      "title": "OpenSandbox PR #4271: reject OSSFS bucket names escaping mount root",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/pull/4271",
+      "source": "GitHub · OpenSandbox",
+      "publishedAt": "2026-12-28 16:07 +08:00",
+      "summary": "安全修复：拦截 ../escape 等越界挂载根目录的 Docker OSSFS bucket 名称。",
+      "tags": ["AaaS", "OpenSandbox", "Security"]
+    },
+    {
+      "title": "perplexityai/SPACE PR #3911: Landlock ABI 3 confinement for guest execution and file worker",
+      "url": "https://github.com/perplexityai/SPACE/pull/3911",
+      "source": "GitHub · perplexityai/SPACE",
+      "publishedAt": "2026-12-29 02:49 +08:00",
+      "summary": "在可信父进程用 openat2 编译授权并强制安装 Landlock ABI 3 ruleset，经 restricted-landlock:<fd> 阻止旧 worker 静默无隔离放行。",
+      "tags": ["AaaS", "Perplexity", "SPACE", "Sandbox", "Isolation"]
+    },
+    {
+      "title": "perplexityai/SPACE PR #3933: admit qualified Linux confinement on Firecracker/CH",
+      "url": "https://github.com/perplexityai/SPACE/pull/3933",
+      "source": "GitHub · perplexityai/SPACE",
+      "publishedAt": "2026-12-29 07:31 +08:00",
+      "summary": "配套准入栈：落地 Firecracker 与 Cloud Hypervisor 合格 Linux 客体隔离准入与确认回放。",
+      "tags": ["AaaS", "Perplexity", "SPACE", "Sandbox"]
+    },
+    {
+      "title": "perplexityai/SPACE PR #3929: add port-scoped egress allows",
+      "url": "https://github.com/perplexityai/SPACE/pull/3929",
+      "source": "GitHub · perplexityai/SPACE",
+      "publishedAt": "2026-12-29 04:58 +08:00",
+      "summary": "net-policy 支持按端口细粒度配置 egress.allow，缩小出站攻击面。",
+      "tags": ["AaaS", "Perplexity", "SPACE", "Security"]
+    },
+    {
+      "title": "HarnessRouter/harnessrouter v0.47.7 (Launch YC S23)",
+      "url": "https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.47.7",
+      "source": "Launch YC · HarnessRouter",
+      "publishedAt": "2026-12-29 09:04 +08:00",
+      "summary": "推荐升级安全修复：强制 Dassi 浏览器所有连接仅经任务代理出站。",
+      "tags": ["AaaS", "YC", "HarnessRouter", "Security", "Release"]
+    },
+    {
+      "title": "HarnessRouter/RealtimeHarness v0.4.24 (Launch YC S23)",
+      "url": "https://github.com/HarnessRouter/RealtimeHarness/releases/tag/v0.4.24",
+      "source": "Launch YC · HarnessRouter",
+      "publishedAt": "2026-12-28 13:14 +08:00",
+      "summary": "typed run 支持 RTH_TYPED_RUN_MAX_S 上限，无读者 operator 流式运行 2 分钟截断并保留用量回执。",
+      "tags": ["AaaS", "YC", "Reliability", "Release"]
+    },
+    {
+      "title": "trycua/cua cua-spacesd-v0.27.6 (YC P25)",
+      "url": "https://github.com/trycua/cua/releases/tag/cua-spacesd-v0.27.6",
+      "source": "GitHub · trycua/cua",
+      "publishedAt": "2026-12-29 09:39 +08:00",
+      "summary": "修复停止端口泄漏、关闭 daemon/桌面 origin 缺口并加固 microVM init。",
+      "tags": ["AaaS", "YC", "Cua", "Sandbox", "Security"]
+    },
+    {
+      "title": "Infisical/infisical v0.167.32 (YC W23)",
+      "url": "https://github.com/Infisical/infisical/releases/tag/v0.167.32",
+      "source": "GitHub · Infisical/infisical",
+      "publishedAt": "2026-12-28 22:12 +08:00",
+      "summary": "随版上线 Agent Vault Home 页、机器身份启停按钮与 PKI 证书同步失败告警。",
+      "tags": ["AaaS", "YC", "Infisical", "Agent Vault", "Security"]
+    },
+    {
+      "title": "vercel/eve PR #8336: Sentry-style top-10 triage and investigation memory",
+      "url": "https://github.com/vercel/eve/pull/8336",
+      "source": "GitHub · vercel/eve",
+      "publishedAt": "2026-12-29 02:26 +08:00",
+      "summary": "自改进循环升级为 Top-10 分诊、归因与跨 SHA 调查记忆（详见开源专题页）。",
+      "tags": ["AaaS", "Vercel", "Observability"]
+    },
+    {
+      "title": "modal-client: Prepare the server for RDMA in customers' VMs (#101341)",
+      "url": "https://github.com/modal-labs/modal-client/commit/83b5205",
+      "source": "GitHub · modal-labs/modal-client",
+      "publishedAt": "2026-12-29 00:20 +08:00",
+      "summary": "服务端开始为客户 VM 中的 RDMA 能力做准备。",
+      "tags": ["AaaS", "Modal", "VM", "Infra"]
+    },
+    {
+      "title": "openai/openai-agents-python PR #7007: add native skills and plugins",
+      "url": "https://github.com/openai/openai-agents-python/pull/7007",
+      "source": "GitHub · openai/openai-agents-python",
+      "publishedAt": "2026-12-29 07:33 +08:00",
+      "summary": "Python Agents SDK 原生支持 skills 与打包 MCP 声明的 plugins（详见 OpenAI 专题页）。",
+      "tags": ["AaaS", "OpenAI", "SDK", "Skills", "MCP"]
+    },
+    {
+      "title": "openai/openai-agents-js PR #3148: add native skills and plugins",
+      "url": "https://github.com/openai/openai-agents-js/pull/3148",
+      "source": "GitHub · openai/openai-agents-js",
+      "publishedAt": "2026-12-29 10:26 +08:00",
+      "summary": "TypeScript Agents SDK 同步移植原生 skills 与 plugins（详见 OpenAI 专题页）。",
+      "tags": ["AaaS", "OpenAI", "SDK", "Skills", "MCP"]
+    },
+    {
+      "title": "bytedance/deer-flow PR #9834: recover pending HITL approval",
+      "url": "https://github.com/bytedance/deer-flow/pull/9834",
+      "source": "GitHub · bytedance/deer-flow",
+      "publishedAt": "2026-12-29 09:10 +08:00",
+      "summary": "审批恢复进入图前失败或被孤儿回收中断时安全保留 pending HITL。",
+      "tags": ["AaaS", "ByteDance", "HITL", "Reliability"]
+    },
+    {
+      "title": "bytedance/deer-flow PR #9932: respect notification retry backoff across workers",
+      "url": "https://github.com/bytedance/deer-flow/pull/9932",
+      "source": "GitHub · bytedance/deer-flow",
+      "publishedAt": "2026-12-29 09:07 +08:00",
+      "summary": "避免多 Gateway Worker 并发扫描 outbox 绕过重试退避。",
+      "tags": ["AaaS", "ByteDance", "Scheduler", "Reliability"]
+    },
+    {
+      "title": "bytedance/deer-flow PR #9404: reuse locked snapshot for single str_replace",
+      "url": "https://github.com/bytedance/deer-flow/pull/9404",
+      "source": "GitHub · bytedance/deer-flow",
+      "publishedAt": "2026-12-29 10:19 +08:00",
+      "summary": "消除 AIO 远程沙箱重复下载并消除预检与写入间的版本竞态。",
+      "tags": ["AaaS", "ByteDance", "Sandbox", "Performance"]
+    },
+    {
+      "title": "volcengine/OpenViking PR #10083: 每日定时任务按指定分钟的第 0 秒排程",
+      "url": "https://github.com/volcengine/OpenViking/pull/10083",
+      "source": "GitHub · volcengine/OpenViking",
+      "publishedAt": "2026-12-29 10:18 +08:00",
+      "summary": "修复 SuperAgent 每日定时任务继承创建或补跑时刻秒数的问题。",
+      "tags": ["AaaS", "ByteDance", "Volcengine", "Schedule"]
+    },
+    {
+      "title": "langgenius/dify PR #49822: verify gateway request IDs with HMAC secret",
+      "url": "https://github.com/langgenius/dify/pull/49822",
+      "source": "GitHub · langgenius/dify",
+      "publishedAt": "2026-12-29 10:52 +08:00",
+      "summary": "在共享子网 K8s 拓扑下经 HMAC-SHA256 安全信任网关 X-Request-ID。",
+      "tags": ["AaaS", "Dify", "Security", "Observability"]
+    },
+    {
+      "title": "lobehub/lobehub PR #26036: metrics and logs to compare agent-loop engines",
+      "url": "https://github.com/lobehub/lobehub/pull/26036",
+      "source": "GitHub · lobehub/lobehub",
+      "publishedAt": "2026-12-29 09:26 +08:00",
+      "summary": "统一上报 lobehub_agent_* 指标对比 Go 引擎与原引擎，并支持设备本地模型。",
+      "tags": ["AaaS", "LobeHub", "Observability"]
+    },
+    {
+      "title": "Grok Bot cloud computer unreachable (ticket T-O40365)",
+      "url": "https://forum.cursor.com/t/grok-bot-cloud-computer-unreachable-and-couldnt-load-computer-update-status-ticket-t-o40365/181509",
+      "source": "Grok Community Forum",
+      "publishedAt": "2026-12-28 20:12 +08:00",
+      "summary": "多 Bot 共享云电脑不可达；员工 Colin 于 12-29 00:57 +08:00 确认已从保存状态重建恢复。",
+      "tags": ["AaaS", "xAI", "Grok", "Outage"]
+    },
+    {
+      "title": "/goal continues execution after pause — missing termination controls",
+      "url": "https://forum.cursor.com/t/goal-continues-execution-after-pause-background-task-reactivation-missing-termination-controls-and-excessive-token-consumption/181488",
+      "source": "Grok Community Forum",
+      "publishedAt": "2026-12-28 16:21 +08:00",
+      "summary": "员工确认 3.36.4 暂无暂停/结束按钮与硬上限，正排查后台任务完成是否重激活已暂停 Goal。",
+      "tags": ["AaaS", "xAI", "Grok", "Billing", "Reliability"]
+    },
+    {
+      "title": "Remote Control lists local Agents Window chats as Untitled (Staff confirmed)",
+      "url": "https://forum.cursor.com/t/remote-control-lists-local-agents-window-chats-as-untitled-because-daemon-session-titles-are-never-written/181475",
+      "source": "Grok Community Forum",
+      "publishedAt": "2026-12-28 08:29 +08:00",
+      "summary": "观察池（24–72h）：员工确认旧 Agents Window 未将标题写入 daemon catalog。",
+      "tags": ["AaaS", "xAI", "Grok", "观察池"]
+    },
+    {
+      "title": "微软更新 Copilot Cowork 模型清单：5 款 Claude 在列，自家 MAI 缺席",
+      "url": "https://m.ithome.com/html/1048844.htm",
+      "source": "IT之家 / Windows Latest",
+      "publishedAt": "2026-12-29 09:11 +08:00",
+      "summary": "清单含 5 款 Claude、2 款 GPT 6.2、1 款 Grok 4.7 与 1 款 Mistral Large 4，不含 MAI 模型。",
+      "tags": ["AaaS", "Microsoft", "MultiModel"]
+    },
+    {
+      "title": "Copilot Studio GCC: Service Principal Ownership Targets January 2027",
+      "url": "https://windowsforum.com/news/copilot-studio-gcc-service-principal-ownership-targets-january-2027-but-user-connections-may-remain.458918/",
+      "source": "WindowsForum",
+      "publishedAt": "2026-12-29 09:24 +08:00",
+      "summary": "M365 路线图 583878：GCC 计划 2027-01 支持 Entra 服务主体持有工作流所有权。",
+      "tags": ["AaaS", "Microsoft", "Copilot Studio", "GovCloud"]
+    },
+    {
+      "title": "国家计算机病毒协同分析平台推出智能体技能包",
+      "url": "https://www.ithome.com/1/048/850.htm",
+      "source": "IT之家",
+      "publishedAt": "2026-12-29 09:30 +08:00",
+      "summary": "支持在 Agent 对话与自动化流水线内进行可疑样本上传、哈希信誉核验与多引擎检测。",
+      "tags": ["AaaS", "China", "Security", "Skills"]
+    },
+    {
+      "title": "UK watchdog tells consumers not to share bank details with AI agents",
+      "url": "https://www.globalbankingandfinance.com/uk-watchdog-tells-consumers-share-bank-details-ai-agents/",
+      "source": "Reuters / GBAF",
+      "publishedAt": "2026-12-29",
+      "summary": "邻近监管信号：英国 FCA 警告勿向 AI Agent 交出银行密码，汇丰等已禁用访问。",
+      "tags": ["Regulation", "UK", "Security", "邻近信号", "观察池"]
+    },
+    {
+      "title": "China's Tech Giants Scale Back Standalone AI Agent Apps",
+      "url": "https://insight.tmcnet.com/insight/chinas-tech-giants-scale-back-standalone-ai-agent-apps-9a1f85",
+      "source": "TMC Insight",
+      "publishedAt": "2026-12-28",
+      "summary": "邻近战略综述：国内四大厂收缩独立平台（含 Coze 中国版更名 TRAE Lite）。",
+      "tags": ["China", "ByteDance", "Alibaba", "Tencent", "Baidu", "邻近信号", "观察池"]
+    },
+    {
+      "title": "TARS Wars: UI-TARS CVE-2026-81735 Is Under Attack",
+      "url": "https://pluto.security/blog/cvss-10-in-bytedance/",
+      "source": "Pluto Security",
+      "publishedAt": "2026-12-28",
+      "summary": "邻近安全警示（非托管 AaaS）：已归档 UI-TARS-desktop 的 mcp-http-server 存在在野利用 CVE-2026-81735（CVSS 10.0）。",
+      "tags": ["Security", "MCP", "ByteDance", "邻近信号", "观察池"]
+    },
+    {
+      "title": "DeepSeek Harness Faces Unverified Data-Sharing Claims",
+      "url": "https://www.zeniteq.com/news/deepseek-harness-faces-unverified-data-sharing-claims-m4zd4j",
+      "source": "Zeniteq",
+      "publishedAt": "2026-12-29 09:38 +08:00",
+      "summary": "未证实传闻（来源数：1）：选本地/其他模型仍外传敏感内容尚无独立验证。",
+      "tags": ["Security", "DeepSeek", "未证实传闻", "观察池"]
+    },
+    {
+      "title": "Sandboxes for AI agent evals",
+      "url": "https://www.minitap.ai/magazine/sandboxes-for-ai-agent-evals",
+      "source": "Minitap（厂商博客）",
+      "publishedAt": "2026-12-28",
+      "summary": "对比 E2B、Vercel Sandbox、Daytona 与 Minitap 在快照、并发与出站隔离上的差异。",
+      "tags": ["AaaS", "Sandbox", "Evals", "VendorBlog"]
+    }
+  ]
+}

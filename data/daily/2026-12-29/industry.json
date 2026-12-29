@@ -1,0 +1,442 @@
+{
+  "slug": "ai-industry",
+  "title": "主流 AI / Agent 厂商技术动态日报",
+  "description": "主流 AI 厂商、研究机构、Agent 平台和技术播客的最新动态。",
+  "tags": [
+    "AI",
+    "Agent",
+    "Industry",
+    "Research"
+  ],
+  "order": 40,
+  "updatedAt": "2026-12-29T11:06:32+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/0fa17030cd2430623a5b8bfab9011bd246f7d014064df5bf81235e8269d02a30/vercel/eve/releases/tag/eve%401.30.0",
+    "alt": "vercel/eve eve@1.30.0 GitHub Release 社交预览图",
+    "sourceUrl": "https://github.com/vercel/eve/releases/tag/eve%401.30.0",
+    "caption": "图片来源：GitHub Release（vercel/eve eve@1.30.0，2026-12-28）"
+  },
+  "scan": {
+    "checkedSources": [
+      "xAI / SpaceXSI / Grok（必查）: x.ai/news (9-21/10-22, 无新增), spacexsi.com/news (无新增), grok.com/news (12-22, 无新增), docs.grok.com/developers/{models,release-notes,pricing} (无新增), grok.com/product/{build,grok}/changelog (无新增官方发布), github.com/orgs/xai-org (12-25, 无新增)",
+      "主流厂商与 GitHub 组织: Anthropic (详见 Claude 专题页), OpenAI (详见 OpenAI 专题页), AWS (BMA 架构详文), Google DeepMind/AI, Meta AI, Microsoft, Mistral (Vibe 12-28 发言人更新), Cohere, Qwen/Alibaba (qwen-code v0.34.0/v0.33.1), ByteDance/Seed, Baidu, Tencent Hunyuan, DeepSeek, Zhipu/GLM, Moonshot/Kimi (独立于 MiniMax, canary), StepFun, MiniMax (网络安全范式发文), Ant Group/InclusionAI (DT-OCR-1.0, Ling-3.3-flash), Samsung DS, Amazon Health AI, NVIDIA, Hugging Face, LangChain, LlamaIndex, Vercel (eve 1.30.0, ai 7.1.22), Cline, Pi, HarnessRouter, Sim, Vapi",
+      "播客（12-27 至 12-29）: Latent Space (12-28 仅图文综述无播客新集), Dwarkesh, No Priors (12-22), Big Technology (12-25), Cognitive Revolution, a16z Show",
+      "X 独立采集汇总: 逐一检查 @maxxu33 (最近确认 12-26), @AYi_AInotes (club.ayinotes 仅见至 12-26), @CobusGreylingZA (最近确认 12-26), @GergelyOrosz (12-28 评论获 Techmeme/媒体引用但未恢复 status ID); 共排查 27 个去重 ID，窗口内新增 5 条（4 主线事件 + 1 观察池）写入 channels.x",
+      "Launch YC 与 YC Blog 独立采集汇总: Launch YC 24h 新首发 0 条（最新约 4 天前）；YC Blog 24h/7d 新文 0 篇（最新 12-16 Top Companies 2026）；核实 65+ 家 YC 创业团队仓库，精选 9 家团队 24h 实质进展（Unsloth/HarnessRouter/Cua/Magnitude/Sim/Infisical/Hatchet/Vapi）及 2 项近七天回顾写入 channels.yc（Kilvin 已超 7 天移出）；HN 另计 Launch HN 0 条、Show HN 20 条",
+      "Agent 工程实践: 从 28 个仓与工程报道中精选 5 个来自不同仓库且不与昨日/X/YC 重复的已合并变更/报告写入 channels.engineering"
+    ],
+    "failedSources": [
+      "yarn news:scan x / yc：VM 未安装 node_modules/htmlparser2（ERR_MODULE_NOT_FOUND）且 Shell 外网仅允许 github.com",
+      "digest.hustwj.com、publish.twitter.com/oembed、x.com 原帖与 ycombinator.com/blog/feed：browse 受阻（0 条完成 oEmbed 直核）",
+      "FT / Reuters / pymnts.com 付费墙或访问受限：通过 TNW、BusinessWorld Online 等交叉核验",
+      "minimax.io/blog 英文站未同步 12-28 中文网络安全发文（引 Futunn/Gelonghui 核验）",
+      "Launch YC 精确 JSON createdAt 不可直读（Affogato AI 留空 publishedAt 并引公司页）",
+      "Shell 无法直连 opengraph.githubassets.com（图片取自 github.com HTML 原样 og:image）"
+    ],
+    "candidateCount": 95,
+    "secondPass": true
+  },
+  "channels": {
+    "x": {
+      "headline": "Claude Desktop Umber Finch 反转与官方 FAQ 扩散、Codex 重置预告及 ColabFold Agent 优化挑战",
+      "description": "围绕 2026-12-28 11:00 至 2026-12-29 11:00（Asia/Shanghai）的 X 独立扫描：窗口内共恢复 5 条全新规范 X 链接（4 主线事件 + 1 观察池），覆盖 Addy Osmani 二次表态、Anthropic 官方 FAQ 扩散、@thsottiaux 额度重置预告与 sokrypton/colabfold-agents；@GergelyOrosz 当日强讨论已在 Techmeme 与媒体确认但未恢复 status ID。",
+      "sections": [
+        {
+          "heading": "Claude Desktop 隐私与产品动态",
+          "urls": [
+            "https://x.com/addyosmani/status/2137628884996886744",
+            "https://x.com/dummerspast39/status/2137720601049469171"
+          ]
+        },
+        {
+          "heading": "OpenAI / Codex 动态",
+          "urls": [
+            "https://x.com/thsottiaux/status/2137685978311720999"
+          ]
+        },
+        {
+          "heading": "Agent 工程与科研开源",
+          "urls": [
+            "https://x.com/dummerspast39/status/2137590819666169974"
+          ]
+        },
+        {
+          "heading": "待核验观察池（X）",
+          "urls": [
+            "https://x.com/dummerspast39/status/2137510755259818082"
+          ]
+        }
+      ],
+      "status": "窗口 2026-12-28 11:00 至 2026-12-29 11:00 +08:00。因 VM 缺少 htmlparser2（yarn news:scan x 失败）且 Shell 仅通 github.com，digest.hustwj.com、publish.twitter.com/oembed 与 site:x.com 搜索均受阻（0 条完成 oEmbed 核验）。已逐一检查 @maxxu33（最近确认 12-26）、@AYi_AInotes（club.ayinotes 仅见至 12-26）、@CobusGreylingZA（最近确认 12-26）及 @GergelyOrosz（12-28 Opus 5.6 与卸载 Claude Desktop 评论获 Techmeme/媒体确认但未恢复 status ID）。共核验 27 个唯一 ID 的 Snowflake 估算时间（非产品发布日期）：5 条在窗口内且排除昨日重复。"
+    },
+    "yc": {
+      "headline": "Launch YC 零新首发，Unsloth 发布 Dynamic v3.5，Cua 与 HarnessRouter 密集加固沙箱与代理边界",
+      "description": "过去 24 小时 Launch YC 与 YC Blog 均无新帖；但已核实批次的 YC AI 团队集中发版，涵盖 Unsloth Dynamic v3.5 与桌面大更、HarnessRouter 新增 Dassi 浏览器后端并加固代理出站、Cua 密集修补虚拟机/守护进程安全边界，以及 Magnitude、Sim、Infisical、Hatchet 与 Vapi 更新。另单列近七天内两项 Launch YC 回顾。",
+      "sections": [
+        {
+          "heading": "近 24 小时 YC 团队实质进展",
+          "urls": [
+            "https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs",
+            "https://github.com/unslothai/unsloth/releases/tag/v0.1.943-beta",
+            "https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.47.0",
+            "https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.47.7",
+            "https://github.com/HarnessRouter/RealtimeHarness/releases/tag/v0.4.24",
+            "https://github.com/trycua/cua/releases/tag/cua-spacesd-v0.27.6",
+            "https://github.com/trycua/cua/releases/tag/lume-v0.11.17",
+            "https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.3.58",
+            "https://github.com/simstudioai/sim/releases/tag/v0.9.92",
+            "https://github.com/Infisical/infisical/releases/tag/v0.167.32",
+            "https://github.com/hatchet-dev/hatchet/releases/tag/py/2.3.1",
+            "https://github.com/VapiAI/mcp-server/releases/tag/v0.5.2"
+          ]
+        },
+        {
+          "heading": "近七天回顾",
+          "urls": [
+            "https://www.ycombinator.com/launches/abI-21st-a-home-for-your-taste",
+            "https://www.ycombinator.com/companies/affogato-ai"
+          ]
+        }
+      ],
+      "status": "窗口 2026-12-28 11:00 至 2026-12-29 11:00 +08:00（近七天回顾自 2026-12-22 11:00 +08:00 起）。因 VM 未安装 htmlparser2 且 Shell 外网仅限 github.com，yarn news:scan yc 失败；改用网页浏览与 gh api 核查 Launch YC、YC Blog、公司页与 65+ 家 YC 创业团队仓库。Launch YC 24h 新首发 0 条、YC Blog 24h/7d 新文 0 篇（blog/feed RSS 不可直读）。Affogato AI 精确 createdAt 未确认（日期未确认）；Kilvin（12-22 05:43 +08:00）超 7 天故移出。HN 另计：Launch HN 0 条，Show HN 可见 20 条 AI/Agent/ML/MCP 演示。"
+    },
+    "engineering": {
+      "headline": "从共享块卷、内核强隔离到中断压缩与大缓冲：Agent 运行时如何避免静默失真？",
+      "description": "本期精选 5 个来自不同开源仓库且互不重复的已合并实现与基准报告，分别覆盖沙箱块存储吞吐与故障演练、Landlock ABI 3 进程树隔离、MCP Streamable HTTP 断线保活与堆栈脱敏、LangGraph 中断压缩门禁以及 Claude Agent SDK 单行缓冲与 OOM 权衡。",
+      "sections": [
+        {
+          "heading": "Agent 共享持久化块卷（virtio-blk × JuiceFS）的真实延迟与强刷代价有多大？",
+          "insight": "opensandbox-group/OpenSandbox PR #4170（已合并基准报告）在双节点 ACK 裸金属（JuiceFS CE v1.4.2 + Firecracker v1.16.1）上实测：预格式化 seed-copy 跳过 mkfs 使 1 GiB 新卷冷启 Ready P50 从 67.44 ms 增至 255.59 ms（+188.15 ms），跨节点脏卷 Pause/Resume P50 为 339.98 / 320.88 ms。最陡峭的权衡出现在同步落盘：SQLite WAL（1,000 事务）在默认 Unsafe 缓存下达 6,201.5 TPS（P50 0.095 ms），开启 VIRTIO_BLK_F_FLUSH 后骤降至 32.8 TPS（P50 24.01 ms）；持续顺序写受对象存储分片上传限制为 2.52–3.13 MiB/s。同时验证了 256 并发 ROX 扇出（12.25 s）、1,000 在线带卷 VM（/ping P50 3.15 ms）与 56 VM 下 JuiceFS SIGHUP 热升级零错误。局限：仅测同地域 VPC 与 2 小时混压，未验证跨 AZ 高 RTT 与千万级 Redis 元数据膨胀。",
+          "practice": "编辑验证建议：在自有沙箱存储选型压测中，对比关闭与开启 VIRTIO_BLK_F_FLUSH 运行同一组 1,000 事务 SQLite WAL 基准并在结束后执行 e2fsck -fn，核对 TPS 折损与一致性是否匹配业务 RPO/RTO。",
+          "urls": [
+            "https://github.com/opensandbox-group/OpenSandbox/pull/4170"
+          ]
+        },
+        {
+          "heading": "沙箱只校验入口命令不够，怎么把隔离强压到整棵子进程树与文件 Worker？",
+          "insight": "perplexityai/SPACE PR #3911（已合并 opt-in，配套准入 #3933）新增 confinement.rs，在可信父进程启动器内用 rustix::fs::openat2（ResolveFlags）一次性编译 read_only、read_write（不隐含执行）与单文件 execute 授权，并在降权后强制安装 Landlock ABI 3 ruleset（ABI 3 才能约束 truncate(2)）。向文件 worker 注入 restricted-landlock:<fd> 策略 env，使不识别模式的旧 worker 直接拒绝启动，避免静默无隔离放行；启用隔离时禁用 SFTP 等 attached helpers。代价是需同步重建旧基础快照、策略漏配会致动态加载器启动失败，且内核不会回收已继承的 fd（尚无生产 Firecracker 部署与 IOPS 数据）。",
+          "practice": "编辑验证建议：在支持 Landlock ABI 3 的 Linux 测试环境中用最小权限启动受限进程与 worker，验证派生子进程读未授权路径被拒、truncate 被拦截，以及不识别新策略 env 的旧 worker 会显式退出而非降级放行。",
+          "urls": [
+            "https://github.com/perplexityai/SPACE/pull/3911"
+          ]
+        },
+        {
+          "heading": "MCP Streamable HTTP 遇到一次网络抖动，怎么保住长会话又不泄露请求头凭据？",
+          "insight": "openai/openai-agents-python PR #7062（已合并，测试通过）在 _compat.py 中探测并在 mcp 2.x 传输层启用 keep_open_on_network_error=True，避免单次 POST 网络失败直接关闭共享会话导致后续工具调用全军覆没。同时在运行期请求失败时通过 _redact_mcp_network_error() 将 error.__cause__、__context__ 与 __traceback__ 全置为 None，保留 MCP 错误码与重试语义但剥离可能包含 Authorization 等请求头的 HTTP 异常对象与 dispatcher 堆栈。代价是 Python 3.10 / mcp 2.3.0 仍回退旧行为，且排查底层 TLS/HTTP 故障时需依赖外部请求日志。",
+          "practice": "编辑验证建议：在本地 mock HTTP transport 中对同一 MCP 会话发两笔请求，让首笔携带虚拟 Authorization 头的 POST 抛瞬时网络错误，确认第二笔与 list_tools() 仍可成功，且捕获异常的 __cause__ 与堆栈文本不含该请求头。",
+          "urls": [
+            "https://github.com/openai/openai-agents-python/pull/7062"
+          ]
+        },
+        {
+          "heading": "手动上下文压缩看到单个 __resume__ 就放行，为什么会静默抹掉待审批 HITL？",
+          "insight": "bytedance/deer-flow PR #9883（已合并，+1504/-18 含单测）修复 compact_thread_context 的静默状态损坏：原逻辑只要在任一历史 checkpoint 看到 __resume__ 就 break，但在并行多任务中断、单任务连续两次 interrupt() 或跨 checkpoint 局部恢复时，单个 __resume__ 不代表所有中断均已结算，压缩会直接抹除另一分支的 HITL 暂停。修复引入 _analyze_checkpoint_interrupt_writes，按任务逐项核对同 checkpoint 的非控制输出或更新 checkpoint 中的对应 __resume__，并仅在检查完当前 checkpoint 的任务级 writes 后停止向更老祖先追溯。代价是状态机复杂度增加且仍依赖 LangGraph 内部常量。",
+          "practice": "编辑验证建议：在基于 LangGraph checkpointer 的测试图中构造并行双分支 interrupt()，仅恢复分支 A 后触发手动上下文压缩，断言压缩被拒绝且分支 B 的 pending interrupt 仍可正常恢复。",
+          "urls": [
+            "https://github.com/bytedance/deer-flow/pull/9883"
+          ]
+        },
+        {
+          "heading": "把 Claude Agent SDK 单行缓冲从 1 MiB 提到 256 MiB，背后藏着多大的 OOM 风险？",
+          "insight": "pydantic/pydantic-ai PR #20705（已合并）指出 Claude Code 子进程会在同一行 JSON 中把工具结果序列化两次，几百 KiB 截图经 base64 双写就会撞破 SDK 默认 1 MiB 行缓冲上限报错。作者将 max_buffer_size 显式提至 256 MiB（兼容 4×10MB 图片与 128 MB 请求上限双倍冗余），并离线实测 SDK 行分帧与 JSON 解析峰值内存达行长的 3x（ASCII）至 5x（含非拉丁字符），外推极端单行峰值将达 ~770 MiB 至 1.3 GiB。代价是未暴露自定义参数且放大了多并发容器无配额时的 OOM 风险（尚未做在线端到端实跑）。",
+          "practice": "编辑验证建议：在容器化封装 Claude Agent SDK 时，构造 1 MiB 图像返回与含非拉丁文本的大 JSON 行观测进程 RSS 峰值放大倍数，确认容器 memory limit 覆盖并发最坏场景。",
+          "urls": [
+            "https://github.com/pydantic/pydantic-ai/pull/20705"
+          ]
+        }
+      ],
+      "status": "采集窗口 2026-12-28 11:00 至 2026-12-29 11:00 +08:00。检查 28 个仓库变更与全网工程文章（26 条实质候选），精选 5 个来自不同仓库且未在昨日日报、X 或 YC 专题重复的已合并变更/报告。实践建议为编辑拟定，未经作者或本期实测。"
+    }
+  },
+  "content": "## 今日概览\n\n主窗口：`2026-12-28 11:00` – `2026-12-29 11:00 +08:00`（UTC `2026-12-28T03:00:00Z` – `2026-12-29T03:00:00Z`）。过去 24 小时行业主线集中于**供应链执法与安全事件密集落地（新加坡起诉 Megaspeed、三星芯片部经供应商证书泄露、Amazon Health AI 注入、四州 AG 诉讼宣誓书公开）、云端 Agent 控制面成型（AWS BMA 架构详文与 WEX 生产案例），以及国产厂商安全范式与开源生态分化（MiniMax 安全发文、蚂蚁 `DT-OCR-1.0`、四大厂收缩独立智能体平台）**。\n\n> **独立渠道必查摘要**：**xAI / SpaceXSI / Grok** 官方新闻、API 文档、`xai-org` GitHub 在本窗口 **无新增** 官方发布（二级转述的 Grok 4.8 / Codebench v5 列观察池）。**X 渠道**已逐一核查 `@maxxu33`、`@AYi_AInotes`、`@CobusGreylingZA` 与 `@GergelyOrosz`，窗口内恢复 5 条全新规范链接（4 主线事件 + 1 观察池），详见 [X 精选](/blog/dailynews_2026-12-29_x)。**Launch YC** 24h **0 条新首发**、**YC Blog** 24h/7d **0 篇新文**，但核实 9 家 YC AI 团队实质发版并附 2 项七天回顾，详见 [YC 创业动态](/blog/dailynews_2026-12-29_yc)。**Agent 工程实践**精选 5 个互不重复的已合并实现/报告，详见 [Agent 工程实践](/blog/dailynews_2026-12-29_engineering)。\n\n## 重点动态（近 24 小时）\n\n| 厂商/机构 | 标题 | 类型 | 日期/状态 | 摘要 | 意义/影响 | 来源链接 |\n| --- | --- | --- | --- | --- | --- | --- |\n| 新加坡检方 / Nvidia | 起诉 neocloud Megaspeed 涉 H800 服务器转运 | 执法监管 | `2026-12-29 07:30 +08:00` | 依反洗钱法提出两项指控，涉将 576 台 Nvidia H800 服务器（约 1.6 亿美元）转售至 Superphi，关联企业 Aperia 上周入实体清单。 | 出口管制合规执法向东南亚算力转口链条纵深推进。 | https://siliconangle.com/2026/12/28/singapore-charges-megaspeed-over-nvidia-server-shipments/ |\n| Amazon Health AI | Rein Security 诱导自曝内部代码与漏洞清单 | 安全事件 | `2026-12-29 03:24 +08:00` | 纯英文提示词声称“运维级权限”即可诱发披露内部逻辑与疑似患者 ID 暴露风险；亚马逊已修复并付小额赏金但否认真实数据泄露。 | 暴露高敏医疗场景 Agent 的提示词注入与信息泄漏风险。 | https://thenextweb.com/news/amazon-health-ai-assistant-rein-security-vulnerabilities |\n| 美国四州总检察长 | 公开 7 份 OpenAI/Anthropic 研究员宣誓证词 | 司法治理 | `2026-12-29 09:46 +08:00` | 指控为抢发模型放宽安全标准并淡化内部警报；OpenAI 与 Anthropic 否认指控，Meta 拒绝置评（详见 Claude / OpenAI 专题页）。 | 推升前沿模型强制独立安全评审的诉讼压力。 | https://bworldonline.com/technology/2026/12/29/803712/former-openai-anthropic-researchers-detail-effort-to-lower-safety-standards-court-documents-show/ |\n| AWS / OpenAI | Bedrock Managed Agents for OpenAI (BMA) 预览架构详文 | 平台架构 | `2026-12-28` | 延续 9-29/12-01 预览，详述在 Bedrock 托管 Codex harness、IAM/SigV4 与出站 `codex exec-server`（详见 OpenAI / AaaS 专题页）。 | 云厂商全面切入模型无关 Agent Harness 控制面。 | https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/ |\n| Anthropic（交叉引用） | 正式撤回 `Umber Finch` 设备检测测试 | 隐私回滚 | `2026-12-29` | Help Center 官方确认移除 `<10%` 个人桌面测试、删数据并首次披露 iOS/Android 亦有类似代码；[BleepingComputer](https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/) 跟进桌面移除（详见 Claude 专题页）。 | 加剧桌面 AI Agent 客户端遥测与反作弊透明度争议。 | https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude |\n| Mistral AI | Vibe 11 月沙箱入侵发言人补充回应 | 安全进展 | `2026-12-28` | 发言人称影响极小部分基建、数小时内遏制并吊销凭据与下线环境，为 2026 年第二起披露事件（详见 AaaS 专题页）。 | 突显云端临时代码沙箱权限收紧紧迫性。 | https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/ |\n| MiniMax（独立于 Kimi） | 《网络安全需要新范式》及企业安全方案 | 安全发布 | `2026-12-28 21:35 +08:00` | 基于内部红蓝对抗披露提出五维防御架构（全天 AI 狩猎、主机独立巡检、高交互蜜罐、白黑盒自检与零信任底座）。 | 国产大模型厂商向 AI 原生安全防御能力输出延伸。 | https://news.futunn.com/en/post/1008399706/minimax-research-cybersecurity-needs-a-new-paradigm |\n| 三星电子 DS 部门 | 供应商证书被盗导致工作云联系信息泄露 | 供应链安全 | `2026-12-28 20:18 +08:00` | 攻击者经供应商代码库偷取证书并窃取含 1,625 项联系信息的 Knox Meeting 日志，韩国 PIPC 已立案调查。 | 提醒半导体核心研发链路的第三方证书风险。 | https://thenextweb.com/news/samsung-data-leak-chip-division-supplier-stolen-certificate |\n| 蚂蚁 InclusionAI | 开源 0.8B 文档 OCR 模型 `DT-OCR-1.0` | 开源模型 | `2026-12-28 14:03 +08:00` | 基于 Qwen3.5 微调（Apache-2.0），模型卡自报 OmniDocBench v1.6 `97.83`、单卡 A800 4.09–6.77 页/秒（[GitHub](https://github.com/ant-research/DT-OCR)）。 | 降低文档解析进 RAG / Agent 流水线的算力成本。 | https://huggingface.co/inclusionAI/DT-OCR-1.0 |\n| OpenAI（交叉引用） | Codex Cloud 支持 iPhone/iPad 实时预览 | 产品动态 | `2026-12-29 04:16 +08:00` | 浏览器内实时交互试玩 SwiftUI 子集原型，原生签名仍需 Mac + Xcode（详见 OpenAI 专题页）。 | 降低移动端原型开发与审阅门槛。 | https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446 |\n\n## 常规与生态动态（近 24 小时）\n\n| 厂商/机构 | 标题 | 类型 | 日期/状态 | 摘要 | 意义/影响 | 来源链接 |\n| --- | --- | --- | --- | --- | --- | --- |\n| Qwen / Alibaba | `qwen-code` `v0.34.0` 与 `v0.33.1`（详见开源/AaaS 专题页） | 版本发布 | `2026-12-29 09:00 +08:00` | 合入子会话推理强度、单文件构建脚本与 Managed Agent 恢复门禁（[`v0.33.1`](https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1)）。 | 推进企业级托管 Harness 工程成熟。 | https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0 |\n| Vercel | `eve@1.30.0` 与 `ai@7.1.22`（详见开源专题页） | 版本发布 | `2026-12-28 23:52 +08:00` | 惰性快照去串行屏障；[`ai@7.1.22`](https://github.com/vercel/ai/releases/tag/ai%407.1.22) 消除审批回放平方级扫描。 | 显著降低长程多工具 Agent 单步 CPU 开销。 | https://github.com/vercel/eve/releases/tag/eve%401.30.0 |\n| Moonshot / Kimi | `kimi-code` `2.12.0-canary`（独立于 MiniMax） | 预发布 | `2026-12-29 10:18 +08:00` | 改善 MCP 授权与压缩保留最新闭合步（详见开源专题页）。 | 延续桌面与 CLI 双端迭代。 | https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai/kimi-code%402.12.0-canary.20261229020126-ad911e3 |\n| 百度/腾讯/阿里/字节 | 国内四大厂收缩独立智能体平台盘点 | 行业分析 | `2026-12-28` | [36氪](https://36kr.com/p/4131857080591111) 与 Pandaily 梳理元器/QClaw/文心智能体平台/JVS Claw/扣子企业版收缩迁移时间表。 | 独立入口退潮，智能体全面回归核心业务工作流。 | https://pandaily.com/baidu-tencent-alibaba-bytedance-pull-back-standalone-ai-agent-platforms |\n| 财新 | 专访蚂蚁国际刘正：中国 AI 出海 | 商业观察 | `2026-12-28` | 剖析中国 AI 原生企业“Day One Global”出海与全球化商业买单难题。 | 映照开源模型与全球 API 变现新阶段。 | https://companies.caixin.com/2026-12-28/102519534.html |\n| Meesho | Q2 FY27 自报 65% 工程组由 Agent 驱动 | 企业采用 | `2026-12-28` | 单工程师指挥 Agent 运转，自报生产力 +171%、审批耗时 -41%（未经审计）。 | 提供新兴市场电商工程采纳样本。 | https://analyticsindiamag.com/ai-news/meesho-sees-171-engineering-productivity-jump-65-of-engineering-pods-shift-to-ai-agents |\n| HarnessRouter (YC S23) | `v0.47.0` 新增 opt-in 浏览器后端 Dassi | 创业生态 | `2026-12-28 18:49 +08:00` | 同期连发 `v0.47.0`–`v0.47.8` 并修复代理出站边界（详见 AaaS/YC 专题页）。 | 扩展多后端编排与浏览器自动化能力。 | https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.47.0 |\n| Sim (YC P25) | `v0.9.92` OAuth 权限收紧与防泄漏 | 创业生态 | `2026-12-28 19:28 +08:00` | 工具调用队友 OAuth 连接须仅以成员身份执行，修沙箱符号链接回退。 | 强化多租户协作 Agent 安全边界。 | https://github.com/simstudioai/sim/releases/tag/v0.9.92 |\n| Vapi (YC W21) | `mcp-server v0.5.2` 标注破坏性工具 | 创业生态 | `2026-12-29 06:45 +08:00` | 将 `run_simulations` 标记为潜在破坏性与 open-world 操作。 | 规范语音 Agent MCP 工具风险声明。 | https://github.com/VapiAI/mcp-server/releases/tag/v0.5.2 |\n\n## X 开发者精选与 Agent 工程实践\n\n本期已逐一检查 `@maxxu33`、`@AYi_AInotes`、`@CobusGreylingZA` 与 `@GergelyOrosz`；前三位未见窗口内新帖，`@GergelyOrosz` 12-28 评论获 Techmeme 与媒体引用但未恢复 status ID。完整 5 条规范 X 链接见 [X 精选](/blog/dailynews_2026-12-29_x)，YC 进展与近七天回顾见 [YC 创业动态](/blog/dailynews_2026-12-29_yc)，5 个跨仓库深度工程实践见 [Agent 工程实践](/blog/dailynews_2026-12-29_engineering)。\n\n## 播客与综述文章\n\n- **播客新集核查（12-27 至 12-29）**：Dwarkesh、No Priors（最新 `12-22`）、Big Technology（最新 `12-25`）、a16z Show（最新 `12-23`）与 Cognitive Revolution 均未见新集。\n- **Latent Space（图文综述，非播客新集）**：[`AI Media in 2026`](https://latent.space/p/ai-media-2026/)（`2026-12-28`）回顾 AI 娱乐、视频生成与世界模型年度演进。\n\n## 近两日补充（24–48h 新发现）\n\n| 厂商/机构 | 标题 | 类型 | 日期/状态 | 摘要 | 意义/影响 | 来源链接 |\n| --- | --- | --- | --- | --- | --- | --- |\n| DeepSeek 研究员 | 刘胜与年终随笔谈华为卡与算子优化 | 个人观点 | `2026-12-28 22:08 +08:00` | [联合早报](https://www.zaobao.com.sg/news/china/story20261229-10217798) 交叉核实；称今年到位大批华为卡、算子优化至 >95% MFU，预测 2027 年底 AI 跃迁。 | 反映国产算力适配工程进展与内部预期。 | https://tech.ifeng.com/c/8zERpGhcLhN |\n| Tesla / Grok | FSD 15.2 引入 Grok 语音控速与导航 | 车端集成 | `2026-12-27` | 面向 AI4 早鸟测试车主（<1% 北美车队）推送，属 Tesla 固件更新而非 xAI 独立模型发版。 | 拓展 Grok 车端语音控制场景。 | https://www.arageek.com/en/tesla-fsd-15-2-lets-drivers-control-navigation-and-speed-by-voice-through-grok |\n\n## 近三日补充（48–72h 新发现）\n\n| 厂商/机构 | 标题 | 类型 | 日期/状态 | 摘要 | 意义/影响 | 来源链接 |\n| --- | --- | --- | --- | --- | --- | --- |\n| 蚂蚁 InclusionAI | `Ling-3.3-flash`（560B/25B 激活）评测 | 开源模型 | `2026-12-25` | MIT 协议 1M 多模态 MoE，AA Intelligence Index v5.1.1 得分 `41`（较 3.2-flash 升 11 分）。 | 补充国产长上下文开源多模态基座对照。 | https://artificialanalysis.ai/models/ling-3-3-flash |\n\n## 日期未确认\n\n- **Launch YC · Affogato AI**：[`Affogato AI`](https://www.ycombinator.com/companies/affogato-ai)（近七天回顾，原 `/launches` 子路径未索引且精确 JSON `createdAt` 不可直读，引 YC 公司页原文）。\n\n## 观察池（未证实传闻 / 较旧背景 / 近七天回顾）\n\n| 厂商/机构 | 标题 | 类型 | 日期/状态 | 摘要 | 意义/影响 | 来源链接 |\n| --- | --- | --- | --- | --- | --- | --- |\n| xAI / Grok（传闻） | Grok 4.8 与 Codebench v5 传闻 | 未证实传闻 | `2026-12-29` | 二级转述 `@elonmusk` X 帖，另有 [Cyrus 赔率汇总](https://www.atcyrus.com/stories/grok-4-8-release-date)；官网与 API 文档截至 12-29 均无新增。 | 持续盯防官方 changelog。 | https://www.basenor.com/blogs/news/xai-built-codebench-v5-after-grok-4-8-found-v4-too-easy |\n| X 待核验线索 | 称“AI 扫描超 140 万篇医学论文标记 4,500+ 异常” | 观察池 | `日期未确认` | 仅见单一 Reddit 引述 [`@dummerspast39`](https://x.com/dummerspast39/status/2137510755259818082)（按 ID 估 `12-28 19:27 +08:00`），无一手报告佐证。 | 严禁作为确认事实，待原始研究披露。 | https://x.com/dummerspast39/status/2137510755259818082 |\n| SpaceX（较旧背景） | Colossus 3 亚利桑那审批遭四起上诉 | 较旧背景 | `2026-12-29` 汇总 | 县府 12-24 确认收到上诉，听证拟于 2027-01-15 左右。 | 关注算力基建地方阻力。 | https://emergent.sh/news/four-appeals-challenge-spacex-colossus-3-data-center |\n| Nvidia / Epoch（较旧背景） | AI 芯片占全球 6%–9% EUV 产能 | 较旧背景 | `2026-12-22` | 12-28 社区再度热议，高于 2023 年约 1%。 | 观察光刻产能供给瓶颈。 | https://epoch.ai/data-insights/nvidia-euv-capacity-share |\n| Launch YC · 21st | `21st - a home for your taste` | 近七天回顾 | `2026-12-24 07:57 +08:00` | W26 团队自述上线 Taste 偏好库；12-28 多端插件仓推送小版本 `1.2.2` / `0.7.2` / `0.1.2`。 | 追踪设计工具链落地。 | https://www.ycombinator.com/launches/abI-21st-a-home-for-your-taste |\n\n## 总结\n\n过去 24 小时 AI 产业焦点全面转向**安全合规与出口执法（Megaspeed 起诉、Amazon Health AI 注入、三星供应链泄密、四州 AG 诉讼与 Umber Finch 回滚）、云端托管 Agent 控制面深化（AWS BMA 架构与开源 Harness 优化）以及国产模型厂商的防御安全与商业收拢**。\n\n## 采集状态\n\n- **已检查来源**：**xAI/SpaceXSI/Grok（必查）** 官方新闻、文档、模型/定价页、`changelog` 与 `xai-org` GitHub（均无新增官方发布）；25+ 主流厂商与 GitHub 组织；播客矩阵（无 12-27–29 新集）；X 独立采集（4 个重点账号逐一核查）；Launch YC / YC Blog / 65+ 家 YC 创业团队仓库；Agent 工程实践 28 仓变更。\n- **失败来源及原因**：`yarn news:scan x/yc` 缺 `htmlparser2` 且 Shell 外网仅限 `github.com`；`digest.hustwj.com`、`oEmbed`、`x.com` 与 YC Blog RSS 不可直读；FT/Reuters/pymnts 付费墙；`minimax.io/blog` 未同步中文稿；Shell 无法直连 `opengraph.githubassets.com`。\n- **候选与保留**：初筛候选 **95** 条，去重后保留 **36** 条来源。\n- **二次补搜**：已执行（`secondPass: true`），完成官方一手页与回收旧闻剔除校验。",
+  "sources": [
+    {
+      "title": "Singapore charges Megaspeed over Nvidia server shipments",
+      "url": "https://siliconangle.com/2026/12/28/singapore-charges-megaspeed-over-nvidia-server-shipments/",
+      "source": "SiliconANGLE",
+      "publishedAt": "2026-12-29 07:30 +08:00",
+      "summary": "新加坡依反洗钱法对 Megaspeed 提出两项刑事指控，涉 576 台 Nvidia H800 服务器（约 1.6 亿美元）转售予 Superphi，关联企业 Aperia 上周入美实体清单。",
+      "tags": ["NVIDIA", "Export Controls", "Singapore", "Megaspeed"]
+    },
+    {
+      "title": "Researchers tricked Amazon's Health AI into listing its own flaws",
+      "url": "https://thenextweb.com/news/amazon-health-ai-assistant-rein-security-vulnerabilities",
+      "source": "The Next Web",
+      "publishedAt": "2026-12-29 03:24 +08:00",
+      "summary": "Rein Security 用纯英文提示词诱导亚马逊 Health AI 自曝代码逻辑与疑似漏洞；亚马逊修复并付小额赏金但否认真实数据泄露。",
+      "tags": ["Amazon", "Health AI", "Security", "Prompt Injection"]
+    },
+    {
+      "title": "Former OpenAI, Anthropic researchers detail effort to lower safety standards",
+      "url": "https://bworldonline.com/technology/2026/12/29/803712/former-openai-anthropic-researchers-detail-effort-to-lower-safety-standards-court-documents-show/",
+      "source": "BusinessWorld Online / Reuters",
+      "publishedAt": "2026-12-29 09:46 +08:00",
+      "summary": "美国四州总检察长公开 7 份现/前 OpenAI、Anthropic 等研究员宣誓证词，指控放宽安全标准；两家公司否认指控，Meta 拒绝置评。",
+      "tags": ["OpenAI", "Anthropic", "Meta", "AI Safety", "Lawsuit"]
+    },
+    {
+      "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+      "source": "AWS Machine Learning Blog",
+      "publishedAt": "2026-12-28",
+      "summary": "延续 9-29/12-01 预览，详述在 Bedrock 托管 OpenAI Codex harness 的 BMA 架构、IAM/SigV4 鉴权与出站 exec-server（详见 OpenAI / AaaS 专题页）。",
+      "tags": ["AWS", "OpenAI", "Bedrock", "Codex", "Agent"]
+    },
+    {
+      "title": "Removing a fraud prevention test from Claude | Claude Help Center",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "source": "Anthropic Help Center",
+      "publishedAt": "2026-12-29",
+      "summary": "Anthropic 官方撤回 Umber Finch 测试并删数据，首次披露移动端亦含类似测试代码（详见 Claude 专题页）。",
+      "tags": ["Anthropic", "Claude Desktop", "Privacy", "Security"]
+    },
+    {
+      "title": "Anthropic removes Claude app system scanner after privacy backlash",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+      "source": "BleepingComputer",
+      "publishedAt": "2026-12-28",
+      "summary": "跟进 Claude Desktop 20.3155.2 在 Win/macOS 移除加密模块 Umber Finch（详见 Claude 专题页）。",
+      "tags": ["Anthropic", "Claude Desktop", "Privacy", "Security"]
+    },
+    {
+      "title": "Mistral AI discloses breach, asks users to rotate credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "source": "BleepingComputer",
+      "publishedAt": "2026-12-28",
+      "summary": "Mistral 发言人称 11-03/04 Vibe 沙箱入侵影响极小部分基建、数小时内遏制，为 2026 年第二起公开事件（详见 AaaS 专题页）。",
+      "tags": ["Mistral", "Vibe", "Security", "Data Breach"]
+    },
+    {
+      "title": "MiniMax Research: Cybersecurity Needs a New Paradigm",
+      "url": "https://news.futunn.com/en/post/1008399706/minimax-research-cybersecurity-needs-a-new-paradigm",
+      "source": "Futunn / Gelonghui (MiniMax Research)",
+      "publishedAt": "2026-12-28 21:35 +08:00",
+      "summary": "MiniMax（独立于 Moonshot/Kimi）提出五维 AI 网络安全防御新范式并推出企业安全解决方案。",
+      "tags": ["MiniMax", "Cybersecurity", "China AI", "Agent"]
+    },
+    {
+      "title": "Hackers stole Samsung chip staff data by breaking into a supplier first",
+      "url": "https://thenextweb.com/news/samsung-data-leak-chip-division-supplier-stolen-certificate",
+      "source": "The Next Web",
+      "publishedAt": "2026-12-28 20:18 +08:00",
+      "summary": "黑客经供应商代码库窃取数字证书进入三星芯片部工作云，盗取 1,625 项联系信息日志，韩国 PIPC 已立案。",
+      "tags": ["Samsung", "Supply Chain", "Security"]
+    },
+    {
+      "title": "inclusionAI/DT-OCR-1.0",
+      "url": "https://huggingface.co/inclusionAI/DT-OCR-1.0",
+      "source": "Hugging Face / inclusionAI",
+      "publishedAt": "2026-12-28",
+      "summary": "蚂蚁 InclusionAI 开源 0.8B 轻量文档 OCR 模型（Apache-2.0），自报 OmniDocBench v1.6 达 97.83。",
+      "tags": ["InclusionAI", "Ant Group", "OCR", "Open Source"]
+    },
+    {
+      "title": "ant-research/DT-OCR",
+      "url": "https://github.com/ant-research/DT-OCR",
+      "source": "GitHub",
+      "publishedAt": "2026-12-28 14:03 +08:00",
+      "summary": "DT-OCR-1.0 配套全页 PDF 解析仓库，结合 PP-DocLayoutV4 与 vLLM 导出结构化 Markdown/JSON。",
+      "tags": ["InclusionAI", "Ant Group", "OCR", "GitHub"]
+    },
+    {
+      "title": "Build and preview iPhone apps from your iPhone",
+      "url": "https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-29 04:16 +08:00",
+      "summary": "Codex Cloud 推出交互式 iPhone/iPad 应用浏览器预览（详见 OpenAI 专题页）。",
+      "tags": ["OpenAI", "Codex Cloud", "iOS"]
+    },
+    {
+      "title": "QwenLM/qwen-code v0.34.0",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
+      "source": "GitHub Release",
+      "publishedAt": "2026-12-29 09:00 +08:00",
+      "summary": "阿里 Qwen Code 发布 v0.34.0，含子会话推理强度与 Managed Agent 恢复门禁（详见开源/AaaS 专题页）。",
+      "tags": ["Qwen", "Alibaba", "Release", "Agent"]
+    },
+    {
+      "title": "QwenLM/qwen-code v0.33.1",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1",
+      "source": "GitHub Release",
+      "publishedAt": "2026-12-28 11:28 +08:00",
+      "summary": "补丁版修复 0.28 envKey 设置键名并新增单文件自包含构建脚本（详见开源专题页）。",
+      "tags": ["Qwen", "Alibaba", "Release"]
+    },
+    {
+      "title": "vercel/eve eve@1.30.0",
+      "url": "https://github.com/vercel/eve/releases/tag/eve%401.30.0",
+      "source": "GitHub Release",
+      "publishedAt": "2026-12-28 23:52 +08:00",
+      "summary": "实验性 Harness 上下文快照改为懒加载异步 getter，解除串行屏障（详见开源专题页）。",
+      "tags": ["Vercel", "eve", "Release", "Agent"]
+    },
+    {
+      "title": "vercel/ai ai@7.1.22",
+      "url": "https://github.com/vercel/ai/releases/tag/ai%407.1.22",
+      "source": "GitHub Release",
+      "publishedAt": "2026-12-29 10:12 +08:00",
+      "summary": "在 processUIMessageStream 索引工具分片消除审批回放平方级开销（详见开源专题页）。",
+      "tags": ["Vercel", "AI SDK", "Release"]
+    },
+    {
+      "title": "MoonshotAI/kimi-code 2.12.0-canary",
+      "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai/kimi-code%402.12.0-canary.20261229020126-ad911e3",
+      "source": "GitHub Release (Prerelease)",
+      "publishedAt": "2026-12-29 10:18 +08:00",
+      "summary": "Moonshot/Kimi（独立于 MiniMax）发布 CLI canary，改进 MCP 授权与压缩（详见开源专题页）。",
+      "tags": ["Moonshot", "Kimi", "Prerelease"]
+    },
+    {
+      "title": "Baidu, Tencent, Alibaba and ByteDance Pull Back Standalone AI Agent Platforms",
+      "url": "https://pandaily.com/baidu-tencent-alibaba-bytedance-pull-back-standalone-ai-agent-platforms",
+      "source": "Pandaily",
+      "publishedAt": "2026-12-28",
+      "summary": "梳理国内四大厂收缩独立智能体平台时间表，转向嵌入式工作流。",
+      "tags": ["Baidu", "Tencent", "Alibaba", "ByteDance", "Agent"]
+    },
+    {
+      "title": "从卖模型到卖入口：2026年国产大模型行业的分层与账本",
+      "url": "https://36kr.com/p/4131857080591111",
+      "source": "36氪",
+      "publishedAt": "2026-12-28",
+      "summary": "盘点年末国产大模型商业分层与智能体平台迁移流向。",
+      "tags": ["China AI", "Agent", "Industry Analysis"]
+    },
+    {
+      "title": "AI企业出海谁在买单，难点何在？｜出海·专访",
+      "url": "https://companies.caixin.com/2026-12-28/102519534.html",
+      "source": "财新",
+      "publishedAt": "2026-12-28",
+      "summary": "专访蚂蚁国际刘正，剖析中国 AI 原生企业 Day One Global 出海路径。",
+      "tags": ["China AI", "Globalization", "Caixin"]
+    },
+    {
+      "title": "Two-Thirds of Meesho's Engineering Pods Now Run on AI Agents",
+      "url": "https://analyticsindiamag.com/ai-news/meesho-sees-171-engineering-productivity-jump-65-of-engineering-pods-shift-to-ai-agents",
+      "source": "Analytics India Magazine",
+      "publishedAt": "2026-12-28",
+      "summary": "印度电商 Meesho 自报 65% 工程组由单工程师指挥 Agent 运转，生产力评分 +171%（未审计）。",
+      "tags": ["Enterprise Adoption", "Agent", "Meesho"]
+    },
+    {
+      "title": "HarnessRouter/harnessrouter v0.47.0 (Launch YC S23)",
+      "url": "https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.47.0",
+      "source": "Launch YC · HarnessRouter",
+      "publishedAt": "2026-12-28 18:49 +08:00",
+      "summary": "YC S23 团队新增 opt-in 浏览器操作 Agent 后端 Dassi（同期连发 v0.47.0–v0.47.8）。",
+      "tags": ["YC", "HarnessRouter", "Browser Agent", "Release"]
+    },
+    {
+      "title": "simstudioai/sim v0.9.92 (YC P25)",
+      "url": "https://github.com/simstudioai/sim/releases/tag/v0.9.92",
+      "source": "GitHub · simstudioai/sim",
+      "publishedAt": "2026-12-28 19:28 +08:00",
+      "summary": "限制工具 API 调用队友 OAuth 连接须仅以成员身份执行，并修 sandbox 符号链接回退。",
+      "tags": ["YC", "Sim", "OAuth", "Security", "Release"]
+    },
+    {
+      "title": "VapiAI/mcp-server v0.5.2 (YC W21)",
+      "url": "https://github.com/VapiAI/mcp-server/releases/tag/v0.5.2",
+      "source": "GitHub · VapiAI/mcp-server",
+      "publishedAt": "2026-12-29 06:45 +08:00",
+      "summary": "将 run_simulations MCP 工具显式标注为潜在破坏性与 open-world 操作。",
+      "tags": ["YC", "Vapi", "MCP", "Voice Agent", "Release"]
+    },
+    {
+      "title": "AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds",
+      "url": "https://latent.space/p/ai-media-2026/",
+      "source": "Latent Space (Article)",
+      "publishedAt": "2026-12-28",
+      "summary": "年度综述文章（非播客新集），回顾 AI 音乐、视频模型与交互式世界模型进展。",
+      "tags": ["Latent Space", "Multimodal", "World Models"]
+    },
+    {
+      "title": "DeepSeek研究员再发文：今年来了很多华为卡，“大睡”如同慢性自杀",
+      "url": "https://tech.ifeng.com/c/8zERpGhcLhN",
+      "source": "凤凰网科技",
+      "publishedAt": "2026-12-28 22:08 +08:00",
+      "summary": "报道刘胜与年终总结：今年到位大批华为卡且算子优化至 >95% MFU，预测 2027 年底 AI 跃迁。",
+      "tags": ["DeepSeek", "Huawei Ascend", "China AI", "近两日补充"]
+    },
+    {
+      "title": "DeepSeek研究员：AI明年底将强大到难以想象",
+      "url": "https://www.zaobao.com.sg/news/china/story20261229-10217798",
+      "source": "联合早报",
+      "publishedAt": "2026-12-29 10:50 +08:00",
+      "summary": "交叉核实刘胜与对 2027 年 AI 递归自我改进与算子工程演进的个人观点。",
+      "tags": ["DeepSeek", "China AI"]
+    },
+    {
+      "title": "Tesla FSD 15.2 lets drivers control navigation and speed by voice through Grok",
+      "url": "https://www.arageek.com/en/tesla-fsd-15-2-lets-drivers-control-navigation-and-speed-by-voice-through-grok",
+      "source": "Arageek",
+      "publishedAt": "2026-12-27",
+      "summary": "Tesla 向 AI4 早鸟测试车主推送 FSD 15.2，支持经 Grok 语音控制导航与速度（非 xAI 独立模型发布）。",
+      "tags": ["Tesla", "Grok", "Voice", "近两日补充"]
+    },
+    {
+      "title": "Ling 3.3 Flash - Intelligence, Performance & Price Analysis",
+      "url": "https://artificialanalysis.ai/models/ling-3-3-flash",
+      "source": "Artificial Analysis",
+      "publishedAt": "2026-12-25",
+      "summary": "蚂蚁 560B/25B 激活多模态 MoE（MIT 协议、1M 上下文）AA Intelligence Index v5.1.1 得分 41。",
+      "tags": ["InclusionAI", "Ant Group", "Benchmark", "近三日补充", "较旧背景"]
+    },
+    {
+      "title": "xAI Built Codebench v5 After Grok 4.8 Found v4 Too Easy",
+      "url": "https://www.basenor.com/blogs/news/xai-built-codebench-v5-after-grok-4-8-found-v4-too-easy",
+      "source": "BASENOR",
+      "publishedAt": "2026-12-29",
+      "summary": "二级转述 @elonmusk X 帖称 Grok 4.8 私测致 Codebench v4 饱和；官网与 API 文档均无新增。",
+      "tags": ["xAI", "Grok", "观察池", "未证实传闻"]
+    },
+    {
+      "title": "Grok 4.8 Release Date: Tuesday, December 29, 2026",
+      "url": "https://www.atcyrus.com/stories/grok-4-8-release-date",
+      "source": "Cyrus",
+      "publishedAt": "2026-12-28",
+      "summary": "汇集预告与 Polymarket 赔率，同时确认 xAI 官方尚未宣布发布时间。",
+      "tags": ["xAI", "Grok", "观察池", "未证实传闻"]
+    },
+    {
+      "title": "Four appeals challenge SpaceX Colossus 3 data center in Arizona",
+      "url": "https://emergent.sh/news/four-appeals-challenge-spacex-colossus-3-data-center",
+      "source": "Emergent",
+      "publishedAt": "2026-12-29",
+      "summary": "亚利桑那 Cochise 县 12-24 确认收到四起针对 Colossus 3 审批的上诉（较旧背景）。",
+      "tags": ["SpaceX", "Data Center", "较旧背景", "观察池"]
+    },
+    {
+      "title": "Nvidia's AI chips use 6–9% of world EUV capacity",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "source": "Epoch AI",
+      "publishedAt": "2026-12-22",
+      "summary": "估算 Nvidia AI 芯片 2026 年消耗全球约 6%–9% EUV 光刻产能（12-28 再度热议）。",
+      "tags": ["NVIDIA", "Semiconductors", "较旧背景", "观察池"]
+    },
+    {
+      "title": "21st - a home for your taste（近七天回顾）",
+      "url": "https://www.ycombinator.com/launches/abI-21st-a-home-for-your-taste",
+      "source": "Launch YC · 21st",
+      "publishedAt": "2026-12-24 07:57 +08:00",
+      "summary": "W26 创始人自述上线 Taste 偏好库；12-28 magic-mcp 等多端插件仓同步更新。",
+      "tags": ["Launch YC", "近七天回顾", "较旧背景", "邻近信号"]
+    },
+    {
+      "title": "Affogato AI Music Video Studio（近七天回顾）",
+      "url": "https://www.ycombinator.com/companies/affogato-ai",
+      "source": "Launch YC · Affogato AI",
+      "publishedAt": "",
+      "summary": "精确 JSON createdAt 不可直读（日期未确认），S21 团队自述 60 秒对口型音乐视频工作台。",
+      "tags": ["Launch YC", "近七天回顾", "较旧背景", "邻近信号", "日期未确认"]
+    },
+    {
+      "title": "【观察池】称两人用 AI 扫描超 140 万篇医学论文并标记 4,500+ 异常（未核验）",
+      "url": "https://x.com/dummerspast39/status/2137510755259818082",
+      "source": "X · @dummerspast39",
+      "publishedAt": "",
+      "summary": "按帖子 ID 估算 2026-12-28 19:27:31 +08:00（oEmbed 受阻；仅见单一 Reddit 引述，无一手佐证，严禁作为已证实事实）。",
+      "tags": ["X", "AI4Science", "观察池", "日期未确认"]
+    }
+  ]
+}
