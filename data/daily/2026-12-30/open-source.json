@@ -1,0 +1,543 @@
+{
+  "slug": "open-source",
+  "title": "今日 AI / Agent 开源项目与技术博客精选",
+  "description": "经过时效验证的 AI、Agent、LLM 开源项目、技术博客与研究精选。",
+  "tags": [
+    "AI",
+    "Agent",
+    "Open Source",
+    "LLM"
+  ],
+  "order": 30,
+  "updatedAt": "2026-12-30T11:06:26+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/ab27d02a7363513ac536eccffc05479380416f1046d1a6f3e6618b09dfc67c1e/anomalyco/opencode/releases/tag/v2.7.0",
+    "alt": "anomalyco/opencode v2.7.0 GitHub Release 社交预览图",
+    "sourceUrl": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+    "caption": "图片来源：GitHub Release（anomalyco/opencode v2.7.0，2026-12-29）"
+  },
+  "scan": {
+    "checkedSources": [
+      "Tier 1 必查 Harness: cline/cline (v4.1.30, 无新增), earendil-works/pi (4新提交, v1.12.0), deepseek-ai/deepseek-harness (dsh-v0.4.0-rc.2 / dsh-v0.4.1-alpha.1)",
+      "Tier 2 必查 Harness: anomalyco/opencode (v2.7.0 + #77297/#77282), Aider-AI/aider (无新增), continuedev/continue (main无新增), RooCodeInc/Roo-Code (archived=True)",
+      "38+ 高信号仓: QwenLM/qwen-code, MoonshotAI/kimi-code, vercel/{ai,eve}, bytedance/{deer-flow,UI-TARS-desktop}, opensandbox-group/OpenSandbox, pydantic/pydantic-ai, fastapi/fastapi, hatchet-dev/hatchet, langchain-ai/langgraph, vllm-project/vllm, sgl-project/sglang, unslothai/unsloth, trycua/cua, magnitudedev/magnitude, BerriAI/litellm, langfuse/langfuse, ComposioHQ/composio, perplexityai/SPACE 等",
+      "榜单与学术: github.com/trending (overall/python/typescript), HN best/show, HF Daily Papers 2026-12-29, arXiv 2026-12-29, Simon Willison, Developers Digest, Pluto Security"
+    ],
+    "failedSources": [
+      "huggingface.co/papers/date/2026-12-30：browse 受拒或未上线",
+      "arxiv.org/abs/* 直开受阻（已用 HTML v1 摘要核实）；hn.algolia.com 与 opengraph.githubassets.com HEAD 受 Shell 出口限制"
+    ],
+    "candidateCount": 84,
+    "secondPass": true
+  },
+  "content": "## 今日概览\n\n主窗口：`2026-12-29 11:00` – `2026-12-30 11:00 +08:00`（兼顾近 48h 未重复验证项）。开源 Agent 与 Coding Harness 迎来密集迭代与重大安全警讯：**`OpenCode v2.7.0` 正式发版并随后合入 `#77297` 撤除桌面端 SHA-256 信任门禁与 14 项能力位掩码**；**`DeepSeek Harness` 连发 `dsh-v0.4.0-rc.2` 与 `dsh-v0.4.1-alpha.1`**；**`Pi`（`earendil-works/pi`）合入 4 条新提交**；**字节已归档的 `UI-TARS-desktop` 曝 CVSS 10.0 漏洞 `CVE-2026-81735` 遭在野利用且 npm 从未发修复版**；**`Vercel Eve 1.31.0`、`OpenSandbox 1.3.2-rc.4`、`DeerFlow #9930/#9400`、`Hatchet py/2.3.2`、`Qwen Code v0.34.1-preview.0`、`Kimi Code canary` 与 `Unsloth #28302`** 同步推进。学术侧 `LLaDA3.0-Live`、`C2A-Kernel-Bench`、`TriggerDSL`、`PolicyClosureBench` 等高信号论文扎堆登场；HN 热议 **`Marlin-4B` 经仓库实测日志核验存在精度与样本量混用问题**。\n\n## Coding Agent / Harness 雷达\n\n| 分级 / 工具 | 仓库 | 主窗口状态 | 最新动态与时间（+08:00） | 核心技术变化 | 链接 |\n| --- | --- | --- | --- | --- | --- |\n| **Tier 1** Cline | `cline/cline` | 无新增 | `v4.1.30`（`12-17`） | `pushed=12-24`，近 48h 0 新提交 | https://github.com/cline/cline/releases/tag/v4.1.30 |\n| **Tier 1** Pi | `earendil-works/pi` | **有新增** | `main` 至 `12-30 09:00`（仍 `v1.12.0`） | 4 新提交：`6549fef`/`ed3cf65` 拉长 `pi-roam` 退避至 5 分钟并尊重 409 `Retry-After`；`c5896f3` Copilot 切 `grok-4.7` | https://github.com/earendil-works/pi/commit/6549fef836a13f6e9e8a073761c809616e5dd19a |\n| **Tier 1** DSH | `deepseek-ai/deepseek-harness` | **有新增** | `dsh-v0.4.1-alpha.1`（`12-29 21:06`） / `rc.2`（`19:27`） | `rc.2` 新文件权限 `0600→0644`；`alpha.1` 升级 Auto Review、模式收拢至 Agent、修 Linux AppImage 沙箱与 Python SDK Landlock | https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.1 |\n| **Tier 2** OpenCode | `anomalyco/opencode` | **有新增** | **`v2.7.0`**（`12-29 16:51`）+ `dev` 至 `12-30 10:56` | `webfetch` 并入 Code Mode `fetch()`、默认开 `opencode_api` / `subagent_join` / `compaction_jobs`；`#77297` 简化插件权限；`#77282` MCP 去无效 reload | https://github.com/anomalyco/opencode/releases/tag/v2.7.0 |\n| **Tier 2** Aider | `Aider-AI/aider` | 无新增 | `v0.86.0`（`2025-08`） | 0 新提交 | https://github.com/Aider-AI/aider |\n| **Tier 2** Continue | `continuedev/continue` | 无新增 | `v2.1.0-vscode`（`2026-06`） | `main` 0 新提交 | https://github.com/continuedev/continue |\n| **Tier 2** Roo Code | `RooCodeInc/Roo-Code` | 无新增（已归档） | `v3.54.0`（`2026-05`） | `archived=True` | https://github.com/RooCodeInc/Roo-Code |\n\n## 已核验精选（24–48h）\n\n1. **`OpenCode v2.7.0` + [`#77297`](https://github.com/anomalyco/opencode/pull/77297) / [`#77282`](https://github.com/anomalyco/opencode/pull/77282)**（`12-29 16:51` – `12-30 10:56 +08:00`）：删除独立 `webfetch`（净减 1,714 行）统一并入 Code Mode；`#77297`（`+1074/-2694`）撤除桌面端 SHA-256 插件信任门禁与 14 项能力位掩码，本地热重载（`1.37–1.75 ms`），远程统一受默认关闭的 `Allow remote plugins` 控制；`#77282` 以 `isDeepStrictEqual` 跳过无效 MCP tool reload。\n2. **`DeepSeek Harness dsh-v0.4.1-alpha.1` & [`rc.2`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.2)**（`12-29 19:27` / `21:06 +08:00`）：升级 Auto Review、收拢 5 种会话模式至 Agent Mode、修复 Linux AppImage `workspace-write` 沙箱与 Python SDK Landlock，并同步 Cordis `ctx.use()`/`fiber.signal` 与 `pi-ai 1.12.0`。\n3. **CVE-2026-81735（CVSS 10.0）在野利用：`UI-TARS-desktop` MCP 弃维与包管理滞后**（[`Pluto Security`](https://pluto.security/blog/cvss-10-in-bytedance/) `12-28` / 媒体 `12-29`）：HTTP 模式默认无认证绑定全网卡，虽 GitHub 7 月合入修复但从未发布至 npm，且仓库已于 11-09 归档（`archived=True`），另有 `GHSA-h392-jwjc-v348` 未修。\n4. **`Vercel Eve eve@1.31.0`**（[`eve@1.31.0`](https://github.com/vercel/eve/releases/tag/eve%401.31.0)，`12-30 09:50 +08:00`）：统一迁移 `agent()`/`agent({ models })`/`agentRouter()` 至 `defineResumableTool()`，保留 pre-1.28 活跃会话并上线 `@eve/self-improvement@0.10.0` Top-10 分诊。\n5. **`OpenSandbox release-1.3.2-rc.4`**（[`rc.4`](https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.2-rc.4)，`12-29 19:04 +08:00`）：新增可选 Credential Vault `AES-256-GCM` 信封加密（三路 AAD 隔离、K8s Secret 热轮换），修复 Docker 符号链接逃逸与 `VAULT_IMPORT` 失败回滚（详见 AaaS 专题页）。\n6. **`DeerFlow` 4 连修**：[`#9930`](https://github.com/bytedance/deer-flow/pull/9930)（`12-30 10:55 +08:00`）修复深嵌套 JSON `RecursionError` 在 `fail_closed=False` 下绕过 `TypeSafeGuardrailProvider` 门禁与无锁 `OrderedDict` 竞态 `KeyError`；[`#9400`](https://github.com/bytedance/deer-flow/pull/9400) 将 durable 产物更新切为 `by_handle_v1` 增量下发。\n7. **`Hatchet`（YC W24）[`py/2.3.2`](https://github.com/hatchet-dev/hatchet/releases/tag/py/2.3.2) & [`#5922`](https://github.com/hatchet-dev/hatchet/pull/5922) / [`#5917`](https://github.com/hatchet-dev/hatchet/pull/5917)**（`12-30 01:52` – `08:59 +08:00`）：解决丢失引擎 ack 后裸 `except Exception` 触发后续 durable 操作导致的重放死锁，以及 dispatcher 5 分钟误删等待中任务计数器（详见 YC / AaaS 专题页）。\n8. **`Qwen Code v0.34.1-preview.0` & [`#23159`](https://github.com/QwenLM/qwen-code/pull/23159)**（`12-29 15:47` – `12-30 09:51 +08:00`）：`#23159` 默认关闭接入受控 LOCAL Git provider（Linux `local-process` + 独立 cgroup + 只读 rootfs）；`#23162` 允许带后台 Shell 的 Session 关闭并续跑。\n9. **`Kimi Code 2.12.0-canary`**（[`canary`](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai/kimi-code%402.12.0-canary.20261230020442-cae91a2)，`12-30 10:21 +08:00`）：prompt prediction 转 GA，修 `/reload` 误杀 `&`/`nohup` 服务与重复媒体落盘。\n10. **`Pydantic AI #20574` & `#20860`**（[`#20574`](https://github.com/pydantic/pydantic-ai/pull/20574)，`12-30 03:44` / `09:00 +08:00`）：durable 重校验异常脱敏敏感输入为 `'[not shown]'`；修 `.broadcast()` 前置步骤每分支重复执行。\n11. **`LangGraph checkpointpostgres==3.3.1`**（[`3.3.1`](https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1)，`12-29 13:17 +08:00`）：`prune`/`aprune` 支持清理 `DeltaChannel` 线程。\n12. **推理引擎：`vLLM #78500` & `SGLang #61054`**（[`vLLM#78500`](https://github.com/vllm-project/vllm/pull/78500)，`12-29 21:09` – `12-30 10:49 +08:00`）：DeepStack 8K prefill 省 ~180 MiB 峰值显存；SGLang 移除 6 处投机解码写死的 `max_running_requests=48` 上限。\n13. **YC 开源团队更新**：**Unsloth** [`#28302`](https://github.com/unslothai/unsloth/pull/28302) 修复 MoE LoRA 负向排除正则因含 `\"experts\"` 子串误训全专家（Qwen3-MoE 从 `110,592` 降至 `28,672` 参数）；**Cua** [`#11334`](https://github.com/trycua/cua/pull/11334) 改 `MSG_NOSIGNAL` 防 `SIGPIPE` 杀 Lume VM；**Magnitude** [`@0.3.59`](https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.3.59) 上线 `Muse-Glimmer-1.5-30B-Magnitude` EQ2/EQ3/EQ4；**LiteLLM** [`v1.116.0`](https://github.com/BerriAI/litellm/releases/tag/v1.116.0) 保留流式 refusal chunk；**Langfuse** [`v4.107.0`](https://github.com/langfuse/langfuse/releases/tag/v4.107.0) 换自研 span 中间件；**Composio** [`@0.6.10`](https://github.com/ComposioHQ/composio/releases/tag/%40composio/cli%400.6.10) 强制安装校验和。\n14. **工程实证与博客**：[`Developers Digest: AI Agent Channels, Explained`](https://www.developersdigest.tech/blog/ai-agent-channels-explained)（`12-29`）对比 Door/Mailbox/Shelf 与小模型消息实验；[`GitHub Pulse 2026`](https://www.developersdigest.tech/github-pulse) 审计 388 个 Trending 仓称 **68.6%** 含 Agent 文件（`AGENTS.md 53.1% > SKILL.md 45.1% > CLAUDE.md 34.3%`）、**48.5%** 含 AI `Co-Authored-By`；[`Simon Willison`](https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/)（`12-29`）复盘用 GPT-6.3 Astra / Opus 5.6 + ffmpeg 剪辑 25 期视频。\n\n## GitHub Trending 亮点（页面实时星标与日增）\n\n- `BitterSecurity/Decepticon`（Python）：`30,575★`（`+2,508 today`）— 红队自主渗透 Agent（仅观察趋势）\n- `0x0funky/agent-sprite-forge`（Python）：`13,311★`（`+2,086 today`）— Agent 2D 游戏生成 Skills\n- `thisnick/agent-wechat`（Rust）：`5,266★`（`+1,877 today`）— 开源微信桌面/CLI/Agent 客户端\n- `Panniantong/Agent-Reach`（Python）：`130,435★`（`+1,676 today`）— 多平台搜索 CLI\n- `pingdotgg/t3code`（TS）：`117,270★`（`+1,526 today`）— 远程操控 Claude Code/Codex\n- `Thysrael/Horizon`（Python）：`23,929★`（`+1,197 today`）— 个人 AI 新闻雷达\n- `mattpocock/skills`（Shell）：`361,000★`（`+1,134 today`）— `.agents` 工程 Skills 集\n- `opendatalab/MinerU`（Python）：`89,092★`（`+1,025 today`）— PDF/Office 转 Markdown/JSON\n- `OpenBMB/VoxCPM`（Python）：`46,208★`（`+864 today`）— 无分词器 TTS VoxCPM2\n- `lusor-ai/lusor`（TS）：`3,097★`（`+662 today`）— 云端真机移动 Agent 基础设施\n\n## HN 讨论与核验纠偏（含 Show HN）\n\n- **`Marlin-4B`（[`simeronAI/marlin`](https://github.com/simeronAI/marlin)，HN `449 pts / 115 评论`）**：**关键核验纠偏**——标题称“2.6 GB 击败 Mistral 24B @ 115 tok/s”，查仓库 `eval_results/bench_4b_m4max_consumer.json` 证实速度确为 `114.9 tok/s`（Q4_K_M 2.74 GB），但 `66.0%` 均分实为 **7.9 GB BF16** 成绩；量化版仅公布 3 科各 `n=30` 题日志（GPQA Diamond `43.3%` vs BF16 全集 `54.0%`）。\n- **Show HN: [`Kanti TTS`](https://github.com/kantiai/kanti-tts)**（`215 pts / 77 评论`）：254 KB 纯 C99 CPU 神经 TTS（ESP32-C3 单句 9.96s）。\n- **Show HN: [`gpucc`](https://github.com/kklemon/gpucc)**（`114 pts / 64 评论`）：实验性全 GPU 运行 C 编译器。\n- **Show HN: [`Trapman`](https://github.com/colombo-77/Trapman)**（`72 pts / 6 评论`）：针对 AI 攻击 Agent 的无限蜜罐迷宫。\n- **Show HN: [`AmaFloat`](https://github.com/AmaLS367/AmaFloat)**（`22 pts / 10 评论`）：4GB 笔记本 GPU 无量化跑 Qwen4-35B-A3B（Rust BF16 无损压缩，早期项目）。\n- **旧文回热（>7 天）**：本期 HN `best`/`show` 未见 >7 天 AI/Agent 强相关开源旧文回热。\n\n## 论文与研究（HF Daily Papers & arXiv `2026-12-29`）\n\n- **[`LLaDA3.0-Live`（arXiv:2612.44721）](https://huggingface.co/inclusionAI/LLaDA3.0-Live)**（蚂蚁 InclusionAI，HF 榜首 `63↑`）：7.9B 中英全双工语音对话与异步委派模型（Block Diffusion 自投机 `2.63 tok/forward`，Talker 首帧 ~10 ms）。\n- **[`C2A-Kernel-Bench`（arXiv:2612.44332）](https://huggingface.co/papers/2612.44332)**（HF `15↑`）：115 个真实 CUDA/Triton→昇腾 910B3 迁移持续演化基准（Top 4 通过率 91–97%，但前 4 在首通后靠持续剖析再提速 `2.41×–4.05×`，成本跨度 `65×`）。\n- **[`TriggerDSL`（arXiv:2612.45175）](https://arxiv.org/html/2612.45175v1)**（Microsoft）：声明式长周期事件续跑契约与事务 outbox（9/9 强杀共 96 次 kill 全恢复，`54k–86k events/s`，未开源）。\n- **[`PolicyClosureBench`（arXiv:2612.44307）](https://arxiv.org/html/2612.44307v1)**：128 轮跨系统工作流测量发现义务聚焦组 `4/32`（`12.5%`）各层全报 SUCCESS 但全局策略静默漏报。\n- **[`SEAMS`（arXiv:2612.44407）](https://arxiv.org/html/2612.44407v1)** & **[`TETHER`（arXiv:2612.44278）](https://arxiv.org/html/2612.44278v1)** & **[`HAREES`（arXiv:2612.45020）](https://arxiv.org/html/2612.45020v1)**：分别聚焦自适应作用域 Harness 演化、可逆原文指针防有损摘要失真、以及端侧推理停机优化（提速 `2.8×`）。\n\n## 日期未确认\n- 无新增日期无法确认的核心主条目。\n\n## 观察池\n- `Alishahryar1/free-claude-code`（`82,790★`）/ `tashfeenahmed/freellmapi`（`70,510★`）：免费额度聚合声称未核验且涉 ToS 风险。\n- `BitterSecurity/Decepticon` / `0x4m4/hexstrike-ai` / `Trapman` / `AmaFloat`：红队工具或极早期个人原型，仅作生态观察。\n\n## 来源链接\n- [OpenCode v2.7.0](https://github.com/anomalyco/opencode/releases/tag/v2.7.0)\n- [OpenCode PR #77297](https://github.com/anomalyco/opencode/pull/77297)\n- [OpenCode PR #77282](https://github.com/anomalyco/opencode/pull/77282)\n- [Pi commit 6549fef](https://github.com/earendil-works/pi/commit/6549fef836a13f6e9e8a073761c809616e5dd19a)\n- [Cline v4.1.30](https://github.com/cline/cline/releases/tag/v4.1.30)\n- [DSH dsh-v0.4.1-alpha.1](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.1)\n- [DSH dsh-v0.4.0-rc.2](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.2)\n- [Pluto Security: CVE-2026-81735](https://pluto.security/blog/cvss-10-in-bytedance/)\n- [Vercel Eve eve@1.31.0](https://github.com/vercel/eve/releases/tag/eve%401.31.0)\n- [OpenSandbox release-1.3.2-rc.4](https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.2-rc.4)\n- [DeerFlow PR #9930](https://github.com/bytedance/deer-flow/pull/9930)\n- [DeerFlow PR #9400](https://github.com/bytedance/deer-flow/pull/9400)\n- [Hatchet py/2.3.2](https://github.com/hatchet-dev/hatchet/releases/tag/py/2.3.2)\n- [Hatchet PR #5922](https://github.com/hatchet-dev/hatchet/pull/5922)\n- [Hatchet PR #5917](https://github.com/hatchet-dev/hatchet/pull/5917)\n- [Qwen Code PR #23159](https://github.com/QwenLM/qwen-code/pull/23159)\n- [Kimi Code 2.12.0-canary](https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai/kimi-code%402.12.0-canary.20261230020442-cae91a2)\n- [Pydantic AI PR #20574](https://github.com/pydantic/pydantic-ai/pull/20574)\n- [LangGraph checkpointpostgres==3.3.1](https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1)\n- [vLLM PR #78500](https://github.com/vllm-project/vllm/pull/78500)\n- [Unsloth PR #28302](https://github.com/unslothai/unsloth/pull/28302)\n- [Cua PR #11334](https://github.com/trycua/cua/pull/11334)\n- [Magnitude @0.3.59](https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.3.59)\n- [LiteLLM v1.116.0](https://github.com/BerriAI/litellm/releases/tag/v1.116.0)\n- [Langfuse v4.107.0](https://github.com/langfuse/langfuse/releases/tag/v4.107.0)\n- [Composio @0.6.10](https://github.com/ComposioHQ/composio/releases/tag/%40composio/cli%400.6.10)\n- [Developers Digest: AI Agent Channels, Explained](https://www.developersdigest.tech/blog/ai-agent-channels-explained)\n- [Developers Digest: GitHub Pulse 2026](https://www.developersdigest.tech/github-pulse)\n- [Simon Willison: Advent calendar retrospective](https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/)\n- [simeronAI/marlin](https://github.com/simeronAI/marlin)\n- [kantiai/kanti-tts](https://github.com/kantiai/kanti-tts)\n- [kklemon/gpucc](https://github.com/kklemon/gpucc)\n- [colombo-77/Trapman](https://github.com/colombo-77/Trapman)\n- [AmaLS367/AmaFloat](https://github.com/AmaLS367/AmaFloat)\n- [LLaDA3.0-Live (HF)](https://huggingface.co/inclusionAI/LLaDA3.0-Live)\n- [C2A-Kernel-Bench (HF)](https://huggingface.co/papers/2612.44332)\n- [TriggerDSL (arXiv:2612.45175)](https://arxiv.org/html/2612.45175v1)\n- [PolicyClosureBench (arXiv:2612.44307)](https://arxiv.org/html/2612.44307v1)\n- [SEAMS (arXiv:2612.44407)](https://arxiv.org/html/2612.44407v1)\n- [TETHER (arXiv:2612.44278)](https://arxiv.org/html/2612.44278v1)\n- [HAREES (arXiv:2612.45020)](https://arxiv.org/html/2612.45020v1)\n\n## 采集状态\n\n- **已检查来源**：Tier 1/2 全部 7 款必查 Coding Agent/Harness 仓、38+ 高信号 AI/Agent/MCP/Sandbox/推理仓、6 个 Show HN 仓、`github.com/trending`（overall/python/typescript）、HN（best/show）、HF Daily Papers `2026-12-29`、arXiv `cs.AI`/`cs.CL`/`cs.LG`/`cs.SE`、Developers Digest、Simon Willison 与 Pluto Security。\n- **失败来源及原因**：`huggingface.co/papers/date/2026-12-30` 未上线/受拒；HN 根页与 arXiv abs 页 browse 受阻（改走 `/show` 与 HTML v1 搜索）；`hn.algolia.com` API 与 `opengraph.githubassets.com` 受 Shell 外网限制。\n- **候选与保留**：初筛候选 **84** 条，去重保留 **41** 条来源。\n- **二次补搜**：已执行（`secondPass: true`），完成 `Marlin-4B` 仓库实测 JSON 核验纠偏、`UI-TARS-desktop` 归档状态验证及全部核心 PR 正文核实。",
+  "sources": [
+    {
+      "title": "anomalyco/opencode v2.7.0",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+      "source": "GitHub · anomalyco/opencode",
+      "publishedAt": "2026-12-29 16:51 +08:00",
+      "summary": "删除独立 webfetch 统一并入 Code Mode fetch()，默认开启 opencode_api 权限与 subagent_join/compaction_jobs。",
+      "tags": [
+        "OpenCode",
+        "Coding Agent",
+        "Code Mode",
+        "Release"
+      ]
+    },
+    {
+      "title": "anomalyco/opencode PR #77297: simplify plugin permissions & Allow remote plugins",
+      "url": "https://github.com/anomalyco/opencode/pull/77297",
+      "source": "GitHub · anomalyco/opencode",
+      "publishedAt": "2026-12-30 10:56 +08:00",
+      "summary": "撤除桌面端 SHA-256 信任门禁与 14 项能力位掩码（+1074/-2694），本地自动热重载 1.37–1.75 ms，远程插件统一由默认关闭开关控制。",
+      "tags": [
+        "OpenCode",
+        "Plugins",
+        "Security",
+        "Engineering"
+      ]
+    },
+    {
+      "title": "anomalyco/opencode PR #77282: skip MCP tools.reload() when unchanged",
+      "url": "https://github.com/anomalyco/opencode/pull/77282",
+      "source": "GitHub · anomalyco/opencode",
+      "publishedAt": "2026-12-30",
+      "summary": "对 MCP 工具列表做 isDeepStrictEqual 检查，未变更时跳过冗余 reload。",
+      "tags": [
+        "OpenCode",
+        "MCP",
+        "Performance"
+      ]
+    },
+    {
+      "title": "earendil-works/pi commit 6549fef (pi-roam backoff & Retry-After)",
+      "url": "https://github.com/earendil-works/pi/commit/6549fef836a13f6e9e8a073761c809616e5dd19a",
+      "source": "GitHub · earendil-works/pi",
+      "publishedAt": "2026-12-30 09:00 +08:00",
+      "summary": "宿主被占时将 pi-roam 重连退避上限拉至 5 分钟并尊重 409 Retry-After（封顶 1h+抖动）；另提交 c5896f3 切至 grok-4.7。",
+      "tags": [
+        "Pi",
+        "Coding Agent",
+        "Commit"
+      ]
+    },
+    {
+      "title": "cline/cline v4.1.30（无新增，状态参考）",
+      "url": "https://github.com/cline/cline/releases/tag/v4.1.30",
+      "source": "GitHub · cline/cline",
+      "publishedAt": "2026-12-17 04:55 +08:00",
+      "summary": "Tier 1 必查仓库，近 48h 0 新提交。",
+      "tags": [
+        "Cline",
+        "较旧背景"
+      ]
+    },
+    {
+      "title": "deepseek-ai/deepseek-harness dsh-v0.4.1-alpha.1",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.1",
+      "source": "GitHub · deepseek-ai/deepseek-harness",
+      "publishedAt": "2026-12-29 21:06 +08:00",
+      "summary": "升级 Auto Review、收拢模式至 Agent、修复 Linux AppImage 沙箱与 Python SDK Landlock 并升级 Cordis/pi-ai。",
+      "tags": [
+        "DSH",
+        "Coding Agent",
+        "Sandbox",
+        "Prerelease"
+      ]
+    },
+    {
+      "title": "deepseek-ai/deepseek-harness dsh-v0.4.0-rc.2",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.2",
+      "source": "GitHub · deepseek-ai/deepseek-harness",
+      "publishedAt": "2026-12-29 19:27 +08:00",
+      "summary": "将 write/apply_patch 新建文件默认权限从 0600 放宽为 0644 并修复分叉按钮。",
+      "tags": [
+        "DSH",
+        "Coding Agent",
+        "Prerelease"
+      ]
+    },
+    {
+      "title": "Pluto Security: CVSS 10.0 CVE-2026-81735 in ByteDance UI-TARS MCP",
+      "url": "https://pluto.security/blog/cvss-10-in-bytedance/",
+      "source": "Pluto Security",
+      "publishedAt": "2026-12-28",
+      "summary": "披露 UI-TARS MCP HTTP 无鉴权监听全网卡（86,603 下载），7 月源码修复但未发 npm 且仓库已归档。",
+      "tags": [
+        "Security",
+        "MCP",
+        "CVE",
+        "Supply Chain"
+      ]
+    },
+    {
+      "title": "vercel/eve eve@1.31.0",
+      "url": "https://github.com/vercel/eve/releases/tag/eve%401.31.0",
+      "source": "GitHub · vercel/eve",
+      "publishedAt": "2026-12-30 09:50 +08:00",
+      "summary": "将 agent()/agent({ models })/agentRouter() 统一迁至 defineResumableTool()，并发布 @eve/self-improvement@0.10.0。",
+      "tags": [
+        "Vercel",
+        "eve",
+        "Harness",
+        "Release"
+      ]
+    },
+    {
+      "title": "opensandbox-group/OpenSandbox release-1.3.2-rc.4",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.2-rc.4",
+      "source": "GitHub · opensandbox-group/OpenSandbox",
+      "publishedAt": "2026-12-29 19:04 +08:00",
+      "summary": "新增可选 Credential Vault AES-256-GCM 信封加密与 VAULT_IMPORT 失败回滚，修复 Docker 挂载逃逸。",
+      "tags": [
+        "Sandbox",
+        "Security",
+        "Prerelease"
+      ]
+    },
+    {
+      "title": "bytedance/deer-flow PR #9930: RecursionError guardrail bypass & cache race",
+      "url": "https://github.com/bytedance/deer-flow/pull/9930",
+      "source": "GitHub · bytedance/deer-flow",
+      "publishedAt": "2026-12-30 10:55 +08:00",
+      "summary": "修复深嵌套 JSON 触发 RecursionError 在 fail_closed=False 下绕过 TypeSafe 护栏门禁及无锁 OrderedDict 竞态。",
+      "tags": [
+        "DeerFlow",
+        "Guardrails",
+        "Security",
+        "Engineering"
+      ]
+    },
+    {
+      "title": "bytedance/deer-flow PR #9400: incremental durable artifact handles",
+      "url": "https://github.com/bytedance/deer-flow/pull/9400",
+      "source": "GitHub · bytedance/deer-flow",
+      "publishedAt": "2026-12-30 10:56 +08:00",
+      "summary": "将 durable 产物注册表更新切为 by_handle_v1 增量投影，避免每轮重复下发全量清单。",
+      "tags": [
+        "DeerFlow",
+        "Durable Execution",
+        "Context"
+      ]
+    },
+    {
+      "title": "hatchet-dev/hatchet py/2.3.2",
+      "url": "https://github.com/hatchet-dev/hatchet/releases/tag/py/2.3.2",
+      "source": "GitHub · hatchet-dev/hatchet",
+      "publishedAt": "2026-12-30 08:59 +08:00",
+      "summary": "YC W24 团队修复 durable 操作 ack 丢失被捕获后发起新操作导致的重放死锁。",
+      "tags": [
+        "YC",
+        "Hatchet",
+        "Durable Execution",
+        "Release"
+      ]
+    },
+    {
+      "title": "hatchet-dev/hatchet PR #5922: sdk bug allowing eviction loop",
+      "url": "https://github.com/hatchet-dev/hatchet/pull/5922",
+      "source": "GitHub · hatchet-dev/hatchet",
+      "publishedAt": "2026-12-30 05:54 +08:00",
+      "summary": "引擎缺 ack 时拒绝继续发起后续 durable 请求并显式抛错重试，消除事件日志序错乱死锁。",
+      "tags": [
+        "YC",
+        "Hatchet",
+        "Engineering"
+      ]
+    },
+    {
+      "title": "hatchet-dev/hatchet PR #5917: keep ordered-release state",
+      "url": "https://github.com/hatchet-dev/hatchet/pull/5917",
+      "source": "GitHub · hatchet-dev/hatchet",
+      "publishedAt": "2026-12-30 01:52 +08:00",
+      "summary": "防止 dispatcher 在 5 分钟无投递后误删等待中 durable 任务的顺序释放计数器。",
+      "tags": [
+        "YC",
+        "Hatchet",
+        "Engine"
+      ]
+    },
+    {
+      "title": "QwenLM/qwen-code PR #23159: opt-in supervised LOCAL Git provider",
+      "url": "https://github.com/QwenLM/qwen-code/pull/23159",
+      "source": "GitHub · QwenLM/qwen-code",
+      "publishedAt": "2026-12-30 09:51 +08:00",
+      "summary": "默认关闭接入受控 LOCAL Git provider（强制 Linux cgroup、只读 rootfs 与显式 capability）。",
+      "tags": [
+        "Qwen Code",
+        "Sandbox",
+        "Git"
+      ]
+    },
+    {
+      "title": "MoonshotAI/kimi-code 2.12.0-canary",
+      "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai/kimi-code%402.12.0-canary.20261230020442-cae91a2",
+      "source": "GitHub · MoonshotAI/kimi-code",
+      "publishedAt": "2026-12-30 10:21 +08:00",
+      "summary": "prompt prediction 转 GA，修复 /reload 误杀后台服务与重复媒体落盘。",
+      "tags": [
+        "Kimi Code",
+        "Coding Agent",
+        "Prerelease"
+      ]
+    },
+    {
+      "title": "pydantic/pydantic-ai PR #20574: redact durable ValidationError inputs",
+      "url": "https://github.com/pydantic/pydantic-ai/pull/20574",
+      "source": "GitHub · pydantic/pydantic-ai",
+      "publishedAt": "2026-12-30 03:44 +08:00",
+      "summary": "durable 参数重校验失败时将原始敏感输入脱敏为 '[not shown]'。",
+      "tags": [
+        "Pydantic AI",
+        "Privacy",
+        "Durable Execution"
+      ]
+    },
+    {
+      "title": "langchain-ai/langgraph checkpointpostgres==3.3.1",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1",
+      "source": "GitHub · langchain-ai/langgraph",
+      "publishedAt": "2026-12-29 13:17 +08:00",
+      "summary": "PostgresSaver.prune/aprune 支持清理使用 DeltaChannel 的线程检查点。",
+      "tags": [
+        "LangGraph",
+        "Checkpointing",
+        "Release"
+      ]
+    },
+    {
+      "title": "vllm-project/vllm PR #78500: eliminate DeepStack 8K prefill scratch tensor",
+      "url": "https://github.com/vllm-project/vllm/pull/78500",
+      "source": "GitHub · vllm-project/vllm",
+      "publishedAt": "2026-12-29 21:09 +08:00",
+      "summary": "消除 120 MiB 临时 scratch tensor，降低约 180 MiB 峰值显存占用。",
+      "tags": [
+        "vLLM",
+        "Inference",
+        "Memory"
+      ]
+    },
+    {
+      "title": "unslothai/unsloth PR #28302: fix MoE LoRA negative lookahead regex",
+      "url": "https://github.com/unslothai/unsloth/pull/28302",
+      "source": "GitHub · unslothai/unsloth",
+      "publishedAt": "2026-12-30 09:38 +08:00",
+      "summary": "修正负向排除正则误匹配 experts 子串导致的专家全量训练缺陷（T4 实测 110,592→28,672 参数）。",
+      "tags": [
+        "YC",
+        "Unsloth",
+        "MoE",
+        "LoRA"
+      ]
+    },
+    {
+      "title": "trycua/cua PR #11334: MSG_NOSIGNAL against SIGPIPE in Lume VM",
+      "url": "https://github.com/trycua/cua/pull/11334",
+      "source": "GitHub · trycua/cua",
+      "publishedAt": "2026-12-30 10:54 +08:00",
+      "summary": "用 MSG_NOSIGNAL 防对端断开杀掉 Lume VM 进程并收紧 run lock 判活。",
+      "tags": [
+        "YC",
+        "Cua",
+        "VM",
+        "Reliability"
+      ]
+    },
+    {
+      "title": "magnitudedev/magnitude @magnitudedev/cli@0.3.59",
+      "url": "https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.3.59",
+      "source": "GitHub · magnitudedev/magnitude",
+      "publishedAt": "2026-12-30 02:38 +08:00",
+      "summary": "YC S25 团队发布 Muse-Glimmer-1.5-30B-Magnitude EQ2/EQ3/EQ4 QAT 蒸馏量化版。",
+      "tags": [
+        "YC",
+        "Magnitude",
+        "Quantization",
+        "Release"
+      ]
+    },
+    {
+      "title": "BerriAI/litellm v1.116.0",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.116.0",
+      "source": "GitHub · BerriAI/litellm",
+      "publishedAt": "2026-12-30 07:57 +08:00",
+      "summary": "YC W23 团队修复流式 refusal chunk 被静默丢弃问题，新增虚拟密钥模型别名 UI。",
+      "tags": [
+        "YC",
+        "LiteLLM",
+        "Streaming",
+        "Release"
+      ]
+    },
+    {
+      "title": "langfuse/langfuse v4.107.0",
+      "url": "https://github.com/langfuse/langfuse/releases/tag/v4.107.0",
+      "source": "GitHub · langfuse/langfuse",
+      "publishedAt": "2026-12-30 00:04 +08:00",
+      "summary": "YC 团队用自研 span 中间件替换 tRPC OTel 并修复 trace public RBAC 检查。",
+      "tags": [
+        "YC",
+        "Langfuse",
+        "Observability",
+        "Release"
+      ]
+    },
+    {
+      "title": "ComposioHQ/composio @composio/cli@0.6.10",
+      "url": "https://github.com/ComposioHQ/composio/releases/tag/%40composio/cli%400.6.10",
+      "source": "GitHub · ComposioHQ/composio",
+      "publishedAt": "2026-12-30 02:29 +08:00",
+      "summary": "拒绝安装无校验和版本，补齐托管应用限流文档与 webhook v1→v2 迁移指南。",
+      "tags": [
+        "YC",
+        "Composio",
+        "Security",
+        "Release"
+      ]
+    },
+    {
+      "title": "AI Agent Channels, Explained: How Agents Talk to Each Other",
+      "url": "https://www.developersdigest.tech/blog/ai-agent-channels-explained",
+      "source": "Developers Digest",
+      "publishedAt": "2026-12-29",
+      "summary": "将 Agent 通道拆为 Door/Mailbox/Shelf 三类，结合 Gemma 4 失误实验与 Anthropic 协调数据给出命名、认领、超时与 ID 去重四原则。",
+      "tags": [
+        "Multi-Agent",
+        "MCP",
+        "A2A",
+        "Engineering"
+      ]
+    },
+    {
+      "title": "GitHub Pulse 2026: Agent files & AI co-authorship audit",
+      "url": "https://www.developersdigest.tech/github-pulse",
+      "source": "Developers Digest",
+      "publishedAt": "2026-12-29",
+      "summary": "审计 388 个 Trending 仓：68.6% 含 Agent 文件（AGENTS.md 53.1%），48.5% 含 AI Co-Authored-By。",
+      "tags": [
+        "Empirical",
+        "AGENTS.md",
+        "SKILL.md"
+      ]
+    },
+    {
+      "title": "Datasette advent calendar retrospective (coding agents + video)",
+      "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+      "source": "Simon Willison's Weblog",
+      "publishedAt": "2026-12-29",
+      "summary": "复盘用 GPT-6.3 Astra / Opus 5.6 与 ffmpeg/contact sheet/SRT 完成 25 期视频自动化剪辑与 Skill 沉淀。",
+      "tags": [
+        "Coding Agent",
+        "Skills",
+        "Workflow"
+      ]
+    },
+    {
+      "title": "simeronAI/marlin (Marlin-4B Looped Model)",
+      "url": "https://github.com/simeronAI/marlin",
+      "source": "GitHub · simeronAI/marlin",
+      "publishedAt": "2026-12-29",
+      "summary": "核验仓库实测 JSON：114.9 tok/s 属 Q4_K_M（2.74 GB），但 66.0% 均分实为 7.9 GB BF16，量化版仅公布各 n=30 日志。",
+      "tags": [
+        "HN",
+        "Inference",
+        "Fact Check"
+      ]
+    },
+    {
+      "title": "kantiai/kanti-tts (254KB CPU-Only Neural TTS)",
+      "url": "https://github.com/kantiai/kanti-tts",
+      "source": "GitHub · kantiai/kanti-tts",
+      "publishedAt": "2026-12-29",
+      "summary": "Show HN 215 pts：纯 C99 引擎与权重共 254 KB（ESP32-C3 单句 9.96s）。",
+      "tags": [
+        "Show HN",
+        "TTS",
+        "Embedded"
+      ]
+    },
+    {
+      "title": "kklemon/gpucc (GPU-based C compiler)",
+      "url": "https://github.com/kklemon/gpucc",
+      "source": "GitHub · kklemon/gpucc",
+      "publishedAt": "2026-12-29",
+      "summary": "Show HN 114 pts：实验性全 GPU 运行 C 编译器。",
+      "tags": [
+        "Show HN",
+        "GPU",
+        "Compiler"
+      ]
+    },
+    {
+      "title": "colombo-77/Trapman (Honeypot maze for AI attack agents)",
+      "url": "https://github.com/colombo-77/Trapman",
+      "source": "GitHub · colombo-77/Trapman",
+      "publishedAt": "2026-12-30",
+      "summary": "Show HN 72 pts：针对 ARTEX 等自主攻击 Agent 的无限蜜罐迷宫（早期原型）。",
+      "tags": [
+        "Show HN",
+        "Security",
+        "观察池"
+      ]
+    },
+    {
+      "title": "AmaLS367/AmaFloat (Qwen4-35B-A3B on 4GB GPU)",
+      "url": "https://github.com/AmaLS367/AmaFloat",
+      "source": "GitHub · AmaLS367/AmaFloat",
+      "publishedAt": "2026-12-29",
+      "summary": "Show HN 22 pts：Rust BF16 无损压缩与 MoE 按需加载推理（极早期原型）。",
+      "tags": [
+        "Show HN",
+        "Inference",
+        "观察池"
+      ]
+    },
+    {
+      "title": "inclusionAI/LLaDA3.0-Live (arXiv:2612.44721)",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+      "source": "Hugging Face · inclusionAI",
+      "publishedAt": "2026-12-29",
+      "summary": "HF 榜首（63↑）：7.9B 中英全双工语音对话与异步委派模型，Talker 首帧 ~10 ms。",
+      "tags": [
+        "Paper",
+        "Voice",
+        "Ant Group",
+        "Open Source"
+      ]
+    },
+    {
+      "title": "C2A-Kernel-Bench: CUDA-to-Ascend Migration (arXiv:2612.44332)",
+      "url": "https://huggingface.co/papers/2612.44332",
+      "source": "Hugging Face Papers",
+      "publishedAt": "2026-12-29",
+      "summary": "115 个 CUDA/Triton→昇腾 910B3 任务评测 10 模型，Top 4 首通后持续演化再提速 2.41×–4.05×。",
+      "tags": [
+        "Paper",
+        "Benchmark",
+        "Ascend",
+        "Coding Agent"
+      ]
+    },
+    {
+      "title": "Real Work Takes Time: TriggerDSL (arXiv:2612.45175)",
+      "url": "https://arxiv.org/html/2612.45175v1",
+      "source": "arXiv · Microsoft",
+      "publishedAt": "2026-12-29",
+      "summary": "声明式长周期事件续跑契约与事务 outbox，96 次强杀全恢复、54k–86k events/s 回放。",
+      "tags": [
+        "Paper",
+        "Durable Execution",
+        "Agent"
+      ]
+    },
+    {
+      "title": "When Every Layer Says Success: PolicyClosureBench (arXiv:2612.44307)",
+      "url": "https://arxiv.org/html/2612.44307v1",
+      "source": "arXiv",
+      "publishedAt": "2026-12-29",
+      "summary": "量化各层均报 SUCCESS 但全局策略静默遗漏（义务聚焦组 12.5%）。",
+      "tags": [
+        "Paper",
+        "Evaluation",
+        "Policy"
+      ]
+    },
+    {
+      "title": "SEAMS: Harness Self-Evolution (arXiv:2612.44407)",
+      "url": "https://arxiv.org/html/2612.44407v1",
+      "source": "arXiv",
+      "publishedAt": "2026-12-29",
+      "summary": "原子组件级自适应修改作用域演化，留出 Terminal-Bench 2.1 高 3.33–6.67 pp。",
+      "tags": [
+        "Paper",
+        "Harness",
+        "Self-Evolution"
+      ]
+    },
+    {
+      "title": "Don't Summarize, Tether (arXiv:2612.44278)",
+      "url": "https://arxiv.org/html/2612.44278v1",
+      "source": "arXiv",
+      "publishedAt": "2026-12-29",
+      "summary": "以可逆原文指针与作用域重置替代有损摘要，防陈旧指针泄漏。",
+      "tags": [
+        "Paper",
+        "Memory",
+        "Context"
+      ]
+    },
+    {
+      "title": "HAREES: Harness Optimization for On-Device Reasoning (arXiv:2612.45020)",
+      "url": "https://arxiv.org/html/2612.45020v1",
+      "source": "arXiv",
+      "publishedAt": "2026-12-29",
+      "summary": "用生成后隐藏状态探针决定停机，端侧推理达满思考精度提速 2.8×。",
+      "tags": [
+        "Paper",
+        "On-Device",
+        "Reasoning"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,426 @@
+{
+  "slug": "aaas",
+  "title": "AaaS（Agent-as-a-Service）行业动态日报",
+  "description": "托管 Agent、远程异步执行平台及其商业化与生态动态。",
+  "tags": [
+    "AaaS",
+    "Agent",
+    "Cloud Agent",
+    "Managed Agent"
+  ],
+  "order": 50,
+  "updatedAt": "2026-12-30T11:06:26+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/16558bba3fb9926c97c4db39b00d589a09dc4ee55ccb41940607e47a4eb96b25/opensandbox-group/OpenSandbox/releases/tag/release-1.3.2-rc.4",
+    "alt": "opensandbox-group/OpenSandbox release-1.3.2-rc.4 GitHub Release 社交预览图",
+    "sourceUrl": "https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.2-rc.4",
+    "caption": "图片来源：GitHub Release（opensandbox-group/OpenSandbox release-1.3.2-rc.4，2026-12-29）"
+  },
+  "scan": {
+    "checkedSources": [
+      "Cognition Devin（必查）: docs.devin.ai/release-notes, desktop/changelog-next, cli/changelog/stable, devin.ai/blog, github.com/orgs/CognitionAI (均无新增)",
+      "xAI / Grok（必查）: grok.com/product/build/changelog (确认 2.0.31), bot/api changelog (无新增), status.x.ai, xai-org, forum.cursor.com (#181542 确认两项计费缺陷)",
+      "海外 AaaS/沙箱: AWS ML Blog (2篇12-29详文), OpenSandbox (rc.4+4PR), E2B runtime, Modal, Vercel eve, Hatchet, LangGraph, HarnessRouter, Cua, Perplexity SPACE, OpenAI Agents SDK(交叉), LobeHub, Dify",
+      "中国 AaaS(重点字节): bytedance/deer-flow, volcengine/OpenViking, 火山引擎安全运营智能体, 腾讯 WorkBuddy/无境, Qwen Code, 360, 蚂蚁灵光, MiniMax, 科大灵境造物",
+      "7 款开源 Harness 托管边界核查: Cline/Pi/DSH/OpenCode/Aider/Continue/Roo Code 均无新增厂商托管 SaaS 控制面"
+    ],
+    "failedSources": [
+      "m.sohu.com browse 受阻（改东方财富全文核验）",
+      "OpenSandbox GHSA-c6x9-72gm-2jx9 与 CognitionAI/devin(-docs) 返回 404",
+      "Shell 仅通 github.com，未能探测 opengraph.githubassets.com HEAD"
+    ],
+    "candidateCount": 108,
+    "secondPass": true
+  },
+  "content": "## 今日概览\n\n主窗口：`2026-12-29 11:00` – `2026-12-30 11:00 +08:00`（UTC `2026-12-29T03:00:00Z` – `2026-12-30T03:00:00Z`）。过去 24 小时 AaaS（托管/远程执行 Agent 平台）焦点集中于**无人值守机器身份治理（AWS AgentCore M2M OAuth 2.0）、沙箱静态凭证加密与边界加固（OpenSandbox `1.3.2-rc.4` + `#4325/#4358/#4359`、E2B 磁盘持久性、Modal 令牌轮换），以及国内企业级 AaaS 的规模化商用与安全防御潮（腾讯 WorkBuddy 金融单应用破 6,200 万调用、火山引擎安全运营智能体与 `OpenViking #10132`、360 全自动防御体系与蚂蚁“灵光”接入支付宝）**。\n\n> **必查厂商声明**：**Cognition Devin** 官方发布页、桌面/CLI changelog、博客与 `CognitionAI` GitHub 在本窗口**无新增**（最新仍停于 `12-23`/`12-25`）。**xAI / Grok** 确认发布 **`Grok Build 2.0.31`**（容量错误自动退避重试），同时论坛员工确认两项云端 Bot 计费显示缺陷。\n\n## 核心头条\n\n1. **AWS AgentCore 发布两篇无人值守身份与资产复用详文**（`2026-12-29`）：[`No human, no browser, no problem`](https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/) 以 OAuth 2.0 `client_credentials` + `aws:CalledVia` 让容器内 Claude Code **零 Bedrock IAM 权限**且防 bash 直读密钥；[`Reuse Layer`](https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/) 披露 API 层授权 + MCP 暴露 100+ 复用资产经验。\n2. **腾讯 WorkBuddy 金融商用放量**（`2026-12-29`）：[`证券日报`](http://m.zqrb.cn/jrjg/zh/2026-12-29/A1798533407588.html) 报道易方达、中信建投、广发证券等近百家机构上线品牌化“Buddy 应用”（封装专家/Skills/MCP），通达信单应用 3 个月破 **6,200 万调用、30 万新增用户**。\n3. **`OpenSandbox 1.3.2-rc.4` 与 4 项安全/竞态修复**（`2026-12-29`）：落地可选 Credential Vault `AES-256-GCM` 三路 AAD 信封加密与 `VAULT_IMPORT` 失败回滚，修复 Docker 挂载逃逸（`GHSA-c6x9-72gm-2jx9` 待公开顾问页）及 DNS 端口越界等 4 个 PR。\n\n## 远程 / 云端 Agent 执行与沙箱运行时\n\n| 平台 | 标题 / 变更 | 时间（+08:00） | AaaS 含义与要点 | 链接 |\n| --- | --- | --- | --- | --- |\n| OpenSandbox | `release-1.3.2-rc.4` + `#4325` / `#4359` / `#4358` | `2026-12-29 19:04`–`22:54` | Credential Vault 静态信封加密；[`#4325`](https://github.com/opensandbox-group/OpenSandbox/pull/4325) 收紧 `dns+nft` 非 853 端口越界；[`#4358`](https://github.com/opensandbox-group/OpenSandbox/pull/4358) 修 `Paused` 早报引发 checkpoint 竞态；[`#4359`](https://github.com/opensandbox-group/OpenSandbox/pull/4359) 防 FIFO 阻塞。 | https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.2-rc.4 |\n| E2B | `runtime` 3 项磁盘持久性与在线扩容提交 | `2026-12-30 09:22` | `70b7188` 允许保留未写全磁盘的沙箱防失状态；`c9cd754` 支持挂载态在线扩容；`181b629` 显式报错 sealed cache 折叠失败。 | https://github.com/e2b-dev/runtime/commit/70b7188b61e5d25df7e27eeeee8b17af9a90200b |\n| Modal | 内部 API 暴露服务用户令牌轮换 | `2026-12-30 03:54` | 支持无人值守托管任务的服务身份轮换与退役标记。 | https://github.com/modal-labs/modal-client/commit/3aeb0a20c5f4b58b43df8400ca1edccf6dd675df |\n| Vercel | `eve@1.31.0` & `@eve/self-improvement@0.10.0` | `2026-12-30 09:50` | 统一可恢复子会话委托工具并保持 pre-1.28 滚动升级兼容（详见开源专题页）。 | https://github.com/vercel/eve/releases/tag/eve%401.31.0 |\n| Hatchet (YC W24) | `py/2.3.2` & `rb/0.15.2` | `2026-12-30 07:39` / `08:59` | 消除引擎 ack 丢失被捕获后的重放死锁，改显式抛错重试（详见开源/YC 专题页）。 | https://github.com/hatchet-dev/hatchet/releases/tag/py/2.3.2 |\n| LangGraph | `checkpointpostgres==3.3.1` | `2026-12-29 13:17` | 支持裁剪 `DeltaChannel` 线程，控制长程托管会话 Postgres 膨胀（详见开源专题页）。 | https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1 |\n| HarnessRouter (YC S23) | `v0.47.9`–`v0.47.13` | `2026-12-30 01:03`–`09:46` | 修复多组织限额队头阻塞、Responses API 失败归类、断流内存回收与环境连续构建竞态。 | https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.47.13 |\n| Cua (YC) | `cua-spaces-v0.46.44`（24h 38 版） | `2026-12-30 10:59` | 强化秘密隔离、丢弃迟到响应并干净升级/卸载（详见 YC 专题页）。 | https://github.com/trycua/cua/releases/tag/cua-spaces-v0.46.44 |\n| Perplexity SPACE | `PR #3937` & `#3907` | `12-29 13:11` / `12-30 05:55` | 将留存文件系统删除 6h 冷却改为可配置；SSH relay 关闭前补发 WS close frame。 | https://github.com/perplexityai/SPACE/pull/3937 |\n\n## 海外厂商\n\n- **xAI / Grok（必查项新增）**：[`Grok Build 2.0.31`](https://grok.com/product/build/changelog)（`12-29`）遇临时容量错误自动等待重试；社区论坛 [`#181542`](https://forum.cursor.com/t/three-usage-tracking-bugs-in-the-grok-iphone-app-2/181542) 员工确认周配额误算 Bugbot 及 iPhone 漏显 on-demand 费用缺陷（另有 `#181553` 多空间绑定异常）。\n- **OpenAI Agents SDK（交叉引用 OpenAI 专题页）**：[`python#6909`](https://github.com/openai/openai-agents-python/pull/6909) E2B 沙箱显式回收、`#7110` 审批暂停写入恢复、`#7111` 并发 Codex 会话去重与 `js#3227` 共享沙箱内存死锁修复（详见 OpenAI 专题页）。\n- **LobeHub**：[`#26241`](https://github.com/lobehub/lobehub/pull/26241) 为直连运行加服务端 Redis FIFO 并发排队、`#26248` 托管云设备断连自愈看门狗、`#26270` Go 引擎计费校准。\n- **Dify**：[`#49870`](https://github.com/langgenius/dify/pull/49870) 新增模型凭证 allowlist 审计日志并收紧脱敏，`#49871` 打通 Agent 反向调用父子关联。\n\n## 中国厂商（重点：字节跳动）\n\n- **字节跳动 / `deer-flow`（重点）**：[`#10013`](https://github.com/bytedance/deer-flow/pull/10013) 将审批人修改后的参数差异回传模型与评估器防幻觉；`#9872` 托管 Worker 跟进引入稳定重试 ID；`#9400` 增量推送 artifact handle（详见开源专题页）。\n- **字节跳动 / 火山引擎 `OpenViking`（重点）**：[`#10132`（破坏性安全修复）](https://github.com/volcengine/OpenViking/pull/10132) 修复未配管理密钥时任意认证用户均可篡改账户共享 upstream 与 profile 的 fail-open 漏洞。\n- **字节跳动 / 火山引擎安全运营智能体（重点）**：[`北京商报 / 东方财富`](https://emwap.eastmoney.com/a/202612293967227277.html)（`12-29`）报道免费开放三项 AI 安全服务（漏洞发现验证、暴露面梳理、攻击排查止损）。\n- **腾讯 WorkBuddy**：近百家金融机构上线“Buddy 应用”（见核心头条）。\n- **阿里云 / `qwen-code`**：[`v0.34.1-preview.0`](https://github.com/QwenLM/qwen-code/releases/tag/v0.34.1-preview.0) 集成授权 Git 发现与闲置 Worker 回收；`#23118` 提交跨 Workspace 委托**设计文档**（尚未实现）。\n- **360 集团**：[`量子位`](https://www.qbitai.com/2026/12/520070.html)（`12-29 17:43 +08:00`）报道推出“图龙锋/破阵子/仪天阵”协同全自动防御智能体体系。\n- **蚂蚁集团**：[`中国证券报`](https://jnzstatic.cs.com.cn/zzb/htmlInfo/141963.html)（`12-29`）确认“灵光”接入支付宝首页左滑入口，“阿宝”逐步升级。\n\n## AaaS vs MaaS / PaaS 边界说明\n\n- **排除出 AaaS 主榜**：`Grok 4.8` 传闻 / `Gemini` 月报属 **MaaS**；摩尔线程 S6000/T1000 属 **PaaS/IaaS**；`DSH 0.4.1-alpha.1`、`OpenCode v2.7.0` 与 `Pi`（自有 `Radius` relay）无厂商托管多租户控制面证据，归开源专题页。\n- **交叉引用**：`OpenAI Agents SDK` 与 `Vercel Eve` / `OpenSandbox` 在本页仅聚焦其托管生命周期、隔离与并发控制语义（详见对应专题页）。\n\n## 24–72h 新发现（未在昨日收录）\n\n- **腾讯云「无境」AI 免费安全体检计划**（`2026-12-28`，[`品玩`](https://www.pingwest.com/w/321258)）：至 `2027-01-31` 限量 300 额度，厂商自报 1 小时完成深度渗透。\n- **MiniMax 企业网络安全方案**（`12-28` 发布，`12-29` [`中国证券报`](https://www.cs.com.cn/ssgs/01/2026/12/29/detail_2026122910062785.html) 报道）。\n- **火山引擎 × IBM 咨询备忘录**（`12-29 10:30`，[`电商派`](https://www.pai.com.cn/p/01mazsryee20ydkf40pvpz7p12) 转载，待官微核实）。\n- **中国科大“灵境造物”科研智能体平台**（`12-29 07:54`，[`科技日报`](https://www.stdaily.com/web/gdxw/2026-12/29/content_637532.html)）。\n- *(旧闻纠偏：部分文章提及 Anthropic 退役 `Dispatch`，经官网核实系 `2026-12-11` 旧动态。)*\n\n## 日期未确认\n- AWS ML Blog 两篇 `29 DEC 2026` 博文与 `Grok Build 2.0.31` 均无精确时分与时区；`forum.cursor.com#181542` 无时区标注；火山引擎安全运营智能体免费服务暂缺独立公告精确时分。\n\n## 未证实传闻\n- **`Grok 4.8` 预计 12-29 发布**（来源数：2 二手猜测，且属 MaaS 层，官方零发布）。\n- **`OpenSandbox GHSA-c6x9-72gm-2jx9`**（来源数：1 官方 release 正文引用，但 GHSA API 返回 404 待公开）。\n\n## 邻近信号观察池\n- Anthropic 终止个人桌面 `Umber Finch` 测试（排除 Team/Enterprise/API，详见 Claude 专题页）；`CVE-2026-162071` 讯飞开源 `astron-rpa` 漏洞；`deepseek-harness#16954` Windows 本地环境变量事故（非托管 AaaS）。\n\n## 趋势研判\n托管 Agent 正经历三大收敛：**1）机器身份与零 IAM 权限网关化（AWS M2M + OpenViking fail-closed）；2）沙箱安全从进程隔离下沉至静态信封加密、DNS 端口与存储持久性；3）国内云与安全大厂以“安全运营智能体”和垂直行业应用市场（WorkBuddy）推进商业化落地。**\n\n## 来源链接\n- [AWS ML Blog: Governed model access with AgentCore](https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/)\n- [AWS ML Blog: Reuse Layer](https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/)\n- [证券日报：WorkBuddy 近百家金融机构接入](http://m.zqrb.cn/jrjg/zh/2026-12-29/A1798533407588.html)\n- [OpenSandbox release-1.3.2-rc.4](https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.2-rc.4)\n- [OpenSandbox PR #4325](https://github.com/opensandbox-group/OpenSandbox/pull/4325)\n- [OpenSandbox PR #4358](https://github.com/opensandbox-group/OpenSandbox/pull/4358)\n- [OpenSandbox PR #4359](https://github.com/opensandbox-group/OpenSandbox/pull/4359)\n- [e2b-dev/runtime commit 70b7188](https://github.com/e2b-dev/runtime/commit/70b7188b61e5d25df7e27eeeee8b17af9a90200b)\n- [modal-labs/modal-client commit 3aeb0a20](https://github.com/modal-labs/modal-client/commit/3aeb0a20c5f4b58b43df8400ca1edccf6dd675df)\n- [vercel/eve eve@1.31.0](https://github.com/vercel/eve/releases/tag/eve%401.31.0)\n- [hatchet-dev/hatchet py/2.3.2](https://github.com/hatchet-dev/hatchet/releases/tag/py/2.3.2)\n- [langchain-ai/langgraph checkpointpostgres==3.3.1](https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1)\n- [HarnessRouter v0.47.13](https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.47.13)\n- [trycua/cua cua-spaces-v0.46.44](https://github.com/trycua/cua/releases/tag/cua-spaces-v0.46.44)\n- [perplexityai/SPACE PR #3937](https://github.com/perplexityai/SPACE/pull/3937)\n- [Grok Build Changelog](https://grok.com/product/build/changelog)\n- [Grok Forum #181542](https://forum.cursor.com/t/three-usage-tracking-bugs-in-the-grok-iphone-app-2/181542)\n- [openai/openai-agents-python PR #6909](https://github.com/openai/openai-agents-python/pull/6909)\n- [lobehub/lobehub PR #26241](https://github.com/lobehub/lobehub/pull/26241)\n- [langgenius/dify PR #49870](https://github.com/langgenius/dify/pull/49870)\n- [bytedance/deer-flow PR #10013](https://github.com/bytedance/deer-flow/pull/10013)\n- [volcengine/OpenViking PR #10132](https://github.com/volcengine/OpenViking/pull/10132)\n- [东方财富/北京商报：火山引擎免费安全服务](https://emwap.eastmoney.com/a/202612293967227277.html)\n- [QwenLM/qwen-code v0.34.1-preview.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.34.1-preview.0)\n- [量子位：360 AI 全自动防御体系](https://www.qbitai.com/2026/12/520070.html)\n- [中国证券报：蚂蚁“灵光”接入支付宝](https://jnzstatic.cs.com.cn/zzb/htmlInfo/141963.html)\n- [品玩：腾讯云无境免费体检](https://www.pingwest.com/w/321258)\n- [中国证券报：MiniMax 企业安全方案](https://www.cs.com.cn/ssgs/01/2026/12/29/detail_2026122910062785.html)\n- [电商派：火山引擎 × IBM 合作](https://www.pai.com.cn/p/01mazsryee20ydkf40pvpz7p12)\n- [科技日报：中科大“灵境造物”](https://www.stdaily.com/web/gdxw/2026-12/29/content_637532.html)\n\n## 采集状态\n\n- **已检查来源**：**Cognition Devin（必查）** 官方 release notes / desktop & CLI changelog / blog / `CognitionAI` GitHub（均无新增）；**xAI / Grok（必查）** Build/Bot/API changelog、status、`xai-org` 与论坛（确认 `Grok Build 2.0.31` 及两项计费缺陷）；海外 AWS/Anthropic/OpenAI/Google/Microsoft/OpenSandbox/E2B/Modal/Vercel/Hatchet/HarnessRouter/Cua/SPACE/LobeHub；中国 ByteDance/火山/腾讯/阿里/Dify/360/蚂蚁/MiniMax；7 款开源 Harness 云托管边界核查。\n- **失败来源及原因**：`m.sohu.com` browse 受阻（改东方财富）；`GHSA-c6x9-72gm-2jx9` 与私有 `CognitionAI/devin*` 返回 404；Shell 外网仅限 `github.com`。\n- **候选与保留**：初筛候选 **108** 条，去重保留 **30** 条来源。\n- **二次补搜**：已执行（`secondPass: true`），完成 Devin/Grok 核验、AWS 两篇详文与国内媒体交叉核实。\n\n今日扫描完成，共 30 条动态，重点：AWS AgentCore 无人值守 M2M 架构、腾讯 WorkBuddy 金融 6,200 万调用、`OpenSandbox 1.3.2-rc.4` 信封加密与 `OpenViking #10132` 权限修复。",
+  "sources": [
+    {
+      "title": "No human, no browser, no problem: governed model access with AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+      "source": "AWS Machine Learning Blog",
+      "publishedAt": "2026-12-29",
+      "summary": "OAuth 2.0 client_credentials + aws:CalledVia 让无人值守 Claude Code 零 Bedrock IAM 权限且防直读密钥。",
+      "tags": [
+        "AaaS",
+        "AWS",
+        "AgentCore",
+        "Identity",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "Reuse Layer: What compounds when AI engineers leave the room",
+      "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+      "source": "AWS Machine Learning Blog",
+      "publishedAt": "2026-12-29",
+      "summary": "基于 AgentCore + Strands Agents + MCP 共享 100+ 经审查资产，授权在 API 层执行。",
+      "tags": [
+        "AaaS",
+        "AWS",
+        "MCP",
+        "Governance",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "近百家金融机构接入 WorkBuddy，单应用调用超 6,200 万次",
+      "url": "http://m.zqrb.cn/jrjg/zh/2026-12-29/A1798533407588.html",
+      "source": "证券日报",
+      "publishedAt": "2026-12-29",
+      "summary": "易方达、中信建投等近百家机构上线 Buddy 应用，通达信 3 个月破 6,200 万调用、30 万新用户。",
+      "tags": [
+        "AaaS",
+        "Tencent",
+        "WorkBuddy",
+        "Finance",
+        "China"
+      ]
+    },
+    {
+      "title": "OpenSandbox release-1.3.2-rc.4",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.2-rc.4",
+      "source": "GitHub · opensandbox-group/OpenSandbox",
+      "publishedAt": "2026-12-29 19:04 +08:00",
+      "summary": "落地可选 Credential Vault AES-256-GCM 三路 AAD 信封加密、VAULT_IMPORT 回滚与 Docker Subpath 挂载修复。",
+      "tags": [
+        "AaaS",
+        "OpenSandbox",
+        "Sandbox",
+        "Security",
+        "Release"
+      ]
+    },
+    {
+      "title": "OpenSandbox PR #4325: restrict dns+nft resolver ports",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/pull/4325",
+      "source": "GitHub · opensandbox-group/OpenSandbox",
+      "publishedAt": "2026-12-29 21:59 +08:00",
+      "summary": "修复 dns+nft 模式下沙箱可访问 DNS 解析器非 853 端口的越界缺陷。",
+      "tags": [
+        "AaaS",
+        "OpenSandbox",
+        "Security"
+      ]
+    },
+    {
+      "title": "OpenSandbox PR #4358: wait vault checkpoint before Paused",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/pull/4358",
+      "source": "GitHub · opensandbox-group/OpenSandbox",
+      "publishedAt": "2026-12-29 22:35 +08:00",
+      "summary": "消除沙箱提前报 Paused 而 vault.json 尚未上传完成的检查点竞态。",
+      "tags": [
+        "AaaS",
+        "OpenSandbox",
+        "Reliability"
+      ]
+    },
+    {
+      "title": "OpenSandbox PR #4359: prevent FIFO DoS in execd",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/pull/4359",
+      "source": "GitHub · opensandbox-group/OpenSandbox",
+      "publishedAt": "2026-12-29 21:46 +08:00",
+      "summary": "防止后台运行控制文件被 FIFO 恶意阻塞。",
+      "tags": [
+        "AaaS",
+        "OpenSandbox",
+        "Security"
+      ]
+    },
+    {
+      "title": "e2b-dev/runtime commit 70b7188 (retain unsynced disk sandbox)",
+      "url": "https://github.com/e2b-dev/runtime/commit/70b7188b61e5d25df7e27eeeee8b17af9a90200b",
+      "source": "GitHub · e2b-dev/runtime",
+      "publishedAt": "2026-12-30 09:22 +08:00",
+      "summary": "连同 c9cd754/181b629 增强节点异常磁盘保留、挂载态在线扩容与缓存错误显性化。",
+      "tags": [
+        "AaaS",
+        "E2B",
+        "Sandbox",
+        "Storage"
+      ]
+    },
+    {
+      "title": "modal-client commit 3aeb0a20 (service user token rotation API)",
+      "url": "https://github.com/modal-labs/modal-client/commit/3aeb0a20c5f4b58b43df8400ca1edccf6dd675df",
+      "source": "GitHub · modal-labs/modal-client",
+      "publishedAt": "2026-12-30 03:54 +08:00",
+      "summary": "内部 API 暴露服务用户令牌轮换与退役标记。",
+      "tags": [
+        "AaaS",
+        "Modal",
+        "Security"
+      ]
+    },
+    {
+      "title": "vercel/eve eve@1.31.0",
+      "url": "https://github.com/vercel/eve/releases/tag/eve%401.31.0",
+      "source": "GitHub · vercel/eve",
+      "publishedAt": "2026-12-30 09:50 +08:00",
+      "summary": "统一可恢复子会话委托并兼容 pre-1.28 活跃会话（详见开源专题页）。",
+      "tags": [
+        "AaaS",
+        "Vercel",
+        "Workflow",
+        "Release"
+      ]
+    },
+    {
+      "title": "hatchet-dev/hatchet py/2.3.2",
+      "url": "https://github.com/hatchet-dev/hatchet/releases/tag/py/2.3.2",
+      "source": "GitHub · hatchet-dev/hatchet",
+      "publishedAt": "2026-12-30 08:59 +08:00",
+      "summary": "修复引擎 ack 丢失被捕获后导致的重放死锁（详见开源/YC 专题页）。",
+      "tags": [
+        "AaaS",
+        "YC",
+        "Hatchet",
+        "Release"
+      ]
+    },
+    {
+      "title": "langchain-ai/langgraph checkpointpostgres==3.3.1",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1",
+      "source": "GitHub · langchain-ai/langgraph",
+      "publishedAt": "2026-12-29 13:17 +08:00",
+      "summary": "支持 DeltaChannel 线程裁剪控制存储膨胀（详见开源专题页）。",
+      "tags": [
+        "AaaS",
+        "LangGraph",
+        "Checkpoint",
+        "Release"
+      ]
+    },
+    {
+      "title": "HarnessRouter/harnessrouter v0.47.13 (YC S23)",
+      "url": "https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.47.13",
+      "source": "Launch YC · HarnessRouter",
+      "publishedAt": "2026-12-30 09:46 +08:00",
+      "summary": "24h 连发 5 版加固多租户限额隔离、流式断线回收与环境连续构建竞态。",
+      "tags": [
+        "AaaS",
+        "YC",
+        "HarnessRouter",
+        "Release"
+      ]
+    },
+    {
+      "title": "trycua/cua cua-spaces-v0.46.44",
+      "url": "https://github.com/trycua/cua/releases/tag/cua-spaces-v0.46.44",
+      "source": "GitHub · trycua/cua",
+      "publishedAt": "2026-12-30 10:59 +08:00",
+      "summary": "加固秘密隔离并丢弃迟到响应（24h 共发 38 版）。",
+      "tags": [
+        "AaaS",
+        "YC",
+        "Cua",
+        "Sandbox",
+        "Release"
+      ]
+    },
+    {
+      "title": "perplexityai/SPACE PR #3937: configurable retained fs cooldown",
+      "url": "https://github.com/perplexityai/SPACE/pull/3937",
+      "source": "GitHub · perplexityai/SPACE",
+      "publishedAt": "2026-12-29 13:11 +08:00",
+      "summary": "留存文件系统删除冷却等待时间改为可配置（另 #3907 修 WS close 握手）。",
+      "tags": [
+        "AaaS",
+        "Perplexity",
+        "SPACE"
+      ]
+    },
+    {
+      "title": "Grok Build 2.0.31 Changelog",
+      "url": "https://grok.com/product/build/changelog",
+      "source": "xAI / Grok Build Changelog",
+      "publishedAt": "2026-12-29",
+      "summary": "必查项确认容量错误自动等待重试（精确时分未标）。",
+      "tags": [
+        "AaaS",
+        "xAI",
+        "Grok",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "Grok Forum #181542: staff confirms two usage tracking bugs",
+      "url": "https://forum.cursor.com/t/three-usage-tracking-bugs-in-the-grok-iphone-app-2/181542",
+      "source": "Grok Community Forum",
+      "publishedAt": "2026-12-29",
+      "summary": "员工确认周用量误算 Bugbot 与 iPhone 漏显 on-demand 费用缺陷（未标时区）。",
+      "tags": [
+        "AaaS",
+        "xAI",
+        "Billing",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "openai/openai-agents-python PR #6909 (E2B cleanup cross-ref)",
+      "url": "https://github.com/openai/openai-agents-python/pull/6909",
+      "source": "GitHub · openai/openai-agents-python",
+      "publishedAt": "2026-12-30 09:27 +08:00",
+      "summary": "确保异常场景 E2B 沙箱显式回收（详见 OpenAI 专题页）。",
+      "tags": [
+        "AaaS",
+        "OpenAI",
+        "E2B"
+      ]
+    },
+    {
+      "title": "lobehub/lobehub PR #26241: Redis FIFO queue for direct runs",
+      "url": "https://github.com/lobehub/lobehub/pull/26241",
+      "source": "GitHub · lobehub/lobehub",
+      "publishedAt": "2026-12-30 10:33 +08:00",
+      "summary": "连同 #26248/#26270 实现并发队列、托管设备自愈看门狗与计费校准。",
+      "tags": [
+        "AaaS",
+        "LobeHub",
+        "Concurrency"
+      ]
+    },
+    {
+      "title": "langgenius/dify PR #49870: credential allowlist audit logs",
+      "url": "https://github.com/langgenius/dify/pull/49870",
+      "source": "GitHub · langgenius/dify",
+      "publishedAt": "2026-12-29 15:49 +08:00",
+      "summary": "增加模型凭证 allowlist 审计日志并收紧脱敏。",
+      "tags": [
+        "AaaS",
+        "Dify",
+        "Audit",
+        "Security"
+      ]
+    },
+    {
+      "title": "bytedance/deer-flow PR #10013: surface HITL edited args",
+      "url": "https://github.com/bytedance/deer-flow/pull/10013",
+      "source": "GitHub · bytedance/deer-flow",
+      "publishedAt": "2026-12-30 00:10 +08:00",
+      "summary": "将审批人修改后的参数差异回传模型与评估器防幻觉（字节重点）。",
+      "tags": [
+        "AaaS",
+        "ByteDance",
+        "HITL"
+      ]
+    },
+    {
+      "title": "volcengine/OpenViking PR #10132: require management key (breaking)",
+      "url": "https://github.com/volcengine/OpenViking/pull/10132",
+      "source": "GitHub · volcengine/OpenViking",
+      "publishedAt": "2026-12-29 18:35 +08:00",
+      "summary": "修复未配管理密钥时任意用户均可篡改账户共享 upstream 的 fail-open 越界漏洞。",
+      "tags": [
+        "AaaS",
+        "ByteDance",
+        "Volcengine",
+        "Security"
+      ]
+    },
+    {
+      "title": "火山引擎安全运营智能体宣布免费开放三项 AI 安全服务",
+      "url": "https://emwap.eastmoney.com/a/202612293967227277.html",
+      "source": "北京商报 / 东方财富",
+      "publishedAt": "2026-12-29",
+      "summary": "面向企业免费开放未知漏洞发现验证、暴露面梳理与攻击排查止损（精确上线时分未标）。",
+      "tags": [
+        "AaaS",
+        "ByteDance",
+        "Volcengine",
+        "Security",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "QwenLM/qwen-code v0.34.1-preview.0",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.1-preview.0",
+      "source": "GitHub · QwenLM/qwen-code",
+      "publishedAt": "2026-12-29 15:47 +08:00",
+      "summary": "集成授权 Git 发现与闲置 Worker 回收；另有 #23118 跨 Workspace 设计文档。",
+      "tags": [
+        "AaaS",
+        "Alibaba",
+        "Qwen",
+        "Release"
+      ]
+    },
+    {
+      "title": "360 推出 AI 全自动防御体系（图龙锋/破阵子/仪天阵）",
+      "url": "https://www.qbitai.com/2026/12/520070.html",
+      "source": "量子位",
+      "publishedAt": "2026-12-29 17:43 +08:00",
+      "summary": "应对银企直联 AI 攻击，发布多智能体协同自动防御体系。",
+      "tags": [
+        "AaaS",
+        "China",
+        "360",
+        "Security"
+      ]
+    },
+    {
+      "title": "蚂蚁集团“灵光”接入支付宝，“阿宝”逐步升级",
+      "url": "https://jnzstatic.cs.com.cn/zzb/htmlInfo/141963.html",
+      "source": "中国证券报",
+      "publishedAt": "2026-12-29",
+      "summary": "消费级个人智能体整合进超级 App 核心入口。",
+      "tags": [
+        "AaaS",
+        "Ant Group",
+        "Alipay",
+        "China"
+      ]
+    },
+    {
+      "title": "腾讯云「无境」AI 免费安全体检计划",
+      "url": "https://www.pingwest.com/w/321258",
+      "source": "品玩",
+      "publishedAt": "2026-12-28",
+      "summary": "限量 300 额度，厂商自报平均 1 小时完成深度渗透测试（24–72h 新发现）。",
+      "tags": [
+        "AaaS",
+        "Tencent",
+        "Security",
+        "观察池"
+      ]
+    },
+    {
+      "title": "中国证券报：MiniMax 面向企业推出网络安全解决方案",
+      "url": "https://www.cs.com.cn/ssgs/01/2026/12/29/detail_2026122910062785.html",
+      "source": "中国证券报",
+      "publishedAt": "2026-12-29",
+      "summary": "报道 12-28 发布的持续自检、检测与自动化应急处置企业方案。",
+      "tags": [
+        "AaaS",
+        "MiniMax",
+        "Security",
+        "观察池"
+      ]
+    },
+    {
+      "title": "火山引擎 × IBM 咨询签署战略合作备忘录",
+      "url": "https://www.pai.com.cn/p/01mazsryee20ydkf40pvpz7p12",
+      "source": "电商派（转载）",
+      "publishedAt": "2026-12-29 10:30 +08:00",
+      "summary": "豆包与开发工具接入 IBM Consulting Advantage（转载待官微核实）。",
+      "tags": [
+        "AaaS",
+        "ByteDance",
+        "IBM",
+        "观察池"
+      ]
+    },
+    {
+      "title": "中国科大“灵境造物”全栈国产化科研智能体平台",
+      "url": "https://www.stdaily.com/web/gdxw/2026-12/29/content_637532.html",
+      "source": "科技日报",
+      "publishedAt": "2026-12-29 07:54 +08:00",
+      "summary": "集成 110 台科研机器人与 1,214 项技能，近半年完成约 5 万项实验任务。",
+      "tags": [
+        "AaaS",
+        "Science",
+        "China",
+        "观察池"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "slug": "claude",
+  "title": "Claude 全家桶过去 24 小时动态与口碑日报",
+  "description": "Claude 编码、Agent、模型、桌面与企业生态的每日动态和社区口碑。",
+  "tags": [
+    "Claude",
+    "Claude Code",
+    "Anthropic",
+    "Agent"
+  ],
+  "order": 10,
+  "updatedAt": "2026-12-30T11:06:26+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/2b4c61acff35fdc4b07b02c448205d5f8c4dcf2dfdb4c2c56ebc75a803d8eb98/anthropics/oss-scanner/commit/eee0af34b70f83364959d6adf07962fdf2850d76",
+    "alt": "GitHub commit card for anthropics/oss-scanner eee0af34 (Merge PR #1750: Enrol ISC Kea)",
+    "sourceUrl": "https://github.com/anthropics/oss-scanner/commit/eee0af34b70f83364959d6adf07962fdf2850d76",
+    "caption": "图片来源：GitHub（anthropics/oss-scanner 提交 eee0af34，新接入 ISC Kea 等 14+ 项目，2026-12-30）"
+  },
+  "scan": {
+    "checkedSources": [
+      "Tier 1 必查: Claude Code CLI (2维护提交, v2.1.358无发版), VS Code (v2.1.358, 33,107,955安装) / JetBrains (0.1.17-beta, 无新增), Managed Agents (无新增), Skills (无新增), Developer Platform (无新增/ZDR发酵), Agent SDK (无发版, pydantic-ai#20867合入), Cowork (无新增), Design (无新增), Tag/@Claude (无新增), Sonnet/Opus/Haiku (无发版)",
+      "Tier 2 必查: Desktop/Mobile (12-29全球直邮/Addy致歉/FAQ细化/Sift与Glistening Summit二波风波), Connectors (Tabi MCP), Chrome扩展 (摘要12-29未直核), 创意/视频/Voice/M365 (无新增)",
+      "Tier 3: Security (oss-scanner 16提交接入14+项目), Healthcare (EFS禁发HIPAA PHI), Science (Claude Conjectures 8项专利), Legal (PR #178未合并)",
+      "Anthropic 官方站与 status.claude.com (12-29/30全绿), orgs/anthropics 30 活跃仓, pydantic-ai, opencode, HN, Reddit, Objective-See, MACCUS, CASRAI, Smithsonian"
+    ],
+    "failedSources": [
+      "axios.com / forbes.com / theinformation.com / r/sysadmin：付费墙或 browse 受拒",
+      "x.com 与 oEmbed 不可直连（@addyosmani/2137782466043654191 已通过 Reddit/Techmeme 补回）",
+      "Shell 外网仅限 github.com，未能对 opengraph.githubassets.com 做 HEAD 探测"
+    ],
+    "candidateCount": 68,
+    "secondPass": true
+  },
+  "content": "## 今日概览\n\n主窗口：`2026-12-29 11:00` – `2026-12-30 11:00 +08:00`（UTC `2026-12-29T03:00:00Z` – `2026-12-30T03:00:00Z`）。过去 24 小时 Anthropic 官方主干**无新模型或 CLI 正式发版**，但工程与安全线仍有实质进展：**`anthropics/oss-scanner` 合并 16 条提交新接入 14+ 开源项目**；**`claude-code` 合入 2 条 `mods/` 维护提交**；生态侧 `pydantic-ai#20867` 修复 Bedrock Beta Header 透传，`opencode v2.7.0` 强化 Claude 缓存断点与 `/connect` 引导。社区舆论则遭遇**第二波隐私危机**——`Umber Finch` 撤回后，用户翻出 **`Sift` 反欺诈脚本与默认关闭的 `Glistening Summit`**，同时 *The Information* 与 `CASRAI` 聚焦 **`Opus 5.6` 默认 30 天数据留存与 EFS 禁发 HIPAA PHI**；Addy Osmani 于 12 月 29 日在 X 公开致歉并触发全球直邮通知。\n\n## Tier 1 必查矩阵（逐项列出）\n\n| 产品 / 能力 | 主窗口状态 | 最新版本 / 动态与时间（+08:00） | 说明 |\n| --- | --- | --- | --- |\n| Claude Code CLI | **有维护提交（无发版）** | `v2.1.358`（`12-24`）；`e266afda`（`12-30 07:15`）、`c5b940b7`（`12-30 05:04`） | 2 条 `chore: Update mods/` 提交，213 新 Issue、1 新开 PR `#121251` |\n| VS Code / JetBrains 集成 | 无新增 | VS Code `v2.1.358`（`33,107,955` 安装，`+52,325`）；JetBrains `0.1.17-beta`（`12-18`，`2.3★`，`6,623,281` 下载） | 无新版推送 |\n| Managed Agents | 无新增 | `platform.claude.com` 停于 `12-22` | `claude-cookbooks` 有 1 个未合并 CMA 元数据 PR `#1112` |\n| Skills 与市场 | 无新增 | `anthropics/skills`（`213,551★`）0 提交 | 9 个社区 PR 更新 |\n| Claude Developer Platform | 无新增（合规争议发酵） | 停于 `12-22`；`status.claude.com` 12-29/30 无故障 | `Opus 5.6` 默认 30 天留存与 EFS HIPAA 禁令引发企业关注 |\n| Agent SDK | 无官方发版 | Python `v0.2.205` / TS `v0.3.358`（`12-24`）均 0 提交 | 外部生态 `pydantic/pydantic-ai#20867` 已合并；Python SDK `#1112`/`#1776`/`#1772` 待审 |\n| Cowork | 无新增 | `status.claude.com` 全线 Operational | 无新功能或故障 |\n| Design | 无新增 | 已并入主应用 | 无独立动态 |\n| Tag / `@Claude` 会话 | 无新增 | `claude-code-action v1.0.298`（`12-12`），0 提交 | 3 个新开 PR `#2254`–`#2256` |\n| Sonnet / Opus / Haiku 编码模型 | 无新增发版 | 现行 `Opus 5.6` / `Sonnet 5.6` / `Haiku 5.5` | `Opus 5.6` ZDR/30 天留存争议与 `#121339` `[cyber]` 误拦成焦点 |\n\n## Tier 2 覆盖矩阵\n\n| 产品 / 能力 | 主窗口状态 | 最新动态 / 说明 |\n| --- | --- | --- |\n| Desktop / Preview（含移动端） | **重大跟进** | 12-29 全球直邮通知、Addy Osmani X 致歉、Help Center 细化 FAQ 与 Linux 升级命令；`Sift` / `Glistening Summit` 引发第二波讨论 |\n| Marketplace / Connectors / Plugins | 无官方新增（第三方上新） | `claude-plugins-official` 0 提交；Tabi Connect 发布货运定价 MCP Connector |\n| Chrome / 浏览器 Agent | 未确认 | 搜索摘要见 Chrome Web Store `2026-12-29`（`7.47MiB`），未直开核实，列“日期未确认” |\n| 创意/视频模型 · Voice Mode · M365 集成 | 无新增 | 均无 24h 官方公告（M365 停于 12-09/12-23） |\n\n## Tier 3 垂直与安全治理\n\n- **Security（官方实质进展）**：[`anthropics/oss-scanner` 提交 `eee0af34`](https://github.com/anthropics/oss-scanner/commit/eee0af34b70f83364959d6adf07962fdf2850d76) 领衔，24h 内共合并 **16 条提交**，新接入 ISC Kea、Sylius、ONNX、pylint、MLflow、Tiptap、esp-idf、vim、httpx、qpdf、ringrtc、tpm2-tss、zxing-cpp 等 14+ 开源项目，另有 7 个构建修复 PR 待审。\n- **Healthcare / Compliance**：[`CASRAI`](https://casrai.org/news/claude-opus-5-6-zero-data-retention-30-days-health-records-2026)（`2026-12-30`）核实 Enterprise Frontier Safeguards（EFS）文档明文禁止发送受 HIPAA 保护的健康信息（PHI），未纳入 BAA；医院与高校须走独立 30 天留存方案。\n- **Science / Life Sciences（媒体跟进）**：[`Smithsonian Magazine`](https://www.smithsonianmag.com/smart-news/anthropics-ai-found-270-potential-biological-discoveries-now-the-company-will-pay-scientists-up-to-100-million-to-test-them-180990114/)（`2026-12-30 00:38 +08:00`）跟进 12-17 发布的 Claude Conjectures（270 项猜想、最高 $1 亿资助），指出截至 12-21 其中 8 项关联 Anthropic 已递交专利申请。\n- **Legal**：`anthropics/claude-for-legal` 无合并提交（仅新开 PR `#178` 巴西清单）；金融、政府、非营利、教育、客服无新增官方公告。\n\n## 官方与生态动态（最新优先）\n\n| 时间（+08:00） | 来源 | 标题与要点 | 链接 |\n| --- | --- | --- | --- |\n| `2026-12-30 10:28` | GitHub · `anthropics/oss-scanner` | **16 条提交新接入 14+ 开源项目**（`#1750` ISC Kea、ONNX、MLflow、vim、httpx、ringrtc、tpm2-tss 等）。 | https://github.com/anthropics/oss-scanner/commit/eee0af34b70f83364959d6adf07962fdf2850d76 |\n| `2026-12-30 07:15` | GitHub · `anthropics/claude-code` | **`e266afda`**：`chore: Update mods/`（更新 `mods/types/claude-code.d.ts` `+3/-3`）。 | https://github.com/anthropics/claude-code/commit/e266afdac4b15ab80d02fbb97deb1622a41f1656 |\n| `2026-12-30 05:04` | GitHub · `anthropics/claude-code` | **`c5b940b7`**：`chore: Update mods/`（更新 `mods/easel` 下 10 个文件，`+144/-16`）。 | https://github.com/anthropics/claude-code/commit/c5b940b7ee830594148f959e1f5682b2de227014 |\n| `2026-12-30 04:40` | GitHub · `pydantic/pydantic-ai` | **PR `#20867` 已合并**：保留 `AsyncAnthropicBedrock` 客户端 beta headers，并将 `server_timeout` 映射为 `'error'`（警示先前静默丢弃的 `output-*` 等 header 现会透传）。 | https://github.com/pydantic/pydantic-ai/pull/20867 |\n| `2026-12-29 16:51` | GitHub · `anomalyco/opencode` | **`v2.7.0`**：保留 1M 上下文 Claude 完整输出空间、修 Anthropic/Bedrock 缓存断点计数、新增 `/connect` 的 `claude auth login` 引导（详见开源专题页）。 | https://github.com/anomalyco/opencode/releases/tag/v2.7.0 |\n| `2026-12-29` | Anthropic Help Center / X | **Umber Finch 撤回跟进**：FAQ 明确仅有磁盘文件不等于采集并给出 Linux `apt upgrade`；Addy Osmani 于 [`@addyosmani`](https://x.com/addyosmani/status/2137782466043654191)（按 ID 推算 `12-29 13:27 +08:00`）致歉，另 [`CNET`](https://www.cnet.com/tech/services-and-software/anthropic-disables-system-scanning-software-on-claude-apps/) 与 [`The Guardian`](https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan) 交叉确认全球通知邮件。 | https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude |\n| `2026-12-29` | GlobeNewswire · Tabi Connect | 第三方发布 **Tabi MCP Connector**，将货运定价数据接入 Claude 与 ChatGPT。 | https://www.globenewswire.com/news-release/2026/12/29/3428124/0/en/tabi-connect-brings-freight-pricing-intelligence-into-claude-and-chatgpt-with-the-new-tabi-mcp-connector.html |\n\n*(注：官方公告、维护提交与 OSS Scanner 接入不计入正面社区口碑。)*\n\n## 社区口碑（Love / Hate / 结论）\n\n### Love（正面反馈，极少）\n- `anthropics/claude-code#121241`（`12-29 13:40 +08:00`，1 react）：Pro 订阅者赞赏假期临时 2× 用量提升。\n- `anthropics/claude-code#121297`（`12-29 19:05 +08:00`，2 reacts）：长期 Cursor 用户称初次体验 Claude Code 印象良好。\n- 防御性技术评估：Patrick Wardle（Objective-See）在 macOS 静态分析中认为反欺诈动机合理，不将 `Umber Finch` 定性为传统间谍软件（但仍质疑透明度与采集范围过宽）。\n\n### Hate（强烈负面，主导舆论）\n- **第二波风波：`Sift` 与 `Glistening Summit`**：[`r/ClaudeCode`](https://www.reddit.com/r/ClaudeCode/comments/1ywsrey/two_new_anthropic_fingerprinting_software_found/)（**2.4K↑ / 254↓**）与 [`r/ClaudeAI`](https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/)（**1.5K↑ / 135↓**）质疑移除 `Umber Finch` 后仍留两项设备检查。经 [`MACCUS`](https://maccus.fr/en/claude-desktop-sift-glistening-summit/)（`12-30`）核查纠偏：两者并非新恶意软件——`Sift` 早在 10 月底即存在并列于公开 Subprocessors 名录（但未在 cookie 表与 12-29 FAQ 提及），`Glistening Summit` 源自 12-01 且在桌面端 `20.3155.2` 默认禁用；但 `claude.ai` 实时服务端开关仍不透明。\n- **主流媒体与安全高管声讨 Umber Finch**：[`HN #51101985`](https://news.ycombinator.com/item?id=51101985)（**623 pts / 243 评论**）及 [`r/ClaudeAI`](https://www.reddit.com/r/ClaudeAI/comments/1ywam3u/update_on_the_intrusive_claude_desktop_scanner/)（**742↑ / 236↓**）强烈批评由工程师个人而非官方/Dario 出面致歉，且吐槽措辞“像 Claude 代写”；CrowdStrike CEO 等安全高管批评透明度失守。\n- **Opus 5.6 30 天留存与 ZDR 收缩反弹**：据 [`The Information`](https://www.theinformation.com/newsletters/applied-ai/anthropics-new-data-policy-opus-model-sparks-backlash)（`12-29`）与 `CASRAI`，取消自动 ZDR 令部分强合规客户不满（报道称 Palantir 暂不上架 Opus 5.6）。\n- **GitHub 高频故障与误拦**：`claude-code#121339`（合理移动端加固问题被 `[cyber]` 误拦）、`#121282`（非 ASCII MCP 名称冲突致工具错路由）、`#121375`（托管环境变量下后台会话丢失网关 token）、`#121263`（将未验证猜测写入项目记忆）。\n\n### 综合情感判断\n- **倾向**：**强烈偏负（Strongly Negative）** — 信任冲击由开发者社区外溢至主流媒体与企业合规采购侧。\n- **置信度**：**高** — 交叉印证自 HN 首页（623 pts）、Reddit 多帖（2.4K / 1.5K / 742）、`Umber-Finch-check` 星标由 `163★` 跃升至 `461★` 及主流/企业媒体。\n\n## 竞品对比与生态引用\n- **Codex Cloud**：12-28/29 推出免 Xcode 浏览器 iPhone/iPad 预览（详见 OpenAI 专题页），社区对比提及 Claude Code 原生模拟器仍需 Mac + Xcode。\n- **DeepSeek Harness / OpenCode / Cursor / Cline / Pi**：`MACCUS` 顺带宣称 DSH 关闭遥测仍上传会话日志（单源，待独立核验）；`OpenCode v2.7.0` 强化 Claude/Bedrock 缓存断点；`#121297` 提及 Cursor 迁移用户；`Cline`/`Pi` 未见新 24h 对比帖。\n\n## 补漏（24–72h 新发现，未在昨日收录）\n- **Objective-See macOS 逆向分析**（`2026-12-28`）：[`blog_0x8B.html`](https://objective-see.org/blog/blog_0x8B.html) 静态拆解 `19.39161.1`（`umber-finch.bin` 191,337 B、3 段 AES-256-GCM、37 个 JS 字段、`kSecAttrTokenIDSecureEnclave`、传给 worker 的 `userData` 路径含用户名），并确认 `20.3155.2` 已清除载荷与引用。\n- **腾讯混元 `Hypa` 复用 Claude Code / Codex Harness 控机器人**（`2026-12-27` 发布，`12-29` [`TechNode`](https://technode.com/2026/12/29/tencent-adapts-claude-code-and-codex-frameworks-to-control-robots/) 报道）：5 个极简接口将 RoboDojo/RoboTwin 平均成功率从 `34.0%` 升至 `64.7%`（详见行业专题页）。\n- **国会 2 月 9 日五巨头 AI 安全听证**：众议院能源与商业委员会宣布 Dario Amodei 将出席（详见行业专题页）。\n\n## 日期未确认\n- **`X · @addyosmani/status/2137782466043654191`**：原帖 `oEmbed` 受阻，引用日期 `2026-12-29` 由 `CNET`/Techmeme/Reddit 交叉确认，具体时刻 `2026-12-29 13:27:12 +08:00` 为 Snowflake ID 推算值（非产品发布日期）。\n- **Chrome Web Store `Claude` 扩展**：搜索摘要示 `2026-12-29`（`7.47MiB`），未直开核实变更内容。\n- **iOS/Android `Umber Finch` 移除版本上架时间**：Help Center 仍标“即将推送”。\n\n## 观察池与未证实传闻\n- **观察池**：`claude.ai` 网页端 `Glistening Summit` 实时服务端开关与 `Sift` kill-switch 状态未确认；`r/sysadmin` 反映 Team 通用包 `20.3155.1` 盘上曾含未激活载荷且静默自升级覆盖取证；`MACCUS` 提及“DeepSeek Harness 关闭遥测仍传日志”待仓内复核。\n- **未证实传闻**：Reddit 单一评论所称 `cinder_finch` / `nifty_marble` 等代号；社区猜测“`Umber Finch` 系失控 Claude 群体擅自上线”（无证据，Addy 已声明人类拍板发布）；“数学大统一理论证明系 Claude 独立完成”（无官方依据）。\n\n## 来源链接\n- [anthropics/oss-scanner commit eee0af34](https://github.com/anthropics/oss-scanner/commit/eee0af34b70f83364959d6adf07962fdf2850d76)\n- [anthropics/claude-code commit e266afda](https://github.com/anthropics/claude-code/commit/e266afdac4b15ab80d02fbb97deb1622a41f1656)\n- [anthropics/claude-code commit c5b940b7](https://github.com/anthropics/claude-code/commit/c5b940b7ee830594148f959e1f5682b2de227014)\n- [pydantic/pydantic-ai PR #20867](https://github.com/pydantic/pydantic-ai/pull/20867)\n- [anomalyco/opencode v2.7.0](https://github.com/anomalyco/opencode/releases/tag/v2.7.0)\n- [Removing a fraud prevention test from Claude](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)\n- [X · @addyosmani/status/2137782466043654191](https://x.com/addyosmani/status/2137782466043654191)\n- [CNET: Anthropic disables system-scanning software](https://www.cnet.com/tech/services-and-software/anthropic-disables-system-scanning-software-on-claude-apps/)\n- [The Guardian: Anthropic fraud-prevention test](https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan)\n- [Tabi MCP Connector (GlobeNewswire)](https://www.globenewswire.com/news-release/2026/12/29/3428124/0/en/tabi-connect-brings-freight-pricing-intelligence-into-claude-and-chatgpt-with-the-new-tabi-mcp-connector.html)\n- [Objective-See: Umber Finch](https://objective-see.org/blog/blog_0x8B.html)\n- [MACCUS: Sift & Glistening Summit](https://maccus.fr/en/claude-desktop-sift-glistening-summit/)\n- [The Information: Opus 5.6 data policy backlash](https://www.theinformation.com/newsletters/applied-ai/anthropics-new-data-policy-opus-model-sparks-backlash)\n- [CASRAI: Opus 5.6 ZDR & HIPAA PHI](https://casrai.org/news/claude-opus-5-6-zero-data-retention-30-days-health-records-2026)\n- [Smithsonian: Claude Conjectures & patents](https://www.smithsonianmag.com/smart-news/anthropics-ai-found-270-potential-biological-discoveries-now-the-company-will-pay-scientists-up-to-100-million-to-test-them-180990114/)\n- [TechNode: Tencent Hypa](https://technode.com/2026/12/29/tencent-adapts-claude-code-and-codex-frameworks-to-control-robots/)\n- [HN #51101985](https://news.ycombinator.com/item?id=51101985)\n- [r/ClaudeAI: Addy apology thread](https://www.reddit.com/r/ClaudeAI/comments/1ywam3u/update_on_the_intrusive_claude_desktop_scanner/)\n- [r/ClaudeCode: Sift & Glistening Summit](https://www.reddit.com/r/ClaudeCode/comments/1ywsrey/two_new_anthropic_fingerprinting_software_found/)\n- [r/ClaudeAI: Glistening Summit](https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/)\n\n## 采集状态\n\n- **已检查来源**：Anthropic News/Engineering/Research/Platform/Changelog/Status/Support、VS Code & JetBrains 市场、`orgs/anthropics` 全部 30 活跃仓（`claude-code`、`oss-scanner`、`agent-sdk-*`、`anthropic-sdk-*`、`skills`、`claude-for-legal`、`claude-cookbooks` 等）、生态仓 `pydantic-ai`/`opencode`/`vercel/ai`、Techmeme、HN、Reddit、Objective-See、MACCUS、CASRAI、Smithsonian、The Information。\n- **失败来源及原因**：`axios.com`/`forbes.com`/`theinformation.com`/`r/sysadmin` 付费墙或 browse 受拒；`x.com`/`oEmbed` 不可直连（`@addyosmani` 状态 ID 已通过 Reddit 与 Techmeme 补回）；Shell 仅通 `github.com`，未对 `opengraph.githubassets.com` 做 HEAD 探测。\n- **候选与保留**：初筛候选 **68** 条，去重保留 **20** 条核心来源。\n- **二次补搜**：已执行（`secondPass: true`），完成 `Sift`/`Glistening Summit` 时间线、`Opus 5.6` EFS/HIPAA、`oss-scanner` 16 提交与 `Claude Conjectures` 专利细节核验。",
+  "sources": [
+    {
+      "title": "anthropics/oss-scanner commit eee0af34 (Merge PR #1750: Enrol ISC Kea)",
+      "url": "https://github.com/anthropics/oss-scanner/commit/eee0af34b70f83364959d6adf07962fdf2850d76",
+      "source": "GitHub · anthropics/oss-scanner",
+      "publishedAt": "2026-12-30 10:28 +08:00",
+      "summary": "24h 内共合并 16 条提交，新接入 ISC Kea、Sylius、ONNX、pylint、MLflow、Tiptap、esp-idf、vim、httpx、qpdf、ringrtc、tpm2-tss、zxing-cpp 等 14+ 开源项目。",
+      "tags": [
+        "Official",
+        "Security",
+        "OSS Scanner",
+        "GitHub"
+      ]
+    },
+    {
+      "title": "anthropics/claude-code commit e266afda (chore: Update mods/)",
+      "url": "https://github.com/anthropics/claude-code/commit/e266afdac4b15ab80d02fbb97deb1622a41f1656",
+      "source": "GitHub · anthropics/claude-code",
+      "publishedAt": "2026-12-30 07:15 +08:00",
+      "summary": "维护提交更新 mods/types/claude-code.d.ts（+3/-3）。",
+      "tags": [
+        "Official",
+        "Claude Code",
+        "Commit"
+      ]
+    },
+    {
+      "title": "anthropics/claude-code commit c5b940b7 (chore: Update mods/)",
+      "url": "https://github.com/anthropics/claude-code/commit/c5b940b7ee830594148f959e1f5682b2de227014",
+      "source": "GitHub · anthropics/claude-code",
+      "publishedAt": "2026-12-30 05:04 +08:00",
+      "summary": "维护提交更新 mods/easel 下 10 个文件（+144/-16）。",
+      "tags": [
+        "Official",
+        "Claude Code",
+        "Commit"
+      ]
+    },
+    {
+      "title": "pydantic/pydantic-ai PR #20867: AsyncAnthropicBedrock betas & server_timeout",
+      "url": "https://github.com/pydantic/pydantic-ai/pull/20867",
+      "source": "GitHub · pydantic/pydantic-ai",
+      "publishedAt": "2026-12-30 04:40 +08:00",
+      "summary": "修复 Bedrock 适配器静默丢弃客户端 beta headers 的问题，并将 Anthropic server_timeout 映射为 error。",
+      "tags": [
+        "Ecosystem",
+        "Bedrock",
+        "AnthropicModel"
+      ]
+    },
+    {
+      "title": "anomalyco/opencode v2.7.0",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+      "source": "GitHub · anomalyco/opencode",
+      "publishedAt": "2026-12-29 16:51 +08:00",
+      "summary": "保留 1M 上下文 Claude 输出空间、修复 Anthropic/Bedrock 缓存断点计数、新增 /connect 登录引导。",
+      "tags": [
+        "Ecosystem",
+        "OpenCode",
+        "Release"
+      ]
+    },
+    {
+      "title": "Removing a fraud prevention test from Claude | Claude Help Center",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "source": "Anthropic Help Center",
+      "publishedAt": "2026-12-29",
+      "summary": "更新 FAQ 说明仅有 Umber Finch 文件不等于被采集，提供 Linux apt 升级指引并确认移动端移除待上架。",
+      "tags": [
+        "Official",
+        "Umber Finch",
+        "Privacy"
+      ]
+    },
+    {
+      "title": "Addy Osmani 就 Claude Desktop 设备指纹测试公开致歉（X 原帖）",
+      "url": "https://x.com/addyosmani/status/2137782466043654191",
+      "source": "X · @addyosmani",
+      "publishedAt": "2026-12-29",
+      "summary": "oEmbed 受阻，经 Reddit/Techmeme/CNET 核验原话（按 ID 估算 2026-12-29 13:27:12 +08:00）：致歉并称代码范围超出所需，强调由人类决定发布。",
+      "tags": [
+        "X",
+        "Umber Finch",
+        "Privacy",
+        "日期未确认"
+      ]
+    },
+    {
+      "title": "Anthropic disables system-scanning software on Claude apps",
+      "url": "https://www.cnet.com/tech/services-and-software/anthropic-disables-system-scanning-software-on-claude-apps/",
+      "source": "CNET",
+      "publishedAt": "2026-12-29",
+      "summary": "交叉确认 Anthropic 12-29 全球用户邮件通知、致歉表态与企业安全专家评论。",
+      "tags": [
+        "Umber Finch",
+        "Privacy",
+        "Media"
+      ]
+    },
+    {
+      "title": "Anthropic pulls fraud-prevention test after AI users raise privacy alarm",
+      "url": "https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan",
+      "source": "The Guardian",
+      "publishedAt": "2026-12-29",
+      "summary": "主流媒体报道 Umber Finch 撤回及 CrowdStrike CEO 等安全高管批评。",
+      "tags": [
+        "Umber Finch",
+        "Security",
+        "Media"
+      ]
+    },
+    {
+      "title": "Tabi Connect brings freight pricing intelligence into Claude and ChatGPT",
+      "url": "https://www.globenewswire.com/news-release/2026/12/29/3428124/0/en/tabi-connect-brings-freight-pricing-intelligence-into-claude-and-chatgpt-with-the-new-tabi-mcp-connector.html",
+      "source": "GlobeNewswire · Tabi Connect",
+      "publishedAt": "2026-12-29",
+      "summary": "第三方发布货运定价 MCP Connector，接入 Claude 与 ChatGPT。",
+      "tags": [
+        "MCP",
+        "Connectors",
+        "Third-Party"
+      ]
+    },
+    {
+      "title": "Umber Finch: Reverse engineering Claude Desktop's anti-fraud code on macOS",
+      "url": "https://objective-see.org/blog/blog_0x8B.html",
+      "source": "Objective-See (Patrick Wardle)",
+      "publishedAt": "2026-12-28",
+      "summary": "静态分析 macOS 19.39161.1 中 37 个 JS 字段、AES-256-GCM 载荷及 Secure Enclave 密钥，确认 20.3155.2 已移除；认为不属传统间谍软件但透明度欠缺。",
+      "tags": [
+        "Security",
+        "Umber Finch",
+        "Reverse Engineering",
+        "观察池"
+      ]
+    },
+    {
+      "title": "Claude Desktop dropped its hidden scanner but kept two device checks",
+      "url": "https://maccus.fr/en/claude-desktop-sift-glistening-summit/",
+      "source": "MACCUS",
+      "publishedAt": "2026-12-30",
+      "summary": "核查纠偏 Sift（10 月底即存在、列于 Subprocessors）与 Glistening Summit（12-01 引入、桌面端默认关）并非新恶意软件，但实时服务端开关仍不透明。",
+      "tags": [
+        "Privacy",
+        "Sift",
+        "Fact Check"
+      ]
+    },
+    {
+      "title": "Anthropic's New Data Policy for Opus Model Sparks Backlash",
+      "url": "https://www.theinformation.com/newsletters/applied-ai/anthropics-new-data-policy-opus-model-sparks-backlash",
+      "source": "The Information",
+      "publishedAt": "2026-12-29",
+      "summary": "付费报道指 Opus 5.6 API 默认留存 30 天并取消自动 ZDR 引发强合规企业反弹（Palantir 据称不上架）。",
+      "tags": [
+        "Opus 5.6",
+        "ZDR",
+        "Enterprise"
+      ]
+    },
+    {
+      "title": "Claude Opus 5.6 ZDR, 30-day retention & EFS HIPAA PHI bar",
+      "url": "https://casrai.org/news/claude-opus-5-6-zero-data-retention-30-days-health-records-2026",
+      "source": "CASRAI",
+      "publishedAt": "2026-12-30",
+      "summary": "核实 EFS 文档明确禁止发送受 HIPAA 保护的健康信息（PHI），未纳入 BAA。",
+      "tags": [
+        "Opus 5.6",
+        "HIPAA",
+        "Compliance"
+      ]
+    },
+    {
+      "title": "Anthropic's AI found 270 potential biological discoveries (Claude Conjectures)",
+      "url": "https://www.smithsonianmag.com/smart-news/anthropics-ai-found-270-potential-biological-discoveries-now-the-company-will-pay-scientists-up-to-100-million-to-test-them-180990114/",
+      "source": "Smithsonian Magazine",
+      "publishedAt": "2026-12-30 00:38 +08:00",
+      "summary": "跟进 12-17 发布的 270 项生物学猜想资助计划，称截至 12-21 其中 8 项关联 Anthropic 已申请专利。",
+      "tags": [
+        "Science",
+        "Claude Conjectures",
+        "Patents"
+      ]
+    },
+    {
+      "title": "Tencent adapts Claude Code and Codex frameworks to control robots",
+      "url": "https://technode.com/2026/12/29/tencent-adapts-claude-code-and-codex-frameworks-to-control-robots/",
+      "source": "TechNode",
+      "publishedAt": "2026-12-29",
+      "summary": "报道腾讯混元 Hypa（12-27 发布）复用未经修改的 Claude Code / Codex harness 操控机器人。",
+      "tags": [
+        "Ecosystem",
+        "Robotics",
+        "Harness"
+      ]
+    },
+    {
+      "title": "HN #51101985: Anthropic removes Claude feature that silently scanned devices",
+      "url": "https://news.ycombinator.com/item?id=51101985",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29",
+      "summary": "623 pts / 243 评论，集中讨论透明度、信任受损及竞品 Codex 对比。",
+      "tags": [
+        "Community",
+        "Sentiment",
+        "Umber Finch"
+      ]
+    },
+    {
+      "title": "r/ClaudeAI: Update on Umber Finch (Addy apology thread)",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1ywam3u/update_on_the_intrusive_claude_desktop_scanner/",
+      "source": "Reddit · r/ClaudeAI",
+      "publishedAt": "2026-12-29",
+      "summary": "742 upvotes / 236 downvotes，多数批评致歉缺乏官方问责且措辞“像 AI 代写”。",
+      "tags": [
+        "Community",
+        "Sentiment",
+        "Umber Finch"
+      ]
+    },
+    {
+      "title": "r/ClaudeCode: Two new Anthropic fingerprinting software found",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1ywsrey/two_new_anthropic_fingerprinting_software_found/",
+      "source": "Reddit · r/ClaudeCode",
+      "publishedAt": "2026-12-30",
+      "summary": "2.4K upvotes / 254 downvotes，引发对 Sift 与 Glistening Summit 的第二波抗议。",
+      "tags": [
+        "Community",
+        "Sentiment",
+        "Sift"
+      ]
+    },
+    {
+      "title": "r/ClaudeAI: What is Glistening Summit?",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1ywd1n6/so_umber_finch_is_gone_but_what_is_glistening/",
+      "source": "Reddit · r/ClaudeAI",
+      "publishedAt": "2026-12-29",
+      "summary": "1.5K upvotes / 135 downvotes，核查 cai_glistening_summit 本地 GrowthBook 配置为空对象。",
+      "tags": [
+        "Community",
+        "Sentiment",
+        "Glistening Summit"
+      ]
+    }
+  ]
+}
