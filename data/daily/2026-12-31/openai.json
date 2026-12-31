@@ -1,0 +1,375 @@
+{
+  "slug": "openai",
+  "title": "OpenAI / ChatGPT 全家桶过去 24 小时动态与口碑日报",
+  "description": "五大官方 SDK 同步发版扩展 Models 分页/Agents 会话/gpt-6.2-cyber/Live 控制，Agents SDK 与 Codex Security 密集修复沙箱与 MCP 边界，社区聚焦静默路由疑云与额度黑盒。",
+  "tags": [
+    "OpenAI",
+    "ChatGPT",
+    "Codex",
+    "Agent"
+  ],
+  "order": 20,
+  "updatedAt": "2026-12-31T11:06:00+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/7a0e77d3222ecfe7c0dce33024e0b6da4adeda3a33d8940aa24828a6b18e13c2/openai/openai-node/releases/tag/v7.83.0",
+    "alt": "openai/openai-node Release v7.83.0 GitHub 社交预览图",
+    "sourceUrl": "https://github.com/openai/openai-node/releases/tag/v7.83.0",
+    "caption": "图片来源：GitHub（openai/openai-node v7.83.0，2026-12-31）"
+  },
+  "scan": {
+    "checkedSources": [
+      "Tier 1 必查：Codex CLI（无新发版，166 新 Issue）、VS Code/JetBrains（无新增）、Codex Cloud（无新增）、ChatGPT Agentic Mode（Help 20001275/20001753/20001745 刷新，Skydive 假日优惠 2027-01-02 截止）、Codex Security（98 合并 PR）/Cookbook（7 PR）/Structured Outputs Samples（7 PR）、Responses API（OpenAPI 8485dc7 + 5 大官方 SDK 同步发布）、Agents SDK Python（23 PR）/JS（27 PR）、Assistants API（已关停，deprecations 完整核验）、Realtime/GPT-Live（Twilio Demo 7 PR / ESP32 8 PR / SDK gain_db）、官方模型家族（models 页全核验）",
+      "Tier 2 必查：Voice（SDK/Demo/ESP32）、Connectors/MCP（codex-security#4450/#4542）、Browser/Desktop/Plugins/Canvas/Sora/GPT Image（无新功能，Help 20001756 再次提示 Intel Mac 2027-01-15 停支持）",
+      "Tier 3 必查：Business Hub 60 天改名规则（Help 20001635 + SERoundtable）、Enterprise/Edu/Rate Card（10128477/11481834 刷新）、OpenAI Foundation（核实官网 12-23 发布）、Oracle/Broadcom $15.7B Jalapeño 芯片传闻",
+      "官方与社区入口：orgs/openai 35 活跃仓、openai.com/news、developers.openai.com、status.openai.com、help.openai.com、community.openai.com、Reddit（r/OpenAI、r/ChatGPT、r/ChatGPTCoding、r/singularity）、HN front、Techmeme、Clawdboard、BenchLM、TechNode"
+    ],
+    "failedSources": [
+      "aistupidlevel.info/models/gpt-6-3-astra：google:browse 无法访问，仅获取到搜索摘要",
+      "x.com 与 watchlist 账号直连检索在 12-30/31 未检出 OpenAI 相关公开原帖",
+      "GitHub Search API 在二次查 Issue 时触发限流（已改用 REST pulls/commits 接口补齐）",
+      "developers.openai.com/blog 与 api/docs/deprecations 长页部分截断（核心信息已核验）",
+      "Shell 仅通 github.com，未对 opengraph.githubassets.com 执行 HEAD 探测"
+    ],
+    "candidateCount": 360,
+    "secondPass": true
+  },
+  "content": "## 今日概览\n\n采集窗口：**2026-12-30 11:00 +08:00 至 2026-12-31 11:00 +08:00**（Asia/Shanghai）。本窗口内 OpenAI 未发布新模型，但工程与 SDK 端极其密集：**OpenAPI `8485dc7`** 与 **Node / Python / Java / Go / Ruby 五大官方 SDK 同步发版**，补齐 Models 游标分页、`gpt-6.2-cyber`、Agents 会话历史/异步 webhook、API Key 过期策略、Cyber 权限审计、`list_amount` 与 Live `gain_db`/`video_seconds`；**Agents SDK Python（23 PR）与 JS（27 PR）** 集中修复沙箱保存失败阻塞恢复、内联压缩并发覆盖与 HITL 审批有效参数预览；**`codex-security` 合并 98 个 PR** 并发布 MCP `info` 配置收敛的破坏性安全修复。社区口碑方面，**强烈偏负（高置信度）**，核心焦点从配额黑盒升级为双 Pro 账号同机对照引发的“疑似静默路由/降级”争议（尚无官方服务端确认）。\n\n## Tier 1 产品与开发者平台逐项状态\n\n| 产品 / 能力 | 24h 状态 | 最新版本 / 动态（+08:00） | 说明 |\n| --- | --- | --- | --- |\n| Codex CLI | 无新发版 / 166 新 Issue | 稳定版 `0.180.0`（12-23）；alpha.34（12-29） | 新 Issue 聚焦疑似静默路由（`#71696`/`#71683`）、Dots 夜间耗额（`#71858`）、网安误报（`#71851`/`#71853`） |\n| VS Code / JetBrains 集成 | 无新增 | VS Code `26.51218.102019`；JetBrains `262.1102.17` | 无新官方版本 |\n| Codex Cloud / 远程与 PR Agent | 无官方新增 | `codex-action v1.16`（12-18） | 社区报 Remote 断连与 Default 云任务不召回指令 |\n| ChatGPT Agentic Mode（Work/Dots/Skydive） | 帮助页刷新（无新功能） | `20001753` 刷新，`status.openai.com` 全绿 | 确认 Skydive 假日每周 1h 免费至 `2027-01-02 10:00 PT`；`#71858` 报 Dot 等待登录过夜耗 31% 周额 |\n| 官方 Agent 构建产品（Codex Security / Cookbook / Samples） | 大量主干合入（未发版） | `codex-security` 98 PR；`cookbook` 7 PR；`samples` 7 PR | MCP `info` 仅服务端配置（`#4450`）、Apiiro 风险导入（`#4335`）、凭证隔离（`#4400`） |\n| Responses API | OpenAPI + 5 大 SDK 发版 | `openai-node v7.83.0`、`python v3.77.0`、`java v5.13.0`、`go v4.17.0`、`ruby v1.21.1`（12-31 04:52–05:07） | OpenAPI `8485dc7` 新增 `user_data` PDF 上传用途与 30 天过期；同步扩展 Models 分页、Agents/Webhooks/Costs |\n| Agents SDK Python / TypeScript | 大量主干合入（未发版） | Python 23 PR；JS 27 PR | 沙箱保存失败阻塞恢复（`#7145`/`#3260`）、内联压缩并发保护（`#3230`）、有效审批参数（`#7133`/`#3253`） |\n| Assistants API 弃用 / 迁移状态 | 无变化（已关停） | `2026-08-26` 已关停 | 近期退场：`tts-1`/`gpt-4o-mini-tts`（2027-01-06）、`gpt-4o`/`4.1`（2027-01-14）、`gpt-realtime` 旧版（2027-01-20）、`gpt-5.3-codex`（2027-04-01） |\n| Realtime API / GPT-Live | SDK + Demo + ESP32 更新 | `twilio-demo` 7 PR；`live-esp32` 8 PR | 5 大 SDK 新增 `gain_db`/`video_seconds`；Twilio 补静音间隙保活 VAD；ESP32 支持 64 KiB 大事件单次解析 |\n| 官方 GPT / 推理 / Codex 模型家族 | 无新模型 | `gpt-6.3-astra`（`$8/$40`）、`gpt-6.2-sol`（`$2/$10`）、`gpt-6.1-terra`（`$1/$5`）、`gpt-6-luna`（`$0.1/$0.5`）、`gpt-6.2-cyber` | 无 `GPT-6.5 Nova` 或 `GPT-7` 官方记录 |\n\n## Tier 2 产品与集成状态\n\n| 产品 / 能力 | 24h 状态 | 说明 |\n| --- | --- | --- |\n| Voice & Connectors / MCP | 工程更新 | SDK 增 Live `gain_db`；`twilio-demo#22` 修静音停顿；`codex-security#4450`/`#4542` 收紧 MCP 配置与会话归属 |\n| Browser/Operator · Desktop · Plugins · Canvas · Sora · GPT Image | 无新功能 | `help.openai.com` 刷新多篇文档（`20001756` 再次提示 Intel Mac `2027-01-15` 停支持）；`Sora` 已关停；`community-plugins` 0 提交 |\n\n## Tier 3 企业、商业与生态\n\n- **ChatGPT Business Hub 60 天改名规则**：Help Center [`20001635`](https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt) 与 [Search Engine Roundtable](https://www.seroundtable.com/chatgpt-business-name-60-days-42803.html) 明确公开商家名称每 60 天可改一次（需关联原名，大小写可随时改且不重置冷却期）。\n- **Enterprise / Rate Card / SDK 管理**：`11481834` 与 `10128477` 刷新（无新日期发布条目）；5 大 SDK 新增组织/项目 API Key 过期策略、Cyber/Daybreak Blue 权限审计与 `list_amount` 折扣前成本。\n\n## 官方与工程更新（时间倒序，不计入正面口碑）\n\n1. **`2026-12-31 10:20 +08:00`** — [`openai-agents-js#3230`](https://github.com/openai/openai-agents-js/pull/3230)：修复同 `Session` 并发运行期间内联压缩用旧标记隐藏另一轮写入的历史 turn。\n2. **`2026-12-31 09:38 +08:00`** — [`openai-live-esp32#76`](https://github.com/openai/openai-live-esp32/pull/76)：接受高达 64 KiB 入站 Live 事件并复用单次 cJSON 解析树（同批 `#80` 限 5 分钟空闲 TLS 预热、`#75` 默认关闭串口转录日志）。\n3. **`2026-12-31 09:15 / 07:58 +08:00`** — [`openai-agents-js#3260`](https://github.com/openai/openai-agents-js/pull/3260) & [`openai-agents-python#7145`](https://github.com/openai/openai-agents-python/pull/7145)：沙箱快照保存失败后阻止恢复暂停运行与序列化 `RunState`，防获批工具在旧/空工作区执行（fail-closed）。\n4. **`2026-12-31 08:28 +08:00`** — [`openai-realtime-twilio-demo#22`](https://github.com/openai/openai-realtime-twilio-demo/pull/22)：按时间戳补回 Twilio PCMU 来电音频停顿静音帧，修复服务端 VAD 回合检测。\n5. **`2026-12-31 07:32 +08:00`** — [`openai-agents-python#7144`](https://github.com/openai/openai-agents-python/pull/7144)：恢复快照时重新应用 ephemeral 目录下单独声明的 manifest 输入文件；JS 侧 `#3213` 新增 `restoreOnCreate` 命名远端快照恢复，Python `#7142` / JS `#3232` 释放 E2B 前等待恢复完成。\n6. **`2026-12-31 05:42 +08:00`** — [`openai-openapi` `8485dc7`](https://github.com/openai/openai-openapi/commit/8485dc76e807cb2a35b6aa1dee6843ae8f73286e)：新增 Responses API PDF 上传用途 `user_data` 及 `expires_after` 自动过期说明，同步触发 CLI/Python/Node/Java/Ruby 五仓 PR。\n7. **`2026-12-31 05:34 +08:00`** — [`openai-cookbook#3961`](https://github.com/openai/openai-cookbook/pull/3961)：关联 10 篇指南与可运行目录（同批 `#3959` 将 AWS AgentCore 离线演练与付费运行分离）。\n8. **`2026-12-31 04:52–05:07 +08:00`** — 五大官方 SDK 同步发版：[`openai-node v7.83.0`](https://github.com/openai/openai-node/releases/tag/v7.83.0)（`models.list` 路径参数迁移并宣布 Node.js 22 于 `2027-04-30` EOL）、[`openai-python v3.77.0`](https://github.com/openai/openai-python/releases/tag/v3.77.0)（`prompt_cache_breakpoint` 禁显式 `None`）、[`openai-java v5.13.0`](https://github.com/openai/openai-java/releases/tag/v5.13.0)、[`openai-go v4.17.0`](https://github.com/openai/openai-go/releases/tag/v4.17.0)、[`openai-ruby v1.21.1`](https://github.com/openai/openai-ruby/releases/tag/v1.21.1)。\n9. **`2026-12-31 04:39 +08:00`** — [`codex-security#4450`](https://github.com/openai/codex-security/pull/4450)（破坏性修复）：MCP `info` 仅使用服务端选定配置；同批 [`#4542`](https://github.com/openai/codex-security/pull/4542)（会话归属校验）、[`#4400`](https://github.com/openai/codex-security/pull/4400)（跨扫描凭证隔离）、[`#4335`](https://github.com/openai/codex-security/pull/4335)（Apiiro 风险导入）。\n10. **`2026-12-31 00:44 +08:00`** — [`openai-structured-outputs-samples#64`](https://github.com/openai/openai-structured-outputs-samples/pull/64)：全部示例迁至 Responses API（`store: false`），Resume 用 `gpt-6-luna`，Generative UI 用 `gpt-6.3-astra`。\n11. **`2026-12-30 18:34 / 21:32 +08:00`** — [`openai-agents-python#7133`](https://github.com/openai/openai-agents-python/pull/7133) & [`openai-agents-js#3253`](https://github.com/openai/openai-agents-js/pull/3253)：HITL 工具审批前暴露归一化后的有效参数（`effective_arguments` / `getPreparedArguments()`）；同窗口另有 [`agents-python#7137`](https://github.com/openai/openai-agents-python/pull/7137)（流取消保快照）、[`#7127`](https://github.com/openai/openai-agents-python/pull/7127)（PTY PID 复用归属保护）、[`#7125`](https://github.com/openai/openai-agents-python/pull/7125)（防旧 response ID 复用）与 [`agents-js#3233`](https://github.com/openai/openai-agents-js/pull/3233)（持久化生成内存）。\n\n## 社区口碑：Love / Hate / 情绪置信度\n\n### Love\n- [`r/OpenAI/1yxmx68`](https://www.reddit.com/r/OpenAI/comments/1yxmx68/i_asked_codex_to_make_a_90second_trailer_for_my/)（`2026-12-30`）：开发者让 Codex 无专用 Skill 编排 Playwright/JS/FFmpeg 制作 90 秒开源宣传片，并另起独立 Astra 子代理通读 39 页文档审片纠错。\n- [BenchLM 前端榜](https://benchlm.ai/leaderboards/frontend)（`2026-12-30` 快照，第三方评测）：`GPT-6.3 Astra` 以 `93.9`（Estimated）居首，领先 `GPT-6.2 Astra`（`88.6`）与 `Sol`（`88.3`）。\n\n### Hate（强烈负面，主导论坛与 Issue）\n- **疑似账号级“静默路由/降级”与音频拒收争议（待服务端核实）**：\n  - [`openai/codex#71696`](https://github.com/openai/codex/issues/71696)（`12-30 13:27 +08:00`）：macOS 同机双 Pro 账号重置后对照，受影响号行为匹配 `gpt-5.6-luna`，对照号匹配 Astra。\n  - [`openai/codex#71683`](https://github.com/openai/codex/issues/71683)（`12-30 11:53 +08:00`）：Windows 双 Pro 账号 `localAudio` WAV 转录出现 `21/21` vs `0/21` 差异。\n  - [`community.openai.com#1451494`](https://community.openai.com/t/pro-100-windows-astra-6-3-regression-persists-after-quota-reset-cli-rollback-and-clean-profile/1451494)（`12-30 14:33 +08:00`）：Pro 100 用户附回滚、干净配置与指纹证据，客服称无法查验实际后端服务模型。\n  - [`community.openai.com#1451955`](https://community.openai.com/t/silently-downgrading-gpt-6-3-astra-in-the-backend-is-straight-up-sabotage/1451955)（`12-31 05:49 +08:00`）：用户指返回 `gpt-6.3-astra` 标签却拒收音频、自测从 `7/7` 跌至 `3/7–4/7` 并宣布转回 Claude Opus。\n- **配额黑盒与护栏误报**：[`openai/codex#71858`](https://github.com/openai/codex/issues/71858)（`12-31 10:03 +08:00`）报 Pro 200 的 Dot 仅等待网页登录 3.5h 扣光 `31%` 周额度；[`#71851`](https://github.com/openai/codex/issues/71851)（`08:08 +08:00`）报编译器开发被误判 cybersec。\n\n### 综合情绪判断\n- **倾向**：**强烈偏负（Strongly Negative）**。\n- **置信度**：**高**（跨 `openai/codex` 166 新 Issue、官方开发者论坛与 Reddit 出现同机双账号对照报告；但“后端故意替换模型”尚无 OpenAI 官方确认）。\n\n## 竞品对比与生态观察\n\n- [`r/ChatGPTCoding/1yxeier`](https://www.reddit.com/r/ChatGPTCoding/comments/1yxeier/running_claude_code_and_codex_on_the_same_task/)（`2026-12-30`）：分享从同一 Git commit 隔离并行运行 Claude Code 与 Codex 并用外部统一测试集验收的工作流。\n- [TechNode](https://technode.com/2026/12/30/openais-skydive-has-a-chinese-challenger-is-talking-the-new-clicking/)（`2026-12-30`）：对比 OpenAI `Skydive` 实时视频流方案与中国 CyboPal 开源客户端 `PauliBot`（无障碍控件树优先降本）。\n- [Clawdboard](https://clawdboard.ai/stats/tools)（`2026-12-30 05:27 +08:00` 快照，105 名自愿开发者小样本）：API 等效消耗 `Claude Code 71.6%` > `Codex CLI 20.6%` > `Pi 3.0%` > `OpenCode 2.6%` > `Hermes Agent 1.8%` > `DSH 0.0%`（Cline/Pi/DSH 雷达详见开源专题页）。\n\n## 日期未确认\n\n- **Help Center 多篇刷新页**（[`20001635`](https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt)、[`20001753`](https://help.openai.com/en/articles/20001753-skydive-holiday-promo)）：页面仅标相对刷新时间，无精确时间戳与 diff。\n- **[Search Engine Roundtable](https://www.seroundtable.com/chatgpt-business-name-60-days-42803.html)**（`2026-12-30`）：报道 Business Hub 60 天改名规则，未标注显式时区。\n\n## 观察池\n\n- **[Oracle 拟向 Broadcom 借款 $15.7B 采购 OpenAI 定制 Jalapeño 芯片](https://www.tradingview.com/news/gurufocus:d2f21813d094b:0-oracle-could-borrow-15-7-billion-at-5-5-for-openai-s-chips/)**（`2026-12-30`，转引 The Information）：未获 OpenAI 官方确认。\n- **[OpenAI Foundation: 2026 in Review](https://openaifoundation.org/news/openai-foundation-2026-in-review)**（**官网实为 `2026-12-23`**，12-30 媒体集中转述）：提前 3 个月签署超 `$1B` 资助协议覆盖 200+ 机构。\n- **[Emergent: GPT Codex vs Claude Fable](https://emergent.sh/learn/gpt-codex-vs-claude-fable)**（`2026-12-30`）：对比已弃用的 `GPT-5.3-Codex`（2027-04-01 退场），基准版本滞后。\n\n## 未证实传闻\n\n- **`GPT-6.5 Nova` 传闻**：官网与模型页无任何记录。\n- **“OpenAI 为省算力故意对合规账号静默降级”**：社区猜测，尚无官方回应或服务端日志证实。\n\n## 来源链接\n\n1. https://github.com/openai/openai-node/releases/tag/v7.83.0\n2. https://github.com/openai/openai-python/releases/tag/v3.77.0\n3. https://github.com/openai/openai-java/releases/tag/v5.13.0\n4. https://github.com/openai/openai-go/releases/tag/v4.17.0\n5. https://github.com/openai/openai-ruby/releases/tag/v1.21.1\n6. https://github.com/openai/openai-openapi/commit/8485dc76e807cb2a35b6aa1dee6843ae8f73286e\n7. https://github.com/openai/openai-agents-js/pull/3230\n8. https://github.com/openai/openai-agents-python/pull/7145\n9. https://github.com/openai/openai-agents-js/pull/3260\n10. https://github.com/openai/openai-agents-python/pull/7144\n11. https://github.com/openai/openai-agents-js/pull/3213\n12. https://github.com/openai/openai-agents-python/pull/7133\n13. https://github.com/openai/openai-agents-js/pull/3253\n14. https://github.com/openai/openai-agents-python/pull/7137\n15. https://github.com/openai/openai-agents-python/pull/7127\n16. https://github.com/openai/openai-agents-python/pull/7125\n17. https://github.com/openai/openai-agents-js/pull/3233\n18. https://github.com/openai/codex-security/pull/4450\n19. https://github.com/openai/codex-security/pull/4542\n20. https://github.com/openai/codex-security/pull/4400\n21. https://github.com/openai/codex-security/pull/4335\n22. https://github.com/openai/openai-live-esp32/pull/76\n23. https://github.com/openai/openai-realtime-twilio-demo/pull/22\n24. https://github.com/openai/openai-structured-outputs-samples/pull/64\n25. https://github.com/openai/openai-cookbook/pull/3961\n26. https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt\n27. https://www.seroundtable.com/chatgpt-business-name-60-days-42803.html\n28. https://help.openai.com/en/articles/20001753-skydive-holiday-promo\n29. https://github.com/openai/codex/issues/71696\n30. https://github.com/openai/codex/issues/71683\n31. https://github.com/openai/codex/issues/71858\n32. https://github.com/openai/codex/issues/71851\n33. https://community.openai.com/t/pro-100-windows-astra-6-3-regression-persists-after-quota-reset-cli-rollback-and-clean-profile/1451494\n34. https://community.openai.com/t/silently-downgrading-gpt-6-3-astra-in-the-backend-is-straight-up-sabotage/1451955\n35. https://www.reddit.com/r/OpenAI/comments/1yxmx68/i_asked_codex_to_make_a_90second_trailer_for_my/\n36. https://www.reddit.com/r/ChatGPTCoding/comments/1yxeier/running_claude_code_and_codex_on_the_same_task/\n37. https://technode.com/2026/12/30/openais-skydive-has-a-chinese-challenger-is-talking-the-new-clicking/\n38. https://clawdboard.ai/stats/tools\n39. https://benchlm.ai/leaderboards/frontend\n40. https://openaifoundation.org/news/openai-foundation-2026-in-review\n41. https://www.tradingview.com/news/gurufocus:d2f21813d094b:0-oracle-could-borrow-15-7-billion-at-5-5-for-openai-s-chips/\n42. https://emergent.sh/learn/gpt-codex-vs-claude-fable\n\n## 采集状态\n\n- **已检查来源**：Tier 1/2/3 全部必查产品、`orgs/openai` 35 活跃仓（精扫 20 仓）、`openai.com/news`、`developers.openai.com`、`status.openai.com`、`help.openai.com`、`openaifoundation.org`、`community.openai.com`、Reddit 四大版块、HN front、Techmeme、Clawdboard、BenchLM 与 TechNode。\n- **失败来源及原因**：`aistupidlevel.info/models/gpt-6-3-astra` browse 受阻；`x.com` 直连未检出 OpenAI 相关原帖；GitHub Search API 二次限流（改 REST 补齐）；部分官方长页截断；Shell 无法对 `opengraph.githubassets.com` 做 HEAD 探测。\n- **候选数量 / 保留数量 / 二次补搜**：约 360 条初筛（含 codex 166 新 Issue、codex-security 98 PR、agents-python/js 50 PR 及媒体社区），去重保留 42 条；`secondPass=true`。",
+  "sources": [
+    {
+      "title": "openai/openai-node v7.83.0: expand model listing, agent, media, and admin APIs",
+      "url": "https://github.com/openai/openai-node/releases/tag/v7.83.0",
+      "source": "GitHub · openai/openai-node",
+      "publishedAt": "2026-12-31 04:55 +08:00",
+      "summary": "Node/TS SDK 同步扩展 Models 游标分页、gpt-6.2-cyber、Agents 会话、webhooks、API Key 过期策略、Daybreak Blue 权限审计、Costs list_amount 与 Live gain_db/video_seconds，宣布 Node 22 于 2027-04-30 EOL。",
+      "tags": ["Official", "SDK", "Node.js", "Responses API", "Release"]
+    },
+    {
+      "title": "openai/openai-python v3.77.0",
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.77.0",
+      "source": "GitHub · openai/openai-python",
+      "publishedAt": "2026-12-31 04:52 +08:00",
+      "summary": "Python SDK 同步 Models 分页、gpt-6.2-cyber、Agents/Webhooks/Costs/Live 新能力；提示 prompt_cache_breakpoint 禁显式 None。",
+      "tags": ["Official", "SDK", "Python", "Responses API", "Release"]
+    },
+    {
+      "title": "openai/openai-java v5.13.0",
+      "url": "https://github.com/openai/openai-java/releases/tag/v5.13.0",
+      "source": "GitHub · openai/openai-java",
+      "publishedAt": "2026-12-31 05:07 +08:00",
+      "summary": "Java/Kotlin SDK 同步扩展上述 API 并提示 Kotlin 穷举 when 兼容。",
+      "tags": ["Official", "SDK", "Java", "Release"]
+    },
+    {
+      "title": "openai/openai-go v4.17.0",
+      "url": "https://github.com/openai/openai-go/releases/tag/v4.17.0",
+      "source": "GitHub · openai/openai-go",
+      "publishedAt": "2026-12-31 04:54 +08:00",
+      "summary": "Go SDK 新增 Live 音频增益控制、区分 API 超时与鉴权重试并加固重定向源校验。",
+      "tags": ["Official", "SDK", "Go", "Live", "Release"]
+    },
+    {
+      "title": "openai/openai-ruby v1.21.1",
+      "url": "https://github.com/openai/openai-ruby/releases/tag/v1.21.1",
+      "source": "GitHub · openai/openai-ruby",
+      "publishedAt": "2026-12-31 04:54 +08:00",
+      "summary": "Ruby SDK 澄清 PDF 上传、音频翻译输入与已保存图片编辑示例。",
+      "tags": ["Official", "SDK", "Ruby", "Release"]
+    },
+    {
+      "title": "openai/openai-openapi commit 8485dc7: Add user_data file purpose",
+      "url": "https://github.com/openai/openai-openapi/commit/8485dc76e807cb2a35b6aa1dee6843ae8f73286e",
+      "source": "GitHub · openai/openai-openapi",
+      "publishedAt": "2026-12-31 05:42 +08:00",
+      "summary": "新增 Responses API PDF 上传用途 user_data 与 expires_after 自动过期说明，同步至五大 SDK 与 CLI。",
+      "tags": ["Official", "OpenAPI", "Responses API", "Files"]
+    },
+    {
+      "title": "openai/openai-agents-js PR #3230: preserve overlapping session turns during inline compaction",
+      "url": "https://github.com/openai/openai-agents-js/pull/3230",
+      "source": "GitHub · openai/openai-agents-js",
+      "publishedAt": "2026-12-31 10:20 +08:00",
+      "summary": "防止同 Session 并发运行期间内联压缩隐藏其他轮已写入的历史消息。",
+      "tags": ["Agents SDK", "TypeScript", "Compaction", "Concurrency", "Engineering"]
+    },
+    {
+      "title": "openai/openai-agents-python PR #7145: prevent resuming paused runs after a failed sandbox save",
+      "url": "https://github.com/openai/openai-agents-python/pull/7145",
+      "source": "GitHub · openai/openai-agents-python",
+      "publishedAt": "2026-12-31 07:58 +08:00",
+      "summary": "沙箱保存失败后阻塞审批暂停与 after_turn 检查点的恢复与序列化（fail-closed）。",
+      "tags": ["Agents SDK", "Sandbox", "HITL", "Engineering"]
+    },
+    {
+      "title": "openai/openai-agents-js PR #3260: prevent resuming paused runs after a failed sandbox save",
+      "url": "https://github.com/openai/openai-agents-js/pull/3260",
+      "source": "GitHub · openai/openai-agents-js",
+      "publishedAt": "2026-12-31 09:15 +08:00",
+      "summary": "对齐 Python #7145，拒绝在沙箱保存失败后恢复或序列化 RunState。",
+      "tags": ["Agents SDK", "TypeScript", "Sandbox", "HITL"]
+    },
+    {
+      "title": "openai/openai-agents-python PR #7144: reapply separately declared inputs under ephemeral dirs",
+      "url": "https://github.com/openai/openai-agents-python/pull/7144",
+      "source": "GitHub · openai/openai-agents-python",
+      "publishedAt": "2026-12-31 07:32 +08:00",
+      "summary": "恢复快照时重新应用 ephemeral 目录下单独声明的 manifest 输入文件。",
+      "tags": ["Agents SDK", "Sandbox", "Reliability"]
+    },
+    {
+      "title": "openai/openai-agents-js PR #3213: restore named remote snapshots on create",
+      "url": "https://github.com/openai/openai-agents-js/pull/3213",
+      "source": "GitHub · openai/openai-agents-js",
+      "publishedAt": "2026-12-30 23:30 +08:00",
+      "summary": "为 UnixLocal/Docker 命名远端快照新增可选 restoreOnCreate。",
+      "tags": ["Agents SDK", "Sandbox", "Snapshot"]
+    },
+    {
+      "title": "openai/openai-agents-python PR #7133: show effective function arguments before approval",
+      "url": "https://github.com/openai/openai-agents-python/pull/7133",
+      "source": "GitHub · openai/openai-agents-python",
+      "publishedAt": "2026-12-30 18:34 +08:00",
+      "summary": "新增 effective_arguments，在 HITL 审批前展示归一化后的实际参数。",
+      "tags": ["Agents SDK", "HITL", "Tool Approval", "Engineering"]
+    },
+    {
+      "title": "openai/openai-agents-js PR #3253: expose prepared function arguments for approval review",
+      "url": "https://github.com/openai/openai-agents-js/pull/3253",
+      "source": "GitHub · openai/openai-agents-js",
+      "publishedAt": "2026-12-30 21:32 +08:00",
+      "summary": "新增 getPreparedArguments() 供审批端对比原始与预处理后参数。",
+      "tags": ["Agents SDK", "TypeScript", "HITL", "Engineering"]
+    },
+    {
+      "title": "openai/openai-agents-python PR #7137: preserve sandbox snapshots on stream cancel",
+      "url": "https://github.com/openai/openai-agents-python/pull/7137",
+      "source": "GitHub · openai/openai-agents-python",
+      "publishedAt": "2026-12-30 20:17 +08:00",
+      "summary": "流读取取消时不中断进行中的沙箱快照上传。",
+      "tags": ["Agents SDK", "Sandbox", "Streaming"]
+    },
+    {
+      "title": "openai/openai-agents-python PR #7127: preserve PTY ownership when PIDs are reused",
+      "url": "https://github.com/openai/openai-agents-python/pull/7127",
+      "source": "GitHub · openai/openai-agents-python",
+      "publishedAt": "2026-12-30 16:29 +08:00",
+      "summary": "在锁内校验进程归属，避免 PID 复用误杀新进程。",
+      "tags": ["Agents SDK", "Sandbox", "PTY"]
+    },
+    {
+      "title": "openai/openai-agents-python PR #7125: prevent stale response ID reuse after rollback overflow",
+      "url": "https://github.com/openai/openai-agents-python/pull/7125",
+      "source": "GitHub · openai/openai-agents-python",
+      "publishedAt": "2026-12-30 15:34 +08:00",
+      "summary": "自动压缩回滚溢出后禁止复用旧 response ID。",
+      "tags": ["Agents SDK", "Compaction", "Reliability"]
+    },
+    {
+      "title": "openai/openai-agents-js PR #3233: persist generated memory and live edits",
+      "url": "https://github.com/openai/openai-agents-js/pull/3233",
+      "source": "GitHub · openai/openai-agents-js",
+      "publishedAt": "2026-12-30 14:14 +08:00",
+      "summary": "持久化工作区记忆手册、摘要与生成技能以供新沙箱恢复。",
+      "tags": ["Agents SDK", "Memory", "Sandbox"]
+    },
+    {
+      "title": "openai/codex-security PR #4450: make MCP info use only server-selected configuration",
+      "url": "https://github.com/openai/codex-security/pull/4450",
+      "source": "GitHub · openai/codex-security",
+      "publishedAt": "2026-12-31 04:39 +08:00",
+      "summary": "破坏性修复：MCP stdio info 仅读取服务端 operator 预设配置，移除客户端路径覆盖。",
+      "tags": ["Codex Security", "MCP", "Security", "Breaking"]
+    },
+    {
+      "title": "openai/codex-security PR #4542: check MCP session ownership and transport failures",
+      "url": "https://github.com/openai/codex-security/pull/4542",
+      "source": "GitHub · openai/codex-security",
+      "publishedAt": "2026-12-31 03:59 +08:00",
+      "summary": "强校验导出日志会话归属并在 stdout 关闭时结算排队的 MCP 写入。",
+      "tags": ["Codex Security", "MCP", "Reliability"]
+    },
+    {
+      "title": "openai/codex-security PR #4400: isolate provider credentials across scans",
+      "url": "https://github.com/openai/codex-security/pull/4400",
+      "source": "GitHub · openai/codex-security",
+      "publishedAt": "2026-12-31 03:37 +08:00",
+      "summary": "隔离扫描与验证过程的凭证目录，防并发串用。",
+      "tags": ["Codex Security", "Auth", "Security"]
+    },
+    {
+      "title": "openai/codex-security PR #4335: import Apiiro risks into local workbench",
+      "url": "https://github.com/openai/codex-security/pull/4335",
+      "source": "GitHub · openai/codex-security",
+      "publishedAt": "2026-12-31 02:02 +08:00",
+      "summary": "新增 Apiiro SAST/OSS/Secrets 风险导入器并导出至 CLI/SDK。",
+      "tags": ["Codex Security", "Imports", "AppSec"]
+    },
+    {
+      "title": "openai/openai-live-esp32 PR #76: 64 KiB Live events & single cJSON parse tree",
+      "url": "https://github.com/openai/openai-live-esp32/pull/76",
+      "source": "GitHub · openai/openai-live-esp32",
+      "publishedAt": "2026-12-31 09:38 +08:00",
+      "summary": "放宽入站 Live 事件至 64 KiB 并复用单次 JSON 解析树；同批 #80 限空闲 TLS 预热、#75 关转录日志。",
+      "tags": ["GPT-Live", "ESP32", "IoT", "Engineering"]
+    },
+    {
+      "title": "openai/openai-realtime-twilio-demo PR #22: preserve gaps in caller audio",
+      "url": "https://github.com/openai/openai-realtime-twilio-demo/pull/22",
+      "source": "GitHub · openai/openai-realtime-twilio-demo",
+      "publishedAt": "2026-12-31 08:28 +08:00",
+      "summary": "补回 Twilio 来电音频静音停顿采样，修复 Realtime 服务端 VAD 回合检测。",
+      "tags": ["Realtime", "Twilio", "VAD", "Engineering"]
+    },
+    {
+      "title": "openai/openai-structured-outputs-samples PR #64: Responses + model defaults",
+      "url": "https://github.com/openai/openai-structured-outputs-samples/pull/64",
+      "source": "GitHub · openai/openai-structured-outputs-samples",
+      "publishedAt": "2026-12-31 00:44 +08:00",
+      "summary": "全部示例迁至 Responses API（store: false），分别采用 gpt-6-luna 与 gpt-6.3-astra。",
+      "tags": ["Structured Outputs", "Responses API", "GPT-6.3 Astra"]
+    },
+    {
+      "title": "openai/openai-cookbook PR #3961: link guides to runnable directories",
+      "url": "https://github.com/openai/openai-cookbook/pull/3961",
+      "source": "GitHub · openai/openai-cookbook",
+      "publishedAt": "2026-12-31 05:34 +08:00",
+      "summary": "关联 10 篇 Cookbook 指南与可运行目录（同批 #3959 分离 AgentCore 离线演练）。",
+      "tags": ["Cookbook", "Docs"]
+    },
+    {
+      "title": "OpenAI Help Center: Setting up your business on ChatGPT (60-day name rule)",
+      "url": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt",
+      "source": "OpenAI Help Center",
+      "publishedAt": "2026-12-31",
+      "summary": "更新公开商家名称每 60 天可修改一次的规则（页面仅示相对刷新时间）。",
+      "tags": ["Official", "Business Hub", "日期未确认"]
+    },
+    {
+      "title": "Search Engine Roundtable: Update Business Name In ChatGPT Once Every 60 Days",
+      "url": "https://www.seroundtable.com/chatgpt-business-name-60-days-42803.html",
+      "source": "Search Engine Roundtable",
+      "publishedAt": "2026-12-30",
+      "summary": "报道 Business Hub 60 天改名冷却期细则（无显式时区）。",
+      "tags": ["Business Hub", "Media", "日期未确认"]
+    },
+    {
+      "title": "OpenAI Help Center: Skydive holiday promo",
+      "url": "https://help.openai.com/en/articles/20001753-skydive-holiday-promo",
+      "source": "OpenAI Help Center",
+      "publishedAt": "2026-12-31",
+      "summary": "确认 Skydive 假日每周 1 小时免费试用将于 2027-01-02 10:00 PT 结束（仅示相对刷新时间）。",
+      "tags": ["Official", "Skydive", "日期未确认"]
+    },
+    {
+      "title": "openai/codex#71696: same-machine A/B silent routing report",
+      "url": "https://github.com/openai/codex/issues/71696",
+      "source": "GitHub · openai/codex",
+      "publishedAt": "2026-12-30 13:27 +08:00",
+      "summary": "macOS 同机双 Pro 账号重置后表现差异（疑匹配 gpt-5.6-luna vs Astra，待服务端核实）。",
+      "tags": ["Community", "Sentiment", "Routing", "Codex"]
+    },
+    {
+      "title": "openai/codex#71683: localAudio turn mismatch across two Pro accounts",
+      "url": "https://github.com/openai/codex/issues/71683",
+      "source": "GitHub · openai/codex",
+      "publishedAt": "2026-12-30 11:53 +08:00",
+      "summary": "Windows 双 Pro 账号 localAudio WAV 转录对照出现 21/21 与 0/21 差异（待服务端核实）。",
+      "tags": ["Community", "Sentiment", "Audio", "Codex"]
+    },
+    {
+      "title": "openai/codex#71858: Dot waiting for sign-in drained 31% weekly quota",
+      "url": "https://github.com/openai/codex/issues/71858",
+      "source": "GitHub · openai/codex",
+      "publishedAt": "2026-12-31 10:03 +08:00",
+      "summary": "Pro 200 用户报告 Dot 等待登录闲置 3.5h 后周额度从 81% 跌至 50%。",
+      "tags": ["Community", "Sentiment", "Dots", "Quota"]
+    },
+    {
+      "title": "openai/codex#71851: compiler project falsely flagged for cybersec",
+      "url": "https://github.com/openai/codex/issues/71851",
+      "source": "GitHub · openai/codex",
+      "publishedAt": "2026-12-31 08:08 +08:00",
+      "summary": "Pro 500 用户报告编译器开发遭网络安全误报阻断。",
+      "tags": ["Community", "Sentiment", "Safety"]
+    },
+    {
+      "title": "OpenAI Developer Community #1451494: Astra 6.3 regression diagnostics",
+      "url": "https://community.openai.com/t/pro-100-windows-astra-6-3-regression-persists-after-quota-reset-cli-rollback-and-clean-profile/1451494",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-30 14:33 +08:00",
+      "summary": "Pro 100 用户附回滚、干净配置与指纹证据，客服称无法查验实际后端服务模型。",
+      "tags": ["Community", "Sentiment", "Routing", "GPT-6.3 Astra"]
+    },
+    {
+      "title": "OpenAI Developer Community #1451955: silent downgrade allegation",
+      "url": "https://community.openai.com/t/silently-downgrading-gpt-6-3-astra-in-the-backend-is-straight-up-sabotage/1451955",
+      "source": "OpenAI Developer Community",
+      "publishedAt": "2026-12-31 05:49 +08:00",
+      "summary": "用户称音频拒收且自测 7/7 跌至 3/7–4/7，疑遭静默降级并宣布转回 Claude Opus。",
+      "tags": ["Community", "Sentiment", "Churn", "Comparison"]
+    },
+    {
+      "title": "r/OpenAI 1yxmx68: Codex built 90-second trailer + Astra subagent review",
+      "url": "https://www.reddit.com/r/OpenAI/comments/1yxmx68/i_asked_codex_to_make_a_90second_trailer_for_my/",
+      "source": "Reddit · r/OpenAI",
+      "publishedAt": "2026-12-30",
+      "summary": "正面案例：Codex 编排 Playwright/JS/FFmpeg 生成宣传片并由独立子代理审片纠错。",
+      "tags": ["Community", "Love", "Codex", "Subagent"]
+    },
+    {
+      "title": "r/ChatGPTCoding 1yxeier: running Claude Code and Codex in parallel",
+      "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1yxeier/running_claude_code_and_codex_on_the_same_task/",
+      "source": "Reddit · r/ChatGPTCoding",
+      "publishedAt": "2026-12-30",
+      "summary": "分享同一 Git commit 隔离并行跑 Claude Code 与 Codex 并以统一测试集验收的方法。",
+      "tags": ["Community", "Comparison", "Claude Code", "Engineering"]
+    },
+    {
+      "title": "TechNode: OpenAI's Skydive has a Chinese challenger (PauliBot)",
+      "url": "https://technode.com/2026/12/30/openais-skydive-has-a-chinese-challenger-is-talking-the-new-clicking/",
+      "source": "TechNode",
+      "publishedAt": "2026-12-30",
+      "summary": "对比 OpenAI Skydive 视频流操控与 CyboPal 开源 PauliBot（UI 控件树优先）。",
+      "tags": ["Comparison", "Skydive", "Desktop Agent"]
+    },
+    {
+      "title": "Clawdboard Tool Stats (Dec 29 21:27 UTC snapshot)",
+      "url": "https://clawdboard.ai/stats/tools",
+      "source": "Clawdboard",
+      "publishedAt": "2026-12-30 05:27 +08:00",
+      "summary": "105 名开发者小样本中 Claude Code 71.6%、Codex CLI 20.6%、Pi 3.0%、OpenCode 2.6%。",
+      "tags": ["Comparison", "Telemetry", "观察池"]
+    },
+    {
+      "title": "BenchLM Frontend Leaderboard (Dec 30, 2026)",
+      "url": "https://benchlm.ai/leaderboards/frontend",
+      "source": "BenchLM",
+      "publishedAt": "2026-12-30",
+      "summary": "截至 12-30，GPT-6.3 Astra 在前端开发榜以 93.9（Estimated）居首。",
+      "tags": ["Benchmark", "GPT-6.3 Astra", "Frontend"]
+    },
+    {
+      "title": "OpenAI Foundation: 2026 in Review",
+      "url": "https://openaifoundation.org/news/openai-foundation-2026-in-review",
+      "source": "OpenAI Foundation",
+      "publishedAt": "2026-12-23",
+      "summary": "官网实发 12-23（12-30 媒体集中转述）：已签署超 $1B 资助协议覆盖 200+ 机构。",
+      "tags": ["Official", "Foundation", "较旧背景"]
+    },
+    {
+      "title": "TradingView / GuruFocus: Broadcom $15.7B loan to Oracle for Jalapeño",
+      "url": "https://www.tradingview.com/news/gurufocus:d2f21813d094b:0-oracle-could-borrow-15-7-billion-at-5-5-for-openai-s-chips/",
+      "source": "TradingView · GuruFocus",
+      "publishedAt": "2026-12-30",
+      "summary": "转引 The Information：Oracle 拟向 Broadcom 融资最多 $15.7B 购买 OpenAI 定制 Jalapeño 芯片并回租（未获官方确认）。",
+      "tags": ["观察池", "Infrastructure", "Chips"]
+    },
+    {
+      "title": "Emergent: GPT Codex vs Claude Fable",
+      "url": "https://emergent.sh/learn/gpt-codex-vs-claude-fable",
+      "source": "Emergent",
+      "publishedAt": "2026-12-30",
+      "summary": "对比已弃用的 GPT-5.3-Codex 与 Claude Fable 5.2（版本滞后，仅作参考）。",
+      "tags": ["Comparison", "观察池"]
+    }
+  ]
+}

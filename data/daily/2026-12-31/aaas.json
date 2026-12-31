@@ -1,0 +1,279 @@
+{
+  "slug": "aaas",
+  "title": "AaaS（Agent-as-a-Service）行业动态日报",
+  "description": "腾讯云 AI Gateway 三网合一控制面、OpenSandbox 1.3.2 稳定版、AWS AgentCore/Quick 生产案例、Cloudflare agents@0.39.0 与 HarnessRouter /v1/mcp，字节海尔入驻豆包工作并推进 deer-flow/OpenViking。",
+  "tags": [
+    "AaaS",
+    "Agent",
+    "Cloud Agent",
+    "Managed Agent"
+  ],
+  "order": 50,
+  "updatedAt": "2026-12-31T11:06:00+08:00",
+  "image": {
+    "url": "https://opengraph.githubassets.com/fb1e8bd7be85f87358e54d0a6ac680dcada585325c77e6f7c963a1e60b109078/cloudflare/agents/releases/tag/agents%400.39.0",
+    "alt": "cloudflare/agents agents@0.39.0 GitHub Release 社交预览图",
+    "sourceUrl": "https://github.com/cloudflare/agents/releases/tag/agents%400.39.0",
+    "caption": "图片来源：GitHub Release（cloudflare/agents agents@0.39.0，2026-12-30）"
+  },
+  "scan": {
+    "checkedSources": [
+      "Cognition Devin（必查）：docs.devin.ai/release-notes（停 12-23）、devin.ai/blog（停 12-21）、desktop/changelog(-next)（停 12-25）、cli/changelog/stable、orgs/CognitionAI（均无新增）",
+      "xAI / Grok（必查）：grok.com/product/build/changelog（仍 2.0.31，无新增）、docs.grok.com/developers/release-notes（无新增）、docs.grok.com/build/agents-window/agent-sdk/changelog（24-72h 新发现 0.8.8）、status.x.ai（无活跃事件，90d Degraded）、orgs/xai-org、forum.cursor.com（#181599、#181582、#181595）",
+      "海外 AaaS 与沙箱：AWS ML Blog（Senpex/Dropbox/Bengaluru）、Tencent Cloud AI Gateway、OpenSandbox release-1.3.2、Cloudflare（agents@0.39.0、bc8efd8、computer#394）、Vercel eve@1.32.0、HarnessRouter v0.47.14–v0.47.21、E2B runtime、Modal modal-client、Cua（cua-spacesd、lume）、Perplexity SPACE、OpenAI Agents SDK、LobeHub、Dify、Entrust/PlainID",
+      "中国 AaaS（突出字节）：字节跳动（海尔入驻豆包工作、deer-flow、OpenViking）、腾讯 WorkBuddy、阿里云 qwen-code（v0.35.0/v0.35.1）、百度搭子、360×金蝶、易观办公 Agent 报告、网易 LobsterAI",
+      "7 款开源 Harness 云托管边界核查：Cline（12-16 加入 Replit 后停新注册并弃用云任务）、Pi、DeepSeek Harness/DSH、OpenCode（Go/Zen 属 MaaS）、Aider、Continue、Roo Code（已归档）"
+    ],
+    "failedSources": [
+      "OpenSandbox GHSA-c6x9-72gm-2jx9：GitHub Advisory API 返回 HTTP 404（待公开）",
+      "deepseek-ai/deepseek-harness /pulls API 返回 HTTP 404",
+      "static.weeklyonstock.com 与 docs.devin.ai/cli/changelog/stable 长页在 browse 中出现截断（已检索补验）",
+      "Shell 外网仅通 github.com，未对 opengraph.githubassets.com 与媒体图片执行 HEAD 探测"
+    ],
+    "candidateCount": 165,
+    "secondPass": true
+  },
+  "content": "## 今日重点\n\n主窗口：**2026-12-30 11:00 +08:00 至 2026-12-31 11:00 +08:00**（Asia/Shanghai）。三大主线落地：**腾讯云 AI Gateway 新版**合并 Model/MCP/Agent 三类网关并新增 AI Registry 与 KMS 托管密钥轮换；**OpenSandbox `release-1.3.2`** 从 `rc.4` 正式晋升稳定版；**AWS** 披露 Senpex（Bedrock AgentCore 托管 FastMCP）与 Dropbox（AWS Quick 全托管编排）两项生产案例。海外运行时端，**Cloudflare `agents@0.39.0`** 与 **HarnessRouter `/v1/mcp`** 密集迭代；中国端字节跳动在豆包工作、`deer-flow` 与 `OpenViking` 三线推进。\n\n## 必查厂商：Cognition Devin 与 xAI / Grok\n\n- **Cognition Devin（无新增）**：核查 `docs.devin.ai/release-notes`（停于 `12-23`）、`devin.ai/blog`（`12-21`）、桌面端 changelog（`12-25`）与 `CognitionAI` GitHub（最近推送 `12-25`），均无 12-30/31 新动态（按规则不重复昨日背景 URL）。\n- **xAI / Grok（官方无新增；论坛确认 2 项托管 Bot 缺陷）**：`grok.com/product/build/changelog` 仍停于 `2.0.31`（`12-29`），`status.x.ai` 无活跃故障（90 天条仍标 Degraded）。论坛员工 `@Colin` 在 `2026-12-30` 确认两项已知问题：[`#181599`](https://forum.cursor.com/t/usage-and-billing-totals-disagree-across-apps/181599)（加入无套餐团队劫持个人 Grok Bot/Build 周配额且三端用量/重置日不一致）、[`#181582`](https://forum.cursor.com/t/grok-bot-unusable-follow-up/181582)（长对话安全误判拒绝日常任务且不支持回滚）；另有 24–72h 新发现的 [`Agent SDK 0.8.8`](https://docs.grok.com/build/agents-window/agent-sdk/changelog)（`12-28`）。\n\n## 远程 / 云端 Agent 执行与沙箱运行时\n\n- **OpenSandbox `release-1.3.2` 稳定版**（`2026-12-30 13:53 +08:00`）：[`GitHub Release`](https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.2) — 覆盖镜像/Helm/Server/CLI 与五端 SDK，落地 `virtio-blk` 持久卷、独立 `pausedRetention`、Vault `AES-256-GCM` 信封加密与 Docker `subPath` 校验（详见开源专题页）。\n- **Cloudflare `agents@0.39.0` 系列**（`2026-12-30 22:50 +08:00`）：[`agents@0.39.0`](https://github.com/cloudflare/agents/releases/tag/agents%400.39.0)（同批 `think@0.26.2`、`codemode@0.5.12` 24K 截断与错误结构化）；次日 [`bc8efd8`](https://github.com/cloudflare/agents/commit/bc8efd8a75034eca4a115c8e4d856b5193cd6d41) 长回合与子 Agent 改每 9s 单一 alarm 唤醒；[`computer#394`](https://github.com/cloudflare/computer/commit/58c48538cd05d8142b07db41846c7c91b5baf8ba) 显式失败无法恢复的挂起 run。\n- **Vercel `eve@1.32.0`**（`2026-12-31 03:36 +08:00`）：[`eve@1.32.0`](https://github.com/vercel/eve/releases/tag/eve%401.32.0) — 新增 `casMany()` 批量落盘与 JSON Schema 正则预算限制（详见开源专题页）。\n- **HarnessRouter（YC S23）`v0.47.14–v0.47.21`**（`2026-12-31 09:18 +08:00`）：[`v0.47.21`](https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.47.21) — 连发 8 版推出 `/v1/mcp` 控制面增删改工具并修复漏参误清空与 Vercel 插件项目隔离。\n- **E2B / Modal / Cua / Perplexity SPACE**：[`e2b-dev/runtime 67320da`](https://github.com/e2b-dev/runtime/commit/67320daf8ee4284bed23026a31c4284d18ad2ea6) 调度沙箱数据清理；[`modal-client 50a6fc4`](https://github.com/modal-labs/modal-client/commit/50a6fc4f7aa80be9bbbda254e76ab8fa8821796c) 暴露活跃服务用户令牌创建时间；[`trycua/cua cua-spacesd-v0.28.9`](https://github.com/trycua/cua/releases/tag/cua-spacesd-v0.28.9) 隔离 daemon 密钥防泄漏给子进程；[`perplexityai/SPACE#3957`](https://github.com/perplexityai/SPACE/commit/077f55a7db954391e43fab32337c247b670b94b7) 原生支持 `from_oci_image` 模板构建。\n\n## 海外厂商与生产案例\n\n- **AWS Bedrock AgentCore（Senpex 案例）**（`2026-12-30`）：[AWS ML Blog](https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/) — 零运维托管 FastMCP 物流服务器，配合 Auth0 DCR 与 OTLP 将运营查数从 30–60 分钟压至 60 秒内。\n- **AWS Quick（Dropbox 案例）**（`2026-12-30`）：[AWS ML Blog](https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/) — 聚合 20+ 系统文档自动生成发布材料（自报每次省约 40 工时）；另见 [Bengaluru 社区回顾](https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/)。\n- **OpenAI Agents SDK（交叉引用）**：[`openai-agents-python#7145`](https://github.com/openai/openai-agents-python/commit/e1fc984a8e041484a37b80a6507b96ae031162b9) 与 JS 侧同步阻塞沙箱保存失败后的 paused run 恢复并新增 `restoreOnCreate`（详见 OpenAI 专题页）。\n- **LobeHub / Dify**：[`lobehub#26357`](https://github.com/lobehub/lobehub/commit/263fca9cd17596b1d6475db2c484fea54055f1fa) 批量读取长话题快照；[`dify#49829`](https://github.com/langgenius/dify/commit/75f8ec8ab6fbc3e1c32e477d582be1becfddf5f9) 修复 SSRF 代理隧道槽位泄漏与丢失挂载限制。\n\n## 中国厂商（字节跳动突出）\n\n- **字节跳动 / 豆包工作（重点）**：[新华网](http://www.news.cn/tech/20261230/3b352c1ce9a94e369ba1b8f0a1ce6f3e/c.html)（`2026-12-30 17:17 +08:00`）报道海尔品牌智能体于 12-29 正式入驻豆包工作插件技能，上线 50 余项功能并直连官方数据源。\n- **字节跳动 / `deer-flow`（重点）**：[`PR #9761`](https://github.com/bytedance/deer-flow/commit/0fd130643cb3f45291bd679755b45f6e7403c) 统一进程级沙箱绑定与启动顺序（同窗口合入 `#9852` 防迟到响应覆盖 cron slot）。\n- **字节跳动 / 火山引擎 `OpenViking`（重点）**：[`PR #10190`](https://github.com/volcengine/OpenViking/commit/b7f58ac3c6cc912b105635690ac0d4552b0cece1) 引入 Tokio 原生异步 FS 数据面绑定，另合入按需诊断回传与 S3FS 负缓存修复。\n- **腾讯云 AI Gateway 新版**（`2026-12-30`）：[Tencent Cloud News](https://www.tencentcloud.com/dynamic/news-details/101669) — 三网合一托管 Model/MCP/Agent 网关 + AI Registry + KMS 轮换 + A2A 发布与按消费方配额计费。\n- **腾讯 WorkBuddy 视频生态**：[时代财经 / 21 财经](https://m.21jingji.com/article/20261230/herald/4684b27af802141be9efbbef67bc7e02.html)（`2026-12-30 17:50 +08:00`）披露串入近 50 家创作工具，截至 12-21 LibTV 调用超 1,000 万次、Flova 去重超 280 万次。\n- **阿里云 / `qwen-code`**：[`v0.35.1`](https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1)（`12-31 09:38 +08:00`）与 `v0.35.0` 新增 Managed Agent 队列插队、本地 Daemon 资源回收与 OSS 加密备份（属开源代码层面托管能力，非阿里云百炼新定价；详见开源专题页）。\n- **百度搭子**：[证券市场周刊](https://static.weeklyonstock.com/26/1230/qdy172227.html)（`12-30 17:20 +08:00`）披露服务 7,000+ 企业，定时任务居高频前四。\n- **360 × 金蝶**：[证券市场周刊](https://static.weeklyonstock.com/26/1230/qdy205203.html)（`12-30 20:49 +08:00`）共建安全防护智能体。\n- **行业报告**：[经济参考报 / 易观](http://jjckb.xinhuanet.com/20261230/43c5c2c6c85d496183b3b4f2442fc38a/c.html)（`12-30`）称 11 月国内 20 款 AI 原生办公智能体多端访问量达 7.73 亿次。\n\n## 7 款开源 Harness 云托管边界核查\n\n- **Cline**：2026-12-16 官宣加入 Replit 后已停新注册并弃用 Cline Cloud tasks（Credits/ClinePass `2027-01-15` 停用），24h 无新增，自营云托管正在退场。\n- **Pi / DeepSeek Harness (DSH) / OpenCode / Aider / Continue / Roo Code**：均无新增厂商托管 SaaS 控制面证据（OpenCode Go/Zen 属 MaaS 模型订阅；Roo Code 已归档；详见开源专题页）。\n\n## AaaS vs MaaS / PaaS 辨析与趋势\n\n- **归入 AaaS**：腾讯云三网合一 AI Gateway、OpenSandbox 1.3.2、AWS AgentCore/Quick、Cloudflare Agents、HarnessRouter `/v1/mcp`、E2B/Modal/Cua/SPACE、海尔入驻豆包工作与百度搭子均托管或治理 Agent 运行生命周期。\n- **趋势观察**：竞争焦点正从“单个沙箱拉起速度”全面转向**统一控制面（MCP/Agent 网关 + 身份凭证代理）**与**状态崩溃一致性（保存失败即阻塞恢复、独立暂停时钟、异步 FS 绑定）**。\n\n## 日期未确认 / 24–72h 观察池\n\n- **[Entrust 收购 PlainID](https://www.entrust.com/company/newsroom/entrust-acquires-plainid)**（页头 `2026-12-29` / 正文电头 `12-17` 日期冲突，据报道估价约 `$2.5 亿`）：补强 AgentCore/Copilot Studio 等运行时授权。\n- **[Grok Build Agent SDK 0.8.8](https://docs.grok.com/build/agents-window/agent-sdk/changelog)**（`2026-12-28`，24–72h 新发现）：加固匿名 `serve` Host 头校验与托管 secret 加载时机。\n- **[网易 LobsterAI 报告](https://www.stdaily.com/web/gdxw/2026-12/30/content_638700.html)**（`2026-12-30 20:44 +08:00`）：桌面级办公 Agent 边界参考（详见行业专题页）。\n\n## 未证实传闻\n\n- **Grok Bot `1.17.0` 云电脑 12-30 短暂宕机**（来源数 1：`forum.cursor.com#181595` 单用户报告后自愈，官方状态页无公告）。\n- **`OpenSandbox GHSA-c6x9-72gm-2jx9`**（来源数 1：Release 正文引用但 Advisory API 仍 404 待公开）。\n- **Seedance 3.0 春节强化 Agent 功能**（来源数 1：二手传闻，未获字节确认）。\n\n## 邻近信号观察池\n\n- **今日 `2026-12-31` 到期的 3 个既有历史关停/停更节点**（非今日新公告）：Google Jules 永久关停并入 Antigravity（10-29 公告）、Cloudflare 旧版 `Container`/`Sandbox` 类停更（09-30 公告）、字节扣子旧版企业套餐下线（10 月公告）。\n- **端侧与 MaaS 信号**：中兴申启纪元确认推进豆包手机新终端；DeepSeek 12 月出现第 10 次 MaaS 服务性能波动（12-29 故障 12-30 报道）；Seedance 否认 `$45 亿` ARR 传闻（详见行业专题页）。\n\n## 来源链接\n\n1. https://www.tencentcloud.com/dynamic/news-details/101669\n2. https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.2\n3. https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/\n4. https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/\n5. https://github.com/cloudflare/agents/releases/tag/agents%400.39.0\n6. https://github.com/cloudflare/agents/commit/bc8efd8a75034eca4a115c8e4d856b5193cd6d41\n7. https://github.com/cloudflare/computer/commit/58c48538cd05d8142b07db41846c7c91b5baf8ba\n8. https://github.com/vercel/eve/releases/tag/eve%401.32.0\n9. https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.47.21\n10. https://github.com/e2b-dev/runtime/commit/67320daf8ee4284bed23026a31c4284d18ad2ea6\n11. https://github.com/modal-labs/modal-client/commit/50a6fc4f7aa80be9bbbda254e76ab8fa8821796c\n12. https://github.com/trycua/cua/releases/tag/cua-spacesd-v0.28.9\n13. https://github.com/perplexityai/SPACE/commit/077f55a7db954391e43fab32337c247b670b94b7\n14. https://github.com/openai/openai-agents-python/commit/e1fc984a8e041484a37b80a6507b96ae031162b9\n15. https://forum.cursor.com/t/usage-and-billing-totals-disagree-across-apps/181599\n16. https://forum.cursor.com/t/grok-bot-unusable-follow-up/181582\n17. https://github.com/lobehub/lobehub/commit/263fca9cd17596b1d6475db2c484fea54055f1fa\n18. https://github.com/langgenius/dify/commit/75f8ec8ab6fbc3e1c32e477d582be1becfddf5f9\n19. http://www.news.cn/tech/20261230/3b352c1ce9a94e369ba1b8f0a1ce6f3e/c.html\n20. https://github.com/bytedance/deer-flow/commit/0fd130643cb3f45291bd679755b45f6e7403c\n21. https://github.com/volcengine/OpenViking/commit/b7f58ac3c6cc912b105635690ac0d4552b0cece1\n22. https://m.21jingji.com/article/20261230/herald/4684b27af802141be9efbbef67bc7e02.html\n23. https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1\n24. https://static.weeklyonstock.com/26/1230/qdy172227.html\n25. https://static.weeklyonstock.com/26/1230/qdy205203.html\n26. http://jjckb.xinhuanet.com/20261230/43c5c2c6c85d496183b3b4f2442fc38a/c.html\n27. https://www.entrust.com/company/newsroom/entrust-acquires-plainid\n28. https://docs.grok.com/build/agents-window/agent-sdk/changelog\n29. https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/\n30. https://www.stdaily.com/web/gdxw/2026-12/30/content_638700.html\n\n## 采集状态\n\n- **已检查来源**：**Cognition Devin（必查）** 官方文档/博客/changelog/GitHub（无新增）；**xAI/Grok（必查）** changelog/docs/status/GitHub/论坛（官方无新增，论坛确认 2 项缺陷，24–72h 补录 Agent SDK `0.8.8`）；海外 AWS/Cloudflare/OpenSandbox/Vercel/HarnessRouter/E2B/Modal/Cua/SPACE/OpenAI/LobeHub/Dify/Entrust；中国字节/腾讯/阿里/百度/360/易观/网易；7 款开源 Harness 云托管边界核查。\n- **失败来源及原因**：OpenSandbox `GHSA-c6x9-72gm-2jx9` Advisory API 404；`deepseek-harness` `/pulls` 404；部分长页 browse 截断（已检索补验）；Shell 无法对 `opengraph.githubassets.com` 做 HEAD 探测。\n- **候选数量 / 保留数量 / 二次补搜**：初筛 165 条，去重保留 30 条；`secondPass=true`。\n\n今日扫描完成，共 30 条动态，重点：腾讯云 AI Gateway 三网合一、OpenSandbox 1.3.2 稳定版、AWS AgentCore/Quick 生产案例、Cloudflare `agents@0.39.0`、HarnessRouter `/v1/mcp`、海尔品牌智能体入驻豆包工作。",
+  "sources": [
+    {
+      "title": "Tencent Cloud AI Gateway Unveils New Version to Govern AI Calls Through a Single Entry Point",
+      "url": "https://www.tencentcloud.com/dynamic/news-details/101669",
+      "source": "Tencent Cloud News",
+      "publishedAt": "2026-12-30",
+      "summary": "合并 Model/MCP/Agent 三类网关并新增 AI Registry，支持 KMS 托管密钥轮换、OpenAPI/TSF 转 MCP、A2A 自动发现与按消费方配额计费。",
+      "tags": ["AaaS", "Tencent Cloud", "AI Gateway", "MCP", "A2A", "China", "日期未确认"]
+    },
+    {
+      "title": "OpenSandbox 1.3.2 (stable)",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.2",
+      "source": "GitHub · opensandbox-group/OpenSandbox",
+      "publishedAt": "2026-12-30 13:53 +08:00",
+      "summary": "稳定版落地 virtio-blk 持久卷、独立 pausedRetention、Vault AES-256-GCM 信封加密与 Docker subPath 安全修复（详见开源专题页）。",
+      "tags": ["AaaS", "OpenSandbox", "Sandbox", "Security", "Release"]
+    },
+    {
+      "title": "How Senpex built a logistics MCP server on Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-senpex-built-a-logistics-mcp-server-on-amazon-bedrock-agentcore/",
+      "source": "AWS Machine Learning Blog",
+      "publishedAt": "2026-12-30",
+      "summary": "基于 AgentCore Runtime/Identity/Observability 托管 FastMCP 物流服务器，将运营查数从 30–60 分钟缩至 60 秒内。",
+      "tags": ["AaaS", "AWS", "AgentCore", "MCP", "日期未确认"]
+    },
+    {
+      "title": "Dropbox transforms product launch process with AWS Quick",
+      "url": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/",
+      "source": "AWS Machine Learning Blog",
+      "publishedAt": "2026-12-30",
+      "summary": "基于全托管 AWS Quick Flows 与 Knowledge Bases 聚合 20+ 系统文档生成发布材料，厂商案例称每次省约 40 工时。",
+      "tags": ["AaaS", "AWS", "AWS Quick", "Workflow", "日期未确认"]
+    },
+    {
+      "title": "cloudflare/agents agents@0.39.0",
+      "url": "https://github.com/cloudflare/agents/releases/tag/agents%400.39.0",
+      "source": "GitHub · cloudflare/agents",
+      "publishedAt": "2026-12-30 22:50 +08:00",
+      "summary": "支持 Pi 1.12、capnweb 0.13 与 Clef 2/Omni；同批 think@0.26.2 适配 computer 0.11、codemode@0.5.12 限制 24K 截断与结构化报错。",
+      "tags": ["AaaS", "Cloudflare", "Agents", "Release"]
+    },
+    {
+      "title": "cloudflare/agents commit bc8efd8 (single 9s wake alarm for sub-agents)",
+      "url": "https://github.com/cloudflare/agents/commit/bc8efd8a75034eca4a115c8e4d856b5193cd6d41",
+      "source": "GitHub · cloudflare/agents",
+      "publishedAt": "2026-12-31 02:49 +08:00",
+      "summary": "长回合及其子 Agent 改为每 9 秒共用单个 alarm 唤醒。",
+      "tags": ["AaaS", "Cloudflare", "Reliability"]
+    },
+    {
+      "title": "cloudflare/computer PR #394: fail waiting runs that can't resume",
+      "url": "https://github.com/cloudflare/computer/commit/58c48538cd05d8142b07db41846c7c91b5baf8ba",
+      "source": "GitHub · cloudflare/computer",
+      "publishedAt": "2026-12-30 22:02 +08:00",
+      "summary": "将无法恢复的等待运行显式置为失败，并拒绝发往更早 run 的延迟响应。",
+      "tags": ["AaaS", "Cloudflare", "Reliability"]
+    },
+    {
+      "title": "vercel/eve eve@1.32.0",
+      "url": "https://github.com/vercel/eve/releases/tag/eve%401.32.0",
+      "source": "GitHub · vercel/eve",
+      "publishedAt": "2026-12-31 03:36 +08:00",
+      "summary": "新增 SessionStorage.casMany() 批量落盘并限制 JSON Schema 正则编译预算（详见开源专题页）。",
+      "tags": ["AaaS", "Vercel", "Workflow", "Release"]
+    },
+    {
+      "title": "HarnessRouter/harnessrouter v0.47.21 (v0.47.14–v0.47.21)",
+      "url": "https://github.com/HarnessRouter/harnessrouter/releases/tag/v0.47.21",
+      "source": "GitHub · HarnessRouter/harnessrouter",
+      "publishedAt": "2026-12-31 09:18 +08:00",
+      "summary": "24h 连发 8 版：推出 /v1/mcp 控制面增删改工具并修复漏参清空、插件路径越界与 Vercel 项目隔离。",
+      "tags": ["AaaS", "YC", "HarnessRouter", "MCP", "Security", "Release"]
+    },
+    {
+      "title": "e2b-dev/runtime commit 67320da (schedule sandbox data deletion pass)",
+      "url": "https://github.com/e2b-dev/runtime/commit/67320daf8ee4284bed23026a31c4284d18ad2ea6",
+      "source": "GitHub · e2b-dev/runtime",
+      "publishedAt": "2026-12-31 10:25 +08:00",
+      "summary": "在指定集群调度沙箱数据删除任务并同步清理 Azure 构建与缓存快照。",
+      "tags": ["AaaS", "E2B", "Sandbox", "Storage"]
+    },
+    {
+      "title": "modal-labs/modal-client commit 50a6fc4 (active service user token timestamps)",
+      "url": "https://github.com/modal-labs/modal-client/commit/50a6fc4f7aa80be9bbbda254e76ab8fa8821796c",
+      "source": "GitHub · modal-labs/modal-client",
+      "publishedAt": "2026-12-31 00:25 +08:00",
+      "summary": "暴露活跃服务用户令牌的创建时间，衔接服务身份轮换。",
+      "tags": ["AaaS", "Modal", "Security"]
+    },
+    {
+      "title": "trycua/cua cua-spacesd-v0.28.9",
+      "url": "https://github.com/trycua/cua/releases/tag/cua-spacesd-v0.28.9",
+      "source": "GitHub · trycua/cua",
+      "publishedAt": "2026-12-31 06:42 +08:00",
+      "summary": "修复守护进程密钥泄漏给启动的子进程；同窗口另发 v0.28.11 与 lume-v0.11.24。",
+      "tags": ["AaaS", "YC", "Cua", "Sandbox", "Security", "Release"]
+    },
+    {
+      "title": "perplexityai/SPACE PR #3957: OCI image template build origin",
+      "url": "https://github.com/perplexityai/SPACE/commit/077f55a7db954391e43fab32337c247b670b94b7",
+      "source": "GitHub · perplexityai/SPACE",
+      "publishedAt": "2026-12-31 07:02 +08:00",
+      "summary": "原生模板构建 API 支持直接以 OCI 镜像（from_oci_image）构建。",
+      "tags": ["AaaS", "Perplexity", "SPACE", "Sandbox"]
+    },
+    {
+      "title": "openai/openai-agents-python PR #7145 (prevent resuming after failed sandbox save)",
+      "url": "https://github.com/openai/openai-agents-python/commit/e1fc984a8e041484a37b80a6507b96ae031162b9",
+      "source": "GitHub · openai/openai-agents-python",
+      "publishedAt": "2026-12-31 07:52 +08:00",
+      "summary": "禁止沙箱保存失败后恢复 paused run，JS 侧同步合入 #3260 与 #3213（详见 OpenAI 专题页）。",
+      "tags": ["AaaS", "OpenAI", "Sandbox", "Reliability"]
+    },
+    {
+      "title": "Grok Forum #181599: team plan overrides personal Grok Bot usage",
+      "url": "https://forum.cursor.com/t/usage-and-billing-totals-disagree-across-apps/181599",
+      "source": "Grok Community Forum",
+      "publishedAt": "2026-12-30",
+      "summary": "员工确认已知缺陷：加入无套餐团队劫持个人 Grok Bot/Build 周配额且三端用量不一致（未标时区）。",
+      "tags": ["AaaS", "xAI", "Grok", "Billing", "日期未确认"]
+    },
+    {
+      "title": "Grok Forum #181582: safety check false positives on long Bot history",
+      "url": "https://forum.cursor.com/t/grok-bot-unusable-follow-up/181582",
+      "source": "Grok Community Forum",
+      "publishedAt": "2026-12-30",
+      "summary": "员工确认已知问题：长对话安全误判拒绝日常任务且不支持回滚至更早状态（未标时区）。",
+      "tags": ["AaaS", "xAI", "Grok", "Reliability", "日期未确认"]
+    },
+    {
+      "title": "lobehub/lobehub PR #26357 (batched context snapshots)",
+      "url": "https://github.com/lobehub/lobehub/commit/263fca9cd17596b1d6475db2c484fea54055f1fa",
+      "source": "GitHub · lobehub/lobehub",
+      "publishedAt": "2026-12-31 10:46 +08:00",
+      "summary": "Go 引擎批量读取长话题上下文快照，另合入部署级 webhook 限额与沙箱 PATH 修复。",
+      "tags": ["AaaS", "LobeHub", "Performance"]
+    },
+    {
+      "title": "langgenius/dify PR #49829 (SSRF proxy tunnel leak & mount limits)",
+      "url": "https://github.com/langgenius/dify/commit/75f8ec8ab6fbc3e1c32e477d582be1becfddf5f9",
+      "source": "GitHub · langgenius/dify",
+      "publishedAt": "2026-12-30 15:20 +08:00",
+      "summary": "修复 SSRF 代理隧道槽位泄漏、无界池超时与丢失挂载限制。",
+      "tags": ["AaaS", "Dify", "Security", "Reliability"]
+    },
+    {
+      "title": "海尔品牌智能体入驻豆包工作",
+      "url": "http://www.news.cn/tech/20261230/3b352c1ce9a94e369ba1b8f0a1ce6f3e/c.html",
+      "source": "新华网",
+      "publishedAt": "2026-12-30 17:17 +08:00",
+      "summary": "确认 12 月 29 日海尔品牌智能体正式入驻豆包工作插件技能，含 50 余项功能并直连官方数据源。",
+      "tags": ["AaaS", "ByteDance", "Doubao", "China"]
+    },
+    {
+      "title": "bytedance/deer-flow PR #9761: unify process-wide sandbox binding",
+      "url": "https://github.com/bytedance/deer-flow/commit/0fd130643cb3f45291bd679755b45f6e7403c",
+      "source": "GitHub · bytedance/deer-flow",
+      "publishedAt": "2026-12-30 14:22 +08:00",
+      "summary": "统一进程级沙箱绑定与启动顺序；同窗口合入 #9852 防迟到响应覆盖 cron slot。",
+      "tags": ["AaaS", "ByteDance", "Sandbox", "Reliability"]
+    },
+    {
+      "title": "volcengine/OpenViking PR #10190 (native async FS data-plane bindings)",
+      "url": "https://github.com/volcengine/OpenViking/commit/b7f58ac3c6cc912b105635690ac0d4552b0cece1",
+      "source": "GitHub · volcengine/OpenViking",
+      "publishedAt": "2026-12-30 20:31 +08:00",
+      "summary": "引入 Tokio 原生异步 FS 数据面绑定与按需诊断回传。",
+      "tags": ["AaaS", "ByteDance", "Volcengine", "Performance"]
+    },
+    {
+      "title": "WorkBuddy 串入近 50 家头部 AI 创作工具，LibTV 调用破千万次",
+      "url": "https://m.21jingji.com/article/20261230/herald/4684b27af802141be9efbbef67bc7e02.html",
+      "source": "时代财经 / 21 财经",
+      "publishedAt": "2026-12-30 17:50 +08:00",
+      "summary": "腾讯 WorkBuddy 生态截至 12-21 LibTV 调用超 1,000 万次、Flova 去重超 280 万次。",
+      "tags": ["AaaS", "Tencent", "WorkBuddy", "Ecosystem", "China"]
+    },
+    {
+      "title": "QwenLM/qwen-code v0.35.1 (Managed Agent & Daemon)",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1",
+      "source": "GitHub · QwenLM/qwen-code",
+      "publishedAt": "2026-12-31 09:38 +08:00",
+      "summary": "新增 Managed Agent 队列插队、本地 Daemon 资源回收与 OSS 加密备份（详见开源专题页）。",
+      "tags": ["AaaS", "Alibaba", "Qwen", "Managed Agent", "Release"]
+    },
+    {
+      "title": "百度搭子发布 2026 企业十大高频任务，92.8% 需求指向实际工作",
+      "url": "https://static.weeklyonstock.com/26/1230/qdy172227.html",
+      "source": "证券市场周刊",
+      "publishedAt": "2026-12-30 17:20 +08:00",
+      "summary": "披露服务 7,000+ 企业，定时任务居高频前四。",
+      "tags": ["AaaS", "Baidu", "Enterprise", "China"]
+    },
+    {
+      "title": "360 携手金蝶推进安全防护智能体建设",
+      "url": "https://static.weeklyonstock.com/26/1230/qdy205203.html",
+      "source": "证券市场周刊",
+      "publishedAt": "2026-12-30 20:49 +08:00",
+      "summary": "双方共建安全云服务、AI 攻防验证与渗透测试智能体。",
+      "tags": ["AaaS", "360", "Kingdee", "Security", "China"]
+    },
+    {
+      "title": "易观分析：11 月国内 20 款 AI 原生办公智能体多端访问量合计 7.73 亿次",
+      "url": "http://jjckb.xinhuanet.com/20261230/43c5c2c6c85d496183b3b4f2442fc38a/c.html",
+      "source": "经济参考报",
+      "publishedAt": "2026-12-30",
+      "summary": "WorkBuddy、千问办公、豆包工作、WPS 灵犀居前。",
+      "tags": ["AaaS", "Report", "China"]
+    },
+    {
+      "title": "Entrust Acquires PlainID to Build the Enterprise Trust Layer for Agentic AI",
+      "url": "https://www.entrust.com/company/newsroom/entrust-acquires-plainid",
+      "source": "Entrust Newsroom",
+      "publishedAt": "2026-12-29",
+      "summary": "24-72h 新发现（页头 12-29 与正文电头 12-17 日期冲突），补强 AgentCore/Copilot Studio 等运行时授权。",
+      "tags": ["AaaS", "M&A", "Security", "观察池", "日期未确认"]
+    },
+    {
+      "title": "Grok Build Agent SDK 0.8.8 Changelog",
+      "url": "https://docs.grok.com/build/agents-window/agent-sdk/changelog",
+      "source": "SpaceXSI Docs",
+      "publishedAt": "2026-12-28",
+      "summary": "24-72h 新发现：加固匿名 serve Host 头校验、增加遥测并优化托管 secret 加载时机。",
+      "tags": ["AaaS", "xAI", "Grok", "SDK", "观察池"]
+    },
+    {
+      "title": "AWS Quick User Group – Bengaluru recap",
+      "url": "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/",
+      "source": "AWS Machine Learning Blog",
+      "publishedAt": "2026-12-30",
+      "summary": "回顾 10 月亚太首场 AWS Quick 线下社区活动（99 人）。",
+      "tags": ["AaaS", "AWS", "AWS Quick", "Community", "日期未确认"]
+    },
+    {
+      "title": "网易 LobsterAI 报告：Q4 算力消耗达 Q1 的 397.1 倍",
+      "url": "https://www.stdaily.com/web/gdxw/2026-12/30/content_638700.html",
+      "source": "科技日报",
+      "publishedAt": "2026-12-30 20:44 +08:00",
+      "summary": "桌面级办公 Agent 边界参考：单价降 82% 至 0.14 元/百万 Token（详见行业专题页）。",
+      "tags": ["AaaS", "Report", "China", "观察池"]
+    }
+  ]
+}
